@@ -120,7 +120,7 @@ const CS_PRIVACY: LegalDoc = {
   ],
   sections: [
     { id: "p-spravce", h: "Kdo vaše údaje zpracovává", p: [
-      ["Správce. ", `EveryTool.cz provozuje ${OPERATOR} (dále „my“). Kontakt ve všech otázkách ochrany osobních údajů: info@vevit.cz.`],
+      ["Správce. ", `EveryTool.cz provozuje ${OPERATOR} (dále „my“).`],
       ["Kontakt. ", "Ve všech otázkách ochrany osobních údajů nám pište na info@vevit.cz."],
     ]},
     { id: "p-nastroje", h: "Obsah, který vložíte do nástrojů", p: [
@@ -179,9 +179,9 @@ const CS_PRIVACY: LegalDoc = {
 const EN_TERMS: LegalDoc = {
   title: "Terms of Use",
   effective: "Effective from November 27, 2026",
-  intro: "These terms govern the use of the EveryTool.cz website, its online tools, user accounts and paid subscriptions. By using the website you agree to them, so please read them. We tried to write them in plain human language.",
+  intro: "These terms govern the use of the EveryTool.cz website, its online tools, user accounts and paid subscriptions. By using the website you agree to them, so please read them. We have tried to write them in plain language.",
   short: [
-    { h: "The tools are free", t: "All {count} tools can be used without an account and without paying. Premium only adds higher limits and comfort." },
+    { h: "The tools are free", t: "All {count} tools can be used without an account and without paying. Premium only adds higher limits and convenience." },
     { h: "Check the result", t: "Converters and AI can make mistakes. Always review the result before important use and keep the original." },
     { h: "Cancel anytime", t: "With one click in account settings. Your Premium keeps running until the end of the paid period." },
   ],
@@ -195,10 +195,10 @@ const EN_TERMS: LegalDoc = {
       ["Locally. ", "Most tools process files directly in your browser. Neither the file nor its content is sent to our servers."],
       ["On the server and via AI. ", "Some tools process input on Amazon Web Services servers; AI tools use models in the Amazon Bedrock service. Input is transferred encrypted and used only to handle your request. We do not store it after processing."],
       ["Third party. ", "The tool communicates directly with the named external service; each tool always describes what data is sent."],
-      ["", "Every tool shows which group it belongs to. Do not put data you must not share into server and AI tools, such as trade secrets, health data, passwords, or other people's personal data without a legal reason."],
+      ["", "Every tool shows which group it belongs to. Do not put data you must not share into server and AI tools, such as trade secrets, health data, passwords, or other people’s personal data without a legal reason."],
     ]},
     { id: "t-ucet", h: "User account", p: [
-      ["", "An account is optional. It lets you store favourite tools and history across devices and buy a subscription."],
+      ["", "An account is optional. It lets you store favorite tools and history across devices and buy a subscription."],
       ["", "An account can be created by a person over 15 years of age. Younger users only with the consent of a legal guardian."],
       ["", "Provide truthful information and never share your password. You are responsible for activity in your account. Please report any suspected misuse to us immediately."],
       ["", "You can delete your account anytime in settings. We may restrict or delete it if you seriously breach these terms; we will inform you of the reason."],
@@ -215,7 +215,7 @@ const EN_TERMS: LegalDoc = {
       ["", "If you expressly asked for Premium to start immediately and withdraw within the period, we will refund the price reduced by a proportionate part for the time you used Premium. We return the money within 14 days the same way you paid."],
     ]},
     { id: "t-zaruka", h: "Results come without warranty", p: [
-      ["", "The tools are provided as they are. We do not guarantee that a result will always be accurate, complete or fit for your purpose. Format conversion may change appearance or layout, and text recognition (OCR) and AI outputs may contain errors or made-up information."],
+      ["", "The tools are provided “as is”. We do not guarantee that a result will always be accurate, complete or fit for your purpose. Format conversion may change appearance or layout, and text recognition (OCR) and AI outputs may contain errors or made-up information."],
       ["", "Check the result before use, especially before legal, financial, tax, medical or official use. AI outputs and calculator computations are not professional advice."],
       ["", "Always keep your originals. We may change tools, temporarily disable them for maintenance, or discontinue them. For paid features we will notify you of a significant restriction in advance."],
     ]},
@@ -225,7 +225,7 @@ const EN_TERMS: LegalDoc = {
     ]},
     { id: "t-pravidla", h: "Rules of use", p: [
       ["", "Only process content you have the necessary rights to. You are responsible for the content you upload and for how you use the results."],
-      ["", "You must not use the tools for illegal activity, spreading malicious code, violating others' rights, creating deceptive or hateful content, circumventing limits, or automated mass overloading of the service."],
+      ["", "You must not use the tools for illegal activity, spreading malicious code, violating others’ rights, creating deceptive or hateful content, circumventing limits, or automated mass overloading of the service."],
       ["Limits. ", "For fair sharing, some tools have daily limits or a maximum file size. Specific limits depend on the plan and are shown at the tool and on the Premium page."],
     ]},
     { id: "t-prava", h: "Content rights", p: [
@@ -237,7 +237,7 @@ const EN_TERMS: LegalDoc = {
       ["", "A consumer may also resolve a dispute out of court with the Czech Trade Inspection Authority (www.coi.cz) or through the European online dispute resolution platform."],
     ]},
     { id: "t-zmeny", h: "Changes to the terms", p: [
-      ["", "We may change the terms, especially when tools, plans or laws change. The current version is always on this page. We will inform you of a material change in advance by email or on the web; if you disagree, you can delete your account or subscription."],
+      ["", "We may change the terms, especially when tools, plans or laws change. The current version is always on this page. We will inform you of a material change in advance by email or on the web; if you disagree, you can cancel your account or your subscription."],
     ]},
     { id: "t-zaver", h: "Final provisions", p: [
       ["", "The terms are governed by Czech law. This does not affect rights given to consumers by mandatory rules of their country of residence."],
@@ -259,7 +259,7 @@ const EN_PRIVACY: LegalDoc = {
   ],
   sections: [
     { id: "p-spravce", h: "Who processes your data", p: [
-      ["Controller. ", `EveryTool.cz is operated by ${OPERATOR} (“we”). Contact for all data protection matters: info@vevit.cz.`],
+      ["Controller. ", `EveryTool.cz is operated by ${OPERATOR} (“we”).`],
       ["Contact. ", "For anything about personal data protection, write to info@vevit.cz."],
     ]},
     { id: "p-nastroje", h: "Content you put into tools", p: [
@@ -267,8 +267,8 @@ const EN_PRIVACY: LegalDoc = {
       ["Server and AI tools. ", "Input (file or text) is processed only to handle your request and is not kept after processing. Legal basis: performance of a contract (Art. 6(1)(b) GDPR)."],
     ]},
     { id: "p-ucet", h: "Account, subscription and communication", p: [
-      ["Account. ", "Email, name or nickname, a secure password hash, settings, favourite tools and history. Used to operate the account. Legal basis: performance of a contract."],
-      ["Subscription. ", "Chosen plan, period, payment history and billing details. The card is processed by Stripe; we never see the card number. Legal basis: contract and legal accounting and tax obligations."],
+      ["Account. ", "Email, name or nickname, a secure password hash, settings, favorite tools and history. Used to operate the account. Legal basis: performance of a contract."],
+      ["Subscription. ", "Chosen plan, period, payment history and billing details. The card is processed by Stripe; we never see the card number. Legal basis: performance of a contract and legal obligations in accounting and tax law."],
       ["Sign in with Google. ", "If you choose it, we receive your name, email and profile picture from Google. Nothing else."],
       ["Communication. ", "When you write to us, we process your message and contact so we can reply. Legal basis: legitimate interest."],
     ]},
@@ -276,7 +276,7 @@ const EN_PRIVACY: LegalDoc = {
       ["", "Using the website involves processing of the IP address, browser type and technical request logs. We need them for abuse protection, tool limit enforcement and debugging. Legal basis: legitimate interest in a secure operation."],
     ]},
     { id: "p-cookies", h: "Cookies and browser storage", p: [
-      ["Essential. ", "We store the theme, language, favourites and recently used tools, your cookie choice and, for signed-in users, the login session in your browser. The site would not work without them; no consent is needed."],
+      ["Essential. ", "We store the theme, language, favorites and recently used tools, your cookie choice and, for signed-in users, the login session in your browser. The site would not work without them; no consent is needed."],
       ["Analytics. ", "Anonymous traffic and speed measurement (Vercel Web Analytics and Speed Insights) only runs with your consent. You can change the choice anytime via “Cookie settings” in the footer."],
       ["", "We do not use advertising or third-party tracking cookies."],
     ]},
@@ -305,7 +305,7 @@ const EN_PRIVACY: LegalDoc = {
       ["", "You can file a complaint with the Czech Data Protection Authority (www.uoou.cz)."],
     ]},
     { id: "p-bezpecnost", h: "Security", p: [
-      ["", "All communication is encrypted over HTTPS. We store passwords only as a secure hash, only the necessary people can access the data, and we review security regularly. If a breach that could endanger you occurs, we will inform you without undue delay."],
+      ["", "All communication is encrypted over HTTPS. We store passwords only as a secure hash, only the necessary people can access the data, and we review security regularly. If a data breach occurs that could put you at risk, we will inform you without undue delay."],
     ]},
     { id: "p-zmeny", h: "Changes to this notice", p: [
       ["", "We update this notice when our services or the law change. The current version is always on this page. We inform you about material changes in advance."],
