@@ -33,6 +33,7 @@ export default async function ToolsHubPage({ params }: { params: Promise<{ local
           categories: strings.header_categories,
           login: strings.header_login,
           login_title: strings.header_login_title,
+          home_aria: strings.home_aria,
           brand_name: "EveryTool",
         }}
       />

@@ -317,15 +317,15 @@ export default function VideoTrim({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={100 * 1024 * 1024}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte video k oříznutí" locale={locale}
+        ariaLabel={EN ? "Drop a video to trim" : "Přetáhněte video k oříznutí"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte video</span>
-        <span className="dz-hint">ffmpeg.wasm — ořez času, rozpůlení, grafický crop okrajů</span>
+        <span className="dz-title">{EN ? "Drop a video" : "Přetáhněte video"}</span>
+        <span className="dz-hint">{EN ? "ffmpeg.wasm — trim, split, or crop the edges" : "ffmpeg.wasm — ořez času, rozpůlení, grafický crop okrajů"}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
