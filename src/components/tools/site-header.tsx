@@ -16,7 +16,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 interface Props {
   locale: Locale;
-  strings: { categories: string; login: string; login_title: string; brand_name: string };
+  strings: { categories: string; login: string; login_title: string; home_aria: string; brand_name: string };
 }
 
 const CATEGORY_FALLBACK: Record<string, string> = {
@@ -28,8 +28,11 @@ const CATEGORY_FALLBACK: Record<string, string> = {
 // přímo z JSX.
 const MODULE_SCRIPTS = [
   "/assets/shared/app-switcher.js?v=20260928b",
-  "/assets/shared/localization.js?v=20261113a",
-  "/assets/shared/session.js?v=20261117a",
+  // localization.js i session.js mají novou verzi: /assets/ se cachuje rok jako
+  // immutable, jinak by návratní návštěvníci dál spouštěli starou českou kopii
+  // session.js (tu, kterou importuje stará verze localization.js).
+  "/assets/shared/localization.js?v=20261128a",
+  "/assets/shared/session.js?v=20261128a",
 ] as const;
 const SESSION_CSS = "/assets/shared/session.css?v=20260928a";
 
@@ -60,7 +63,7 @@ export function SiteHeader({ locale, strings }: Props) {
   return (
     <header className="site-header et-hdr">
       <div className="et-wrap et-hdr-in">
-        <a className="et-logo" href={`${base}/`} aria-label="EveryTool.cz – domů">
+        <a className="et-logo" href={`${base}/`} aria-label={strings.home_aria}>
           <span className="et-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span className="et-logo-t">
             <b>{strings.brand_name}<span>.cz</span></b>
@@ -79,8 +82,10 @@ export function SiteHeader({ locale, strings }: Props) {
           <span data-vevit-language className="et-lang-slot"></span>
           <ThemeToggle />
           <span data-vevit-app-switcher data-vevit-app="Tools" className="et-switcher-slot"></span>
-          {/* session.js replaces the fallback with the account menu once signed in. */}
-          <span data-vevit-session>
+          {/* session.js replaces the fallback with the account menu once signed in.
+              data-vv-session-locale zapuje anglické popisky skriptu jen na /en
+              (jiné aplikace atribut nemají a zůstávají česky). */}
+          <span data-vevit-session data-vv-session-locale={locale === "en" ? "en" : undefined}>
             <a className="et-btn et-login-btn" href={`/${locale}/account/login`} title={strings.login_title}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 21v-1a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /></svg>
               {strings.login}
