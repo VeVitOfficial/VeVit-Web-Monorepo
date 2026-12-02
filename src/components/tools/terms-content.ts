@@ -7,11 +7,9 @@
 // ⚠ EN verze je neověřený překlad nového českého textu — před publikací
 //   nechat zkontrolovat. Česká verze je závazná.
 //
-// Placeholdery, které ještě čekají na údaje (nevyplňovat naslepo):
-//   [X] dnů / [X] dní, [POSKYTOVATEL E-MAILŮ].
-// Provozovatel: VeVit Technologies (bez IČO/sídla, zatím nejsou známy).
+// Provozovatel: VeVit Technologies, IČO 30320941.
 
-const OPERATOR = "VeVit Technologies";
+const OPERATOR = "VeVit Technologies, IČO 30320941";
 
 export interface LegalShort {
   h: string;
@@ -147,7 +145,7 @@ const CS_PRIVACY: LegalDoc = {
       ["Vercel ", "– hosting webu a anonymní analytika (jen se souhlasem)."],
       ["Supabase ", "– databáze a přihlašování k účtu."],
       ["Stripe ", "– zpracování plateb za předplatné."],
-      ["[POSKYTOVATEL E-MAILŮ] ", "– odesílání e-mailů o účtu a platbách."],
+      ["MailBux a Resend ", "– odesílání e-mailů o účtu a platbách."],
       ["", "Údaje neprodáváme a nepředáváme marketingovým partnerům."],
     ]},
     { id: "p-zahranici", h: "Předávání mimo EU", p: [
@@ -155,9 +153,9 @@ const CS_PRIVACY: LegalDoc = {
     ]},
     { id: "p-doba", h: "Jak dlouho údaje uchováváme", p: [
       ["Obsah nástrojů: ", "jen po dobu zpracování požadavku."],
-      ["Účet: ", "po dobu jeho existence; po zrušení údaje smažeme do [X] dnů."],
+      ["Účet: ", "po dobu jeho existence; po zrušení údaje smažeme do 60 dnů."],
       ["Platby a faktury: ", "10 let, jak ukládá zákon o DPH a účetnictví."],
-      ["Technické záznamy: ", "nejvýše [X] dní, pokud je nepotřebujeme k řešení bezpečnostního incidentu."],
+      ["Technické záznamy: ", "nejvýše 90 dní, pokud je nepotřebujeme k řešení bezpečnostního incidentu."],
       ["Komunikace: ", "po dobu nutnou k vyřízení, nejdéle 3 roky."],
     ]},
     { id: "p-prava", h: "Vaše práva", p: [
@@ -286,7 +284,7 @@ const EN_PRIVACY: LegalDoc = {
       ["Vercel ", "– website hosting and anonymous analytics (consent only)."],
       ["Supabase ", "– database and account sign-in."],
       ["Stripe ", "– subscription payment processing."],
-      ["[POSKYTOVATEL E-MAILŮ] ", "– sending account and payment emails."],
+      ["MailBux and Resend ", "– sending account and payment emails."],
       ["", "We do not sell data or pass it to marketing partners."],
     ]},
     { id: "p-zahranici", h: "Transfers outside the EU", p: [
@@ -294,9 +292,9 @@ const EN_PRIVACY: LegalDoc = {
     ]},
     { id: "p-doba", h: "How long we keep data", p: [
       ["Tool content: ", "only for the duration of processing the request."],
-      ["Account: ", "for its lifetime; after deletion we erase the data within [X] days."],
+      ["Account: ", "for its lifetime; after deletion we erase the data within 60 days."],
       ["Payments and invoices: ", "10 years, as required by VAT and accounting law."],
-      ["Technical logs: ", "at most [X] days, unless needed to resolve a security incident."],
+      ["Technical logs: ", "at most 90 days, unless needed to resolve a security incident."],
       ["Communication: ", "as long as needed to handle it, at most 3 years."],
     ]},
     { id: "p-prava", h: "Your rights", p: [

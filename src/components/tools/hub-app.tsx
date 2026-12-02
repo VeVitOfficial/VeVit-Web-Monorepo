@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import {
   TOOLS, CATEGORY_ORDER,
   categoryLabel, categoryDesc, localizeTool,
-  statusLabel, locationMeta, SUPPORTED_LOCALES,
+  statusLabel, locationMeta,
   type Category, type Locale, type ProcessingLocation, type Tool, type ToolStatus, type HubI18n,
 } from "@/components/tools/registry/data";
 import {
@@ -357,7 +357,8 @@ export function HubApp({ locale, strings }: Props) {
   const stats = [
     { n: TOOLS.length, l: strings.stat_tools_label },
     { n: CATEGORY_ORDER.length, l: strings.hero_stats_categories },
-    { n: SUPPORTED_LOCALES.length, l: strings.hero_stats_languages },
+    // Skutečně přeložené jazyky obsahu (cs + en) — další lokalizace fallbackují na češtinu.
+    { n: 2, l: strings.hero_stats_languages },
   ];
 
   return (
