@@ -571,6 +571,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <span className="hs-ex-text">{SC.studiosText}</span>
                 <span className="hs-ex-tag">{SC.studiosTag}</span>
               </a>
+              {/* VeVit Events — nová eventová agentura; trochu větší karta (hs-ex-events) */}
+              <a className="hs-ex-events" href={`${L}/events`} data-track="eco:vevit-events">
+                <span className="hs-ex-ico"><Icon name="calendar" size={24} /></span>
+                <span className="hs-ex-name">VeVit Events</span>
+                <span className="hs-ex-url">{`${L}/events`} <Icon name="arrow-up-right" size={14} /></span>
+                <span className="hs-ex-text">{SC.eventsText}</span>
+                <span className="hs-ex-tag">{SC.eventsTag}</span>
+              </a>
               <a href="https://vevit.art" data-track="eco:vevit-art">
                 <span className="hs-ex-ico"><Icon name="palette" size={24} /></span>
                 <span className="hs-ex-name">VeVit Art</span>
