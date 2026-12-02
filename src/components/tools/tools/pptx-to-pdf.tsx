@@ -59,6 +59,7 @@ function slideParagraphs(xml: string): string[] {
 
 export default function PptxToPdf({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const L = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [progress, setProgress] = useState<{ pct: number; label: string } | null>(null);
@@ -84,11 +85,11 @@ export default function PptxToPdf({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file) return;
-    setError(""); setDone(false); setBlobUrl(""); setState("processing"); setProgress({ pct: 5, label: "Načítám knihovny…" });
+    setError(""); setDone(false); setBlobUrl(""); setState("processing"); setProgress({ pct: 5, label: L("Načítám knihovny…", "Loading libraries…") });
     try {
       await loadScript("/tools/assets/js/lib/jszip.min.js");
       await loadScript("/tools/assets/js/lib/jspdf.umd.min.js");
-      setProgress({ pct: 15, label: "Rozbaluji PPTX…" });
+      setProgress({ pct: 15, label: L("Rozbaluji PPTX…", "Unpacking PPTX…") });
       const buf = await file.arrayBuffer();
       const zip = await jszipCtor().loadAsync(buf);
       // ppt/slides/slideN.xml — numericky (slide10 až za slide9)
@@ -98,13 +99,13 @@ export default function PptxToPdf({ locale }: ToolComponentProps) {
         .sort((a, b) => +a[1] - +b[1])
         .map((m) => m[0]);
       if (!slideNames.length) {
-        throw new Error("Prezentace neobsahuje text (mohou to být jen obrázky).");
+        throw new Error(L("Prezentace neobsahuje text (mohou to být jen obrázky).", "The presentation contains no text (it may only contain images)."));
       }
 
       const pdf = new (jsPdfCtor())({ orientation: "l", unit: "pt", format: [SLIDE_W, SLIDE_H] });
       let anyText = false;
       for (let i = 0; i < slideNames.length; i++) {
-        setProgress({ pct: 20 + Math.round((70 * (i + 1)) / slideNames.length), label: `Zpracovávám slide ${i + 1}/${slideNames.length}` });
+        setProgress({ pct: 20 + Math.round((70 * (i + 1)) / slideNames.length), label: L(`Zpracovávám slide ${i + 1}/${slideNames.length}`, `Processing slide ${i + 1}/${slideNames.length}`) });
         if (i > 0) pdf.addPage();
         // bílé pozadí
         pdf.setFillColor(255, 255, 255);
@@ -152,17 +153,17 @@ export default function PptxToPdf({ locale }: ToolComponentProps) {
         pdf.text(String(i + 1), SLIDE_W - MARGIN, SLIDE_H - 24);
       }
       if (!anyText) {
-        throw new Error("Prezentace neobsahuje text (mohou to být jen obrázky).");
+        throw new Error(L("Prezentace neobsahuje text (mohou to být jen obrázky).", "The presentation contains no text (it may only contain images)."));
       }
-      setProgress({ pct: 95, label: "Ukládám PDF…" });
+      setProgress({ pct: 95, label: L("Ukládám PDF…", "Saving PDF…") });
       const blob = await pdf.output("blob");
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: L("Hotovo", "Done") }); setProgress(null);
       setDone(true); setState("success");
-      toastSuccess("Prezentace byla převedena na PDF");
+      toastSuccess(L("Prezentace byla převedena na PDF", "Presentation converted to PDF"));
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Převod PPTX selhal.";
+      const m = (e as Error).message || L("Převod PPTX selhal.", "PPTX conversion failed.");
       setError(m); setState("error", m);
     }
   };
@@ -171,7 +172,7 @@ export default function PptxToPdf({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pp-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem prezentaci"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pp-drop" role="button" tabIndex={0} aria-label={L("Přetáhněte sem prezentaci", "Drop the presentation here")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -179,14 +180,14 @@ export default function PptxToPdf({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem prezentaci</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pptx · jeden soubor</span>
+        <span className="dz-title">{L("Přetáhněte sem prezentaci", "Drop the presentation here")}</span>
+        <span className="dz-hint">{L("nebo klikněte pro výběr", "or click to browse")}</span>
+        <span className="dz-accept">{L("Pouze .pptx · jeden soubor", ".pptx only · one file")}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={L("Vybraný soubor", "Selected file")}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -196,10 +197,10 @@ export default function PptxToPdf({ locale }: ToolComponentProps) {
       )}
 
       <div className="stack-sm" id="pp-work">
-        <p className="muted" style={{ fontSize: "0.85rem" }}>Základní převod — přenáší se text, ne obrázky/pozadí.</p>
+        <p className="muted" style={{ fontSize: "0.85rem" }}>{L("Základní převod — přenáší se text, ne obrázky/pozadí.", "Basic conversion — text is transferred, not images/backgrounds.")}</p>
         <div className="row" style={{ flexWrap: "wrap" }}>
           <button className="btn btn-primary btn-touch" id="pp-run" type="button" disabled={!file} onClick={run}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h20v13H2z" /><path d="M8 21h8" /><path d="M12 16v5" /></svg> Převést na PDF
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h20v13H2z" /><path d="M8 21h8" /><path d="M12 16v5" /></svg> {L("Převést na PDF", "Convert to PDF")}
           </button>
         </div>
       </div>
@@ -210,12 +211,12 @@ export default function PptxToPdf({ locale }: ToolComponentProps) {
       {done && blobUrl && (
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
-          <div className="rc-meta"><span className="rc-title">prezentace.pdf</span><span className="rc-sub">Na šířku · 13,33 × 7,5 in</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <div className="rc-meta"><span className="rc-title">prezentace.pdf</span><span className="rc-sub">{L("Na šířku · 13,33 × 7,5 in", "Landscape · 13.33 × 7.5 in")}</span></div>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {L("Stáhnout", "Download")}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Převod běží lokálně přes JSZip a jsPDF — soubor neopustí váš počítač.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {L("Převod běží lokálně přes JSZip a jsPDF — soubor neopustí váš počítač.", "Conversion runs locally via JSZip and jsPDF — the file never leaves your computer.")}</div>
     </div>
   );
 }

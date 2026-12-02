@@ -45,6 +45,7 @@ interface SigPos { page: number; x: number; yTop: number; }
 
 export default function PdfSign({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [pageNum, setPageNum] = useState(1);
@@ -107,7 +108,7 @@ export default function PdfSign({ locale }: ToolComponentProps) {
       canvas.width = Math.ceil(vp.width); canvas.height = Math.ceil(vp.height);
       const ctx = canvas.getContext("2d")!;
       await pg.render({ canvasContext: ctx, viewport: vp }).promise;
-    } catch (e) { setError((e as Error).message || "Náhled se nepodařilo načíst."); }
+    } catch (e) { setError((e as Error).message || (EN ? "Failed to load the preview." : "Náhled se nepodařilo načíst.")); }
     finally { setLoading(false); }
   };
 
@@ -172,36 +173,36 @@ export default function PdfSign({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file) return;
-    if (!hasInk) { setError("Nejprve nakreslete podpis."); return; }
-    if (!pos) { setError("Klikněte na náhled strany a umístěte podpis."); return; }
-    setError(""); setState("processing"); setProgress({ pct: 10, label: "Načítám pdf-lib…" });
+    if (!hasInk) { setError(EN ? "Draw a signature first." : "Nejprve nakreslete podpis."); return; }
+    if (!pos) { setError(EN ? "Click the page preview to place the signature." : "Klikněte na náhled strany a umístěte podpis."); return; }
+    setError(""); setState("processing"); setProgress({ pct: 10, label: EN ? "Loading pdf-lib…" : "Načítám pdf-lib…" });
     try {
       await loadScript("/tools/assets/js/lib/pdf-lib.min.js");
-      setProgress({ pct: 30, label: "Připravuji podpis…" });
+      setProgress({ pct: 30, label: EN ? "Preparing the signature…" : "Připravuji podpis…" });
       const pngData = sigRef.current!.toDataURL("image/png").split(",")[1];
       const pngBytes = Uint8Array.from(atob(pngData), (c) => c.charCodeAt(0));
-      setProgress({ pct: 50, label: "Načítám PDF…" });
+      setProgress({ pct: 50, label: EN ? "Loading PDF…" : "Načítám PDF…" });
       const buf = await file.arrayBuffer();
       const P = pdfLib();
       const doc = await P.PDFDocument.load(buf, { ignoreEncryption: true });
       const img = await doc.embedPng(pngBytes);
       const page = doc.getPages()[pos.page - 1];
-      if (!page) throw new Error("Strana pro podpis neexistuje.");
-      setProgress({ pct: 75, label: "Vkládám podpis…" });
+      if (!page) throw new Error(EN ? "The signature page does not exist." : "Strana pro podpis neexistuje.");
+      setProgress({ pct: 75, label: EN ? "Inserting the signature…" : "Vkládám podpis…" });
       const size = pageSizesRef.current.get(pos.page) ?? { w: page.getWidth(), h: page.getHeight() };
       const sigH = sigWidth * SIG_ASPECT;
       // PDF počátek je vlevo dole — převod z horní hrany
       page.drawImage(img, { x: pos.x, y: size.h - pos.yTop - sigH, width: sigWidth, height: sigH });
-      setProgress({ pct: 90, label: "Ukládám podepsané PDF…" });
+      setProgress({ pct: 90, label: EN ? "Saving signed PDF…" : "Ukládám podepsané PDF…" });
       const bytes = await doc.save();
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setState("success");
-      toastSuccess("PDF bylo podepsáno");
+      toastSuccess(EN ? "PDF signed" : "PDF bylo podepsáno");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Podepsání selhalo.";
+      const m = (e as Error).message || (EN ? "Signing failed." : "Podepsání selhalo.");
       setError(m); setState("error", m);
     }
   };
@@ -225,7 +226,7 @@ export default function PdfSign({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="sg-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="sg-drop" role="button" tabIndex={0} aria-label={EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -233,14 +234,14 @@ export default function PdfSign({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to choose" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={EN ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -251,7 +252,7 @@ export default function PdfSign({ locale }: ToolComponentProps) {
 
       {file && (
         <div className="stack-sm" id="sg-work">
-          <span className="field-label">1. Nakreslete podpis (myší nebo prstem)</span>
+          <span className="field-label">{EN ? "1. Draw a signature (with the mouse or a finger)" : "1. Nakreslete podpis (myší nebo prstem)"}</span>
           <div className="row" style={{ flexWrap: "wrap", alignItems: "flex-start" }}>
             <div style={{ border: "1px solid var(--bd,#4b5563)", borderRadius: "0.5rem", background: "#fff", padding: "0.25rem" }}>
               <canvas
@@ -259,7 +260,7 @@ export default function PdfSign({ locale }: ToolComponentProps) {
                 width={SIG_CANVAS_W}
                 height={SIG_CANVAS_H}
                 role="img"
-                aria-label="Podpisová plocha"
+                aria-label={EN ? "Signature pad" : "Podpisová plocha"}
                 style={{ display: "block", width: "100%", maxWidth: `${SIG_CANVAS_W}px`, touchAction: "none", cursor: "crosshair" }}
                 onPointerDown={onSigPointerDown}
                 onPointerMove={onSigPointerMove}
@@ -268,32 +269,32 @@ export default function PdfSign({ locale }: ToolComponentProps) {
               />
             </div>
             <button type="button" className="btn btn-ghost" onClick={clearSignature} disabled={!hasInk}>
-              <Icon name="X" size={16} /> Smazat podpis
+              <Icon name="X" size={16} /> {EN ? "Clear signature" : "Smazat podpis"}
             </button>
           </div>
 
-          <span className="field-label">2. Umístěte podpis — klikněte na náhled strany</span>
+          <span className="field-label">{EN ? "2. Place the signature — click the page preview" : "2. Umístěte podpis — klikněte na náhled strany"}</span>
           <div className="row" style={{ alignItems: "center", flexWrap: "wrap" }}>
-            <button type="button" className="btn btn-ghost btn-icon-sm" aria-label="Předchozí strana" disabled={pageNum <= 1} onClick={() => goToPage(pageNum - 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
-            <span className="mono" style={{ fontSize: "0.85rem" }}>Strana {pageNum} / {pageCount}</span>
-            <button type="button" className="btn btn-ghost btn-icon-sm" aria-label="Další strana" disabled={pageNum >= pageCount} onClick={() => goToPage(pageNum + 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
+            <button type="button" className="btn btn-ghost btn-icon-sm" aria-label={EN ? "Previous page" : "Předchozí strana"} disabled={pageNum <= 1} onClick={() => goToPage(pageNum - 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
+            <span className="mono" style={{ fontSize: "0.85rem" }}>{EN ? "Page" : "Strana"} {pageNum} / {pageCount}</span>
+            <button type="button" className="btn btn-ghost btn-icon-sm" aria-label={EN ? "Next page" : "Další strana"} disabled={pageNum >= pageCount} onClick={() => goToPage(pageNum + 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
           </div>
           <div>
-            <label className="field-label" htmlFor="sg-size">Šířka podpisu: <span className="mono">{sigWidth}</span> pt</label>
+            <label className="field-label" htmlFor="sg-size">{EN ? "Signature width" : "Šířka podpisu"}: <span className="mono">{sigWidth}</span> pt</label>
             <input id="sg-size" type="range" min={80} max={300} step={5} value={sigWidth} onChange={(e) => setSigWidth(+e.target.value)} />
           </div>
-          <p className="muted" style={{ fontSize: "0.85rem" }}>{pos ? `Podpis bude na straně ${pos.page}.` : "Zatím neumístěno — klikněte do náhledu."}</p>
+          <p className="muted" style={{ fontSize: "0.85rem" }}>{pos ? (EN ? `The signature will be on page ${pos.page}.` : `Podpis bude na straně ${pos.page}.`) : (EN ? "Not placed yet — click the preview." : "Zatím neumístěno — klikněte do náhledu.")}</p>
 
           <div
             className="pdf-preview-frame"
             role="application"
-            aria-label={`Náhled strany ${pageNum}, klikněte pro umístění podpisu`}
+            aria-label={EN ? `Page ${pageNum} preview, click to place the signature` : `Náhled strany ${pageNum}, klikněte pro umístění podpisu`}
             style={{ position: "relative", display: "inline-block", maxWidth: "100%", cursor: hasInk ? "copy" : "default", userSelect: "none" }}
             onClick={onPageClick}
           >
-            <canvas ref={canvasRef} aria-label={`Náhled strany ${pageNum}`} style={{ maxWidth: "100%", display: "block", boxShadow: "0 3px 12px rgba(0,0,0,.28)" }} />
+            <canvas ref={canvasRef} aria-label={EN ? `Page ${pageNum} preview` : `Náhled strany ${pageNum}`} style={{ maxWidth: "100%", display: "block", boxShadow: "0 3px 12px rgba(0,0,0,.28)" }} />
             {pos && pos.page === pageNum && (
-              <div aria-hidden="true" title="Umístění podpisu"
+              <div aria-hidden="true" title={EN ? "Signature placement" : "Umístění podpisu"}
                 style={{
                   position: "absolute",
                   left: pos.x * SCALE,
@@ -305,21 +306,21 @@ export default function PdfSign({ locale }: ToolComponentProps) {
                   display: "flex", alignItems: "center", justifyContent: "center",
                   color: "var(--vv-green, #22c55e)", fontSize: "0.75rem", fontWeight: 600, pointerEvents: "none",
                 }}>
-                podpis
+                {EN ? "signature" : "podpis"}
               </div>
             )}
           </div>
-          <p className="muted" style={{ fontSize: "0.85rem" }}>Velikost strany náhledu: {Math.round(pageSize.w)}×{Math.round(pageSize.h)} pt.</p>
+          <p className="muted" style={{ fontSize: "0.85rem" }}>{EN ? "Preview page size" : "Velikost strany náhledu"}: {Math.round(pageSize.w)}×{Math.round(pageSize.h)} pt.</p>
         </div>
       )}
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="sg-run" type="button" disabled={!file || !hasInk || !pos} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg> Podepsat a uložit
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg> {EN ? "Sign and save" : "Podepsat a uložit"}
         </button>
       </div>
 
-      {loading && <p className="muted" aria-live="polite">Načítám náhled strany…</p>}
+      {loading && <p className="muted" aria-live="polite">{EN ? "Loading page preview…" : "Načítám náhled strany…"}</p>}
 
       {progress && (<><div className="progress-track" role="progressbar" aria-valuenow={progress.pct} aria-valuemin={0} aria-valuemax={100}><div className="progress-fill" style={{ width: `${progress.pct}%` }} /></div><p className="progress-label">{progress.label}</p></>)}
       {error && <p className="error-text" role="alert">{error}</p>}
@@ -327,12 +328,12 @@ export default function PdfSign({ locale }: ToolComponentProps) {
       {blobUrl && (
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
-          <div className="rc-meta"><span className="rc-title">podepsano.pdf</span><span className="rc-sub">{pos ? `Podpis na straně ${pos.page}` : ""}</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <div className="rc-meta"><span className="rc-title">podepsano.pdf</span><span className="rc-sub">{pos ? (EN ? `Signature on page ${pos.page}` : `Podpis na straně ${pos.page}`) : ""}</span></div>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download" : "Stáhnout"}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Podepisování běží lokálně přes pdf-lib a pdf.js.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Signing runs locally via pdf-lib and pdf.js." : "Podepisování běží lokálně přes pdf-lib a pdf.js."}</div>
     </div>
   );
 }

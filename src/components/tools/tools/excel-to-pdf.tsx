@@ -45,6 +45,7 @@ function fitText(pdf: JsPdf, s: string, maxW: number): string {
 }
 
 export default function ExcelToPdf({ locale }: ToolComponentProps) {
+  const te = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { t } = useToolUi(locale);
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
@@ -74,7 +75,7 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
       setSheetNames(wb.SheetNames);
       setSelected(wb.SheetNames);
     } catch (e) {
-      const m = (e as Error).message || "Soubor se nepodařilo přečíst.";
+      const m = (e as Error).message || te("Soubor se nepodařilo přečíst.", "Could not read the file.");
       setError(m); setState("error", m);
     }
   };
@@ -85,17 +86,17 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file || !selected.length) return;
-    setError(""); setDone(false); setState("processing"); setProgress({ pct: 10, label: "Načítám knihovny…" });
+    setError(""); setDone(false); setState("processing"); setProgress({ pct: 10, label: te("Načítám knihovny…", "Loading libraries…") });
     try {
       await loadScript("/tools/assets/js/lib/xlsx.full.min.js");
       await loadScript("/tools/assets/js/lib/jspdf.umd.min.js");
-      setProgress({ pct: 20, label: "Čtu sešit…" });
+      setProgress({ pct: 20, label: te("Čtu sešit…", "Reading workbook…") });
       const buf = await file.arrayBuffer();
       const wb = xlsx().read(new Uint8Array(buf), { type: "array" });
       const names = wb.SheetNames.filter((n) => selected.includes(n));
       const sheets = names.map((n) => ({ name: n, rows: xlsx().utils.sheet_to_json(wb.Sheets[n], { header: 1 }) as string[][] }));
 
-      setProgress({ pct: 35, label: "Kreslím tabulky…" });
+      setProgress({ pct: 35, label: te("Kreslím tabulky…", "Drawing tables…") });
       const pageW = A4_W - MARGIN * 2;
       const pageHp = A4_H - MARGIN * 2;
       const pageHl = A4_W - MARGIN * 2; // landscape výška
@@ -132,7 +133,7 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
 
         rows.forEach((row, ri) => {
           doneCells += 1;
-          if (ri % 25 === 0) setProgress({ pct: 35 + Math.round((55 * doneCells) / Math.max(1, totalCells)), label: `Kreslím ${sheet.name} (${ri}/${rows.length})` });
+          if (ri % 25 === 0) setProgress({ pct: 35 + Math.round((55 * doneCells) / Math.max(1, totalCells)), label: `${te("Kreslím", "Drawing")} ${sheet.name} (${ri}/${rows.length})` });
           if (y + rowH > MARGIN + pageH) { pdf!.addPage(); y = MARGIN; }
           let x = MARGIN;
           const header = ri === 0;
@@ -147,16 +148,16 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
           y += rowH;
         });
       }
-      if (!pdf) throw new Error("Vybrané listy neobsahují žádná data.");
-      setProgress({ pct: 95, label: "Ukládám PDF…" });
+      if (!pdf) throw new Error(te("Vybrané listy neobsahují žádná data.", "The selected sheets contain no data."));
+      setProgress({ pct: 95, label: te("Ukládám PDF…", "Saving PDF…") });
       const blob = await pdf.output("blob");
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: te("Hotovo", "Done") }); setProgress(null);
       setDone(true); setState("success");
-      toastSuccess("Tabulka byla převedena na PDF");
+      toastSuccess(te("Tabulka byla převedena na PDF", "Spreadsheet converted to PDF"));
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Převod do PDF selhal.";
+      const m = (e as Error).message || te("Převod do PDF selhal.", "Conversion to PDF failed.");
       setError(m); setState("error", m);
     }
   };
@@ -165,7 +166,7 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="ep-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem tabulku"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="ep-drop" role="button" tabIndex={0} aria-label={te("Přetáhněte sem tabulku", "Drop a spreadsheet here")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -173,14 +174,14 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem tabulku</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">.xlsx, .xls, .csv · jeden soubor</span>
+        <span className="dz-title">{te("Přetáhněte sem tabulku", "Drop a spreadsheet here")}</span>
+        <span className="dz-hint">{te("nebo klikněte pro výběr", "or click to choose a file")}</span>
+        <span className="dz-accept">.xlsx, .xls, .csv · {te("jeden soubor", "one file")}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={te("Vybraný soubor", "Selected file")}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -191,7 +192,7 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
 
       {sheetNames.length > 1 && (
         <div className="stack-sm" id="ep-sheets">
-          <span className="field-label">Listy k převodu (ve výchozím stavu všechny)</span>
+          <span className="field-label">{te("Listy k převodu (ve výchozím stavu všechny)", "Sheets to convert (all selected by default)")}</span>
           {sheetNames.map((n) => (
             <label key={n} className="checkbox-row"><input type="checkbox" checked={selected.includes(n)} onChange={() => toggleSheet(n)} /> <span>{n}</span></label>
           ))}
@@ -200,7 +201,7 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="ep-run" type="button" disabled={!file || !selected.length} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h18v18H3z" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></svg> Převést na PDF
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h18v18H3z" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></svg> {te("Převést na PDF", "Convert to PDF")}
         </button>
       </div>
 
@@ -210,12 +211,12 @@ export default function ExcelToPdf({ locale }: ToolComponentProps) {
       {done && blobUrl && (
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
-          <div className="rc-meta"><span className="rc-title">tabulka.pdf</span><span className="rc-sub">{selected.length} {selected.length === 1 ? "list" : "listy/listů"}</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <div className="rc-meta"><span className="rc-title">tabulka.pdf</span><span className="rc-sub">{selected.length} {selected.length === 1 ? te("list", "sheet") : te("listy/listů", "sheets")}</span></div>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {te("Stáhnout", "Download")}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Převod běží lokálně přes SheetJS a jsPDF — vzorce se převádějí na své hodnoty, soubor neopustí váš počítač.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {te("Převod běží lokálně přes SheetJS a jsPDF — vzorce se převádějí na své hodnoty, soubor neopustí váš počítač.", "Conversion runs locally via SheetJS and jsPDF — formulas are converted to their values, the file never leaves your computer.")}</div>
     </div>
   );
 }

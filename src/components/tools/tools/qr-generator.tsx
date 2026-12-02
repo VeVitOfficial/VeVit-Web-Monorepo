@@ -11,7 +11,7 @@ type QType = "text" | "url" | "wifi" | "vcard";
 function esc(s: string): string { return String(s).replace(/([\\;,:])/g, "\\$1"); }
 
 export default function QrGenerator({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [type, setType] = useState<QType>("text");
   const [ec, setEc] = useState<"L" | "M" | "Q" | "H">("M");
   const [size, setSize] = useState(6);
@@ -58,16 +58,16 @@ export default function QrGenerator({ locale }: ToolComponentProps) {
     const data = buildData();
     if (!data || !data.trim()) { setQrUrl(null); return; }
     const ok = await ensureLib();
-    if (!ok) { setErr("Knihovnu qrcode se nepodařilo načíst."); return; }
+    if (!ok) { setErr(t("Knihovnu qrcode se nepodařilo načíst.", "Failed to load the qrcode library.")); return; }
     const qrcode = (window as unknown as { qrcode?: (typeNumber: number, ec: string) => { addData: (d: string) => void; make: () => void; createDataURL: (cellSize: number, margin: number) => string } }).qrcode;
-    if (!qrcode) { setErr("Knihovnu qrcode se nepodařilo načíst."); return; }
+    if (!qrcode) { setErr(t("Knihovnu qrcode se nepodařilo načíst.", "Failed to load the qrcode library.")); return; }
     try {
       const qr = qrcode(0, ec);
       qr.addData(data);
       qr.make();
       setQrUrl(qr.createDataURL(size || 6, 2));
     } catch (e) {
-      setErr("Nelze vygenerovat (pravděpodobně příliš dlouhá data): " + (e as Error).message);
+      setErr(t("Nelze vygenerovat (pravděpodobně příliš dlouhá data): ", "Could not generate (data probably too long): ") + (e as Error).message);
       setQrUrl(null);
     }
   }, [buildData, ensureLib, ec, size]);
@@ -82,7 +82,7 @@ export default function QrGenerator({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "46rem", margin: "0 auto" }}>
-      <div className="seg" id="qr-type" role="tablist" aria-label="Typ QR kódu">
+      <div className="seg" id="qr-type" role="tablist" aria-label={t("Typ QR kódu", "QR code type")}>
         {(["text", "url", "wifi", "vcard"] as QType[]).map((t) => (
           <button key={t} type="button" role="tab" data-type={t} aria-selected={type === t}
             className={type === t ? "active" : ""} onClick={() => setType(t)}>
@@ -93,7 +93,7 @@ export default function QrGenerator({ locale }: ToolComponentProps) {
 
       {type === "text" ? (
         <div className="stack-sm"><label className="field-label" htmlFor="qr-text">Text</label>
-          <textarea className="textarea" id="qr-text" rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Zadejte text…" /></div>
+          <textarea className="textarea" id="qr-text" rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder={t("Zadejte text…", "Enter text…")} /></div>
       ) : null}
       {type === "url" ? (
         <div className="stack-sm"><label className="field-label" htmlFor="qr-url">URL</label>
@@ -101,30 +101,30 @@ export default function QrGenerator({ locale }: ToolComponentProps) {
       ) : null}
       {type === "wifi" ? (
         <>
-          <div className="stack-sm"><label className="field-label" htmlFor="qr-ssid">SSID (název sítě)</label>
+          <div className="stack-sm"><label className="field-label" htmlFor="qr-ssid">{t("SSID (název sítě)", "SSID (network name)")}</label>
             <input className="input" id="qr-ssid" value={ssid} onChange={(e) => setSsid(e.target.value)} /></div>
-          <div className="stack-sm"><label className="field-label" htmlFor="qr-wpass">Heslo</label>
+          <div className="stack-sm"><label className="field-label" htmlFor="qr-wpass">{t("Heslo", "Password")}</label>
             <input className="input" id="qr-wpass" value={wpass} onChange={(e) => setWpass(e.target.value)} /></div>
           <div className="row" style={{ gap: "0.75rem", alignItems: "end" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="qr-enc">Šifrování</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="qr-enc">{t("Šifrování", "Encryption")}</label>
               <select className="select" id="qr-enc" value={enc} onChange={(e) => setEnc(e.target.value)}>
-                <option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">Žádné</option>
+                <option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">{t("Žádné", "None")}</option>
               </select></div>
             <label className="row" style={{ gap: "0.5rem", alignItems: "center", fontSize: "0.875rem" }}>
-              <input type="checkbox" id="qr-hidden" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /> Skrytá síť
+              <input type="checkbox" id="qr-hidden" checked={hidden} onChange={(e) => setHidden(e.target.checked)} /> {t("Skrytá síť", "Hidden network")}
             </label>
           </div>
         </>
       ) : null}
       {type === "vcard" ? (
         <div className="two-col">
-          <div className="stack-sm"><label className="field-label" htmlFor="qr-vn">Jméno</label>
+          <div className="stack-sm"><label className="field-label" htmlFor="qr-vn">{t("Jméno", "First name")}</label>
             <input className="input" id="qr-vn" value={vn} onChange={(e) => setVn(e.target.value)} /></div>
-          <div className="stack-sm"><label className="field-label" htmlFor="qr-vp">Příjmení</label>
+          <div className="stack-sm"><label className="field-label" htmlFor="qr-vp">{t("Příjmení", "Last name")}</label>
             <input className="input" id="qr-vp" value={vp} onChange={(e) => setVp(e.target.value)} /></div>
-          <div className="stack-sm"><label className="field-label" htmlFor="qr-vt">Telefon</label>
+          <div className="stack-sm"><label className="field-label" htmlFor="qr-vt">{t("Telefon", "Phone")}</label>
             <input className="input" id="qr-vt" value={vt} onChange={(e) => setVt(e.target.value)} /></div>
-          <div className="stack-sm"><label className="field-label" htmlFor="qr-ve">E-mail</label>
+          <div className="stack-sm"><label className="field-label" htmlFor="qr-ve">{t("E-mail", "E-mail")}</label>
             <input className="input" id="qr-ve" value={ve} onChange={(e) => setVe(e.target.value)} /></div>
           <div className="stack-sm" style={{ gridColumn: "span 2" }}><label className="field-label" htmlFor="qr-vu">URL</label>
             <input className="input" id="qr-vu" value={vu} onChange={(e) => setVu(e.target.value)} /></div>
@@ -132,11 +132,11 @@ export default function QrGenerator({ locale }: ToolComponentProps) {
       ) : null}
 
       <div className="row" style={{ gap: "0.75rem", alignItems: "end" }}>
-        <div className="stack-sm"><label className="field-label" htmlFor="qr-ec">Korekce chyb</label>
+        <div className="stack-sm"><label className="field-label" htmlFor="qr-ec">{t("Korekce chyb", "Error correction")}</label>
           <select className="select" id="qr-ec" value={ec} onChange={(e) => setEc(e.target.value as "L" | "M" | "Q" | "H")}>
             <option value="L">L (7%)</option><option value="M">M (15%)</option><option value="Q">Q (25%)</option><option value="H">H (30%)</option>
           </select></div>
-        <div className="stack-sm"><label className="field-label" htmlFor="qr-size">Velikost buněk</label>
+        <div className="stack-sm"><label className="field-label" htmlFor="qr-size">{t("Velikost buněk", "Cell size")}</label>
           <input className="input" id="qr-size" type="number" min={1} max={20} value={size} style={{ width: "5rem" }} onChange={(e) => setSize(parseInt(e.target.value, 10) || 6)} /></div>
       </div>
 
@@ -145,8 +145,8 @@ export default function QrGenerator({ locale }: ToolComponentProps) {
       {qrUrl ? (
         <div className="stack-sm" style={{ textAlign: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- data URL z qrcode knihovny, next/image není vhodné */}
-          <img id="qr-img" src={qrUrl} alt="QR kód" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} />
-          <button className="btn btn-secondary" id="qr-dl" type="button" onClick={onDownload}>Stáhnout PNG</button>
+          <img id="qr-img" src={qrUrl} alt={t("QR kód", "QR code")} style={{ maxWidth: "100%", borderRadius: "0.5rem" }} />
+          <button className="btn btn-secondary" id="qr-dl" type="button" onClick={onDownload}>{t("Stáhnout PNG", "Download PNG")}</button>
         </div>
       ) : null}
     </div>

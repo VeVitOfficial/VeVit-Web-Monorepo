@@ -5,13 +5,22 @@
 import { useEffect, useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
-const S = {
+const S_CS = {
   segOf: "Kolik je X % z Y",
   segPct: "X je kolik % z Y",
   segDelta: "Zvýšení / snížení",
   result: "Výsledek",
   detail: "Rozdíl",
   note: "Výpočet běží živě v prohlížeči při psaní.",
+};
+
+const S_EN = {
+  segOf: "What is X % of Y",
+  segPct: "X is what % of Y",
+  segDelta: "Increase / decrease",
+  result: "Result",
+  detail: "Difference",
+  note: "The calculation runs live in the browser as you type.",
 };
 
 type Mode = "of" | "pct" | "delta";
@@ -33,7 +42,7 @@ function fmt(n: number, locale: string): string {
 }
 
 // Výpočet 1:1 s legacy percentage-calc.js.
-function compute(mode: Mode, locale: string) {
+function compute(mode: Mode, locale: string, detail: string) {
   const result = document.getElementById("pc-result");
   const detailRow = document.getElementById("pc-detail-row");
   const detailK = document.getElementById("pc-detail-k");
@@ -54,26 +63,27 @@ function compute(mode: Mode, locale: string) {
     if (f === 0) { result.textContent = ", "; return; }
     const pct = ((t - f) / f) * 100;
     result.textContent = (pct >= 0 ? "+" : "") + fmt(pct, locale) + " %";
-    detailK.textContent = S.detail;
+    detailK.textContent = detail;
     detailV.textContent = (t - f >= 0 ? "+" : "") + fmt(t - f, locale);
     detailRow.classList.remove("hidden");
   }
 }
 
 export default function PercentageCalc({ locale }: ToolComponentProps) {
+  const S = locale === "en" ? S_EN : S_CS;
   const [mode, setMode] = useState<Mode>("of");
   const [initial] = useState<string>(", ");
 
   // přepočet při změně režimu (DOM zápis, bez setState v effect těle)
   useEffect(() => {
-    compute(mode, locale);
-  }, [mode, locale]);
+    compute(mode, locale, S.detail);
+  }, [mode, locale, S.detail]);
 
   const switchMode = (m: Mode) => setMode(m);
 
   return (
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
-      <div className="seg" id="pc-mode" role="tablist" aria-label="Režim výpočtu procent">
+      <div className="seg" id="pc-mode" role="tablist" aria-label={locale === "en" ? "Percentage calculation mode" : "Režim výpočtu procent"}>
         <button type="button" className={mode === "of" ? "active" : ""} data-mode="of" role="tab" aria-selected={mode === "of"} onClick={() => switchMode("of")}>{S.segOf}</button>
         <button type="button" className={mode === "pct" ? "active" : ""} data-mode="pct" role="tab" aria-selected={mode === "pct"} onClick={() => switchMode("pct")}>{S.segPct}</button>
         <button type="button" className={mode === "delta" ? "active" : ""} data-mode="delta" role="tab" aria-selected={mode === "delta"} onClick={() => switchMode("delta")}>{S.segDelta}</button>
@@ -82,27 +92,27 @@ export default function PercentageCalc({ locale }: ToolComponentProps) {
       <div className="stack-sm" id="pc-inputs">
         <div className={`pc-group${mode === "of" ? "" : " hidden"}`} data-for="of">
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem 0.75rem", alignItems: "center" }}>
-            <span className="muted" style={{ fontSize: "0.875rem" }}>Kolik je</span>
-            <input className="input" type="number" id="pc-of-a" style={{ width: "7rem" }} inputMode="decimal" placeholder="25" onInput={() => compute(mode, locale)} />
-            <span className="muted" style={{ fontSize: "0.875rem" }}>% z</span>
-            <input className="input" type="number" id="pc-of-b" style={{ width: "9rem" }} inputMode="decimal" placeholder="200" onInput={() => compute(mode, locale)} />
+            <span className="muted" style={{ fontSize: "0.875rem" }}>{locale === "en" ? "What is" : "Kolik je"}</span>
+            <input className="input" type="number" id="pc-of-a" style={{ width: "7rem" }} inputMode="decimal" placeholder="25" onInput={() => compute(mode, locale, S.detail)} />
+            <span className="muted" style={{ fontSize: "0.875rem" }}>{locale === "en" ? "% of" : "% z"}</span>
+            <input className="input" type="number" id="pc-of-b" style={{ width: "9rem" }} inputMode="decimal" placeholder="200" onInput={() => compute(mode, locale, S.detail)} />
             <span className="muted" style={{ fontSize: "0.875rem" }}>?</span>
           </div>
         </div>
         <div className={`pc-group${mode === "pct" ? "" : " hidden"}`} data-for="pct">
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem 0.75rem", alignItems: "center" }}>
-            <input className="input" type="number" id="pc-pct-a" style={{ width: "7rem" }} inputMode="decimal" placeholder="50" onInput={() => compute(mode, locale)} />
-            <span className="muted" style={{ fontSize: "0.875rem" }}>je kolik % z</span>
-            <input className="input" type="number" id="pc-pct-b" style={{ width: "9rem" }} inputMode="decimal" placeholder="200" onInput={() => compute(mode, locale)} />
+            <input className="input" type="number" id="pc-pct-a" style={{ width: "7rem" }} inputMode="decimal" placeholder="50" onInput={() => compute(mode, locale, S.detail)} />
+            <span className="muted" style={{ fontSize: "0.875rem" }}>{locale === "en" ? "is what % of" : "je kolik % z"}</span>
+            <input className="input" type="number" id="pc-pct-b" style={{ width: "9rem" }} inputMode="decimal" placeholder="200" onInput={() => compute(mode, locale, S.detail)} />
             <span className="muted" style={{ fontSize: "0.875rem" }}>?</span>
           </div>
         </div>
         <div className={`pc-group${mode === "delta" ? "" : " hidden"}`} data-for="delta">
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem 0.75rem", alignItems: "center" }}>
-            <span className="muted" style={{ fontSize: "0.875rem" }}>Z</span>
-            <input className="input" type="number" id="pc-dl-from" style={{ width: "7rem" }} inputMode="decimal" placeholder="100" onInput={() => compute(mode, locale)} />
-            <span className="muted" style={{ fontSize: "0.875rem" }}>na</span>
-            <input className="input" type="number" id="pc-dl-to" style={{ width: "7rem" }} inputMode="decimal" placeholder="125" onInput={() => compute(mode, locale)} />
+            <span className="muted" style={{ fontSize: "0.875rem" }}>{locale === "en" ? "From" : "Z"}</span>
+            <input className="input" type="number" id="pc-dl-from" style={{ width: "7rem" }} inputMode="decimal" placeholder="100" onInput={() => compute(mode, locale, S.detail)} />
+            <span className="muted" style={{ fontSize: "0.875rem" }}>{locale === "en" ? "to" : "na"}</span>
+            <input className="input" type="number" id="pc-dl-to" style={{ width: "7rem" }} inputMode="decimal" placeholder="125" onInput={() => compute(mode, locale, S.detail)} />
           </div>
         </div>
       </div>

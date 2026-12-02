@@ -20,6 +20,7 @@ function ext(name: string): string {
 
 export default function VideoTargetSize({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [file, setFile] = useState<File | null>(null);
   const [mb, setMb] = useState(25);
   const [dur, setDur] = useState<string>("");
@@ -54,12 +55,12 @@ export default function VideoTargetSize({ locale }: ToolComponentProps) {
   const run = async () => {
     if (!file) return;
     setError(null);
-    if (!durationRef.current) { setError("Nepodařilo se zjistit délku videa. Zkuste jiný soubor."); setToolState("error"); return; }
+    if (!durationRef.current) { setError(EN ? "Could not determine the video duration. Try another file." : "Nepodařilo se zjistit délku videa. Zkuste jiný soubor."); setToolState("error"); return; }
     const targetMB = Number(mb);
-    if (!targetMB || targetMB <= 0) { setError("Zadejte cílovou velikost (MB)."); setToolState("error"); return; }
+    if (!targetMB || targetMB <= 0) { setError(EN ? "Enter a target size (MB)." : "Zadejte cílovou velikost (MB)."); setToolState("error"); return; }
     const totalKbps = Math.floor((targetMB * 8192) / durationRef.current);
     if (totalKbps <= AUDIO_BR) {
-      setError("Cílová velikost je příliš malá na toto video (audio sama spotřebuje ~" + AUDIO_BR + " kbps). Zvyšte cílovou velikost.");
+      setError(EN ? "The target size is too small for this video (audio alone uses ~" + AUDIO_BR + " kbps). Increase the target size." : "Cílová velikost je příliš malá na toto video (audio sama spotřebuje ~" + AUDIO_BR + " kbps). Zvyšte cílovou velikost.");
       setToolState("error");
       return;
     }
@@ -98,15 +99,15 @@ export default function VideoTargetSize({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={100 * 1024 * 1024}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte video" locale={locale}
+        ariaLabel={EN ? "Drop a video" : "Přetáhněte video"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte video</span>
-        <span className="dz-hint">Zkompresuje na cílovou velikost (ffmpeg.wasm)</span>
+        <span className="dz-title">{EN ? "Drop a video" : "Přetáhněte video"}</span>
+        <span className="dz-hint">{EN ? "Compresses to a target size (ffmpeg.wasm)" : "Zkompresuje na cílovou velikost (ffmpeg.wasm)"}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
@@ -114,11 +115,11 @@ export default function VideoTargetSize({ locale }: ToolComponentProps) {
       <div className={file ? "" : " hidden"} id="vts-work">
         <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vts-mb">Cílová velikost (MB)</label>
+            <label className="field-label" htmlFor="vts-mb">{EN ? "Target size (MB)" : "Cílová velikost (MB)"}</label>
             <input className="input" id="vts-mb" type="number" value={mb} min={1} max={500} step={0.5} style={{ width: "6rem" }} onChange={(e) => setMb(Number(e.target.value) || 25)} />
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vts-dur">Délka (s, auto)</label>
+            <label className="field-label" htmlFor="vts-dur">{EN ? "Duration (s, auto)" : "Délka (s, auto)"}</label>
             <input className="input" id="vts-dur" type="number" min={0} step={0.1} style={{ width: "6rem" }} placeholder="auto" readOnly value={dur} onChange={() => {}} />
           </div>
         </div>
@@ -126,7 +127,7 @@ export default function VideoTargetSize({ locale }: ToolComponentProps) {
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3v18" /><path d="m19 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" /><path d="m5 8 3 8a5 5 0 0 1-6 0zV7" /><path d="M7 21h10" />
           </svg>{" "}
-          Komprimovat na cílovou velikost
+          {EN ? "Compress to target size" : "Komprimovat na cílovou velikost"}
         </button>
       </div>
 
@@ -137,7 +138,7 @@ export default function VideoTargetSize({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Dopočet bitrate z cílové velikosti a délky (dvouprůchodový režim by byl pomalejší; zde jednorázový -b:v + maxrate). Audio 128 kbps AAC. Limit ~100 MB. Běží lokálně.
+        {EN ? "Bitrate is computed from the target size and duration (two-pass would be slower; here a single -b:v + maxrate pass). Audio 128 kbps AAC. ~100 MB limit. Runs locally." : "Dopočet bitrate z cílové velikosti a délky (dvouprůchodový režim by byl pomalejší; zde jednorázový -b:v + maxrate). Audio 128 kbps AAC. Limit ~100 MB. Běží lokálně."}
       </p>
     </div>
   );

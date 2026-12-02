@@ -31,6 +31,7 @@ function clamp(n: number, min: number, max: number): number {
 
 export default function VideoResize({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [file, setFile] = useState<File | null>(null);
   const [preset, setPreset] = useState<Preset>("720p");
   const [width, setWidth] = useState(1280);
@@ -49,7 +50,7 @@ export default function VideoResize({ locale }: ToolComponentProps) {
     const f = arr[0];
     setError(null);
     if (f.size > MAX) {
-      setError("Video je příliš velké (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
+      setError(EN ? "The video is too large (max " + fmtSize(MAX) + ", ffmpeg.wasm limit)." : "Video je příliš velké (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
       setToolState("error");
       return;
     }
@@ -94,7 +95,7 @@ export default function VideoResize({ locale }: ToolComponentProps) {
         toastSuccess(locale === "en" ? "Video resized" : "Video zmenšeno");
       });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Změna rozlišení selhala (možná nepodporovaný kodek ve ffmpeg.wasm).";
+      const msg = e instanceof Error ? e.message : EN ? "Resizing failed (possibly an unsupported codec in ffmpeg.wasm)." : "Změna rozlišení selhala (možná nepodporovaný kodek ve ffmpeg.wasm).";
       Promise.resolve().then(() => { setProgress(null); setRunning(false); setError(msg); setToolState("error"); });
     }
   };
@@ -106,53 +107,53 @@ export default function VideoResize({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={MAX}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte video" locale={locale}
+        ariaLabel={EN ? "Drop a video" : "Přetáhněte video"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte video</span>
-        <span className="dz-hint">Změna rozlišení přes ffmpeg.wasm (scale filtr)</span>
+        <span className="dz-title">{EN ? "Drop a video" : "Přetáhněte video"}</span>
+        <span className="dz-hint">{EN ? "Resolution change via ffmpeg.wasm (scale filter)" : "Změna rozlišení přes ffmpeg.wasm (scale filtr)"}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
 
       <div className={file ? "" : " hidden"} id="vr-work">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="vr-preset">Cílové rozlišení</label>
+          <label className="field-label" htmlFor="vr-preset">{EN ? "Target resolution" : "Cílové rozlišení"}</label>
           <select className="select" id="vr-preset" value={preset} onChange={(e) => setPreset(e.target.value as Preset)}>
-            <option value="480p">480p (854 × výška podle poměru)</option>
-            <option value="720p">720p (1280 × výška podle poměru)</option>
-            <option value="1080p">1080p (1920 × výška podle poměru)</option>
-            <option value="vlastní">Vlastní</option>
+            <option value="480p">{EN ? "480p (854 × height by aspect ratio)" : "480p (854 × výška podle poměru)"}</option>
+            <option value="720p">{EN ? "720p (1280 × height by aspect ratio)" : "720p (1280 × výška podle poměru)"}</option>
+            <option value="1080p">{EN ? "1080p (1920 × height by aspect ratio)" : "1080p (1920 × výška podle poměru)"}</option>
+            <option value="vlastní">{EN ? "Custom" : "Vlastní"}</option>
           </select>
         </div>
         {isCustom ? (
           <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
             <div className="stack-sm">
-              <label className="field-label" htmlFor="vr-width">Šířka (px)</label>
+              <label className="field-label" htmlFor="vr-width">{EN ? "Width (px)" : "Šířka (px)"}</label>
               <input className="input" id="vr-width" type="number" value={width} min={16} max={3840} style={{ width: "6rem" }} onChange={(e) => setWidth(Number(e.target.value) || 1280)} />
             </div>
             <div className={`stack-sm${keepAspect ? " hidden" : ""}`}>
-              <label className="field-label" htmlFor="vr-height">Výška (px)</label>
+              <label className="field-label" htmlFor="vr-height">{EN ? "Height (px)" : "Výška (px)"}</label>
               <input className="input" id="vr-height" type="number" value={height} min={16} max={2160} style={{ width: "6rem" }} onChange={(e) => setHeight(Number(e.target.value) || 720)} />
             </div>
             <label className="row" style={{ gap: "0.4rem", alignItems: "center", fontSize: "0.85rem", paddingBottom: "0.55rem" }}>
               <input type="checkbox" id="vr-keep" checked={keepAspect} onChange={(e) => setKeepAspect(e.target.checked)} />
-              Zachovat poměr stran
+              {EN ? "Keep aspect ratio" : "Zachovat poměr stran"}
             </label>
           </div>
         ) : null}
         <p className="muted" style={{ fontSize: "0.8rem" }}>
-          Při zachování poměru stran se výška dopočítá automaticky z šířky (výsledný rozměr bude sudý kvůli kodekům).
+          {EN ? "When keeping the aspect ratio, the height is computed automatically from the width (the result is an even number for codec compatibility)." : "Při zachování poměru stran se výška dopočítá automaticky z šířky (výsledný rozměr bude sudý kvůli kodekům)."}
         </p>
         <button className="btn btn-primary btn-touch" id="vr-run" type="button" disabled={!file || running} onClick={run}>
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
           </svg>{" "}
-          Zmenšit video
+          {EN ? "Resize video" : "Zmenšit video"}
         </button>
       </div>
 
@@ -163,7 +164,7 @@ export default function VideoResize({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Škálování přes ffmpeg.wasm (běží v prohlížeči, video neopustí zařízení). U velkých souborů limit ~100 MB.
+        {EN ? "Scaling via ffmpeg.wasm (runs in the browser, the video never leaves your device). Large files are limited to ~100 MB." : "Škálování přes ffmpeg.wasm (běží v prohlížeči, video neopustí zařízení). U velkých souborů limit ~100 MB."}
       </p>
     </div>
   );

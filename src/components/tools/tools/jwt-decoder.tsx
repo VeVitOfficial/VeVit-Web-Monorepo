@@ -30,7 +30,7 @@ async function verifyHs256(msgB64url: string, sigB64url: string, secretStr: stri
 }
 
 export default function JwtDecoder({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [token, setToken] = useState("");
   const [secret, setSecret] = useState("");
   const [alg, setAlg] = useState(", ");
@@ -45,7 +45,7 @@ export default function JwtDecoder({ locale }: ToolComponentProps) {
     const raw = token.trim();
     if (!raw) { setAlg(", "); setStatus(", "); setStatusColor(undefined); setHeader(", "); setPayload(", "); return; }
     const parts = raw.split(".");
-    if (parts.length < 2) { setErr("JWT musí mít alespoň 2 části oddělené tečkou (header.payload)."); return; }
+    if (parts.length < 2) { setErr(t("JWT musí mít alespoň 2 části oddělené tečkou (header.payload).", "A JWT must have at least 2 parts separated by dots (header.payload).")); return; }
     try {
       const h = JSON.parse(b64urlStr(parts[0]));
       const p = JSON.parse(b64urlStr(parts[1]));
@@ -55,29 +55,29 @@ export default function JwtDecoder({ locale }: ToolComponentProps) {
       const now = Math.floor(Date.now() / 1000);
       const st: string[] = [];
       let col: string | undefined = "var(--color-brand)";
-      if (p.exp) { if (now >= p.exp) { st.push("vypršel " + new Date(p.exp * 1000).toLocaleString("cs-CZ")); col = "var(--color-red)"; } else st.push("platný do " + new Date(p.exp * 1000).toLocaleString("cs-CZ")); }
-      else st.push("bez exp");
-      if (p.nbf && now < p.nbf) { st.push("ještě neplatný"); col = "var(--color-amber)"; }
+      if (p.exp) { if (now >= p.exp) { st.push(t("vypršel ", "expired ") + new Date(p.exp * 1000).toLocaleString("cs-CZ")); col = "var(--color-red)"; } else st.push(t("platný do ", "valid until ") + new Date(p.exp * 1000).toLocaleString("cs-CZ")); }
+      else st.push(t("bez exp", "no exp"));
+      if (p.nbf && now < p.nbf) { st.push(t("ještě neplatný", "not yet valid")); col = "var(--color-amber)"; }
       setStatus(st.join(" · "));
       setStatusColor(col);
     } catch {
-      setErr("Nelze dekódovat, neplatný JWT (špatný base64url).");
+      setErr(t("Nelze dekódovat, neplatný JWT (špatný base64url).", "Cannot decode, invalid JWT (bad base64url)."));
     }
   }, [token]);
 
   const doVerify = async () => {
     setErr(null);
     const parts = token.trim().split(".");
-    if (parts.length < 3) { setErr("Pro ověření podpisu je potřeba token se 3 částmi (header.payload.signature)."); return; }
-    if (!secret) { setErr("Zadejte tajný klíč pro ověření HS256."); return; }
+    if (parts.length < 3) { setErr(t("Pro ověření podpisu je potřeba token se 3 částmi (header.payload.signature).", "Signature verification needs a token with 3 parts (header.payload.signature).")); return; }
+    if (!secret) { setErr(t("Zadejte tajný klíč pro ověření HS256.", "Enter the secret key to verify HS256.")); return; }
     try {
       const h = JSON.parse(b64urlStr(parts[0]));
-      if (h.alg !== "HS256") { setErr("Ověření podporováno jen pro HS256 (token používá " + (h.alg || "?") + ")."); return; }
+      if (h.alg !== "HS256") { setErr(t("Ověření podporováno jen pro HS256 (token používá ", "Verification is only supported for HS256 (token uses ") + (h.alg || "?") + ")."); return; }
       const ok = await verifyHs256(parts[0] + "." + parts[1], parts[2], secret);
-      if (ok) { toastSuccess("Podpis je platný"); setStatus("Podpis platný ✓"); setStatusColor("var(--color-brand)"); }
-      else { toastError("Podpis NEPLATNÝ"); setStatus("Podpis NEPLATNÝ ✗"); setStatusColor("var(--color-red)"); }
+      if (ok) { toastSuccess(t("Podpis je platný", "Signature is valid")); setStatus(t("Podpis platný ✓", "Signature valid ✓")); setStatusColor("var(--color-brand)"); }
+      else { toastError(t("Podpis NEPLATNÝ", "Signature INVALID")); setStatus(t("Podpis NEPLATNÝ ✗", "Signature INVALID ✗")); setStatusColor("var(--color-red)"); }
     } catch (e) {
-      setErr("Ověření selhalo: " + ((e as Error).message || e));
+      setErr(t("Ověření selhalo: ", "Verification failed: ") + ((e as Error).message || e));
     }
   };
 
@@ -89,16 +89,16 @@ export default function JwtDecoder({ locale }: ToolComponentProps) {
       </div>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="jd-secret">Tajný klíč (pro HS256 ověření)</label>
+          <label className="field-label" htmlFor="jd-secret">{t("Tajný klíč (pro HS256 ověření)", "Secret key (for HS256 verification)")}</label>
           <input className="input mono" id="jd-secret" type="password" value={secret} onChange={(e) => setSecret(e.target.value)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label">Algoritmus / Stav</label>
+          <label className="field-label">{t("Algoritmus / Stav", "Algorithm / Status")}</label>
           <div className="kv"><span className="k">Alg</span><span className="v mono" id="jd-alg">{alg}</span></div>
-          <div className="kv"><span className="k">Stav</span><span className="v" id="jd-status" style={statusColor ? { color: statusColor } : undefined}>{status}</span></div>
+          <div className="kv"><span className="k">{t("Stav", "Status")}</span><span className="v" id="jd-status" style={statusColor ? { color: statusColor } : undefined}>{status}</span></div>
         </div>
       </div>
-      <button className="btn btn-primary" id="jd-verify" type="button" onClick={doVerify}>Ověřit podpis (HS256)</button>
+      <button className="btn btn-primary" id="jd-verify" type="button" onClick={doVerify}>{t("Ověřit podpis (HS256)", "Verify signature (HS256)")}</button>
       {err ? <p className="error-text" role="alert">{err}</p> : null}
       <div className="two-col">
         <div className="stack-sm">

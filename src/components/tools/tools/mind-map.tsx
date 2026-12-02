@@ -18,8 +18,10 @@ interface MmNode {
 const NS = "http://www.w3.org/2000/svg";
 const COLORS = ["var(--vv-info)", "var(--vv-green-hi)", "var(--vv-warning)", "var(--vv-danger)", "var(--vv-violet)", "var(--vv-info)", "var(--vv-danger)", "var(--vv-green)"];
 
-const DEFAULT_TREE = "Projekt\n  Analýza\n    Požadavky\n    Konkurence\n  Vývoj\n    Backend\n    Frontend\n  Testování\n  Deployment\n    Staging\n    Produkce";
-const SAMPLE = "Plán roku\n  Cíle\n    Osobní\n    Pracovní\n  Finance\n    Příjmy\n    Úspory\n    Investice\n  Zdraví\n    Sport\n    Jídelníček\n    Spánek";
+const DEFAULT_TREE_CS = "Projekt\n  Analýza\n    Požadavky\n    Konkurence\n  Vývoj\n    Backend\n    Frontend\n  Testování\n  Deployment\n    Staging\n    Produkce";
+const DEFAULT_TREE_EN = "Project\n  Analysis\n    Requirements\n    Competition\n  Development\n    Backend\n    Frontend\n  Testing\n  Deployment\n    Staging\n    Production";
+const SAMPLE_CS = "Plán roku\n  Cíle\n    Osobní\n    Pracovní\n  Finance\n    Příjmy\n    Úspory\n    Investice\n  Zdraví\n    Sport\n    Jídelníček\n    Spánek";
+const SAMPLE_EN = "Year plan\n  Goals\n    Personal\n    Work\n  Finances\n    Income\n    Savings\n    Investments\n  Health\n    Exercise\n    Diet\n    Sleep";
 
 // Převod tabulátorů na 2 mezery, hloubka = floor(indent/2). Prázdné řádky se ignorují.
 function parse(text: string): MmNode[] {
@@ -136,8 +138,8 @@ function buildSvg(roots: MmNode[]): SVGSVGElement | null {
 }
 
 export default function MindMap({ locale }: ToolComponentProps) {
-  void locale;
-  const [text, setText] = useState(DEFAULT_TREE);
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
+  const [text, setText] = useState(locale === "en" ? DEFAULT_TREE_EN : DEFAULT_TREE_CS);
   const wrapRef = useRef<HTMLDivElement>(null);
   const areaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -164,7 +166,7 @@ export default function MindMap({ locale }: ToolComponentProps) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }, []);
 
-  const onSample = useCallback(() => setText(SAMPLE), []);
+  const onSample = useCallback(() => setText(locale === "en" ? SAMPLE_EN : SAMPLE_CS), [locale]);
 
   /** Rychlá editace struktur: Tab/Shift+Tab odsadí či vysadí řádek, Enter
       dědí odsazení předchozího řádku — psaní stromu jde bez sazání mezer. */
@@ -224,11 +226,11 @@ export default function MindMap({ locale }: ToolComponentProps) {
   return (
     <div className="stack" style={{ maxWidth: "64rem", margin: "0 auto" }}>
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Pište odsazený seznam (2 mezery na úroveň) — nebo použijte <kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> k odsazení řádku, <kbd>Enter</kbd> dědí úroveň a tlačítko „Přidat poduzel“ vloží uzel pod kurzor. Náhled se kreslí živě.
+        {t("Pište odsazený seznam (2 mezery na úroveň) — nebo použijte", "Write an indented list (2 spaces per level) — or use")} <kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> {t("k odsazení řádku,", "to indent a line,")} <kbd>Enter</kbd> {t("dědí úroveň a tlačítko „Přidat poduzel“ vloží uzel pod kurzor. Náhled se kreslí živě.", "inherits the level and the “Add child node” button inserts a node under the cursor. The preview is drawn live.")}
       </p>
       <div className="two-col" style={{ gap: "1rem", alignItems: "start" }}>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="mm-in">Struktura (odsazený text)</label>
+          <label className="field-label" htmlFor="mm-in">{t("Struktura (odsazený text)", "Structure (indented text)")}</label>
           <textarea
             ref={areaRef}
             className="textarea mono" id="mm-in" rows={16} spellCheck={false}
@@ -236,7 +238,7 @@ export default function MindMap({ locale }: ToolComponentProps) {
           />
         </div>
         <div className="stack-sm">
-          <span className="field-label">Náhled</span>
+          <span className="field-label">{t("Náhled", "Preview")}</span>
           <div ref={wrapRef} id="mm-svg-wrap" style={{ borderRadius: "0.75rem", overflow: "auto", maxHeight: "32rem" }} />
         </div>
       </div>
@@ -247,11 +249,11 @@ export default function MindMap({ locale }: ToolComponentProps) {
         </button>
         <button className="btn btn-secondary" id="mm-svg-dl" type="button" onClick={onDownload}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg>
-          Stáhnout SVG
+          {t("Stáhnout SVG", "Download SVG")}
         </button>
-        <button className="btn btn-ghost" id="mm-sample" type="button" onClick={onSample}>Vzor</button>
+        <button className="btn btn-ghost" id="mm-sample" type="button" onClick={onSample}>{t("Vzor", "Sample")}</button>
       </div>
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Vizualizace běží lokálně (SVG). Strukturu zadáváte textem, nic se neodesílá.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{t("Vizualizace běží lokálně (SVG). Strukturu zadáváte textem, nic se neodesílá.", "Visualization runs locally (SVG). You enter the structure as text, nothing is sent.")}</p>
     </div>
   );
 }

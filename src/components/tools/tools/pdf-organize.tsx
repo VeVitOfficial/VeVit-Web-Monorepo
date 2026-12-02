@@ -31,6 +31,7 @@ const ACCEPT = ".pdf,application/pdf";
 
 export default function PdfOrganize({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [order, setOrder] = useState<number[]>([]);
@@ -93,7 +94,7 @@ export default function PdfOrganize({ locale }: ToolComponentProps) {
         indices.push(i);
       }
       setOrder(indices);
-    } catch (e) { setError((e as Error).message || "Náhledy se nepodařilo načíst."); }
+    } catch (e) { setError((e as Error).message || (EN ? "Failed to load the page previews." : "Náhledy se nepodařilo načíst.")); }
     finally { setLoading(false); }
   };
 
@@ -111,31 +112,31 @@ export default function PdfOrganize({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file || !order.length) return;
-    setError(""); setState("processing"); setProgress({ pct: 10, label: "Načítám pdf-lib…" });
+    setError(""); setState("processing"); setProgress({ pct: 10, label: EN ? "Loading pdf-lib…" : "Načítám pdf-lib…" });
     try {
       await loadScript("/tools/assets/js/lib/pdf-lib.min.js");
-      setProgress({ pct: 30, label: "Načítám PDF…" });
+      setProgress({ pct: 30, label: EN ? "Loading PDF…" : "Načítám PDF…" });
       const buf = await file.arrayBuffer();
       const P = pdfLib();
       const src = await P.PDFDocument.load(buf, { ignoreEncryption: true });
       const kept = order.filter((p) => !removed.has(p));
-      if (!kept.length) throw new Error("Nezůstala žádná strana, přidejte alespoň jednu.");
-      setProgress({ pct: 60, label: `Skládám ${kept.length} stran…` });
+      if (!kept.length) throw new Error(EN ? "No pages remain — keep at least one." : "Nezůstala žádná strana, přidejte alespoň jednu.");
+      setProgress({ pct: 60, label: EN ? `Assembling ${kept.length} pages…` : `Skládám ${kept.length} stran…` });
       const out = await P.PDFDocument.create();
       // copyPages očekává indexy v původním dokumentu (0-based); mapujeme 1-based číslo strany.
       const srcIndices = kept.map((p) => p - 1);
       const copied = await out.copyPages(src, srcIndices);
       copied.forEach((p) => out.addPage(p));
-      setProgress({ pct: 85, label: "Ukládám PDF…" });
+      setProgress({ pct: 85, label: EN ? "Saving PDF…" : "Ukládám PDF…" });
       const bytes = await out.save();
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setState("success");
-      toastSuccess("PDF bylo přeuspořádáno");
+      toastSuccess(EN ? "PDF reorganized" : "PDF bylo přeuspořádáno");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Uspořádání selhalo.";
+      const m = (e as Error).message || (EN ? "Reorganizing failed." : "Uspořádání selhalo.");
       setError(m); setState("error", m);
     }
   };
@@ -146,7 +147,7 @@ export default function PdfOrganize({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="po-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="po-drop" role="button" tabIndex={0} aria-label={EN ? "Drop a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -154,14 +155,14 @@ export default function PdfOrganize({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drop a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to browse" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={EN ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -172,22 +173,22 @@ export default function PdfOrganize({ locale }: ToolComponentProps) {
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="po-run" type="button" disabled={!file || visible.length === 0} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg> Uložit uspořádání
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18" /><path d="M3 12h18" /><path d="M3 18h18" /></svg> {EN ? "Save order" : "Uložit uspořádání"}
         </button>
         <button className="btn btn-ghost" id="po-undo" type="button" disabled={historyLen === 0} onClick={undo}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7v6h6" /><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" /></svg> Zpět
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7v6h6" /><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" /></svg> {EN ? "Undo" : "Zpět"}
         </button>
       </div>
 
-      {loading && <p className="muted" aria-live="polite">Načítám náhledy stran…</p>}
+      {loading && <p className="muted" aria-live="polite">{EN ? "Loading page previews…" : "Načítám náhledy stran…"}</p>}
 
       {visible.length > 0 && (
-        <div className="pdf-page-grid pdf-page-grid-organize" id="po-list" ref={gridRef} role="list" aria-label="Strany PDF, přetáhněte pro změnu pořadí">
+        <div className="pdf-page-grid pdf-page-grid-organize" id="po-list" ref={gridRef} role="list" aria-label={EN ? "PDF pages, drag to reorder" : "Strany PDF, přetáhněte pro změnu pořadí"}>
           {visible.map((page, idx) => (
             <div className="pdf-thumb pdf-thumb-organize" key={page} role="listitem" draggable onDragStart={(e) => onGridDragStart(e, idx)} onDragOver={(e) => onGridDragOver(e)} onDrop={(e) => onGridDrop(e, idx)}>
               <ThumbCanvas page={page} thumbsRef={thumbsRef} />
               <span className="pdf-thumb-num">{page}</span>
-              <button type="button" className="btn btn-ghost btn-icon-sm pdf-thumb-remove" aria-label={`Odstranit stranu ${page}`} onClick={() => removePage(page)}><Icon name="X" size={14} /></button>
+              <button type="button" className="btn btn-ghost btn-icon-sm pdf-thumb-remove" aria-label={EN ? `Remove page ${page}` : `Odstranit stranu ${page}`} onClick={() => removePage(page)}><Icon name="X" size={14} /></button>
             </div>
           ))}
         </div>
@@ -199,12 +200,12 @@ export default function PdfOrganize({ locale }: ToolComponentProps) {
       {blobUrl && (
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
-          <div className="rc-meta"><span className="rc-title">organizovano.pdf</span><span className="rc-sub">{visible.length} stran</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <div className="rc-meta"><span className="rc-title">organizovano.pdf</span><span className="rc-sub">{EN ? `${visible.length} pages` : `${visible.length} stran`}</span></div>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download" : "Stáhnout"}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Uspořádání běží lokálně přes pdf-lib a pdf.js.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Reorganizing runs locally via pdf-lib and pdf.js." : "Uspořádání běží lokálně přes pdf-lib a pdf.js."}</div>
     </div>
   );
 }

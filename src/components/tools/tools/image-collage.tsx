@@ -24,13 +24,13 @@ function matchesAccept(f: File, accept: string[]): boolean {
 interface ImgItem { id: number; file: File; img: HTMLImageElement; url: string; name: string; }
 
 type LayoutKey = "grid" | "row" | "col" | "2x2" | "3x3" | "hero";
-const LAYOUTS: { key: LayoutKey; label: string }[] = [
-  { key: "grid", label: "Mřížka" },
-  { key: "row", label: "Řádek" },
-  { key: "col", label: "Sloupec" },
-  { key: "2x2", label: "2×2" },
-  { key: "3x3", label: "3×3" },
-  { key: "hero", label: "Hero" },
+const LAYOUTS: { key: LayoutKey; label: string; labelEn: string }[] = [
+  { key: "grid", label: "Mřížka", labelEn: "Grid" },
+  { key: "row", label: "Řádek", labelEn: "Row" },
+  { key: "col", label: "Sloupec", labelEn: "Column" },
+  { key: "2x2", label: "2×2", labelEn: "2×2" },
+  { key: "3x3", label: "3×3", labelEn: "3×3" },
+  { key: "hero", label: "Hero", labelEn: "Hero" },
 ];
 
 function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number) {
@@ -46,6 +46,7 @@ const OUT_W = 1200;
 
 export default function ImageCollage({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const inputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const itemsRef = useRef<ImgItem[]>([]);
@@ -139,7 +140,7 @@ export default function ImageCollage({ locale }: ToolComponentProps) {
     const cur = append ? itemsRef.current.slice() : [];
     const room = MAX_FILES - cur.length;
     const adding = ok.slice(0, room);
-    if (ok.length > room) setError("Maximální počet obrázků je " + MAX_FILES + ".");
+    if (ok.length > room) setError(EN ? "The maximum number of images is " + MAX_FILES + "." : "Maximální počet obrázků je " + MAX_FILES + ".");
     let loaded = 0;
     const newItems: ImgItem[] = [];
     adding.forEach((file) => {
@@ -173,13 +174,13 @@ export default function ImageCollage({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "52rem", margin: "0 auto" }}>
-      <div className="dropzone" id="cl-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázky (2–9)"
+      <div className="dropzone" id="cl-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop images (2–9)" : "Přetáhněte obrázky (2–9)"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /></svg></span>
-        <span className="dz-title">Přetáhněte obrázky (2–9)</span>
-        <span className="dz-hint">PNG, JPG, WebP, GIF, BMP, více souborů najednou</span>
+        <span className="dz-title">{EN ? "Drag and drop images (2–9)" : "Přetáhněte obrázky (2–9)"}</span>
+        <span className="dz-hint">{EN ? "PNG, JPG, WebP, GIF, BMP, multiple files at once" : "PNG, JPG, WebP, GIF, BMP, více souborů najednou"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} multiple onChange={(e) => { pick(e.target.files, true); e.target.value = ""; }} aria-hidden="true" />
       </div>
 
@@ -194,29 +195,29 @@ export default function ImageCollage({ locale }: ToolComponentProps) {
             }} />
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem" }} id="cl-layout">
             {LAYOUTS.map((l) => (
-              <button key={l.key} type="button" className={`btn ${layout === l.key ? "btn-primary" : "btn-ghost"}`} data-layout={l.key} onClick={() => setLayout(l.key)}>{l.label}</button>
+              <button key={l.key} type="button" className={`btn ${layout === l.key ? "btn-primary" : "btn-ghost"}`} data-layout={l.key} onClick={() => setLayout(l.key)}>{EN ? l.labelEn : l.label}</button>
             ))}
           </div>
           <div className="stack-sm" style={{ marginTop: "0.75rem", maxWidth: "24rem" }}>
-            <label className="field-label">Mezera: <span>{gap}</span> px</label>
+            <label className="field-label">{EN ? "Gap: " : "Mezera: "}<span>{gap}</span> px</label>
             <input type="range" id="cl-gap" min={0} max={40} value={gap} style={{ width: "100%" }} onChange={(e) => setGap(+e.target.value)} />
           </div>
           <canvas ref={canvasRef} id="cl-canvas" style={{ maxWidth: "100%", borderRadius: "0.5rem", marginTop: "0.75rem", background: "#000" }} />
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem", alignItems: "end" }}>
-            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>Formát:
+            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>{EN ? "Format: " : "Formát:"}
               <select className="select" id="cl-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
               </select>
             </label>
             <button className="btn btn-primary" id="cl-dl" type="button" disabled={!canDl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout collage
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {EN ? "Download collage" : "Stáhnout collage"}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="cl-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Collage přes canvas, živý náhled. Běží lokálně, data neopustí prohlížeč.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Collage via canvas with a live preview. Runs locally — your data never leaves the browser." : "Collage přes canvas, živý náhled. Běží lokálně, data neopustí prohlížeč."}</p>
     </div>
   );
 }

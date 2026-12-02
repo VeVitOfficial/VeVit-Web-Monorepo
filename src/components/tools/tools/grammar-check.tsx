@@ -29,7 +29,7 @@ interface AIToolApi {
 type WindowWithAi = Window & { AITool?: AIToolApi };
 
 export default function GrammarCheck({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [input, setInput] = useState("");
   const [running, setRunning] = useState(false);
   const [error, setError] = useState("");
@@ -55,12 +55,12 @@ export default function GrammarCheck({ locale }: ToolComponentProps) {
   const go = useCallback(() => {
     if (handleRef.current) { handleRef.current.abort(); handleRef.current = null; Promise.resolve().then(() => setRunning(false)); return; }
     const ai = (window as WindowWithAi).AITool;
-    if (!ai) { if (depsFailed) toastError("Potřebnou část nástroje se nepodařilo načíst."); return; }
+    if (!ai) { if (depsFailed) toastError(t("Potřebnou část nástroje se nepodařilo načíst.", "Failed to load a required part of the tool.")); return; }
     const text = input.trim();
-    if (!text) return fail("Vložte text k opravě.");
+    if (!text) return fail(t("Vložte text k opravě.", "Paste text to correct."));
     setError("");
     setHasOut(true);
-    if (mdRef.current) mdRef.current.textContent = "Opravuji…";
+    if (mdRef.current) mdRef.current.textContent = t("Opravuji…", "Correcting…");
     setRunning(true);
     handleRef.current = ai.run({
       tool: "grammar-check",
@@ -88,13 +88,13 @@ export default function GrammarCheck({ locale }: ToolComponentProps) {
   return (
     <div className="stack" style={{ maxWidth: "46rem", margin: "0 auto" }}>
       <div className="ai-head"><span className="badge badge-ai">AI</span></div>
-      <textarea className="textarea" id="gc-input" rows={10} placeholder="Vložte český text k opravě pravopisu a gramatiky…" value={input} onChange={(e) => setInput(e.target.value)} />
+      <textarea className="textarea" id="gc-input" rows={10} placeholder={t("Vložte český text k opravě pravopisu a gramatiky…", "Paste the text to correct for spelling and grammar…")} value={input} onChange={(e) => setInput(e.target.value)} />
       <button className="btn btn-primary btn-touch" id="gc-run" type="button" disabled={!depsReady && !depsFailed} onClick={go}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 16 6-12 6 12" /><path d="M8 12h8" /><path d="m16 20 2 2 4-4" /></svg>
-        <span className="gc-label" style={{ display: running ? "none" : undefined }}>Opravit</span>
-        <span className="gc-stop" style={{ display: running ? undefined : "none" }}>Zastavit</span>
+        <span className="gc-label" style={{ display: running ? "none" : undefined }}>{t("Opravit", "Correct")}</span>
+        <span className="gc-stop" style={{ display: running ? undefined : "none" }}>{t("Zastavit", "Stop")}</span>
       </button>
-      {depsFailed ? <p className="error-text" role="alert">Potřebnou část nástroje se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</p> : null}
+      {depsFailed ? <p className="error-text" role="alert">{t("Potřebnou část nástroje se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.", "Failed to load a required part of the tool. Check your connection and try again.")}</p> : null}
       <div className="ai-error hidden" id="gc-error" style={{ display: error ? undefined : "none" }}>
         <span className="ai-error-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></svg></span>
         <span id="gc-error-text">{error}</span>
@@ -103,11 +103,11 @@ export default function GrammarCheck({ locale }: ToolComponentProps) {
         <div className="result-card" id="gc-out">
           <div className="markdown-body" id="gc-md" ref={mdRef} />
           <div className="row" style={{ gap: "0.5rem", marginTop: "0.75rem" }}>
-            <button className="btn btn-secondary btn-sm" id="gc-copy" type="button" onClick={onCopy}><Icon name="Copy" size={14} /> Kopírovat</button>
+            <button className="btn btn-secondary btn-sm" id="gc-copy" type="button" onClick={onCopy}><Icon name="Copy" size={14} /> {t("Kopírovat", "Copy")}</button>
           </div>
         </div>
       ) : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Kontrola pravopisu/gramatiky přes Ollamu, lokálně. Vraťte opravený text, vstup max 20 000 znaků.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{t("Kontrola pravopisu/gramatiky přes Ollamu, lokálně. Vraťte opravený text, vstup max 20 000 znaků.", "Spelling/grammar check via a local Ollama instance. Return the corrected text; input max 20,000 characters.")}</p>
     </div>
   );
 }

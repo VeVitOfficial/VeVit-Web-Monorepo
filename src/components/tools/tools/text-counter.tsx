@@ -14,6 +14,7 @@ const MINUTE_UNIT: Record<Locale, string> = {
 };
 
 export default function TextCounter({ locale }: ToolComponentProps) {
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [text, setText] = useState("");
   const locTag = LOCALE_TAG[locale] ?? "cs-CZ";
   const minuteUnit = MINUTE_UNIT[locale] ?? "min";
@@ -36,25 +37,25 @@ export default function TextCounter({ locale }: ToolComponentProps) {
   return (
     <div className="stack" id="tc-root" data-minute-unit={minuteUnit} style={{ maxWidth: "46rem", margin: "0 auto" }}>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="tc-in">Text</label>
+        <label className="field-label" htmlFor="tc-in">{t("Text", "Text")}</label>
         <textarea
           className="textarea"
           id="tc-in"
           rows={10}
-          placeholder="Zadejte text…"
+          placeholder={t("Zadejte text…", "Enter text…")}
           value={text}
           onChange={(e) => setText(e.target.value)}
         />
       </div>
       <div className="glass" style={{ borderRadius: "0.75rem", padding: "0.5rem 1rem" }}>
-        <div className="kv"><span className="k">Znaky (včetně mezer)</span><span className="v mono" id="tc-chars">{stats.chars}</span></div>
-        <div className="kv"><span className="k">Znaky (bez mezer)</span><span className="v mono" id="tc-nospace">{stats.nospace}</span></div>
-        <div className="kv"><span className="k">Slova</span><span className="v mono" id="tc-words">{stats.words}</span></div>
-        <div className="kv"><span className="k">Věty</span><span className="v mono" id="tc-sent">{stats.sent}</span></div>
-        <div className="kv"><span className="k">Odstavce</span><span className="v mono" id="tc-par">{stats.par}</span></div>
-        <div className="kv"><span className="k">Odhad doby čtení</span><span className="v" id="tc-read">{stats.read}</span></div>
+        <div className="kv"><span className="k">{t("Znaky (včetně mezer)", "Characters (with spaces)")}</span><span className="v mono" id="tc-chars">{stats.chars}</span></div>
+        <div className="kv"><span className="k">{t("Znaky (bez mezer)", "Characters (no spaces)")}</span><span className="v mono" id="tc-nospace">{stats.nospace}</span></div>
+        <div className="kv"><span className="k">{t("Slova", "Words")}</span><span className="v mono" id="tc-words">{stats.words}</span></div>
+        <div className="kv"><span className="k">{t("Věty", "Sentences")}</span><span className="v mono" id="tc-sent">{stats.sent}</span></div>
+        <div className="kv"><span className="k">{t("Odstavce", "Paragraphs")}</span><span className="v mono" id="tc-par">{stats.par}</span></div>
+        <div className="kv"><span className="k">{t("Odhad doby čtení", "Reading time estimate")}</span><span className="v" id="tc-read">{stats.read}</span></div>
       </div>
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Počítání běží lokálně. Rychlost čtení ~200 slov/min.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{t("Počítání běží lokálně. Rychlost čtení ~200 slov/min.", "Counting runs locally. Reading speed ~200 words/min.")}</p>
     </div>
   );
 }

@@ -42,6 +42,7 @@ function matchesAccept(file: File, accept: string[]): boolean {
 
 export default function PdfMerge({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [files, setFiles] = useState<File[]>([]);
   const [progress, setProgress] = useState<{ pct: number; label: string } | null>(null);
@@ -92,7 +93,7 @@ export default function PdfMerge({ locale }: ToolComponentProps) {
     if (files.length < 2) return;
     setError(""); setResult(null);
     setState("processing");
-    setProgress({ pct: 5, label: "Načítám pdf-lib…" });
+    setProgress({ pct: 5, label: EN ? "Loading pdf-lib…" : "Načítám pdf-lib…" });
     try {
       await loadScript("/tools/assets/js/lib/pdf-lib.min.js");
       const P = pdfLib();
@@ -100,23 +101,23 @@ export default function PdfMerge({ locale }: ToolComponentProps) {
       const done = { n: 0 };
       const step = async (i: number): Promise<void> => {
         if (i >= files.length) {
-          setProgress({ pct: 95, label: "Ukládám sloučené PDF…" });
+          setProgress({ pct: 95, label: EN ? "Saving the merged PDF…" : "Ukládám sloučené PDF…" });
           const bytes = await out.save();
           const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
           if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
           blobUrlRef.current = URL.createObjectURL(blob);
-          setProgress({ pct: 100, label: "Hotovo" });
+          setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" });
           setProgress(null);
-          setResult({ name: "slouceno.pdf", sub: `${files.length} souborů · ${fmtSize(blob.size)}` });
+          setResult({ name: "slouceno.pdf", sub: EN ? `${files.length} files · ${fmtSize(blob.size)}` : `${files.length} souborů · ${fmtSize(blob.size)}` });
           setState("success");
-          toastSuccess("PDF bylo sloučeno");
+          toastSuccess(EN ? "PDF merged" : "PDF bylo sloučeno");
           return;
         }
-        setProgress({ pct: 10 + Math.round((80 * done.n) / files.length), label: `Zpracovávám ${i + 1}/${files.length}: ${files[i].name}` });
+        setProgress({ pct: 10 + Math.round((80 * done.n) / files.length), label: EN ? `Processing ${i + 1}/${files.length}: ${files[i].name}` : `Zpracovávám ${i + 1}/${files.length}: ${files[i].name}` });
         const buf = await files[i].arrayBuffer();
         let src: PdfDoc;
         try { src = await P.PDFDocument.load(buf, { ignoreEncryption: true }); }
-        catch (e) { throw new Error(`Nelze načíst ${files[i].name}: ${(e as Error).message || e}`); }
+        catch (e) { throw new Error(`${EN ? "Cannot load" : "Nelze načíst"} ${files[i].name}: ${(e as Error).message || e}`); }
         const pages = await out.copyPages(src, src.getPageIndices());
         pages.forEach((p) => out.addPage(p));
         done.n += 1;
@@ -125,8 +126,8 @@ export default function PdfMerge({ locale }: ToolComponentProps) {
       await step(0);
     } catch (e) {
       setProgress(null);
-      setError((e as Error).message || "Sloučení selhalo.");
-      setState("error", (e as Error).message || "Sloučení selhalo.");
+      setError((e as Error).message || (EN ? "Merging failed." : "Sloučení selhalo."));
+      setState("error", (e as Error).message || (EN ? "Merging failed." : "Sloučení selhalo."));
     }
   };
 
@@ -138,7 +139,7 @@ export default function PdfMerge({ locale }: ToolComponentProps) {
     }
   };
 
-  const dzTitle = "Přetáhněte sem PDF soubory";
+  const dzTitle = EN ? "Drop PDF files here" : "Přetáhněte sem PDF soubory";
   return (
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
       <div
@@ -156,21 +157,21 @@ export default function PdfMerge({ locale }: ToolComponentProps) {
       >
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
         <span className="dz-title">{dzTitle}</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · více souborů · pořadí lze měnit</span>
+        <span className="dz-hint">{EN ? "or click to browse" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · multiple files · reorderable" : "Pouze .pdf · více souborů · pořadí lze měnit"}</span>
         <input ref={inputRef} type="file" className="hidden" accept=".pdf,application/pdf" multiple aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {files.length > 0 && (
-        <SortableFileList files={files} onChange={setFiles} onAddFiles={addFiles} locale={locale} ariaLabel="Vybrané soubory" />
+        <SortableFileList files={files} onChange={setFiles} onAddFiles={addFiles} locale={locale} ariaLabel={EN ? "Selected files" : "Vybrané soubory"} />
       )}
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="pm-run" type="button" disabled={files.length < 2} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" /><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /></svg> Sloučit PDF
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" /><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" /><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" /></svg> {EN ? "Merge PDF" : "Sloučit PDF"}
         </button>
         <button className="btn btn-ghost" id="pm-clear" type="button" disabled={files.length === 0} onClick={clearAll}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg> Vyčistit
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg> {EN ? "Clear" : "Vyčistit"}
         </button>
       </div>
 
@@ -190,12 +191,12 @@ export default function PdfMerge({ locale }: ToolComponentProps) {
             <span className="rc-sub">{result.sub}</span>
           </div>
           <button className="btn btn-primary" id="pm-download" type="button" onClick={download}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download" : "Stáhnout"}
           </button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> PDF se slévají lokálně v prohlížeči přes pdf-lib. Soubory se nikdy neodesílají na server.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "PDFs are merged locally in your browser via pdf-lib. Files are never uploaded to a server." : "PDF se slévají lokálně v prohlížeči přes pdf-lib. Soubory se nikdy neodesílají na server."}</div>
     </div>
   );
 }

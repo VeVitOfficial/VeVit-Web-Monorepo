@@ -21,6 +21,7 @@ function matchesAccept(f: File, accept: string[]): boolean {
 
 export default function ImgUpscaler({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const te = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const srcImgRef = useRef<HTMLImageElement | null>(null);
@@ -88,7 +89,7 @@ export default function ImgUpscaler({ locale }: ToolComponentProps) {
       if (srcImgRef.current) srcImgRef.current.src = url;
       Promise.resolve().then(() => setHasFile(true));
     };
-    img.onerror = () => setError("Obrázek se nepodařilo načíst.");
+    img.onerror = () => setError(te("Obrázek se nepodařilo načíst.", "Failed to load the image."));
     img.src = url;
   };
 
@@ -99,12 +100,12 @@ export default function ImgUpscaler({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="up-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="up-drop" tabIndex={0} role="button" aria-label={te("Přetáhněte obrázek", "Drag an image here")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{te("Přetáhněte obrázek", "Drag an image here")}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -112,31 +113,31 @@ export default function ImgUpscaler({ locale }: ToolComponentProps) {
       {hasFile ? (
         <div id="up-work">
           <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="up-scale">Měřítko</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="up-scale">{te("Měřítko", "Scale")}</label>
               <select className="select" id="up-scale" value={scale} onChange={(e) => setScale(+e.target.value)}>
                 <option value={2}>2×</option><option value={3}>3×</option><option value={4}>4×</option>
               </select></div>
-            <div className="stack-sm"><label className="field-label" htmlFor="up-format">Formát</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="up-format">{te("Formát", "Format")}</label>
               <select className="select" id="up-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
               </select></div>
             <button className="btn btn-primary" id="up-run" type="button" onClick={upscale}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> Zvětšit
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg> {te("Zvětšit", "Upscale")}
             </button>
           </div>
           <div className="two-col" style={{ gap: "1rem", marginTop: "1rem", alignItems: "start" }}>
-            <div className="stack-sm"><span className="field-label">Původní</span><img ref={srcImgRef} id="up-src" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} alt="" /></div>
-            <div className="stack-sm"><span className="field-label">Výsledek</span><img ref={dstImgRef} id="up-dst" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} alt="" /></div>
+            <div className="stack-sm"><span className="field-label">{te("Původní", "Original")}</span><img ref={srcImgRef} id="up-src" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} alt="" /></div>
+            <div className="stack-sm"><span className="field-label">{te("Výsledek", "Result")}</span><img ref={dstImgRef} id="up-dst" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} alt="" /></div>
           </div>
           <p id="up-info" className="muted" style={{ fontSize: "0.85rem", marginTop: "0.5rem" }}>{info}</p>
           <button className="btn btn-secondary" id="up-dl" type="button" disabled={!blob} style={{ marginTop: "0.5rem" }} onClick={download}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {te("Stáhnout", "Download")}
           </button>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="up-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Zvětšení přes canvas (vysoká kvalita vyhlazování). AI super-resolution režim bude přidán později. Běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{te("Zvětšení přes canvas (vysoká kvalita vyhlazování). AI super-resolution režim bude přidán později. Běží lokálně.", "Upscaling via canvas (high-quality smoothing). AI super-resolution mode will be added later. Runs locally.")}</p>
     </div>
   );
 }

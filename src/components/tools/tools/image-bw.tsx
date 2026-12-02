@@ -23,6 +23,7 @@ type Mode = "threshold" | "grayscale";
 
 export default function ImageBw({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -74,7 +75,7 @@ export default function ImageBw({ locale }: ToolComponentProps) {
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => { imgRef.current = img; URL.revokeObjectURL(url); Promise.resolve().then(() => { setHasFile(true); setState("ready"); }); render(); };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); };
     img.src = url;
   };
 
@@ -89,12 +90,12 @@ export default function ImageBw({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="bw-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="bw-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{EN ? "Drag and drop an image" : "Přetáhněte obrázek"}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -104,29 +105,29 @@ export default function ImageBw({ locale }: ToolComponentProps) {
           <img ref={previewRef} id="bw-preview" style={{ maxWidth: "100%", borderRadius: "0.5rem", marginBottom: "1rem" }} alt="" />
           <div className="stack-sm">
             <div>
-              <label className="field-label" htmlFor="bw-mode">Režim</label>
+              <label className="field-label" htmlFor="bw-mode">{EN ? "Mode" : "Režim"}</label>
               <select id="bw-mode" className="select" value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-                <option value="threshold">Černobílý s prahem (ostře černá/bílá)</option>
-                <option value="grayscale">Jemný grayscale (odstíny šedi)</option>
+                <option value="threshold">{EN ? "Black and white with threshold (sharp black/white)" : "Černobílý s prahem (ostře černá/bílá)"}</option>
+                <option value="grayscale">{EN ? "Soft grayscale (shades of gray)" : "Jemný grayscale (odstíny šedi)"}</option>
               </select>
             </div>
             {mode === "threshold" ? (
               <div className="stack-sm">
-                <label className="field-label" htmlFor="bw-threshold">Práh: <span id="bw-threshold-v">{threshold}</span> (0=černá, 255=bílá)</label>
+                <label className="field-label" htmlFor="bw-threshold">{EN ? "Threshold: " : "Práh: "}<span id="bw-threshold-v">{threshold}</span>{EN ? " (0 = black, 255 = white)" : " (0=černá, 255=bílá)"}</label>
                 <input type="range" id="bw-threshold" min={1} max={254} value={threshold} style={{ width: "100%" }} onChange={(e) => setThreshold(+e.target.value)} />
               </div>
             ) : null}
           </div>
           <div style={{ marginTop: "0.75rem" }}>
             <button className="btn btn-primary" id="bw-dl" type="button" disabled={!canDl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout cernobily.png
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {EN ? "Download cernobily.png" : "Stáhnout cernobily.png"}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="bw-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Konverze přes canvas (luminance + práh), běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Conversion via canvas (luminance + threshold). Runs locally in your browser." : "Konverze přes canvas (luminance + práh), běží lokálně."}</p>
     </div>
   );
 }

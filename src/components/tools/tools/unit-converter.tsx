@@ -6,13 +6,22 @@ import { useEffect, useMemo, useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 import { Icon } from "@/components/tools/tool-runtime";
 
-const S = {
+const S_CS = {
   cats: { length: "Délka", mass: "Hmotnost", temp: "Teplota", volume: "Objem", speed: "Rychlost" } as Record<string, string>,
   value: "Hodnota",
   from: "Z",
   to: "Do",
   swap: "Prohodit",
   result: "Výsledek",
+};
+
+const S_EN = {
+  cats: { length: "Length", mass: "Mass", temp: "Temperature", volume: "Volume", speed: "Speed" } as Record<string, string>,
+  value: "Value",
+  from: "From",
+  to: "To",
+  swap: "Swap",
+  result: "Result",
 };
 
 type Unit = [string, string, number];
@@ -59,6 +68,7 @@ function listFor(cat: CatKey): [string, string][] {
 }
 
 export default function UnitConverter({ locale }: ToolComponentProps) {
+  const S = locale === "en" ? S_EN : S_CS;
   const [cat, setCat] = useState<CatKey>("length");
   const [fromU, setFromU] = useState("m");
   const [toU, setToU] = useState("cm");
@@ -94,7 +104,7 @@ export default function UnitConverter({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
-      <div className="seg" id="uc-cat" role="tablist" aria-label="Kategorie převodu">
+      <div className="seg" id="uc-cat" role="tablist" aria-label={locale === "en" ? "Conversion category" : "Kategorie převodu"}>
         {(Object.keys(S.cats) as CatKey[]).map((c) => (
           <button
             key={c}

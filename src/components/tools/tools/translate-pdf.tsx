@@ -82,6 +82,7 @@ function wrapText(text: string, font: PdfFont, size: number, maxWidth: number): 
 }
 
 export default function TranslatePdf({ locale }: ToolComponentProps) {
+  const lt = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { t } = useToolUi(locale);
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
@@ -131,10 +132,10 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file) return;
-    setError(""); setInfo(""); setDone(false); setBlobUrl(""); setState("processing"); setProgress({ pct: 5, label: "Načítám pdf.js…" });
+    setError(""); setInfo(""); setDone(false); setBlobUrl(""); setState("processing"); setProgress({ pct: 5, label: lt("Načítám pdf.js…", "Loading pdf.js…") });
     try {
       await ensurePdfjs();
-      setProgress({ pct: 10, label: "Extrahuji text…" });
+      setProgress({ pct: 10, label: lt("Extrahuji text…", "Extracting text…") });
       const buf = await file.arrayBuffer();
       const doc = await pdfjs().getDocument({ data: new Uint8Array(buf) }).promise;
       const total = doc.numPages;
@@ -153,19 +154,19 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
       const charCount = text.length;
       if (!charCount) {
         setProgress(null);
-        setInfo("PDF neobsahuje textovou vrstvu (pravděpodobně je to sken).");
-        setState("error", "PDF neobsahuje textovou vrstvu.");
+        setInfo(lt("PDF neobsahuje textovou vrstvu (pravděpodobně je to sken).", "The PDF has no text layer (it is probably a scan)."));
+        setState("error", lt("PDF neobsahuje textovou vrstvu.", "The PDF has no text layer."));
         return;
       }
       if (charCount > CHAR_LIMIT) {
         setProgress(null);
-        const m = "Dokument je příliš dlouhý pro překlad (limit ~15 000 znaků). Rozdělte PDF.";
+        const m = lt("Dokument je příliš dlouhý pro překlad (limit ~15 000 znaků). Rozdělte PDF.", "The document is too long to translate (limit ~15,000 characters). Split the PDF.");
         setError(m); setState("error", m);
         return;
       }
 
       // Překlad přes AI server (NDJSON stream) — reader loop jako v _ai-shared aiRun.
-      setProgress({ pct: 25, label: "Překládám… 0 znaků" });
+      setProgress({ pct: 25, label: lt("Překládám… 0 znaků", "Translating… 0 characters") });
       const controller = new AbortController();
       ctrlRef.current = controller;
       const src = source === "auto" ? "originálního jazyka" : source;
@@ -199,7 +200,7 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
             if (piece) full += piece;
             if (full.length - lastReported > 400) {
               lastReported = full.length;
-              setProgress({ pct: 25 + Math.min(45, Math.round((45 * full.length) / charCount)), label: `Překládám… ${full.length} znaků` });
+              setProgress({ pct: 25 + Math.min(45, Math.round((45 * full.length) / charCount)), label: lt(`Překládám… ${full.length} znaků`, `Translating… ${full.length} characters`) });
             }
             if (p.done) break;
           } catch { /* ignoruj nevalidní řádek */ }
@@ -207,10 +208,10 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
       }
       ctrlRef.current = null;
       const translated = full.trim();
-      if (!translated) throw new Error("Server nevrátil překlad. Zkuste to znovu.");
+      if (!translated) throw new Error(lt("Server nevrátil překlad. Zkuste to znovu.", "The server did not return a translation. Try again."));
 
       // Sestavení PDF z překladu (pdf-lib, stránky dle značek === STRANA N ===)
-      setProgress({ pct: 75, label: "Sestavuji PDF…" });
+      setProgress({ pct: 75, label: lt("Sestavuji PDF…", "Assembling PDF…") });
       await loadScript("/tools/assets/js/lib/pdf-lib.min.js");
       const P = pdfLib();
       const pdf = await P.PDFDocument.create();
@@ -233,20 +234,20 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
           y -= LINE_H;
         }
       });
-      if (replacedChars) setInfo("Pozor: některé znaky překladu neumí standardní písmo Helvetica (WinAnsi) zobrazit — byly nahrazeny zjednodušenými.");
-      setProgress({ pct: 95, label: "Ukládám PDF…" });
+      if (replacedChars) setInfo(lt("Pozor: některé znaky překladu neumí standardní písmo Helvetica (WinAnsi) zobrazit — byly nahrazeny zjednodušenými.", "Note: the standard Helvetica (WinAnsi) font cannot display some characters of the translation — they were replaced with simplified ones."));
+      setProgress({ pct: 95, label: lt("Ukládám PDF…", "Saving PDF…") });
       const bytes = await pdf.save();
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: lt("Hotovo", "Done") }); setProgress(null);
       setDone(true); setState("success");
-      toastSuccess("Překlad byl uložen do PDF");
+      toastSuccess(lt("Překlad byl uložen do PDF", "The translation was saved to a PDF"));
     } catch (e) {
       ctrlRef.current = null;
       setProgress(null);
       const err = e as Error;
       if (err?.name === "AbortError") return;
-      const m = err.message || "Překlad selhal.";
+      const m = err.message || lt("Překlad selhal.", "Translation failed.");
       setError(m); setState("error", m);
     }
   };
@@ -256,7 +257,7 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
       <div className="ai-head"><span className="badge badge-ai">AI</span></div>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="tp-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="tp-drop" role="button" tabIndex={0} aria-label={lt("Přetáhněte sem PDF soubor", "Drag a PDF file here")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -264,14 +265,14 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · text do 15 000 znaků</span>
+        <span className="dz-title">{lt("Přetáhněte sem PDF soubor", "Drag a PDF file here")}</span>
+        <span className="dz-hint">{lt("nebo klikněte pro výběr", "or click to choose a file")}</span>
+        <span className="dz-accept">{lt("Pouze .pdf · text do 15 000 znaků", ".pdf only · text up to 15,000 characters")}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={lt("Vybraný soubor", "Selected file")}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -283,23 +284,23 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
       <div className="stack-sm" id="tp-work">
         <div className="grid-2">
           <div>
-            <label className="field-label" htmlFor="tp-src">Přeložit z</label>
+            <label className="field-label" htmlFor="tp-src">{lt("Přeložit z", "Translate from")}</label>
             <select id="tp-src" className="select" value={source} onChange={(e) => setSource(e.target.value)}>
-              <option value="auto">Automaticky (detekovat)</option>
+              <option value="auto">{lt("Automaticky (detekovat)", "Automatic (detect)")}</option>
               {LANGS.map((l) => <option key={l} value={l}>{l}</option>)}
             </select>
           </div>
           <div>
-            <label className="field-label" htmlFor="tp-tgt">Přeložit do</label>
+            <label className="field-label" htmlFor="tp-tgt">{lt("Přeložit do", "Translate to")}</label>
             <select id="tp-tgt" className="select" value={target} onChange={(e) => setTarget(e.target.value)}>
               {LANGS.map((l) => <option key={l} value={l}>{l}</option>)}
             </select>
           </div>
         </div>
-        <p className="muted" id="tp-info" style={{ fontSize: "0.85rem" }}>{info || "Překlad probíhá přes AI (server) — textová vrstva, zachová struktura odstavců."}</p>
+        <p className="muted" id="tp-info" style={{ fontSize: "0.85rem" }}>{info || lt("Překlad probíhá přes AI (server) — textová vrstva, zachová struktura odstavců.", "Translation runs via AI (server) — text layer, paragraph structure preserved.")}</p>
         <div className="row" style={{ flexWrap: "wrap" }}>
           <button className="btn btn-primary btn-touch" id="tp-run" type="button" disabled={!file} onClick={run}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg> Přeložit PDF
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></svg> {lt("Přeložit PDF", "Translate PDF")}
           </button>
         </div>
       </div>
@@ -311,11 +312,11 @@ export default function TranslatePdf({ locale }: ToolComponentProps) {
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
           <div className="rc-meta"><span className="rc-title">prelozeno.pdf</span><span className="rc-sub">{source === "auto" ? "auto" : source} → {target}</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {lt("Stáhnout", "Download")}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Extrakce textu i sestavení PDF běží lokálně; na AI server se posílá jen extrahovaný text (bez obrázků), nikoli celý soubor.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {lt("Extrakce textu i sestavení PDF běží lokálně; na AI server se posílá jen extrahovaný text (bez obrázků), nikoli celý soubor.", "Text extraction and PDF assembly run locally; only the extracted text (no images) is sent to the AI server, never the whole file.")}</div>
     </div>
   );
 }

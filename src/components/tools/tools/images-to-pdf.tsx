@@ -33,6 +33,7 @@ function matchesAccept(file: File): boolean {
 
 export default function ImagesToPdf({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const te = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [files, setFiles] = useState<File[]>([]);
   const [orient, setOrient] = useState<"auto" | "p" | "l">("auto");
@@ -72,13 +73,13 @@ export default function ImagesToPdf({ locale }: ToolComponentProps) {
       URL.revokeObjectURL(url);
       res(c);
     };
-    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error(`Nelze načíst obrázek ${f.name}.`)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error(te(`Nelze načíst obrázek ${f.name}.`, `Cannot load image ${f.name}.`))); };
     img.src = url;
   });
 
   const run = async () => {
     if (!files.length) return;
-    setError(""); setDone(false); setState("processing"); setProgress({ pct: 5, label: "Načítám pdf-lib…" });
+    setError(""); setDone(false); setState("processing"); setProgress({ pct: 5, label: te("Načítám pdf-lib…", "Loading pdf-lib…") });
     try {
       await loadScript("/tools/assets/js/lib/pdf-lib.min.js");
       const P = pdfLib();
@@ -86,7 +87,7 @@ export default function ImagesToPdf({ locale }: ToolComponentProps) {
       const total = files.length;
       const marginPt = margin * 2.83465; // mm → pt
       for (let i = 0; i < total; i++) {
-        setProgress({ pct: 5 + Math.round((85 * (i + 1)) / total), label: `Vkládám obrázek ${i + 1}/${total}` });
+        setProgress({ pct: 5 + Math.round((85 * (i + 1)) / total), label: te(`Vkládám obrázek ${i + 1}/${total}`, `Embedding image ${i + 1}/${total}`) });
         const canvas = await loadImage(files[i]);
         const pngData = canvas.toDataURL("image/png").split(",")[1];
         const pngBytes = Uint8Array.from(atob(pngData), (c) => c.charCodeAt(0));
@@ -104,16 +105,16 @@ export default function ImagesToPdf({ locale }: ToolComponentProps) {
         const drawW = iw * scale, drawH = ih * scale;
         page.drawImage(img, { x: (pageW - drawW) / 2, y: (pageH - drawH) / 2, width: drawW, height: drawH });
       }
-      setProgress({ pct: 95, label: "Ukládám PDF…" });
+      setProgress({ pct: 95, label: te("Ukládám PDF…", "Saving PDF…") });
       const bytes = await doc.save();
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: te("Hotovo", "Done") }); setProgress(null);
       setDone(true); setState("success");
-      toastSuccess("PDF bylo vytvořeno z obrázků");
+      toastSuccess(te("PDF bylo vytvořeno z obrázků", "PDF created from images"));
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Vytvoření PDF selhalo.";
+      const m = (e as Error).message || te("Vytvoření PDF selhalo.", "PDF creation failed.");
       setError(m); setState("error", m);
     }
   };
@@ -122,7 +123,7 @@ export default function ImagesToPdf({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="ip-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem obrázky"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="ip-drop" role="button" tabIndex={0} aria-label={te("Přetáhněte sem obrázky", "Drag images here")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -130,40 +131,40 @@ export default function ImagesToPdf({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></span>
-        <span className="dz-title">Přetáhněte sem obrázky</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">PNG · JPG · WEBP · více souborů · pořadí lze měnit</span>
+        <span className="dz-title">{te("Přetáhněte sem obrázky", "Drag images here")}</span>
+        <span className="dz-hint">{te("nebo klikněte pro výběr", "or click to browse")}</span>
+        <span className="dz-accept">{te("PNG · JPG · WEBP · více souborů · pořadí lze měnit", "PNG · JPG · WEBP · multiple files · order can be changed")}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} multiple aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {files.length > 0 && (
-        <SortableFileList id="ip-list" files={files} onChange={setFiles} onAddFiles={addFiles} locale={locale} ariaLabel="Vybrané obrázky" />
+        <SortableFileList id="ip-list" files={files} onChange={setFiles} onAddFiles={addFiles} locale={locale} ariaLabel={te("Vybrané obrázky", "Selected images")} />
       )}
 
       <div className="stack-sm" id="ip-work">
         <div>
-          <label className="field-label" htmlFor="ip-orient">Orientace strany</label>
+          <label className="field-label" htmlFor="ip-orient">{te("Orientace strany", "Page orientation")}</label>
           <select id="ip-orient" className="select" value={orient} onChange={(e) => setOrient(e.target.value as "auto" | "p" | "l")}>
-            <option value="auto">Auto (podle obrázku)</option>
-            <option value="p">Na výšku (portrét)</option>
-            <option value="l">Na šířku (krajina)</option>
+            <option value="auto">{te("Auto (podle obrázku)", "Auto (based on image)")}</option>
+            <option value="p">{te("Na výšku (portrét)", "Portrait")}</option>
+            <option value="l">{te("Na šířku (krajina)", "Landscape")}</option>
           </select>
         </div>
         <div className="grid-2">
           <div>
-            <label className="field-label" htmlFor="ip-margin">Okraj: <span className="mono">{margin}</span> mm</label>
+            <label className="field-label" htmlFor="ip-margin">{te("Okraj:", "Margin:")} <span className="mono">{margin}</span> mm</label>
             <input id="ip-margin" type="range" min={0} max={40} step={1} value={margin} onChange={(e) => setMargin(+e.target.value)} />
           </div>
-          <label className="checkbox-row" style={{ alignSelf: "end" }}><input id="ip-fitA4" type="checkbox" checked={fitA4} onChange={(e) => setFitA4(e.target.checked)} /> <span>Vložit na A4 (jinak přesná velikost obrázku)</span></label>
+          <label className="checkbox-row" style={{ alignSelf: "end" }}><input id="ip-fitA4" type="checkbox" checked={fitA4} onChange={(e) => setFitA4(e.target.checked)} /> <span>{te("Vložit na A4 (jinak přesná velikost obrázku)", "Fit to A4 (otherwise exact image size)")}</span></label>
         </div>
       </div>
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="ip-run" type="button" disabled={!files.length} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v6h6" /><path d="M4 4h10l6 6v10H4z" /></svg> Vytvořit PDF
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v6h6" /><path d="M4 4h10l6 6v10H4z" /></svg> {te("Vytvořit PDF", "Create PDF")}
         </button>
         <button className="btn btn-ghost" type="button" disabled={!files.length} onClick={clearAll}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /></svg> Vyčistit
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /></svg> {te("Vyčistit", "Clear")}
         </button>
       </div>
 
@@ -173,12 +174,12 @@ export default function ImagesToPdf({ locale }: ToolComponentProps) {
       {done && blobUrl && (
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
-          <div className="rc-meta"><span className="rc-title">obrazky.pdf</span><span className="rc-sub">{files.length} obrázků{fitA4 ? " · A4" : ""}</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <div className="rc-meta"><span className="rc-title">obrazky.pdf</span><span className="rc-sub">{files.length} {te("obrázků", "images")}{fitA4 ? " · A4" : ""}</span></div>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {te("Stáhnout", "Download")}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Převod běží lokálně přes pdf-lib. Obrázky se neodesílají na server.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {te("Převod běží lokálně přes pdf-lib. Obrázky se neodesílají na server.", "Conversion runs locally via pdf-lib. Images are not sent to the server.")}</div>
     </div>
   );
 }

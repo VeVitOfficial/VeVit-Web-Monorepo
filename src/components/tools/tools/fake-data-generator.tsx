@@ -5,12 +5,12 @@
 import { useCallback, useRef, useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
-const FIELDS: { k: string; l: string }[] = [
-  { k: "name", l: "Jméno" }, { k: "email", l: "E-mail" }, { k: "phone", l: "Telefon" },
-  { k: "username", l: "Uživ. jméno" }, { k: "city", l: "Město" }, { k: "zip", l: "PSČ" },
-  { k: "street", l: "Ulice" }, { k: "company", l: "Firma" }, { k: "date", l: "Datum" },
-  { k: "number", l: "Číslo" }, { k: "uuid", l: "UUID" }, { k: "boolean", l: "Ano/Ne" },
-  { k: "ip", l: "IP adresa" }, { k: "password", l: "Heslo" },
+const FIELDS: { k: string; l: string; e: string }[] = [
+  { k: "name", l: "Jméno", e: "Name" }, { k: "email", l: "E-mail", e: "Email" }, { k: "phone", l: "Telefon", e: "Phone" },
+  { k: "username", l: "Uživ. jméno", e: "Username" }, { k: "city", l: "Město", e: "City" }, { k: "zip", l: "PSČ", e: "ZIP" },
+  { k: "street", l: "Ulice", e: "Street" }, { k: "company", l: "Firma", e: "Company" }, { k: "date", l: "Datum", e: "Date" },
+  { k: "number", l: "Číslo", e: "Number" }, { k: "uuid", l: "UUID", e: "UUID" }, { k: "boolean", l: "Ano/Ne", e: "Yes/No" },
+  { k: "ip", l: "IP adresa", e: "IP address" }, { k: "password", l: "Heslo", e: "Password" },
 ];
 
 const FIRST = ["Jan", "Petr", "Martin", "Tomáš", "Jakub", "Lucie", "Marie", "Eva", "Hana", "Anna", "Karel", "Pavel", "Vlasta", "Miroslav", "Lenka"];
@@ -56,7 +56,7 @@ function escCSV(v: unknown, d: string): string {
 }
 
 export default function FakeDataGenerator({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [selected, setSelected] = useState<string[]>(["name", "email", "phone", "city"]);
   const [count, setCount] = useState(10);
   const [format, setFormat] = useState<"json" | "csv">("json");
@@ -101,33 +101,33 @@ export default function FakeDataGenerator({ locale }: ToolComponentProps) {
   return (
     <div className="stack" style={{ maxWidth: "56rem", margin: "0 auto" }}>
       <div className="stack-sm">
-        <span className="field-label">Pole</span>
+        <span className="field-label">{t("Pole", "Fields")}</span>
         <div id="fd-fields" className="row" style={{ flexWrap: "wrap", gap: "0.5rem" }}>
           {FIELDS.map((f) => {
             const on = selected.includes(f.k);
             return (
-              <button key={f.k} type="button" className={on ? "btn btn-primary" : "btn btn-ghost"} onClick={() => toggleField(f.k)}>{f.l}</button>
+              <button key={f.k} type="button" className={on ? "btn btn-primary" : "btn btn-ghost"} onClick={() => toggleField(f.k)}>{locale === "en" ? f.e : f.l}</button>
             );
           })}
         </div>
       </div>
       <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="fd-count">Počet řádků</label>
+          <label className="field-label" htmlFor="fd-count">{t("Počet řádků", "Number of rows")}</label>
           <input className="input" id="fd-count" type="number" min={1} max={2000} value={count} style={{ width: "6rem" }} onChange={(e) => setCount(parseInt(e.target.value, 10) || 10)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="fd-format">Formát</label>
+          <label className="field-label" htmlFor="fd-format">{t("Formát", "Format")}</label>
           <select className="select" id="fd-format" value={format} onChange={(e) => setFormat(e.target.value as "json" | "csv")}>
             <option value="json">JSON</option>
             <option value="csv">CSV</option>
           </select>
         </div>
-        <button className="btn btn-primary" id="fd-gen" type="button" onClick={generate}>Generovat</button>
-        <button className="btn btn-secondary" id="fd-dl" type="button" disabled={!out} onClick={onDownload}>Stáhnout</button>
+        <button className="btn btn-primary" id="fd-gen" type="button" onClick={generate}>{t("Generovat", "Generate")}</button>
+        <button className="btn btn-secondary" id="fd-dl" type="button" disabled={!out} onClick={onDownload}>{t("Stáhnout", "Download")}</button>
       </div>
       <div className="stack-sm">
-        <textarea className="textarea mono" id="fd-out" rows={14} readOnly value={out} placeholder="Vygenerovaná data se zobrazí zde…" />
+        <textarea className="textarea mono" id="fd-out" rows={14} readOnly value={out} placeholder={t("Vygenerovaná data se zobrazí zde…", "The generated data will appear here…")} />
       </div>
     </div>
   );

@@ -21,6 +21,7 @@ function ext(name: string): string {
 
 export default function VideoMute({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [file, setFile] = useState<File | null>(null);
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState<{ pct: number; label: string } | null>(null);
@@ -35,7 +36,7 @@ export default function VideoMute({ locale }: ToolComponentProps) {
     const f = arr[0];
     setError(null);
     if (f.size > MAX) {
-      setError("Video je příliš velké (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
+      setError(EN ? "The video is too large (max " + fmtSize(MAX) + ", ffmpeg.wasm limit)." : "Video je příliš velké (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
       setToolState("error");
       return;
     }
@@ -74,7 +75,7 @@ export default function VideoMute({ locale }: ToolComponentProps) {
         toastSuccess(locale === "en" ? "Audio removed" : "Zvuk odebrán");
       });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Odebrání zvuku selhalo (možná nepodporovaný kodek ve ffmpeg.wasm).";
+      const msg = e instanceof Error ? e.message : EN ? "Audio removal failed (possibly an unsupported codec in ffmpeg.wasm)." : "Odebrání zvuku selhalo (možná nepodporovaný kodek ve ffmpeg.wasm).";
       Promise.resolve().then(() => { setProgress(null); setRunning(false); setError(msg); setToolState("error"); });
     }
   };
@@ -84,15 +85,15 @@ export default function VideoMute({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={MAX}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte video" locale={locale}
+        ariaLabel={EN ? "Drop a video" : "Přetáhněte video"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M11 5 6 9H2v6h4l5 4z" /><line x1="22" y1="9" x2="16" y2="15" /><line x1="16" y1="9" x2="22" y2="15" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte video</span>
-        <span className="dz-hint">Odebere zvukovou stopu (ffmpeg.wasm, běží lokálně)</span>
+        <span className="dz-title">{EN ? "Drop a video" : "Přetáhněte video"}</span>
+        <span className="dz-hint">{EN ? "Removes the audio track (ffmpeg.wasm, runs locally)" : "Odebere zvukovou stopu (ffmpeg.wasm, běží lokálně)"}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
@@ -102,7 +103,7 @@ export default function VideoMute({ locale }: ToolComponentProps) {
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M11 5 6 9H2v6h4l5 4z" /><line x1="22" y1="9" x2="16" y2="15" /><line x1="16" y1="9" x2="22" y2="15" />
           </svg>{" "}
-          Odstranit zvuk
+          {EN ? "Remove audio" : "Odstranit zvuk"}
         </button>
       </div>
 
@@ -113,8 +114,7 @@ export default function VideoMute({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Nejdřív zkusí video zkopírovat beze změny (rychle, beze ztráty kvality); pokud to daný kodek neumožňuje, překóduje na H.264.
-        Přes ffmpeg.wasm v prohlížeči, limit ~100 MB, video neopustí zařízení.
+        {EN ? "It first tries a lossless stream copy (fast); if the codec does not allow it, it re-encodes to H.264.\n        Via ffmpeg.wasm in the browser, ~100 MB limit, the video never leaves your device." : "Nejdřív zkusí video zkopírovat beze změny (rychle, beze ztráty kvality); pokud to daný kodek neumožňuje, překóduje na H.264.\n        Přes ffmpeg.wasm v prohlížeči, limit ~100 MB, video neopustí zařízení."}
       </p>
     </div>
   );

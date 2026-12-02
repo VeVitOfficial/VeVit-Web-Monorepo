@@ -23,6 +23,7 @@ function saveFile(f: File) {
 
 export default function PdfToImages({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [total, setTotal] = useState(0);
@@ -59,7 +60,7 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
           setThumbs((p) => ({ ...p, [n]: u }));
         }
       } catch {
-        if (!off) { setError("PDF se nepodařilo načíst (je poškozené nebo chráněné heslem)."); setState("error", "PDF se nepodařilo načíst."); }
+        if (!off) { setError(EN ? "The PDF could not be loaded (damaged or password-protected)." : "PDF se nepodařilo načíst (je poškozené nebo chráněné heslem)."); setState("error", EN ? "The PDF could not be loaded." : "PDF se nepodařilo načíst."); }
       }
     })();
     return () => { off = true; };
@@ -79,7 +80,7 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file || !selected.length) return;
-    setError(""); setOuts([]); setState("processing"); setProgress({ pct: 5, label: "Načítám PDF…" });
+    setError(""); setOuts([]); setState("processing"); setProgress({ pct: 5, label: EN ? "Loading PDF…" : "Načítám PDF…" });
     try {
       const doc = await openPdf(file);
       const base = file.name.replace(/\.pdf$/i, "") || "dokument";
@@ -87,14 +88,14 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
       const result: Out[] = [];
       for (let k = 0; k < selected.length; k++) {
         const n = selected[k];
-        setProgress({ pct: 10 + Math.round((85 * k) / selected.length), label: `Renderuji stranu ${n} (${k + 1}/${selected.length})` });
+        setProgress({ pct: 10 + Math.round((85 * k) / selected.length), label: EN ? `Rendering page ${n} (${k + 1}/${selected.length})` : `Renderuji stranu ${n} (${k + 1}/${selected.length})` });
         const page = await doc.getPage(n);
         const vp = page.getViewport({ scale });
         const canvas = document.createElement("canvas");
         canvas.width = Math.ceil(vp.width); canvas.height = Math.ceil(vp.height);
         await page.render({ canvasContext: canvas.getContext("2d")!, viewport: vp }).promise;
         const blob = await encodeCanvas(canvas, format, quality);
-        const name = `${base}${doc.numPages > 1 ? `_strana-${String(n).padStart(pad, "0")}` : ""}.${meta.ext}`;
+        const name = `${base}${doc.numPages > 1 ? `_${EN ? "page" : "strana"}-${String(n).padStart(pad, "0")}` : ""}.${meta.ext}`;
         // Náhled (TIFF/BMP prohlížeč nezobrazí) — zmenšený JPEG z canvasu.
         const r = Math.min(1, 900 / canvas.width, 1100 / canvas.height);
         const pv = document.createElement("canvas");
@@ -104,10 +105,10 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
       }
       setOuts(result);
       setProgress(null); setState("success");
-      toastSuccess(result.length === 1 ? "Obrázek je hotový" : `Vyrenderováno ${result.length} obrázků`);
+      toastSuccess(result.length === 1 ? (EN ? "Image is ready" : "Obrázek je hotový") : (EN ? `Rendered ${result.length} images` : `Vyrenderováno ${result.length} obrázků`));
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Převod na obrázky selhal.";
+      const m = (e as Error).message || (EN ? "Image conversion failed." : "Převod na obrázky selhal.");
       setError(m); setState("error", m);
     }
   };
@@ -116,7 +117,7 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: file ? "58rem" : "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pi-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pi-drop" role="button" tabIndex={0} aria-label={EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -124,9 +125,9 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">{file ? file.name : "Přetáhněte sem PDF soubor"}</span>
-        <span className="dz-hint">{file ? `${fmtSize(file.size)}${total ? ` · ${total} stran` : ""} · klikněte pro výměnu souboru` : "nebo klikněte pro výběr"}</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{file ? file.name : (EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor")}</span>
+        <span className="dz-hint">{file ? `${fmtSize(file.size)}${total ? ` · ${total} ${EN ? "pages" : "stran"}` : ""} · ${EN ? "click to replace the file" : "klikněte pro výměnu souboru"}` : (EN ? "or click to choose" : "nebo klikněte pro výběr")}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
@@ -134,28 +135,28 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
         <div className="p2i-layout" id="pi-work">
           <div className="stack-sm">
             <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: ".5rem" }}>
-              <span className="field-label" style={{ margin: 0 }}>Strany k převodu ({selected.length}/{total || "…"})</span>
+              <span className="field-label" style={{ margin: 0 }}>{EN ? `Pages to convert (${selected.length}/${total || "…"})` : `Strany k převodu (${selected.length}/${total || "…"})`}</span>
               <span className="row" style={{ gap: ".35rem" }}>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setSelected(Array.from({ length: total }, (_, i) => i + 1)); setOuts([]); }} disabled={!total}>Vybrat vše</button>
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setSelected([]); setOuts([]); }} disabled={!selected.length}>Zrušit výběr</button>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setSelected(Array.from({ length: total }, (_, i) => i + 1)); setOuts([]); }} disabled={!total}>{EN ? "Select all" : "Vybrat vše"}</button>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setSelected([]); setOuts([]); }} disabled={!selected.length}>{EN ? "Clear selection" : "Zrušit výběr"}</button>
               </span>
             </div>
-            <div className="p2i-pages" role="group" aria-label="Strany dokumentu">
+            <div className="p2i-pages" role="group" aria-label={EN ? "Document pages" : "Strany dokumentu"}>
               {Array.from({ length: total }, (_, k) => k + 1).map((n) => (
                 <label key={n} className={`p2i-page${selected.includes(n) ? " is-on" : ""}`}>
-                  <input type="checkbox" checked={selected.includes(n)} onChange={() => toggle(n)} aria-label={`Strana ${n}`} />
+                  <input type="checkbox" checked={selected.includes(n)} onChange={() => toggle(n)} aria-label={EN ? `Page ${n}` : `Strana ${n}`} />
                   {thumbs[n] ? <img src={thumbs[n]} alt="" draggable={false} /> : <span className="split-ph" />}
                   <span className="split-num">{n}</span>
                 </label>
               ))}
-              {!total && !error ? <p className="muted">Načítám náhledy…</p> : null}
+              {!total && !error ? <p className="muted">{EN ? "Loading previews…" : "Načítám náhledy…"}</p> : null}
             </div>
           </div>
 
-          <aside className="split-panel" aria-label="Nastavení">
+          <aside className="split-panel" aria-label={EN ? "Settings" : "Nastavení"}>
             <div>
-              <span className="field-label">Formát obrázku</span>
-              <div className="p2i-formats" role="radiogroup" aria-label="Formát">
+              <span className="field-label">{EN ? "Image format" : "Formát obrázku"}</span>
+              <div className="p2i-formats" role="radiogroup" aria-label={EN ? "Format" : "Formát"}>
                 {RASTER_FORMATS.map((f) => (
                   <button key={f.key} type="button" role="radio" aria-checked={format === f.key} className={`btn ${format === f.key ? "btn-primary" : "btn-outline"} btn-sm`}
                     title={f.hint} onClick={() => { setFormat(f.key); setOuts([]); }}>{f.label}</button>
@@ -164,10 +165,10 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
               <p className="muted" style={{ fontSize: ".78rem", margin: ".35rem 0 0" }}>{meta.hint}</p>
             </div>
             <div>
-              <label className="field-label" htmlFor="pi-scale">Měřítko</label>
+              <label className="field-label" htmlFor="pi-scale">{EN ? "Scale" : "Měřítko"}</label>
               <select id="pi-scale" className="select" value={scale} onChange={(e) => { setScale(+e.target.value); setOuts([]); }}>
                 <option value={1}>1× (72 DPI)</option>
-                <option value={1.5}>1,5×</option>
+                <option value={1.5}>{EN ? "1.5×" : "1,5×"}</option>
                 <option value={2}>2× (144 DPI)</option>
                 <option value={3}>3× (216 DPI)</option>
                 <option value={4}>4× (288 DPI)</option>
@@ -175,14 +176,14 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
             </div>
             {meta.lossy && (
               <div id="pi-q-grp">
-                <label className="field-label" htmlFor="pi-q">Kvalita: <span className="mono">{quality.toFixed(2)}</span></label>
+                <label className="field-label" htmlFor="pi-q">{EN ? "Quality" : "Kvalita"}: <span className="mono">{quality.toFixed(2)}</span></label>
                 <input id="pi-q" type="range" min={0.5} max={1} step={0.01} value={quality} onChange={(e) => { setQuality(+e.target.value); setOuts([]); }} />
               </div>
             )}
             <button className="btn btn-primary btn-block btn-touch" id="pi-run" type="button" disabled={!selected.length || !!progress} onClick={run}>
-              {selected.length > 1 ? `Převést ${selected.length} stran na ${meta.label}` : `Převést na ${meta.label}`}
+              {selected.length > 1 ? (EN ? `Convert ${selected.length} pages to ${meta.label}` : `Převést ${selected.length} stran na ${meta.label}`) : (EN ? `Convert to ${meta.label}` : `Převést na ${meta.label}`)}
             </button>
-            <button className="btn btn-ghost btn-block" type="button" onClick={clearAll}>Vyčistit</button>
+            <button className="btn btn-ghost btn-block" type="button" onClick={clearAll}>{EN ? "Clear" : "Vyčistit"}</button>
           </aside>
         </div>
       )}
@@ -193,15 +194,15 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
       {outs.length > 0 && (
         <div className="stack-sm" id="pi-result">
           <div className="row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: ".5rem" }}>
-            <span className="field-label" style={{ margin: 0 }}>Hotovo — {outs.length === 1 ? "obrázek" : `${outs.length} obrázků`} ({meta.label})</span>
-            {outs.length > 1 && <button type="button" className="btn btn-primary btn-sm" onClick={downloadAll}><DownloadIco /> Stáhnout všechny obrázky</button>}
+            <span className="field-label" style={{ margin: 0 }}>{EN ? `Done — ${outs.length === 1 ? "1 image" : `${outs.length} images`} (${meta.label})` : `Hotovo — ${outs.length === 1 ? "obrázek" : `${outs.length} obrázků`} (${meta.label})`}</span>
+            {outs.length > 1 && <button type="button" className="btn btn-primary btn-sm" onClick={downloadAll}><DownloadIco /> {EN ? "Download all images" : "Stáhnout všechny obrázky"}</button>}
           </div>
           <div className="p2i-results">
             {outs.map((o, i) => (
               <figure className="p2i-out" key={o.file.name}>
-                <button type="button" className="p2i-out-img" onClick={() => setLb(i)} aria-label={`Zvětšit náhled: ${o.file.name}`}><img src={o.preview} alt={o.file.name} /></button>
+                <button type="button" className="p2i-out-img" onClick={() => setLb(i)} aria-label={EN ? `Enlarge preview: ${o.file.name}` : `Zvětšit náhled: ${o.file.name}`}><img src={o.preview} alt={o.file.name} /></button>
                 <figcaption><span className="fi-name" title={o.file.name}>{o.file.name}</span><span className="fi-size">{fmtSize(o.file.size)}</span></figcaption>
-                <button type="button" className="btn btn-primary btn-sm btn-block" onClick={() => saveFile(o.file)}><DownloadIco /> Stáhnout {meta.label}</button>
+                <button type="button" className="btn btn-primary btn-sm btn-block" onClick={() => saveFile(o.file)}><DownloadIco /> {EN ? `Download ${meta.label}` : `Stáhnout ${meta.label}`}</button>
               </figure>
             ))}
           </div>
@@ -215,7 +216,7 @@ export default function PdfToImages({ locale }: ToolComponentProps) {
         </Lightbox>
       ) : null}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Renderování běží lokálně přes pdf.js. Soubor se neodesílá na server.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Rendering runs locally via pdf.js. The file is never uploaded." : "Renderování běží lokálně přes pdf.js. Soubor se neodesílá na server."}</div>
     </div>
   );
 }

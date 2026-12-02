@@ -22,10 +22,10 @@ type JSZipCtor = new () => JSZipLike;
 function zipCtor(): JSZipCtor | undefined {
   return (window as unknown as { JSZip?: JSZipCtor }).JSZip;
 }
-async function ensureZip(): Promise<JSZipCtor> {
+async function ensureZip(libError: string): Promise<JSZipCtor> {
   if (!zipCtor()) await loadScript("/tools/assets/js/lib/jszip.min.js");
   const C = zipCtor();
-  if (!C) throw new Error("Knihovnu JSZip se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.");
+  if (!C) throw new Error(libError);
   return C;
 }
 
@@ -67,6 +67,7 @@ type Mode = "rows" | "files";
 
 export default function SplitCsv({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const L = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [file, setFile] = useState<File | null>(null);
   const [rowsCount, setRowsCount] = useState(0); // počet datových řádků (bez hlavičky)
   const linesRef = useRef<string[] | null>(null); // hlavička + datové řádky
@@ -91,7 +92,7 @@ export default function SplitCsv({ locale }: ToolComponentProps) {
       const text = await f.text();
       const lines = splitCsvLines(text);
       if (lines.length < 2) {
-        setError("CSV nemá dost řádků k rozdělení (potřeba hlavičku a alespoň 1 datový řádek).");
+        setError(L("CSV nemá dost řádků k rozdělení (potřeba hlavičku a alespoň 1 datový řádek).", "The CSV does not have enough rows to split (a header and at least 1 data row are needed)."));
         setToolState("error");
         return;
       }
@@ -100,7 +101,7 @@ export default function SplitCsv({ locale }: ToolComponentProps) {
       setFile(f);
       setToolState("ready");
     } catch {
-      setError("Soubor se nepodařilo načíst.");
+      setError(L("Soubor se nepodařilo načíst.", "The file could not be read."));
       setToolState("error");
     }
   };
@@ -121,10 +122,10 @@ export default function SplitCsv({ locale }: ToolComponentProps) {
     const per = mode === "rows" ? n : Math.ceil(body.length / Math.min(n, body.length));
     if (per < 1) return;
     setError(null); setResult(null); setRunning(true);
-    setProgress({ pct: 5, label: "Načítám JSZip…" });
+    setProgress({ pct: 5, label: L("Načítám JSZip…", "Loading JSZip…") });
     setToolState("processing");
     try {
-      const ZipCtor = await ensureZip();
+      const ZipCtor = await ensureZip(L("Knihovnu JSZip se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.", "Failed to load the JSZip library. Check your connection and try again."));
       const zip = new ZipCtor();
       const total = Math.ceil(body.length / per);
       const base = baseName(file.name);
@@ -135,19 +136,19 @@ export default function SplitCsv({ locale }: ToolComponentProps) {
         zip.file(`${base}-cast-${part}.csv`, header + "\n" + chunk.join("\n") + "\n");
         Promise.resolve().then(() => setProgress({
           pct: 10 + Math.round((80 * (i + 1)) / total),
-          label: `Část ${i + 1}/${total}`,
+          label: L(`Část ${i + 1}/${total}`, `Part ${i + 1}/${total}`),
         }));
       }
-      Promise.resolve().then(() => setProgress({ pct: 90, label: "Komprimuji ZIP…" }));
+      Promise.resolve().then(() => setProgress({ pct: 90, label: L("Komprimuji ZIP…", "Compressing ZIP…") }));
       const blob = await zip.generateAsync({ type: "blob" });
       Promise.resolve().then(() => {
         setProgress(null); setRunning(false); setToolState("success");
         setResult({ blob, filename: "csv-casti.zip" });
-        setChunksInfo(`Vytvořeno ${total} ${total === 1 ? "část" : total < 5 ? "části" : "částí"} (hlavička se opakuje v každé z nich).`);
+        setChunksInfo(L(`Vytvořeno ${total} ${total === 1 ? "část" : total < 5 ? "části" : "částí"} (hlavička se opakuje v každé z nich).`, `Created ${total} ${total === 1 ? "part" : "parts"} (the header is repeated in each).`));
         toastSuccess(locale === "en" ? "CSV split" : "CSV rozděleno");
       });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Rozdělení selhalo.";
+      const msg = e instanceof Error ? e.message : L("Rozdělení selhalo.", "Splitting failed.");
       Promise.resolve().then(() => { setProgress(null); setRunning(false); setError(msg); setToolState("error"); });
     }
   };
@@ -157,20 +158,20 @@ export default function SplitCsv({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={MAX}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte CSV soubor" locale={locale}
+        ariaLabel={L("Přetáhněte CSV soubor", "Drop a CSV file")} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="12" y1="18" x2="12" y2="12" /><line x1="9" y1="15" x2="15" y2="15" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte CSV soubor</span>
-        <span className="dz-hint">Rozdělí na více částí s opakovanou hlavičkou · ZIP výstup</span>
+        <span className="dz-title">{L("Přetáhněte CSV soubor", "Drop a CSV file")}</span>
+        <span className="dz-hint">{L("Rozdělí na více částí s opakovanou hlavičkou · ZIP výstup", "Splits into multiple parts with a repeated header · ZIP output")}</span>
       </Dropzone>
 
       {file ? (
         <FileList
-          files={[{ name: `${file.name} · ${rowsCount} datových řádků`, size: file.size }]}
+          files={[{ name: `${file.name} · ${rowsCount} ${L("datových řádků", "data rows")}`, size: file.size }]}
           onRemove={() => reset()}
           locale={locale}
         />
@@ -178,15 +179,15 @@ export default function SplitCsv({ locale }: ToolComponentProps) {
 
       <div className={file ? "" : " hidden"} id="sc-work">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="sc-mode">Režim rozdělení</label>
+          <label className="field-label" htmlFor="sc-mode">{L("Režim rozdělení", "Split mode")}</label>
           <select className="select" id="sc-mode" value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
-            <option value="rows">Podle počtu řádků na soubor</option>
-            <option value="files">Na N stejně velkých souborů</option>
+            <option value="rows">{L("Podle počtu řádků na soubor", "By number of rows per file")}</option>
+            <option value="files">{L("Na N stejně velkých souborů", "Into N equal files")}</option>
           </select>
         </div>
         <div className="stack-sm">
           <label className="field-label" htmlFor="sc-count">
-            {mode === "rows" ? "Řádků (bez hlavičky) na soubor" : "Počet souborů"}
+            {mode === "rows" ? L("Řádků (bez hlavičky) na soubor", "Rows (excluding header) per file") : L("Počet souborů", "Number of files")}
           </label>
           <input
             className="input" id="sc-count" type="number" min={1} value={count}
@@ -194,13 +195,13 @@ export default function SplitCsv({ locale }: ToolComponentProps) {
           />
         </div>
         <p className="muted" style={{ fontSize: "0.85rem" }}>
-          Vznikne {chunkCount} {chunkCount === 1 ? "část" : chunkCount < 5 ? "části" : "částí"} · hlavička se opakuje v každé části.
+          {L("Vznikne", "This creates")} {chunkCount} {chunkCount === 1 ? L("část", "part") : L("části", "parts")} · {L("hlavička se opakuje v každé části.", "the header is repeated in each part.")}
         </p>
         <button className="btn btn-primary btn-touch" id="sc-run" type="button" disabled={!file || running} onClick={run}>
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="12" y1="18" x2="12" y2="12" /><line x1="9" y1="15" x2="15" y2="15" />
           </svg>{" "}
-          Rozdělit CSV
+          {L("Rozdělit CSV", "Split CSV")}
         </button>
       </div>
 
@@ -212,7 +213,7 @@ export default function SplitCsv({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} title={t("result_ready")} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Parser respektuje uvozovky (víceřádková pole zůstávají pohromadě). Části se sbalí do ZIPu přes JSZip. Běží lokálně.
+        {L("Parser respektuje uvozovky (víceřádková pole zůstávají pohromadě). Části se sbalí do ZIPu přes JSZip. Běží lokálně.", "The parser respects quotes (multi-line fields stay together). Parts are packed into a ZIP via JSZip. Runs locally.")}
       </p>
     </div>
   );

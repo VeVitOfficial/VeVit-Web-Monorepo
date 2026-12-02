@@ -55,6 +55,7 @@ async function buildIco(blobs: BlobSize[]): Promise<Blob> {
 declare global { interface Window { JSZip?: new () => { file: (n: string, b: Blob) => void; generateAsync: (o: { type: string }) => Promise<Blob> }; } }
 
 export default function FaviconGenerator({ locale }: ToolComponentProps) {
+  const te = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { t } = useToolUi(locale);
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -72,7 +73,7 @@ export default function FaviconGenerator({ locale }: ToolComponentProps) {
     const img = imgRef.current;
     if (!img || !img.naturalWidth) return;
     const szs = SIZES.filter((s) => checked[s]).sort((a, b) => a - b);
-    if (!szs.length) { setError("Vyberte alespoň jednu velikost."); setResults([]); setCanDl(false); return; }
+    if (!szs.length) { setError(te("Vyberte alespoň jednu velikost.", "Select at least one size.")); setResults([]); setCanDl(false); return; }
     setError("");
     urlsRef.current.forEach((u) => URL.revokeObjectURL(u));
     urlsRef.current = [];
@@ -107,7 +108,7 @@ export default function FaviconGenerator({ locale }: ToolComponentProps) {
       URL.revokeObjectURL(url);
       Promise.resolve().then(() => setHasFile(true));
     };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(te("Obrázek se nepodařilo načíst.", "Failed to load the image.")); };
     img.src = url;
   };
 
@@ -124,7 +125,7 @@ export default function FaviconGenerator({ locale }: ToolComponentProps) {
   const dlZip = async () => {
     if (!results.length) return;
     const ok = window.JSZip ? true : await loadScript("/tools/assets/js/lib/jszip.min.js").then(() => !!window.JSZip).catch(() => false);
-    if (!ok || !window.JSZip) { setError("Knihovnu JSZip se nepodařilo načíst."); return; }
+    if (!ok || !window.JSZip) { setError(te("Knihovnu JSZip se nepodařilo načíst.", "Failed to load the JSZip library.")); return; }
     const zip = new window.JSZip();
     const ico = await buildIco(results);
     zip.file("favicon.ico", ico);
@@ -136,12 +137,12 @@ export default function FaviconGenerator({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "46rem", margin: "0 auto" }}>
-      <div className="dropzone" id="fg-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek (čtvercový doporučeno)"
+      <div className="dropzone" id="fg-drop" tabIndex={0} role="button" aria-label={te("Přetáhněte obrázek (čtvercový doporučeno)", "Drop an image here (square recommended)")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7 12h10" /></svg></span>
-        <span className="dz-title">Přetáhněte obrázek (čtvercový doporučeno)</span>
+        <span className="dz-title">{te("Přetáhněte obrázek (čtvercový doporučeno)", "Drop an image here (square recommended)")}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -149,7 +150,7 @@ export default function FaviconGenerator({ locale }: ToolComponentProps) {
       {hasFile ? (
         <div id="fg-work">
           <fieldset className="stack-sm">
-            <legend className="field-label">Velikosti</legend>
+            <legend className="field-label">{te("Velikosti", "Sizes")}</legend>
             <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem" }} id="fg-sizes">
               {SIZES.map((s) => (
                 <label key={s} className="chip" style={{ display: "flex", gap: "0.35rem", alignItems: "center", fontSize: "0.85rem" }}>
@@ -160,7 +161,7 @@ export default function FaviconGenerator({ locale }: ToolComponentProps) {
             </div>
           </fieldset>
           <label className="row" style={{ gap: "0.5rem", alignItems: "center", fontSize: "0.85rem", marginTop: "0.5rem" }}>
-            <input type="checkbox" id="fg-bg-on" checked={bgOn} onChange={(e) => setBgOn(e.target.checked)} /> Pozadí:
+            <input type="checkbox" id="fg-bg-on" checked={bgOn} onChange={(e) => setBgOn(e.target.checked)} /> {te("Pozadí:", "Background:")}
             <input type="color" id="fg-bg" value={bg} style={{ width: "3rem", height: "2rem" }} onChange={(e) => setBg(e.target.value)} disabled={!bgOn} />
           </label>
           <div className="row" style={{ flexWrap: "wrap", gap: "1rem", marginTop: "0.75rem" }} id="fg-preview">
@@ -173,17 +174,17 @@ export default function FaviconGenerator({ locale }: ToolComponentProps) {
           </div>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem" }}>
             <button className="btn btn-primary" id="fg-dl-ico" type="button" disabled={!canDl} onClick={dlIco}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout .ico
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {te("Stáhnout .ico", "Download .ico")}
             </button>
             <button className="btn btn-secondary" id="fg-dl-zip" type="button" disabled={!canDl} onClick={dlZip}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout ZIP (PNG + ICO)
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {te("Stáhnout ZIP (PNG + ICO)", "Download ZIP (PNG + ICO)")}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="fg-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Generuje PNG pro vybrané velikosti + jeden soubor .ico (PNG-in-ICO, Vista+). ZIP přes JSZip (lazy-load). Běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{te("Generuje PNG pro vybrané velikosti + jeden soubor .ico (PNG-in-ICO, Vista+). ZIP přes JSZip (lazy-load). Běží lokálně.", "Generates PNGs for the selected sizes plus one .ico file (PNG-in-ICO, Vista+). ZIP via JSZip (lazy-loaded). Runs locally.")}</p>
     </div>
   );
 }

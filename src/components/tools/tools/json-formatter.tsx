@@ -12,7 +12,7 @@ function blobSize(s: string): number {
 }
 
 export default function JsonFormatter({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { copied, copy } = useCopy(locale);
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
@@ -43,7 +43,7 @@ export default function JsonFormatter({ locale }: ToolComponentProps) {
       Promise.resolve().then(updateMeta);
     } catch (e) {
       setOutput("");
-      setErr("Neplatný JSON: " + (e as Error).message);
+      setErr(t("Neplatný JSON: ", "Invalid JSON: ") + (e as Error).message);
     }
   };
 
@@ -57,16 +57,16 @@ export default function JsonFormatter({ locale }: ToolComponentProps) {
     a.href = url; a.download = "formatted.json"; a.click();
   };
 
-  const onCopy = async () => { if (output) { const ok = await copy(output); if (ok) toastSuccess("Zkopírováno"); } };
+  const onCopy = async () => { if (output) { const ok = await copy(output); if (ok) toastSuccess(t("Zkopírováno", "Copied")); } };
 
   return (
     <div className="stack" style={{ maxWidth: "56rem", margin: "0 auto" }}>
       <div className="two-col">
         <div className="stack-sm">
           <div className="row-between">
-            <span className="muted" style={{ fontSize: "0.875rem", fontWeight: 500 }}>Vstup (JSON)</span>
+            <span className="muted" style={{ fontSize: "0.875rem", fontWeight: 500 }}>{t("Vstup (JSON)", "Input (JSON)")}</span>
             <button className="btn btn-ghost btn-sm" onClick={() => { setInput(""); setOutput(""); setErr(null); Promise.resolve().then(updateMeta); }}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg> Vyčistit
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg> {t("Vyčistit", "Clear")}
             </button>
           </div>
           <textarea className="textarea input-mono" id="jf-input" ref={inputRef} placeholder='{"hello": "world"}' spellCheck={false}
@@ -78,13 +78,13 @@ export default function JsonFormatter({ locale }: ToolComponentProps) {
         </div>
         <div className="stack-sm">
           <div className="row-between">
-            <span className="muted" style={{ fontSize: "0.875rem", fontWeight: 500 }}>Výstup</span>
+            <span className="muted" style={{ fontSize: "0.875rem", fontWeight: 500 }}>{t("Výstup", "Output")}</span>
             <div className="row">
               <button className="btn btn-ghost btn-sm" type="button" disabled={!output} onClick={onDownload}>
-                <Icon name="Download" size={16} /> Stáhnout
+                <Icon name="Download" size={16} /> {t("Stáhnout", "Download")}
               </button>
               <button className="btn btn-ghost btn-sm" type="button" disabled={!output} onClick={onCopy}>
-                {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} <span className="label">Kopírovat</span>
+                {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} <span className="label">{t("Kopírovat", "Copy")}</span>
               </button>
             </div>
           </div>
@@ -95,9 +95,9 @@ export default function JsonFormatter({ locale }: ToolComponentProps) {
       {err ? <p className="error-text" role="alert">{err}</p> : null}
       <div className="row">
         <button className="btn btn-primary" onClick={() => format(false)}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 5H3" /><path d="M15 12H3" /><path d="M17 19H3" /></svg> Formátovat
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 5H3" /><path d="M15 12H3" /><path d="M17 19H3" /></svg> {t("Formátovat", "Format")}
         </button>
-        <button className="btn btn-secondary" onClick={() => format(true)}>Minifikovat</button>
+        <button className="btn btn-secondary" onClick={() => format(true)}>{t("Minifikovat", "Minify")}</button>
       </div>
     </div>
   );

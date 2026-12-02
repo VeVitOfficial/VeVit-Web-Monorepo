@@ -33,6 +33,7 @@ declare global {
 
 export default function BgRemover({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const inputRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<File | null>(null);
   const fileUrlRef = useRef<string | null>(null);
@@ -124,7 +125,7 @@ export default function BgRemover({ locale }: ToolComponentProps) {
     if (!file) return;
     setError("");
     setRunning(true);
-    setProgress(5); setProgLabel("Načítám obrázek…");
+    setProgress(5); setProgLabel(EN ? "Loading image…" : "Načítám obrázek…");
     const url = URL.createObjectURL(file);
     const img = await new Promise<HTMLImageElement | null>((res) => {
       const im = new Image();
@@ -132,30 +133,30 @@ export default function BgRemover({ locale }: ToolComponentProps) {
       im.onerror = () => { URL.revokeObjectURL(url); res(null); };
       im.src = url;
     });
-    if (!img) { setError("Obrázek se nepodařilo načíst."); setRunning(false); return; }
-    setProgress(10); setProgLabel("Načítám AI model (~26 MB, první spuštění může trvat)…");
+    if (!img) { setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); setRunning(false); return; }
+    setProgress(10); setProgLabel(EN ? "Loading the AI model (~26 MB, first run may take a while)…" : "Načítám AI model (~26 MB, první spuštění může trvat)…");
     const ok = await ensure();
-    if (!ok || !window.ort) { setError("Knihovnu onnxruntime-web se nepodařilo načíst."); setRunning(false); return; }
+    if (!ok || !window.ort) { setError(EN ? "Failed to load the onnxruntime-web library." : "Knihovnu onnxruntime-web se nepodařilo načíst."); setRunning(false); return; }
     window.ort.env.wasm.wasmPaths = "/tools/assets/js/lib/onnx/";
     try {
       const session = await window.ort.InferenceSession.create(MODEL);
-      setProgress(55); setProgLabel("Zpracovávám (inference)…");
+      setProgress(55); setProgLabel(EN ? "Processing (inference)…" : "Zpracovávám (inference)…");
       const input = preprocess(img);
       const tensor = new window.ort.Tensor("float32", input, [1, 3, SIZE, SIZE]);
       const res = await session.run({ input });
       const keys = Object.keys(res);
       const out0 = res[keys[0]];
-      setProgress(85); setProgLabel("Skládám výsledek…");
+      setProgress(85); setProgLabel(EN ? "Composing the result…" : "Skládám výsledek…");
       const blob = await postprocess(out0.data, img);
-      setProgress(100); setProgLabel("Hotovo");
+      setProgress(100); setProgLabel(EN ? "Done" : "Hotovo");
       if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
       const rurl = URL.createObjectURL(blob);
       resultUrlRef.current = rurl;
       setResult({ url: rurl, size: blob.size });
       setRunning(false);
-      toastSuccess("Pozadí odstraněno");
+      toastSuccess(EN ? "Background removed" : "Pozadí odstraněno");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Zpracování selhalo (nepodařilo se spustit model).");
+      setError(e instanceof Error ? e.message : (EN ? "Processing failed (the model could not run)." : "Zpracování selhalo (nepodařilo se spustit model)."));
       setRunning(false);
     }
   }, [ensure, bgSel]);
@@ -167,13 +168,13 @@ export default function BgRemover({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="bg-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="bg-drop" tabIndex={0} role="button" aria-label={EN ? "Drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
-        <span className="dz-hint">PNG, JPG, WebP, BMP, jedno fotka / postava</span>
+        <span className="dz-title">{EN ? "Drop an image" : "Přetáhněte obrázek"}</span>
+        <span className="dz-hint">{EN ? "PNG, JPG, WebP, BMP — one photo / portrait" : "PNG, JPG, WebP, BMP, jedno fotka / postava"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
 
@@ -187,16 +188,16 @@ export default function BgRemover({ locale }: ToolComponentProps) {
             </div>
           </div>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem", alignItems: "end" }}>
-            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>Pozadí:
+            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>{EN ? "Background:" : "Pozadí:"}
               <select className="select" id="bg-bg" value={bgSel} onChange={(e) => setBgSel(e.target.value as typeof bgSel)}>
-                <option value="transparent">Průhledné (PNG)</option>
-                <option value="white">Bílé</option>
-                <option value="black">Černé</option>
-                <option value="green">Zelené (chroma key)</option>
+                <option value="transparent">{EN ? "Transparent (PNG)" : "Průhledné (PNG)"}</option>
+                <option value="white">{EN ? "White" : "Bílé"}</option>
+                <option value="black">{EN ? "Black" : "Černé"}</option>
+                <option value="green">{EN ? "Green (chroma key)" : "Zelené (chroma key)"}</option>
               </select>
             </label>
             <button className="btn btn-primary btn-touch" id="bg-run" type="button" disabled={running} onClick={run}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 3l14 9-14 9V3z" /></svg> Odstranit pozadí
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 3l14 9-14 9V3z" /></svg> {EN ? "Remove background" : "Odstranit pozadí"}
             </button>
           </div>
           {running ? (
@@ -210,13 +211,13 @@ export default function BgRemover({ locale }: ToolComponentProps) {
 
       {result ? (
         <div id="bg-out" className="stack-sm" style={{ marginTop: "0.75rem" }}>
-          <img src={result.url} alt="Výsledek" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} />
-          <button className="btn btn-secondary btn-touch" type="button" onClick={dl}>Stáhnout PNG ({fmtSize(result.size)})</button>
+          <img src={result.url} alt={EN ? "Result" : "Výsledek"} style={{ maxWidth: "100%", borderRadius: "0.5rem" }} />
+          <button className="btn btn-secondary btn-touch" type="button" onClick={dl}>{EN ? "Download PNG" : "Stáhnout PNG"} ({fmtSize(result.size)})</button>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="bg-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Lokální AI model MODNet (ONNX Runtime Web, ~26 MB). První spuštění stahuje model a WASM, další už z mezipaměti prohlížeče. Nic se neodesílá na server.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Local AI model MODNet (ONNX Runtime Web, ~26 MB). The first run downloads the model and WASM, subsequent runs use the browser cache. Nothing is sent to a server." : "Lokální AI model MODNet (ONNX Runtime Web, ~26 MB). První spuštění stahuje model a WASM, další už z mezipaměti prohlížeče. Nic se neodesílá na server."}</p>
     </div>
   );
 }

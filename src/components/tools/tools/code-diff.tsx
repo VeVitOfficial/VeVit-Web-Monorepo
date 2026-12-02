@@ -9,7 +9,7 @@ import { loadScript } from "@/components/tools/tool-runtime";
 interface DiffPart { value: string; added?: boolean; removed?: boolean; }
 
 export default function CodeDiff({ locale }: ToolComponentProps) {
-  void locale;
+  const EN = locale === "en";
   const [left, setLeft] = useState("");
   const [right, setRight] = useState("");
   const [parts, setParts] = useState<DiffPart[] | null>(null);
@@ -24,17 +24,17 @@ export default function CodeDiff({ locale }: ToolComponentProps) {
       libReadyRef.current = true;
       return true;
     } catch {
-      setLoadErr("Knihovnu diff se nepodařilo načíst.");
+      setLoadErr(EN ? "Failed to load the diff library." : "Knihovnu diff se nepodařilo načíst.");
       return false;
     }
-  }, []);
+  }, [EN]);
 
   const compute = useCallback(async () => {
     if (!left && !right) { setParts(null); setStat(""); return; }
     const ok = await ensureLib();
     if (!ok) return;
     const Diff = (window as unknown as { Diff?: { diffLines: (a: string, b: string) => DiffPart[] } }).Diff;
-    if (!Diff) { setLoadErr("Knihovnu diff se nepodařilo načíst."); return; }
+    if (!Diff) { setLoadErr(EN ? "Failed to load the diff library." : "Knihovnu diff se nepodařilo načíst."); return; }
     try {
       const res = Diff.diffLines(left, right);
       setParts(res);
@@ -43,11 +43,11 @@ export default function CodeDiff({ locale }: ToolComponentProps) {
         if (p.added) added += p.value.split("\n").filter(Boolean).length;
         else if (p.removed) removed += p.value.split("\n").filter(Boolean).length;
       }
-      setStat(`+ ${added} řádků přidáno · - ${removed} odebráno`);
+      setStat(EN ? `+ ${added} lines added · - ${removed} removed` : `+ ${added} řádků přidáno · - ${removed} odebráno`);
     } catch (e) {
-      setLoadErr("Chyba: " + (e as Error).message);
+      setLoadErr((EN ? "Error: " : "Chyba: ") + (e as Error).message);
     }
-  }, [left, right, ensureLib]);
+  }, [left, right, ensureLib, EN]);
 
   useEffect(() => () => { setParts(null); }, []);
 
@@ -56,15 +56,15 @@ export default function CodeDiff({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "56rem", margin: "0 auto" }}>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cd-left">Původní text</label>
+          <label className="field-label" htmlFor="cd-left">{EN ? "Original text" : "Původní text"}</label>
           <textarea className="textarea mono" id="cd-left" rows={10} value={left} onChange={(e) => setLeft(e.target.value)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cd-right">Upravený text</label>
+          <label className="field-label" htmlFor="cd-right">{EN ? "Modified text" : "Upravený text"}</label>
           <textarea className="textarea mono" id="cd-right" rows={10} value={right} onChange={(e) => setRight(e.target.value)} />
         </div>
       </div>
-      <button className="btn btn-primary" id="cd-run" type="button" onClick={compute}>Porovnat</button>
+      <button className="btn btn-primary" id="cd-run" type="button" onClick={compute}>{EN ? "Compare" : "Porovnat"}</button>
       {loadErr ? <p className="error-text">{loadErr}</p> : null}
       {parts ? (
         <>

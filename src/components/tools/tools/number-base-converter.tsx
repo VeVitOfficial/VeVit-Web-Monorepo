@@ -6,10 +6,16 @@ import { useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 import { Icon, copyText } from "@/components/tools/tool-runtime";
 
-const S = {
+const S_CS = {
   local: "Lokální",
   placeholder: "Zadejte číslo...",
   labels: { 2: "Binární", 8: "Oktálová", 10: "Decimální", 16: "Hexadecimální" } as Record<number, string>,
+};
+
+const S_EN: typeof S_CS = {
+  local: "Local",
+  placeholder: "Enter a number...",
+  labels: { 2: "Binary", 8: "Octal", 10: "Decimal", 16: "Hexadecimal" },
 };
 
 const RADIXES = [2, 8, 10, 16];
@@ -17,6 +23,7 @@ const RADIXES = [2, 8, 10, 16];
 interface OutState { value: string; ok: boolean }
 
 export default function NumberBaseConverter({ locale }: ToolComponentProps) {
+  const S = locale === "en" ? S_EN : S_CS;
   const [value, setValue] = useState("255");
   const [from, setFrom] = useState(10);
   const [outs, setOuts] = useState<Record<number, OutState>>(() => convertAll("255", 10));

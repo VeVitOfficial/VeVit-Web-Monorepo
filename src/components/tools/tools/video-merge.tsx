@@ -21,6 +21,7 @@ function ext(name: string): string {
 
 export default function VideoMerge({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [files, setFiles] = useState<File[]>([]);
   const [format, setFormat] = useState<"mp4" | "webm">("mp4");
   const [running, setRunning] = useState(false);
@@ -37,7 +38,7 @@ export default function VideoMerge({ locale }: ToolComponentProps) {
     setError(null);
     for (const f of arr) {
       if (f.size > MAX) {
-        setError("Soubor „" + f.name + "\" je příliš velký (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
+        setError(EN ? "File \"" + f.name + "\" is too large (max " + fmtSize(MAX) + ", ffmpeg.wasm limit)." : "Soubor „" + f.name + "\" je příliš velký (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
         setToolState("error");
         return;
       }
@@ -47,7 +48,7 @@ export default function VideoMerge({ locale }: ToolComponentProps) {
   };
 
   const run = async () => {
-    if (files.length < 2) { setError("Přidejte alespoň dvě videa."); setToolState("error"); return; }
+    if (files.length < 2) { setError(EN ? "Add at least two videos." : "Přidejte alespoň dvě videa."); setToolState("error"); return; }
     setError(null); setResult(null); setRunning(true); setProgress({ pct: 0, label: "" });
     setToolState("processing");
     try {
@@ -74,7 +75,7 @@ export default function VideoMerge({ locale }: ToolComponentProps) {
         toastSuccess(locale === "en" ? "Videos merged" : "Videa spojena");
       });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Spojení selhalo, pravděpodobně videa nemají shodný kodek/rozlišení. Zkuste stejný formát nebo převeďte každé zvlášť.";
+      const msg = e instanceof Error ? e.message : EN ? "Merging failed, most likely the videos do not share the same codec/resolution. Try the same format or convert each video separately." : "Spojení selhalo, pravděpodobně videa nemají shodný kodek/rozlišení. Zkuste stejný formát nebo převeďte každé zvlášť.";
       Promise.resolve().then(() => { setProgress(null); setRunning(false); setError(msg); setToolState("error"); });
     }
   };
@@ -84,24 +85,24 @@ export default function VideoMerge({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple maxSize={MAX}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte 2 a více videí" locale={locale}
+        ariaLabel={EN ? "Drop 2 or more videos" : "Přetáhněte 2 a více videí"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14" /><path d="M12 5v14" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte 2 a více videí</span>
-        <span className="dz-hint">Stejný kodek a rozlišení (ffmpeg.wasm, concat demuxer)</span>
+        <span className="dz-title">{EN ? "Drop 2 or more videos" : "Přetáhněte 2 a více videí"}</span>
+        <span className="dz-hint">{EN ? "Same codec and resolution (ffmpeg.wasm, concat demuxer)" : "Stejný kodek a rozlišení (ffmpeg.wasm, concat demuxer)"}</span>
       </Dropzone>
 
       {files.length ? (
-        <SortableFileList files={files} onChange={setFiles} onAddFiles={onFiles} locale={locale} ariaLabel="Videa ke sloučení" />
+        <SortableFileList files={files} onChange={setFiles} onAddFiles={onFiles} locale={locale} ariaLabel={EN ? "Videos to merge" : "Videa ke sloučení"} />
       ) : null}
 
       <div className={files.length ? "" : " hidden"} id="vm-work">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="vm-format">Výstupní formát</label>
+          <label className="field-label" htmlFor="vm-format">{EN ? "Output format" : "Výstupní formát"}</label>
           <select className="select" id="vm-format" value={format} onChange={(e) => setFormat(e.target.value as typeof format)}>
             <option value="mp4">MP4</option>
             <option value="webm">WebM</option>
@@ -111,7 +112,7 @@ export default function VideoMerge({ locale }: ToolComponentProps) {
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 12h14" /><path d="M12 5v14" />
           </svg>{" "}
-          Spojit videa
+          {EN ? "Merge videos" : "Spojit videa"}
         </button>
       </div>
 
@@ -122,7 +123,7 @@ export default function VideoMerge({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Spojení přes concat demuxer (-c copy). Všechna videa musí mít shodný kodek a rozlišení, jinak výstup selže, v takovém případě použijte stejný formát nebo převeďte každé zvlášť. Limit ~100 MB na soubor. Běží lokálně.
+        {EN ? "Merging uses the concat demuxer (-c copy). All videos must share the same codec and resolution, otherwise the output fails — in that case use the same format or convert each video separately. ~100 MB per file limit. Runs locally." : "Spojení přes concat demuxer (-c copy). Všechna videa musí mít shodný kodek a rozlišení, jinak výstup selže, v takovém případě použijte stejný formát nebo převeďte každé zvlášť. Limit ~100 MB na soubor. Běží lokálně."}
       </p>
     </div>
   );

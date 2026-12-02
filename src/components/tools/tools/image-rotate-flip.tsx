@@ -23,6 +23,7 @@ type Op = "rot90" | "rot180" | "rot270" | "fliph" | "flipv";
 
 export default function ImageRotateFlip({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const inputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLImageElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -97,7 +98,7 @@ export default function ImageRotateFlip({ locale }: ToolComponentProps) {
       Promise.resolve().then(() => setHasFile(true));
       redraw();
     };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); };
     img.src = url;
   };
 
@@ -112,12 +113,12 @@ export default function ImageRotateFlip({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="rf-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="rf-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{EN ? "Drag and drop an image" : "Přetáhněte obrázek"}</span>
         <span className="dz-hint">PNG, JPG, WebP, GIF, BMP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -127,18 +128,18 @@ export default function ImageRotateFlip({ locale }: ToolComponentProps) {
           <img ref={previewRef} id="rf-preview" style={{ maxWidth: "100%", borderRadius: "0.5rem", marginBottom: "1rem" }} alt="" />
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem" }}>
             <button className="btn btn-secondary" type="button" onClick={() => apply("rot90")}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg> Otočit 90°
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg> {EN ? "Rotate 90°" : "Otočit 90°"}
             </button>
-            <button className="btn btn-secondary" type="button" onClick={() => apply("rot180")}>Otočit 180°</button>
-            <button className="btn btn-secondary" type="button" onClick={() => apply("rot270")}>Otočit 270°</button>
-            <button className="btn btn-ghost" type="button" onClick={() => apply("fliph")}>Překlopit vodorovně</button>
-            <button className="btn btn-ghost" type="button" onClick={() => apply("flipv")}>Překlopit svisle</button>
+            <button className="btn btn-secondary" type="button" onClick={() => apply("rot180")}>{EN ? "Rotate 180°" : "Otočit 180°"}</button>
+            <button className="btn btn-secondary" type="button" onClick={() => apply("rot270")}>{EN ? "Rotate 270°" : "Otočit 270°"}</button>
+            <button className="btn btn-ghost" type="button" onClick={() => apply("fliph")}>{EN ? "Flip horizontally" : "Překlopit vodorovně"}</button>
+            <button className="btn btn-ghost" type="button" onClick={() => apply("flipv")}>{EN ? "Flip vertically" : "Překlopit svisle"}</button>
           </div>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "1rem" }}>
             <button className="btn btn-primary" id="rf-dl" type="button" disabled={!canDl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {EN ? "Download" : "Stáhnout"}
             </button>
-            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>Formát:
+            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>{EN ? "Format:" : "Formát:"}
               <select className="select" id="rf-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
               </select>
@@ -148,7 +149,7 @@ export default function ImageRotateFlip({ locale }: ToolComponentProps) {
       ) : null}
 
       {error ? <p className="error-text" id="rf-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Operace se aplikují kumulativně. Vše běží lokálně přes canvas.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Operations are applied cumulatively. Everything runs locally via canvas." : "Operace se aplikují kumulativně. Vše běží lokálně přes canvas."}</p>
     </div>
   );
 }

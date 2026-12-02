@@ -46,6 +46,7 @@ function documentToJson(root: Element): unknown {
 }
 
 export default function XmlToJson({ locale }: ToolComponentProps) {
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { copied, copy } = useCopy(locale);
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
@@ -58,13 +59,13 @@ export default function XmlToJson({ locale }: ToolComponentProps) {
     try {
       const doc = new DOMParser().parseFromString(input, "application/xml");
       if (doc.getElementsByTagName("parsererror").length) {
-        throw new Error("XML není well-formed — zkontrolujte uzavřené tagy a entity.");
+        throw new Error(t("XML není well-formed — zkontrolujte uzavřené tagy a entity.", "The XML is not well-formed — check closed tags and entities."));
       }
-      if (!doc.documentElement) throw new Error("XML nemá kořenový element.");
+      if (!doc.documentElement) throw new Error(t("XML nemá kořenový element.", "XML has no root element."));
       setOutput(JSON.stringify(documentToJson(doc.documentElement), null, 2));
     } catch (e) {
       setOutput("");
-      setErr("Neplatné XML: " + (e as Error).message);
+      setErr(t("Neplatné XML: ", "Invalid XML: ") + (e as Error).message);
     }
   };
 
@@ -72,7 +73,7 @@ export default function XmlToJson({ locale }: ToolComponentProps) {
   const onFile = async (f: File | undefined) => {
     if (!f) return;
     setErr(null);
-    try { setInput(await f.text()); setOutput(""); } catch { setErr("Soubor se nepodařilo načíst."); }
+    try { setInput(await f.text()); setOutput(""); } catch { setErr(t("Soubor se nepodařilo načíst.", "The file could not be loaded.")); }
   };
 
   const onCopy = async () => { if (output) { await copy(output); } };
@@ -85,14 +86,14 @@ export default function XmlToJson({ locale }: ToolComponentProps) {
     a.href = url; a.download = "prevedeno.json";
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toastSuccess("JSON stažen");
+    toastSuccess(t("JSON stažen", "JSON downloaded"));
   };
 
   return (
     <div className="stack" style={{ maxWidth: "56rem", margin: "0 auto" }}>
       <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem" }}>
         <button className="btn btn-secondary" id="xj-load" type="button" onClick={() => inputFileRef.current?.click()}>
-          <Icon name="Upload" size={16} /> Načíst .xml soubor
+          <Icon name="Upload" size={16} /> {t("Načíst .xml soubor", "Load .xml file")}
         </button>
         <input
           ref={inputFileRef} type="file" className="hidden" accept=".xml,application/xml,text/xml"
@@ -101,26 +102,26 @@ export default function XmlToJson({ locale }: ToolComponentProps) {
       </div>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="xj-in">XML vstup</label>
+          <label className="field-label" htmlFor="xj-in">{t("XML vstup", "XML input")}</label>
           <textarea className="textarea mono" id="xj-in" rows={14} value={input} onChange={(e) => setInput(e.target.value)} placeholder={'<data>\n  <item id="1">hodnota</item>\n</data>'} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="xj-out">JSON výstup</label>
+          <label className="field-label" htmlFor="xj-out">{t("JSON výstup", "JSON output")}</label>
           <textarea className="textarea mono" id="xj-out" rows={14} readOnly value={output} />
         </div>
       </div>
       {err ? <p className="error-text" role="alert">{err}</p> : null}
       <div className="row" style={{ flexWrap: "wrap" }}>
-        <button className="btn btn-primary" id="xj-run" type="button" onClick={convert}>Převést</button>
+        <button className="btn btn-primary" id="xj-run" type="button" onClick={convert}>{t("Převést", "Convert")}</button>
         <button className="btn btn-secondary" id="xj-dl" type="button" disabled={!output} onClick={download}>
-          <Icon name="Download" size={16} /> Stáhnout prevedeno.json
+          <Icon name="Download" size={16} /> {t("Stáhnout prevedeno.json", "Download prevedeno.json")}
         </button>
         <button className="btn btn-ghost" id="xj-copy" type="button" disabled={!output} onClick={onCopy}>
-          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} Kopírovat
+          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} {t("Kopírovat", "Copy")}
         </button>
       </div>
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Atributy se serializují jako „@název“, čistě textové elementy jako string. Bez externích knihoven, vše běží lokálně.
+        {t("Atributy se serializují jako „@název“, čistě textové elementy jako string. Bez externích knihoven, vše běží lokálně.", "Attributes are serialized as \"@name\", text-only elements as strings. No external libraries, everything runs locally.")}
       </p>
     </div>
   );

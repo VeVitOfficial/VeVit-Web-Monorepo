@@ -28,10 +28,10 @@ interface XLSXLike {
 function xlsxLib(): XLSXLike | undefined {
   return (window as unknown as { XLSX?: XLSXLike }).XLSX;
 }
-async function ensureXlsx(): Promise<XLSXLike> {
+async function ensureXlsx(loadErrMsg: string): Promise<XLSXLike> {
   if (!xlsxLib()) await loadScript("/tools/assets/js/lib/xlsx.full.min.js");
   const X = xlsxLib();
-  if (!X) throw new Error("Knihovnu SheetJS (xlsx) se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.");
+  if (!X) throw new Error(loadErrMsg);
   return X;
 }
 
@@ -41,13 +41,13 @@ function cellText(el: Element): string {
 }
 
 /** Rozseká XML dokument na AOA (pole řádků). */
-function xmlToAoa(doc: XMLDocument): { aoa: unknown[][]; mode: string } {
+function xmlToAoa(doc: XMLDocument, msgs?: { noRoot?: string; value?: string; kvKey?: string; kvValue?: string }): { aoa: unknown[][]; mode: string } {
   const root = doc.documentElement;
-  if (!root) throw new Error("XML nemá kořenový element.");
+  if (!root) throw new Error(msgs?.noRoot ?? "XML nemá kořenový element.");
   const kids = Array.from(root.children);
   if (!kids.length) {
     // Kořen bez elementových dětí → jedna buňka s textem kořene.
-    return { aoa: [["hodnota"], [cellText(root)]], mode: "list" };
+    return { aoa: [[msgs?.value ?? "hodnota"], [cellText(root)]], mode: "list" };
   }
   const sameTag = kids.every((k) => k.tagName === kids[0].tagName);
   if (sameTag) {
@@ -71,7 +71,7 @@ function xmlToAoa(doc: XMLDocument): { aoa: unknown[][]; mode: string } {
     return { aoa: [header, ...rows], mode: "rows" };
   }
   // Fallback: všechny listové elementy jako klíč → hodnota (2 sloupce).
-  const out: unknown[][] = [["Klíč", "Hodnota"]];
+  const out: unknown[][] = [[msgs?.kvKey ?? "Klíč", msgs?.kvValue ?? "Hodnota"]];
   const walk = (el: Element, path: string) => {
     const kidsEl = Array.from(el.children);
     if (!kidsEl.length) {
@@ -85,7 +85,9 @@ function xmlToAoa(doc: XMLDocument): { aoa: unknown[][]; mode: string } {
 }
 
 export default function XmlToExcel({ locale }: ToolComponentProps) {
-  const { t } = useToolUi(locale);
+  const EN = locale === "en";
+  const t = (cs: string, en: string): string => (EN ? en : cs);
+  const { t: tDict } = useToolUi(locale);
   const [file, setFile] = useState<File | null>(null);
   const [running, setRunning] = useState(false);
   const [progress, setProgress] = useState<{ pct: number; label: string } | null>(null);
@@ -108,17 +110,22 @@ export default function XmlToExcel({ locale }: ToolComponentProps) {
       const text = await f.text();
       const doc = new DOMParser().parseFromString(text, "application/xml");
       const perr = doc.getElementsByTagName("parsererror");
-      if (perr.length) throw new Error("XML soubor se nepodařilo naparsovat — zkontrolujte, že je well-formed.");
-      const { aoa: data, mode } = xmlToAoa(doc);
-      if (data.length < 2) throw new Error("V XML nebyla nalezena žádná data k převodu.");
+      if (perr.length) throw new Error(t("XML soubor se nepodařilo naparsovat — zkontrolujte, že je well-formed.", "The XML file could not be parsed — check that it is well-formed."));
+      const { aoa: data, mode } = xmlToAoa(doc, {
+        noRoot: t("XML nemá kořenový element.", "XML has no root element."),
+        value: t("hodnota", "value"),
+        kvKey: t("Klíč", "Key"),
+        kvValue: t("Hodnota", "Value"),
+      });
+      if (data.length < 2) throw new Error(t("V XML nebyla nalezena žádná data k převodu.", "No data found in the XML to convert."));
       setAoa(data);
       setInfo(mode === "rows"
-        ? `Nalezeny opakující se elementy → ${data.length - 1} datových řádků.`
-        : "Opakující se elementy nenalezeny → převádím jako dvojice klíč → hodnota.");
+        ? t(`Nalezeny opakující se elementy → ${data.length - 1} datových řádků.`, `Found repeated elements → ${data.length - 1} data rows.`)
+        : t("Opakující se elementy nenalezeny → převádím jako dvojice klíč → hodnota.", "No repeated elements found → converting as key → value pairs."));
       setFile(f);
       setToolState("ready");
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Soubor se nepodařilo načíst.";
+      const msg = e instanceof Error ? e.message : t("Soubor se nepodařilo načíst.", "The file could not be loaded.");
       setFile(null); setAoa(null); setInfo(null);
       setError(msg);
       setToolState("error");
@@ -128,11 +135,11 @@ export default function XmlToExcel({ locale }: ToolComponentProps) {
   const run = async () => {
     if (!aoa) return;
     setError(null); setResult(null); setRunning(true);
-    setProgress({ pct: 10, label: "Načítám SheetJS…" });
+    setProgress({ pct: 10, label: t("Načítám SheetJS…", "Loading SheetJS…") });
     setToolState("processing");
     try {
-      const X = await ensureXlsx();
-      Promise.resolve().then(() => setProgress({ pct: 60, label: "Zapisuji XLSX…" }));
+      const X = await ensureXlsx(t("Knihovnu SheetJS (xlsx) se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.", "Failed to load the SheetJS (xlsx) library. Check your connection and try again."));
+      Promise.resolve().then(() => setProgress({ pct: 60, label: t("Zapisuji XLSX…", "Writing XLSX…") }));
       const wb = X.utils.book_new();
       X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(aoa), "Data");
       const out = X.write(wb, { bookType: "xlsx", type: "array" });
@@ -143,7 +150,7 @@ export default function XmlToExcel({ locale }: ToolComponentProps) {
         toastSuccess(locale === "en" ? "XML converted to XLSX" : "XML převedeno na XLSX");
       });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Převod selhal.";
+      const msg = e instanceof Error ? e.message : t("Převod selhal.", "Conversion failed.");
       Promise.resolve().then(() => { setProgress(null); setRunning(false); setError(msg); setToolState("error"); });
     }
   };
@@ -153,15 +160,15 @@ export default function XmlToExcel({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={MAX}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte XML soubor" locale={locale}
+        ariaLabel={t("Přetáhněte XML soubor", "Drag an XML file here")} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="m9 13 3 3 5-5" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte XML soubor</span>
-        <span className="dz-hint">Převod do tabulky XLSX (opakující se elementy = řádky)</span>
+        <span className="dz-title">{t("Přetáhněte XML soubor", "Drag an XML file here")}</span>
+        <span className="dz-hint">{t("Převod do tabulky XLSX (opakující se elementy = řádky)", "Convert to an XLSX table (repeated elements = rows)")}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
@@ -173,7 +180,7 @@ export default function XmlToExcel({ locale }: ToolComponentProps) {
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="m8 13 3 3 5-5" />
           </svg>{" "}
-          Převést na XLSX
+          {t("Převést na XLSX", "Convert to XLSX")}
         </button>
       </div>
 
@@ -181,10 +188,10 @@ export default function XmlToExcel({ locale }: ToolComponentProps) {
 
       {error ? <p className="error-text" role="alert">{error}</p> : null}
 
-      <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} title={t("result_ready")} />
+      <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} title={tDict("result_ready")} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Parsování nativním DOMParserem, zápis přes SheetJS. Texty buněk se berou z textContent. Běží lokálně.
+        {t("Parsování nativním DOMParserem, zápis přes SheetJS. Texty buněk se berou z textContent. Běží lokálně.", "Parsing via the native DOMParser, writing via SheetJS. Cell texts are taken from textContent. Runs locally.")}
       </p>
     </div>
   );

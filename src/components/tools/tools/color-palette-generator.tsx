@@ -50,7 +50,7 @@ function palette(hsl: [number, number, number], scheme: Scheme): [number, number
 }
 
 export default function ColorPaletteGenerator({ locale }: ToolComponentProps) {
-  void locale;
+  const EN = locale === "en";
   const [base, setBase] = useState("#6366f1");
   const [pick, setPick] = useState("#6366f1");
   const [scheme, setScheme] = useState<Scheme>("complementary");
@@ -70,22 +70,22 @@ export default function ColorPaletteGenerator({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "46rem", margin: "0 auto" }}>
       <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cp-base">Základní barva (HEX)</label>
+          <label className="field-label" htmlFor="cp-base">{EN ? "Base color (HEX)" : "Základní barva (HEX)"}</label>
           <input className="input mono" id="cp-base" value={base} onChange={(e) => setBase(e.target.value)} style={{ width: "8rem" }} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cp-pick">Barva</label>
+          <label className="field-label" htmlFor="cp-pick">{EN ? "Color" : "Barva"}</label>
           <input type="color" id="cp-pick" value={pick} onChange={(e) => onPick(e.target.value)} style={{ width: "3.5rem", height: "2.5rem", padding: "0.2rem" }} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cp-scheme">Schéma</label>
+          <label className="field-label" htmlFor="cp-scheme">{EN ? "Scheme" : "Schéma"}</label>
           <select className="select" id="cp-scheme" value={scheme} onChange={(e) => setScheme(e.target.value as Scheme)}>
-            <option value="complementary">Komplementární</option>
-            <option value="analogous">Analogická</option>
-            <option value="triadic">Triadická</option>
-            <option value="tetradic">Tetradická</option>
-            <option value="monochromatic">Monochromatická</option>
-            <option value="shades">Odstíny</option>
+            <option value="complementary">{EN ? "Complementary" : "Komplementární"}</option>
+            <option value="analogous">{EN ? "Analogous" : "Analogická"}</option>
+            <option value="triadic">{EN ? "Triadic" : "Triadická"}</option>
+            <option value="tetradic">{EN ? "Tetradic" : "Tetradická"}</option>
+            <option value="monochromatic">{EN ? "Monochromatic" : "Monochromatická"}</option>
+            <option value="shades">{EN ? "Shades" : "Odstíny"}</option>
           </select>
         </div>
       </div>
@@ -99,8 +99,8 @@ export default function ColorPaletteGenerator({ locale }: ToolComponentProps) {
               background: sw.hex, color: sw.light ? "#111" : "#fff",
               fontFamily: "ui-monospace,monospace", fontSize: "0.8rem", padding: "0.4rem", cursor: "pointer",
             }}
-            title={"Klik = kopírovat " + sw.hex}
-            onClick={() => { void navigator.clipboard.writeText(sw.hex).then(() => toastSuccess(sw.hex + " zkopírováno")); }}>
+            title={(EN ? "Click to copy " : "Klik = kopírovat ") + sw.hex}
+            onClick={() => { void navigator.clipboard.writeText(sw.hex).then(() => toastSuccess(sw.hex + (EN ? " copied" : " zkopírováno"))); }}>
             {sw.hex}
           </button>
         ))}

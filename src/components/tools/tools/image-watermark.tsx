@@ -23,6 +23,7 @@ function matchesAccept(f: File, accept: string[]): boolean {
 
 export default function ImageWatermark({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const te = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const inputRef = useRef<HTMLInputElement>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -87,7 +88,7 @@ export default function ImageWatermark({ locale }: ToolComponentProps) {
     const url = URL.createObjectURL(ok[0]);
     const img = new Image();
     img.onload = () => { imgRef.current = img; URL.revokeObjectURL(url); Promise.resolve().then(() => setHasFile(true)); draw(); };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(te("Obrázek se nepodařilo načíst.", "Failed to load the image.")); };
     img.src = url;
   };
 
@@ -117,47 +118,47 @@ export default function ImageWatermark({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="wm-drop" tabIndex={0} role="button" aria-label="Přetáhněte cílový obrázek"
+      <div className="dropzone" id="wm-drop" tabIndex={0} role="button" aria-label={te("Přetáhněte cílový obrázek", "Drag the target image here")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-        <span className="dz-title">Přetáhněte cílový obrázek</span>
+        <span className="dz-title">{te("Přetáhněte cílový obrázek", "Drag the target image here")}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
 
       {hasFile ? (
         <div id="wm-work">
-          <div className="seg" id="wm-mode" role="tablist" aria-label="Typ vodoznaku">
+          <div className="seg" id="wm-mode" role="tablist" aria-label={te("Typ vodoznaku", "Watermark type")}>
             <button type="button" className={mode === "text" ? "active" : ""} data-mode="text" role="tab" aria-selected={mode === "text"} onClick={() => setMode("text")}>Text</button>
-            <button type="button" className={mode === "logo" ? "active" : ""} data-mode="logo" role="tab" aria-selected={mode === "logo"} onClick={() => setMode("logo")}>Obrázek (logo)</button>
+            <button type="button" className={mode === "logo" ? "active" : ""} data-mode="logo" role="tab" aria-selected={mode === "logo"} onClick={() => setMode("logo")}>{te("Obrázek (logo)", "Image (logo)")}</button>
           </div>
           {mode === "text" ? (
             <div id="wm-text-grp" className="stack-sm">
-              <label className="field-label" htmlFor="wm-text">Text vodoznaku</label>
-              <input className="input" id="wm-text" type="text" value={text} placeholder="Vodoznak…" onChange={(e) => setText(e.target.value)} />
+              <label className="field-label" htmlFor="wm-text">{te("Text vodoznaku", "Watermark text")}</label>
+              <input className="input" id="wm-text" type="text" value={text} placeholder={te("Vodoznak…", "Watermark…")} onChange={(e) => setText(e.target.value)} />
             </div>
           ) : (
             <div id="wm-logo-grp" className={mode === "logo" ? "" : "hidden"}>
-              <div className="dropzone" id="wm-logo-drop" style={{ padding: "0.75rem" }} tabIndex={0} role="button" aria-label="Přetáhněte logo (PNG s průhledností doporučeno)"
+              <div className="dropzone" id="wm-logo-drop" style={{ padding: "0.75rem" }} tabIndex={0} role="button" aria-label={te("Přetáhněte logo (PNG s průhledností doporučeno)", "Drop a logo (PNG with transparency recommended)")}
                 onClick={() => logoInputRef.current?.click()}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); logoInputRef.current?.click(); } }}
                 onDrop={onLogoDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
-                <span className="dz-title" style={{ fontSize: "0.9rem" }}>Přetáhněte logo (PNG s průhledností doporučeno)</span>
+                <span className="dz-title" style={{ fontSize: "0.9rem" }}>{te("Přetáhněte logo (PNG s průhledností doporučeno)", "Drop a logo (PNG with transparency recommended)")}</span>
                 <input ref={logoInputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pickLogo(e.target.files); e.target.value = ""; }} aria-hidden="true" />
               </div>
             </div>
           )}
           <div className="two-col" style={{ gap: "1rem", marginTop: "0.75rem" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="wm-size">Velikost (% šířky)</label><input type="range" id="wm-size" min={5} max={60} value={sizePct} style={{ width: "100%" }} onChange={(e) => setSizePct(+e.target.value)} /></div>
-            <div className="stack-sm"><label className="field-label" htmlFor="wm-op">Průhlednost: <span id="wm-op-v">{opacity}</span> %</label><input type="range" id="wm-op" min={10} max={100} value={opacity} style={{ width: "100%" }} onChange={(e) => setOpacity(+e.target.value)} /></div>
+            <div className="stack-sm"><label className="field-label" htmlFor="wm-size">{te("Velikost (% šířky)", "Size (% of width)")}</label><input type="range" id="wm-size" min={5} max={60} value={sizePct} style={{ width: "100%" }} onChange={(e) => setSizePct(+e.target.value)} /></div>
+            <div className="stack-sm"><label className="field-label" htmlFor="wm-op">{te("Průhlednost:", "Opacity:")} <span id="wm-op-v">{opacity}</span> %</label><input type="range" id="wm-op" min={10} max={100} value={opacity} style={{ width: "100%" }} onChange={(e) => setOpacity(+e.target.value)} /></div>
           </div>
           {mode === "text" ? (
-            <div id="wm-color-grp" className="stack-sm"><label className="field-label" htmlFor="wm-color">Barva textu</label><input type="color" id="wm-color" value={color} style={{ width: "4rem", height: "2rem" }} onChange={(e) => setColor(e.target.value)} /></div>
+            <div id="wm-color-grp" className="stack-sm"><label className="field-label" htmlFor="wm-color">{te("Barva textu", "Text color")}</label><input type="color" id="wm-color" value={color} style={{ width: "4rem", height: "2rem" }} onChange={(e) => setColor(e.target.value)} /></div>
           ) : null}
           <div className="stack-sm">
-            <span className="field-label">Pozice</span>
+            <span className="field-label">{te("Pozice", "Position")}</span>
             <div className="row" style={{ flexWrap: "wrap", gap: "0.4rem" }} id="wm-pos">
               {positions.map((p) => (
                 <button key={p} className={`btn btn-ghost${pos === p ? " active" : ""}`} type="button" data-pos={p} onClick={() => setPos(p)}>{posLabel[p]}</button>
@@ -166,20 +167,20 @@ export default function ImageWatermark({ locale }: ToolComponentProps) {
           </div>
           <canvas ref={canvasRef} id="wm-canvas" style={{ maxWidth: "100%", borderRadius: "0.5rem", marginTop: "0.75rem" }} />
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem", alignItems: "end" }}>
-            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>Formát:
+            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>{te("Formát:", "Format:")}
               <select className="select" id="wm-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
               </select>
             </label>
             <button className="btn btn-primary" id="wm-dl" type="button" disabled={!canDl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {te("Stáhnout", "Download")}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="wm-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Vodoznak přes canvas, živý náhled. Běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{te("Vodoznak přes canvas, živý náhled. Běží lokálně.", "Watermark via canvas with live preview. Runs locally.")}</p>
     </div>
   );
 }

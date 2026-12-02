@@ -155,7 +155,7 @@ export default function PasswordGen({ locale }: ToolComponentProps) {
 
       <div className={`pw-options${mode === "words" ? " is-passphrase" : ""}`}>
         <label className="stack-sm">
-          <span className="field-label">Režim</span>
+          <span className="field-label">{locale === "en" ? "Mode" : "Režim"}</span>
           <select className="select" id="pw-mode" value={mode} onChange={(e) => setMode(e.target.value as Mode)}>
             <option value="chars">{L.modeChars}</option>
             <option value="memorable">{L.modeMemorable}</option>

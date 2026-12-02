@@ -14,7 +14,7 @@ function host(u: string): string {
 }
 
 export default function OgMetaGenerator({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { copied, copy } = useCopy(locale);
   const [title, setTitle] = useState("");
   const [desc, setDesc] = useState("");
@@ -39,21 +39,21 @@ export default function OgMetaGenerator({ locale }: ToolComponentProps) {
     return lines.join("\n");
   }, [title, desc, url, img, site, type]);
 
-  const onCopy = async () => { if (out) { const ok = await copy(out); if (ok) toastSuccess("Zkopírováno"); } };
+  const onCopy = async () => { if (out) { const ok = await copy(out); if (ok) toastSuccess(t("Zkopírováno", "Copied")); } };
 
   const cSite = site || host(url) || "example.com";
-  const cTitle = title || "Titulek stránky";
-  const cDesc = desc || "Popis stránky…";
+  const cTitle = title || t("Titulek stránky", "Page title");
+  const cDesc = desc || t("Popis stránky…", "Page description…");
 
   return (
     <div className="stack" style={{ maxWidth: "46rem", margin: "0 auto" }}>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="og-title">Titulek</label>
+          <label className="field-label" htmlFor="og-title">{t("Titulek", "Title")}</label>
           <input className="input" id="og-title" value={title} onChange={(e) => setTitle(e.target.value)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="og-type">Typ</label>
+          <label className="field-label" htmlFor="og-type">{t("Typ", "Type")}</label>
           <select className="select" id="og-type" value={type} onChange={(e) => setType(e.target.value)}>
             <option value="website">website</option>
             <option value="article">article</option>
@@ -63,7 +63,7 @@ export default function OgMetaGenerator({ locale }: ToolComponentProps) {
         </div>
       </div>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="og-desc">Popis</label>
+        <label className="field-label" htmlFor="og-desc">{t("Popis", "Description")}</label>
         <textarea className="textarea" id="og-desc" rows={3} value={desc} onChange={(e) => setDesc(e.target.value)} />
       </div>
       <div className="two-col">
@@ -72,23 +72,23 @@ export default function OgMetaGenerator({ locale }: ToolComponentProps) {
           <input className="input" id="og-url" placeholder="https://example.com/clanek" value={url} onChange={(e) => setUrl(e.target.value)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="og-img">Obrázek URL</label>
+          <label className="field-label" htmlFor="og-img">{t("Obrázek URL", "Image URL")}</label>
           <input className="input" id="og-img" placeholder="https://example.com/og.png" value={img} onChange={(e) => setImg(e.target.value)} />
         </div>
       </div>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="og-site">Název webu (volitelné)</label>
+        <label className="field-label" htmlFor="og-site">{t("Název webu (volitelné)", "Site name (optional)")}</label>
         <input className="input" id="og-site" value={site} onChange={(e) => setSite(e.target.value)} />
       </div>
 
       <div className="glass" style={{ borderRadius: "0.75rem", padding: "1rem" }}>
-        <span className="field-label">Náhled karty</span>
+        <span className="field-label">{t("Náhled karty", "Card preview")}</span>
         <div className="og-card" style={{ maxWidth: "28rem", borderRadius: "0.75rem", overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)" }}>
           <div id="og-card-img" style={{
             height: "160px", display: "flex", alignItems: "center", justifyContent: "center",
             background: img ? `url("${img}") center/cover` : "rgba(255,255,255,0.05)",
             color: "var(--muted)", fontSize: "0.85rem",
-          }}>{img ? "" : "Bez obrázku"}</div>
+          }}>{img ? "" : t("Bez obrázku", "No image")}</div>
           <div style={{ padding: "0.75rem 1rem", background: "rgba(0,0,0,0.2)" }}>
             <div id="og-card-site" className="muted" style={{ fontSize: "0.75rem", marginBottom: "0.25rem" }}>{cSite}</div>
             <div id="og-card-title" style={{ fontWeight: 600, marginBottom: "0.25rem" }}>{cTitle}</div>
@@ -98,10 +98,10 @@ export default function OgMetaGenerator({ locale }: ToolComponentProps) {
       </div>
 
       <div className="stack-sm">
-        <label className="field-label" htmlFor="og-out">Meta tagy</label>
+        <label className="field-label" htmlFor="og-out">{t("Meta tagy", "Meta tags")}</label>
         <textarea className="textarea mono" id="og-out" rows={10} readOnly value={out} />
         <button className="btn btn-secondary" id="og-copy" type="button" onClick={onCopy}>
-          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} Kopírovat
+          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} {t("Kopírovat", "Copy")}
         </button>
       </div>
     </div>

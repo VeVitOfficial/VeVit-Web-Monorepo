@@ -25,6 +25,7 @@ interface Row {
 let seq = 0;
 
 export default function GradeAverageCalc({ locale }: ToolComponentProps) {
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   // výchozí 3 řádky jako v legacy (buildRow × 3)
   const [rows, setRows] = useState<Row[]>(() => [
     { id: ++seq, grade: 1, weight: 1 },
@@ -56,21 +57,21 @@ export default function GradeAverageCalc({ locale }: ToolComponentProps) {
       <div className="stack-sm" id="ga-rows">
         {rows.map((r) => (
           <div className="row ga-row" key={r.id} style={{ gap: "0.5rem", flexWrap: "wrap", alignItems: "end" }}>
-            <span className="muted" style={{ fontSize: "0.8rem" }}>{S.grade}</span>
+            <span className="muted" style={{ fontSize: "0.8rem" }}>{t(S.grade, "Grade")}</span>
             <select
               className="input"
-              aria-label={S.grade}
+              aria-label={t(S.grade, "Grade")}
               value={r.grade}
               style={{ width: "7rem" }}
               onChange={(e) => setField(r.id, "grade", parseInt(e.target.value, 10))}
             >
               {[1, 2, 3, 4, 5].map((v) => <option key={v} value={v}>{v}</option>)}
             </select>
-            <span className="muted" style={{ fontSize: "0.8rem" }}>{S.weight}</span>
+            <span className="muted" style={{ fontSize: "0.8rem" }}>{t(S.weight, "Weight")}</span>
             <input
               className="input"
               type="number"
-              aria-label={S.weight}
+              aria-label={t(S.weight, "Weight")}
               min={1}
               max={10}
               step={1}
@@ -82,7 +83,7 @@ export default function GradeAverageCalc({ locale }: ToolComponentProps) {
             <button
               type="button"
               className="btn btn-ghost btn-icon-sm"
-              aria-label={S.remove}
+              aria-label={t(S.remove, "Remove grade")}
               onClick={() => removeRow(r.id)}
             >
               <Icon name="X" size={16} />
@@ -93,15 +94,15 @@ export default function GradeAverageCalc({ locale }: ToolComponentProps) {
       <button className="btn btn-secondary btn-touch" id="ga-add" type="button" onClick={addRow}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 12h14" /><path d="M12 5v14" />
-        </svg>{" "}{S.add}
+        </svg>{" "}{t(S.add, "Add grade")}
       </button>
 
       <div className="glass" style={{ borderRadius: "0.75rem", padding: "0.5rem 1rem" }} role="status" aria-live="polite">
-        <div className="kv"><span className="k">{S.avg}</span><span className="v accent" id="ga-avg">{result.avg}</span></div>
-        <div className="kv"><span className="k">{S.count}</span><span className="v" id="ga-count">{result.count}</span></div>
+        <div className="kv"><span className="k">{t(S.avg, "Weighted average")}</span><span className="v accent" id="ga-avg">{result.avg}</span></div>
+        <div className="kv"><span className="k">{t(S.count, "Number of grades")}</span><span className="v" id="ga-count">{result.count}</span></div>
       </div>
 
-      <p className="muted" style={{ fontSize: "0.8rem" }}>{S.note}</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{t(S.note, "Grades from 1 (best) to 5. Use the weight for subjects with a different number of lessons. Calculated live in your browser.")}</p>
     </div>
   );
 }

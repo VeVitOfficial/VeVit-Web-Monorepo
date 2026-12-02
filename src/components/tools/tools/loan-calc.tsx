@@ -5,7 +5,7 @@
 import { useMemo, useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
-const S = {
+const S_CS = {
   amount: "Částka (Kč)",
   rate: "Úroková sazba p.a. (%)",
   years: "Doba (roky)",
@@ -27,7 +27,30 @@ const S = {
   note: "Modelový výpočet anuitní splátky. Slouží pro orientaci, ne jako nabídka úvěru.",
 };
 
-const FREQS = [["12", "Měsíčně"], ["4", "Čtvrtletně"], ["2", "Půletálně"], ["1", "Ročně"]] as const;
+const S_EN: typeof S_CS = {
+  amount: "Amount (CZK)",
+  rate: "Interest rate p.a. (%)",
+  years: "Term (years)",
+  freq: "Repayment frequency",
+  extra: "Extra payment per period (CZK)",
+  payment: "Regular payment",
+  total: "Total paid",
+  interest: "Of which interest",
+  count: "Number of payments",
+  principal: "Principal",
+  interestLbl: "Interest",
+  amort: "Amortization table",
+  thNum: "#",
+  thPay: "Payment",
+  thInt: "Interest",
+  thPrin: "Principal",
+  thBal: "Balance",
+  print: "Print result",
+  note: "A model calculation of an annuity payment. For orientation only, not a loan offer.",
+};
+
+const FREQS_CS = [["12", "Měsíčně"], ["4", "Čtvrtletně"], ["2", "Půletálně"], ["1", "Ročně"]] as const;
+const FREQS_EN = [["12", "Monthly"], ["4", "Quarterly"], ["2", "Semi-annually"], ["1", "Yearly"]] as const;
 
 interface RowData { cells: (number | string)[] }
 
@@ -101,6 +124,8 @@ function compute(locale: string) {
 type Computed = NonNullable<ReturnType<typeof compute>>;
 
 export default function LoanCalc({ locale }: ToolComponentProps) {
+  const S = locale === "en" ? S_EN : S_CS;
+  const FREQS = locale === "en" ? FREQS_EN : FREQS_CS;
   const [state, setState] = useState<Computed | null>(null);
 
   // výchozí hodnoty z legacy HTML: amount=500000, rate=6.5, years=20, freq=12, extra=0

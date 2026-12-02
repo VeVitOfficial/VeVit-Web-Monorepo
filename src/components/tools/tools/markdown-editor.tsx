@@ -21,7 +21,7 @@ interface VeVitMarkdownApi {
 type WindowWithMd = Window & { VeVitMarkdown?: VeVitMarkdownApi };
 
 export default function MarkdownEditor({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [input, setInput] = useState("");
   const [depsReady, setDepsReady] = useState(false);
   const [depsFailed, setDepsFailed] = useState(false);
@@ -52,7 +52,7 @@ export default function MarkdownEditor({ locale }: ToolComponentProps) {
     if (!preview) return;
     const vm = (window as WindowWithMd).VeVitMarkdown;
     if (!vm) {
-      preview.replaceChildren(document.createTextNode("Náhled nelze bezpečně vykreslit."));
+      preview.replaceChildren(document.createTextNode(t("Náhled nelze bezpečně vykreslit.", "Preview cannot be rendered safely.")));
       preview.dataset.renderState = "error";
       return;
     }
@@ -153,21 +153,21 @@ export default function MarkdownEditor({ locale }: ToolComponentProps) {
 
   // Toast o selhání načtení UMD knihoven — jednou (effect, ne během renderu).
   useEffect(() => {
-    if (depsFailed) toastError("Potřebnou část nástroje se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.");
-  }, [depsFailed]);
+    if (depsFailed) toastError(t("Potřebnou část nástroje se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.", "A required part of the tool failed to load. Check your connection and try again."));
+  }, [depsFailed, locale]);
 
   return (
     <div className="stack" style={{ maxWidth: "60rem", margin: "0 auto" }}>
       <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem" }}>
         <div className="row" style={{ gap: "0.25rem", flexWrap: "wrap" }}>
-          <button className="btn btn-ghost btn-sm" data-md="bold" type="button" title="Tučné (Ctrl+B)" onClick={() => onToolbar("bold")}><strong>B</strong></button>
-          <button className="btn btn-ghost btn-sm" data-md="italic" type="button" title="Kurzíva (Ctrl+I)" onClick={() => onToolbar("italic")}><em>I</em></button>
-          <button className="btn btn-ghost btn-sm" data-md="h1" type="button" title="Nadpis 1" onClick={() => onToolbar("h1")}>H1</button>
-          <button className="btn btn-ghost btn-sm" data-md="h2" type="button" title="Nadpis 2" onClick={() => onToolbar("h2")}>H2</button>
-          <button className="btn btn-ghost btn-sm" data-md="quote" type="button" title="Citace" onClick={() => onToolbar("quote")}>“</button>
-          <button className="btn btn-ghost btn-sm" data-md="code" type="button" title="Kód" onClick={() => onToolbar("code")}>{"{ }"}</button>
-          <button className="btn btn-ghost btn-sm" data-md="link" type="button" title="Odkaz" onClick={() => onToolbar("link")}>🔗</button>
-          <button className="btn btn-ghost btn-sm" data-md="list" type="button" title="Seznam" onClick={() => onToolbar("list")}>•</button>
+          <button className="btn btn-ghost btn-sm" data-md="bold" type="button" title={t("Tučné (Ctrl+B)", "Bold (Ctrl+B)")} onClick={() => onToolbar("bold")}><strong>B</strong></button>
+          <button className="btn btn-ghost btn-sm" data-md="italic" type="button" title={t("Kurzíva (Ctrl+I)", "Italic (Ctrl+I)")} onClick={() => onToolbar("italic")}><em>I</em></button>
+          <button className="btn btn-ghost btn-sm" data-md="h1" type="button" title={t("Nadpis 1", "Heading 1")} onClick={() => onToolbar("h1")}>H1</button>
+          <button className="btn btn-ghost btn-sm" data-md="h2" type="button" title={t("Nadpis 2", "Heading 2")} onClick={() => onToolbar("h2")}>H2</button>
+          <button className="btn btn-ghost btn-sm" data-md="quote" type="button" title={t("Citace", "Quote")} onClick={() => onToolbar("quote")}>“</button>
+          <button className="btn btn-ghost btn-sm" data-md="code" type="button" title={t("Kód", "Code")} onClick={() => onToolbar("code")}>{"{ }"}</button>
+          <button className="btn btn-ghost btn-sm" data-md="link" type="button" title={t("Odkaz", "Link")} onClick={() => onToolbar("link")}>🔗</button>
+          <button className="btn btn-ghost btn-sm" data-md="list" type="button" title={t("Seznam", "List")} onClick={() => onToolbar("list")}>•</button>
         </div>
         <div className="grow"></div>
         <div className="row" style={{ gap: "0.25rem" }}>
@@ -190,7 +190,7 @@ export default function MarkdownEditor({ locale }: ToolComponentProps) {
             ref={inputRef}
             className="textarea input-mono"
             id="md-input"
-            placeholder={"# Nadpis\n\nNapište **Markdown**…"}
+            placeholder={t("# Nadpis\n\nNapište **Markdown**…", "# Heading\n\nWrite **Markdown**…")}
             spellCheck={false}
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -198,12 +198,12 @@ export default function MarkdownEditor({ locale }: ToolComponentProps) {
           />
         </div>
         <div className="stack-sm">
-          <span className="muted" style={{ fontSize: "0.75rem", fontWeight: 500 }}>Náhled</span>
+          <span className="muted" style={{ fontSize: "0.75rem", fontWeight: 500 }}>{t("Náhled", "Preview")}</span>
           <div className="preview markdown-body" id="md-preview" ref={previewRef} aria-live="polite" />
         </div>
       </div>
 
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Text se automaticky ukládá do prohlížeče. Zpracování běží lokálně, nic se neodesílá.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{t("Text se automaticky ukládá do prohlížeče. Zpracování běží lokálně, nic se neodesílá.", "Text is saved automatically in your browser. Processing runs locally, nothing is sent.")}</p>
     </div>
   );
 }

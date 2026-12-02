@@ -13,6 +13,7 @@ const ACCEPT = ["video/*", ".mp4", ".webm", ".mov", ".mkv", ".avi"];
 
 export default function VideoCompress({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [file, setFile] = useState<File | null>(null);
   const [res, setRes] = useState("");
   const [crf, setCrf] = useState(28);
@@ -70,7 +71,7 @@ export default function VideoCompress({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={100 * 1024 * 1024}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte video ke kompresi" locale={locale}
+        ariaLabel={EN ? "Drop a video to compress" : "Přetáhněte video ke kompresi"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -78,8 +79,8 @@ export default function VideoCompress({ locale }: ToolComponentProps) {
             <path d="M15 4.2V9m0 0h4.8M15 9l6-6" /><path d="M9 4.2V9m0 0H4.2M9 9 3 3" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte video ke kompresi</span>
-        <span className="dz-hint">ffmpeg.wasm, snížení bitrate + volitelné rozlišení</span>
+        <span className="dz-title">{EN ? "Drop a video to compress" : "Přetáhněte video ke kompresi"}</span>
+        <span className="dz-hint">{EN ? "ffmpeg.wasm, lower bitrate + optional resolution" : "ffmpeg.wasm, snížení bitrate + volitelné rozlišení"}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
@@ -87,16 +88,16 @@ export default function VideoCompress({ locale }: ToolComponentProps) {
       <div className={file ? "" : " hidden"} id="vco-work">
         <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vco-res">Rozlišení</label>
+            <label className="field-label" htmlFor="vco-res">{EN ? "Resolution" : "Rozlišení"}</label>
             <select className="select" id="vco-res" value={res} onChange={(e) => setRes(e.target.value)}>
-              <option value="">Původní</option>
+              <option value="">{EN ? "Original" : "Původní"}</option>
               <option value="1280:-2">720p</option>
               <option value="854:-2">480p</option>
               <option value="640:-2">360p</option>
             </select>
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vco-crf">Kvalita (CRF, nižší=lepší)</label>
+            <label className="field-label" htmlFor="vco-crf">{EN ? "Quality (CRF, lower = better)" : "Kvalita (CRF, nižší=lepší)"}</label>
             <input className="input" id="vco-crf" type="number" value={crf} min={18} max={40} style={{ width: "6rem" }} onChange={(e) => setCrf(Number(e.target.value) || 28)} />
           </div>
         </div>
@@ -105,7 +106,7 @@ export default function VideoCompress({ locale }: ToolComponentProps) {
             <path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8" /><path d="M9 19.8V15m0 0H4.2M9 15l-6 6" />
             <path d="M15 4.2V9m0 0h4.8M15 9l6-6" /><path d="M9 4.2V9m0 0H4.2M9 9 3 3" />
           </svg>{" "}
-          Komprimovat
+          {EN ? "Compress" : "Komprimovat"}
         </button>
       </div>
 
@@ -116,7 +117,7 @@ export default function VideoCompress({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Komprese přes ffmpeg.wasm. WASM je pomalé, u velkých souborů limit ~100 MB. Běží lokálně.
+        {EN ? "Compression via ffmpeg.wasm. WASM is slow; large files are limited to ~100 MB. Runs locally." : "Komprese přes ffmpeg.wasm. WASM je pomalé, u velkých souborů limit ~100 MB. Běží lokálně."}
       </p>
     </div>
   );

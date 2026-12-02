@@ -20,6 +20,7 @@ function matchesAccept(f: File, accept: string[]): boolean {
 
 export default function ImgCompress({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const te = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const srcImgRef = useRef<HTMLImageElement | null>(null);
@@ -63,7 +64,7 @@ export default function ImgCompress({ locale }: ToolComponentProps) {
       setBlob(b);
       if (dstImgRef.current) dstImgRef.current.src = url;
       const pct = origSize ? Math.round((1 - b.size / origSize) * 100) : 0;
-      setInfo(`Původní: ${fmtSize(origSize)} → výsledek: ${fmtSize(b.size)} (–${Math.max(0, pct)} %)`);
+      setInfo(te(`Původní: ${fmtSize(origSize)} → výsledek: ${fmtSize(b.size)} (–${Math.max(0, pct)} %)`, `Original: ${fmtSize(origSize)} → result: ${fmtSize(b.size)} (–${Math.max(0, pct)} %)`));
     }, fmt, fmt === "image/png" ? undefined : quality / 100);
   }, [format, maxDim, quality, origSize]);
 
@@ -99,7 +100,7 @@ export default function ImgCompress({ locale }: ToolComponentProps) {
       if (srcImgRef.current) srcImgRef.current.src = url;
       Promise.resolve().then(() => setHasFile(true));
     };
-    img.onerror = () => fail("Obrázek se nepodařilo načíst.");
+    img.onerror = () => fail(te("Obrázek se nepodařilo načíst.", "Failed to load the image."));
     img.src = url;
   };
 
@@ -120,7 +121,7 @@ export default function ImgCompress({ locale }: ToolComponentProps) {
         id="co-drop"
         tabIndex={0}
         role="button"
-        aria-label="Přetáhněte obrázek"
+        aria-label={te("Přetáhněte obrázek", "Drag an image here")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop}
@@ -129,7 +130,7 @@ export default function ImgCompress({ locale }: ToolComponentProps) {
         onDragLeave={onDragLeave}
       >
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{te("Přetáhněte obrázek", "Drag an image here")}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -137,33 +138,33 @@ export default function ImgCompress({ locale }: ToolComponentProps) {
       {hasFile ? (
         <div id="co-work">
           <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="co-format">Formát</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="co-format">{te("Formát", "Format")}</label>
               <select className="select" id="co-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/jpeg">JPEG</option>
                 <option value="image/webp">WebP</option>
-                <option value="image/png">PNG (bezztrátové)</option>
+                <option value="image/png">{te("PNG (bezztrátové)", "PNG (lossless)")}</option>
               </select></div>
-            <div className="stack-sm"><label className="field-label" htmlFor="co-q">Kvalita: <span id="co-q-v">{quality}</span> %</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="co-q">{te("Kvalita:", "Quality:")} <span id="co-q-v">{quality}</span> %</label>
               <input type="range" id="co-q" min={10} max={100} value={quality} style={{ width: "12rem" }} onChange={(e) => setQuality(+e.target.value)} /></div>
-            <div className="stack-sm"><label className="field-label" htmlFor="co-max">Max. rozměr (px, 0 = beze změny)</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="co-max">{te("Max. rozměr (px, 0 = beze změny)", "Max. dimension (px, 0 = no change)")}</label>
               <input className="input" id="co-max" type="number" value={maxDim} min={0} onChange={(e) => setMaxDim(+e.target.value || 0)} /></div>
           </div>
           <button className="btn btn-primary" id="co-run" type="button" style={{ marginTop: "1rem" }} onClick={compress}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> Komprimovat
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg> {te("Komprimovat", "Compress")}
           </button>
           <div className="two-col" style={{ gap: "1rem", marginTop: "1rem", alignItems: "start" }}>
-            <div className="stack-sm"><span className="field-label">Původní</span><img ref={srcImgRef} id="co-src" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} alt="" /></div>
-            <div className="stack-sm"><span className="field-label">Výsledek</span><img ref={dstImgRef} id="co-dst" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} alt="" /></div>
+            <div className="stack-sm"><span className="field-label">{te("Původní", "Original")}</span><img ref={srcImgRef} id="co-src" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} alt="" /></div>
+            <div className="stack-sm"><span className="field-label">{te("Výsledek", "Result")}</span><img ref={dstImgRef} id="co-dst" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} alt="" /></div>
           </div>
           <p id="co-info" className="muted" style={{ fontSize: "0.85rem", marginTop: "0.5rem" }}>{info}</p>
           <button className="btn btn-secondary" id="co-dl" type="button" disabled={!blob} style={{ marginTop: "0.5rem" }} onClick={download}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {te("Stáhnout", "Download")}
           </button>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="co-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Komprese přes canvas, běží lokálně. JPEG ztratí průhlednost.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{te("Komprese přes canvas, běží lokálně. JPEG ztratí průhlednost.", "Compression via canvas, runs locally. JPEG loses transparency.")}</p>
     </div>
   );
 }

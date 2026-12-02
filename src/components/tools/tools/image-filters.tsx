@@ -23,6 +23,7 @@ const DEFAULTS = { b: 100, c: 100, s: 100, h: 0, bl: 0, i: 0 };
 
 export default function ImageFilters({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const previewRef = useRef<HTMLImageElement | null>(null);
@@ -80,7 +81,7 @@ export default function ImageFilters({ locale }: ToolComponentProps) {
     const url = URL.createObjectURL(ok[0]);
     const img = new Image();
     img.onload = () => { imgRef.current = img; URL.revokeObjectURL(url); Promise.resolve().then(() => setHasFile(true)); render(); };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); };
     img.src = url;
   };
 
@@ -104,12 +105,12 @@ export default function ImageFilters({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "50rem", margin: "0 auto" }}>
-      <div className="dropzone" id="if-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="if-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{EN ? "Drag and drop an image" : "Přetáhněte obrázek"}</span>
         <span className="dz-hint">PNG, JPG, WebP, GIF, BMP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -119,36 +120,36 @@ export default function ImageFilters({ locale }: ToolComponentProps) {
           <img ref={previewRef} id="if-preview" style={{ maxWidth: "100%", borderRadius: "0.5rem", marginBottom: "1rem" }} alt="" />
           <div className="two-col" style={{ gap: "1rem" }}>
             <div className="stack-sm">
-              {slider("if-b", "Jas", "b", 0, 200, " %")}
-              {slider("if-c", "Kontrast", "c", 0, 200, " %")}
-              {slider("if-s", "Saturace", "s", 0, 200, " %")}
+              {slider("if-b", EN ? "Brightness" : "Jas", "b", 0, 200, " %")}
+              {slider("if-c", EN ? "Contrast" : "Kontrast", "c", 0, 200, " %")}
+              {slider("if-s", EN ? "Saturation" : "Saturace", "s", 0, 200, " %")}
             </div>
             <div className="stack-sm">
-              {slider("if-h", "Odstín", "h", 0, 360, "°")}
-              {slider("if-bl", "Rozostření", "bl", 0, 20, " px")}
-              {slider("if-i", "Invert", "i", 0, 100, " %")}
+              {slider("if-h", EN ? "Hue" : "Odstín", "h", 0, 360, "°")}
+              {slider("if-bl", EN ? "Blur" : "Rozostření", "bl", 0, 20, " px")}
+              {slider("if-i", EN ? "Invert" : "Invert", "i", 0, 100, " %")}
             </div>
           </div>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem" }}>
-            <button className={`btn ${toggles.grayscale ? "btn-primary" : "btn-ghost"}`} type="button" onClick={() => setToggles((p) => ({ ...p, grayscale: !p.grayscale }))}>Odstíny šedi</button>
+            <button className={`btn ${toggles.grayscale ? "btn-primary" : "btn-ghost"}`} type="button" onClick={() => setToggles((p) => ({ ...p, grayscale: !p.grayscale }))}>{EN ? "Grayscale" : "Odstíny šedi"}</button>
             <button className={`btn ${toggles.sepia ? "btn-primary" : "btn-ghost"}`} type="button" onClick={() => setToggles((p) => ({ ...p, sepia: !p.sepia }))}>Sepia</button>
             <button className="btn btn-ghost" type="button" id="if-reset" onClick={reset}>Reset</button>
           </div>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem", alignItems: "end" }}>
-            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>Formát:
+            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>{EN ? "Format:" : "Formát:"}
               <select className="select" id="if-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
               </select>
             </label>
             <button className="btn btn-primary" id="if-dl" type="button" disabled={!canDl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {EN ? "Download" : "Stáhnout"}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="if-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Filtry přes canvas (ctx.filter). Běží lokálně, živý náhled.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Filters via canvas (ctx.filter) with a live preview. Runs locally in your browser." : "Filtry přes canvas (ctx.filter). Běží lokálně, živý náhled."}</p>
     </div>
   );
 }

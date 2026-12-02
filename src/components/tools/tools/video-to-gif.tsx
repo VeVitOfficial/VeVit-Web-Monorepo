@@ -13,6 +13,7 @@ const ACCEPT = ["video/*", ".mp4", ".webm", ".mov", ".mkv", ".avi"];
 
 export default function VideoToGif({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [file, setFile] = useState<File | null>(null);
   const [dur, setDur] = useState(10);
   const [fps, setFps] = useState(10);
@@ -75,15 +76,15 @@ export default function VideoToGif({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={100 * 1024 * 1024}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte video" locale={locale}
+        ariaLabel={EN ? "Drop a video" : "Přetáhněte video"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte video</span>
-        <span className="dz-hint">Vytvoří animované GIF (ffmpeg.wasm)</span>
+        <span className="dz-title">{EN ? "Drop a video" : "Přetáhněte video"}</span>
+        <span className="dz-hint">{EN ? "Creates an animated GIF (ffmpeg.wasm)" : "Vytvoří animované GIF (ffmpeg.wasm)"}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
@@ -91,15 +92,15 @@ export default function VideoToGif({ locale }: ToolComponentProps) {
       <div className={file ? "" : " hidden"} id="vg-work">
         <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vg-dur">Délka (s, 0 = celé)</label>
+            <label className="field-label" htmlFor="vg-dur">{EN ? "Duration (s, 0 = whole)" : "Délka (s, 0 = celé)"}</label>
             <input className="input" id="vg-dur" type="number" value={dur} min={0} max={60} style={{ width: "5rem" }} onChange={(e) => setDur(Number(e.target.value) || 0)} />
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vg-fps">Snímky/s</label>
+            <label className="field-label" htmlFor="vg-fps">{EN ? "Frames/s" : "Snímky/s"}</label>
             <input className="input" id="vg-fps" type="number" value={fps} min={5} max={24} style={{ width: "5rem" }} onChange={(e) => setFps(Number(e.target.value) || 10)} />
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vg-width">Šířka (px)</label>
+            <label className="field-label" htmlFor="vg-width">{EN ? "Width (px)" : "Šířka (px)"}</label>
             <input className="input" id="vg-width" type="number" value={width} min={120} max={1280} step={2} style={{ width: "6rem" }} onChange={(e) => setWidth(Number(e.target.value) || 480)} />
           </div>
         </div>
@@ -107,7 +108,7 @@ export default function VideoToGif({ locale }: ToolComponentProps) {
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" />
           </svg>{" "}
-          Vytvořit GIF
+          {EN ? "Create GIF" : "Vytvořit GIF"}
         </button>
       </div>
 
@@ -118,7 +119,7 @@ export default function VideoToGif({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        GIF přes ffmpeg.wasm (palettegen + paletteuse pro lepší kvalitu). Limit ~100 MB. Běží lokálně.
+        {EN ? "GIF via ffmpeg.wasm (palettegen + paletteuse for better quality). ~100 MB limit. Runs locally." : "GIF přes ffmpeg.wasm (palettegen + paletteuse pro lepší kvalitu). Limit ~100 MB. Běží lokálně."}
       </p>
     </div>
   );

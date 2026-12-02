@@ -25,7 +25,7 @@ async function ensureMarkdown(): Promise<void> {
   })();
   return mdLibP;
 }
-interface AiOpts { prompt: string; onToken: (full: string) => void; onDone: (full: string) => void; onError: (msg: string) => void; }
+interface AiOpts { prompt: string; locale?: ToolComponentProps["locale"]; onToken: (full: string) => void; onDone: (full: string) => void; onError: (msg: string) => void; }
 function runAi(opts: AiOpts): { abort: () => void } {
   const controller = new AbortController();
   let full = "";
@@ -63,12 +63,15 @@ function runAi(opts: AiOpts): { abort: () => void } {
     })
     .catch((e: unknown) => {
       if ((e instanceof DOMException || e instanceof Error) && e.name === "AbortError") { if (!done) opts.onDone(full); return; }
-      opts.onError(e instanceof Error ? e.message || "Nastala neznámá chyba. Zkuste to znovu." : "Nastala neznámá chyba. Zkuste to znovu.");
+      opts.onError(e instanceof Error ? e.message || FALLBACK_ERR(opts.locale) : FALLBACK_ERR(opts.locale));
     });
   return { abort: () => controller.abort() };
 }
 
-const TXT = {
+const FALLBACK_ERR = (locale?: ToolComponentProps["locale"]): string =>
+  locale === "en" ? "An unknown error occurred. Please try again." : "Nastala neznámá chyba. Zkuste to znovu.";
+
+const TXT_CS = {
   model: "",
   run: "Vygenerovat meta",
   stop: "Zastavit",
@@ -79,7 +82,19 @@ const TXT = {
   placeholder: "Vložte obsah stránky (nebo klíčová slova)…",
 };
 
+const TXT_EN: typeof TXT_CS = {
+  model: "",
+  run: "Generate meta",
+  stop: "Stop",
+  copy: "Copy",
+  errEmpty: "Paste the page content or keywords.",
+  working: "Generating…",
+  note: "Generates an SEO title (≤60 characters) and meta description (≤155 characters). Runs locally via Ollama. Input max 20,000 characters.",
+  placeholder: "Paste the page content (or keywords)…",
+};
+
 export default function AiSeo({ locale }: ToolComponentProps) {
+  const TXT = locale === "en" ? TXT_EN : TXT_CS;
   const [input, setInput] = useState("");
   const [running, setRunning] = useState(false);
   const [error, setError] = useState("");
@@ -111,6 +126,7 @@ export default function AiSeo({ locale }: ToolComponentProps) {
     setRunning(true);
     handleRef.current = runAi({
       prompt: text,
+      locale,
       onToken: (full) => renderMd(full),
       onDone: (full) => { setRunning(false); handleRef.current = null; if (!full && mdRef.current) mdRef.current.textContent = ""; },
       onError: (m) => { setRunning(false); handleRef.current = null; setHasOut(false); setError(m); },

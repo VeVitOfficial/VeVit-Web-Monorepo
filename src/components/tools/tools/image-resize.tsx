@@ -22,6 +22,7 @@ function matchesAccept(f: File, accept: string[]): boolean {
 
 export default function ImageResize({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -96,7 +97,7 @@ export default function ImageResize({ locale }: ToolComponentProps) {
       setPct(100);
       Promise.resolve().then(() => { setHasFile(true); setState("ready"); });
     };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); };
     img.src = url;
   };
 
@@ -133,62 +134,62 @@ export default function ImageResize({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="ir-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="ir-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{EN ? "Drag and drop an image" : "Přetáhněte obrázek"}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
 
       {hasFile ? (
         <div id="ir-work" className="stack-sm">
-          <p className="muted" id="ir-orig" style={{ fontSize: "0.85rem" }}>Původní rozměr: <strong>{origW}×{origH}</strong> px · {fmtSize(origSize)}</p>
+          <p className="muted" id="ir-orig" style={{ fontSize: "0.85rem" }}>{EN ? "Original size: " : "Původní rozměr: "}<strong>{origW}×{origH}</strong> px · {fmtSize(origSize)}</p>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="ir-mode">Jednotky</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="ir-mode">{EN ? "Units" : "Jednotky"}</label>
               <select className="select" id="ir-mode" value={mode} onChange={(e) => setMode(e.target.value as "px" | "pct")}>
                 <option value="px">Px</option>
-                <option value="pct">Procenta</option>
+                <option value="pct">{EN ? "Percent" : "Procenta"}</option>
               </select></div>
             {mode === "px" ? (
               <>
-                <div className="stack-sm"><label className="field-label" htmlFor="ir-w">Šířka (px)</label>
+                <div className="stack-sm"><label className="field-label" htmlFor="ir-w">{EN ? "Width (px)" : "Šířka (px)"}</label>
                   <input className="input" id="ir-w" type="number" min={1} value={w} onChange={(e) => onW(+e.target.value)} /></div>
-                <div className="stack-sm"><label className="field-label" htmlFor="ir-h">Výška (px)</label>
+                <div className="stack-sm"><label className="field-label" htmlFor="ir-h">{EN ? "Height (px)" : "Výška (px)"}</label>
                   <input className="input" id="ir-h" type="number" min={1} value={h} onChange={(e) => onH(+e.target.value)} /></div>
                 <label style={{ display: "flex", gap: "0.4rem", alignItems: "center", fontSize: "0.85rem", paddingBottom: "0.5rem" }}>
-                  <input type="checkbox" id="ir-aspect" checked={keepAspect} onChange={(e) => setKeepAspect(e.target.checked)} /> Zachovat poměr stran
+                  <input type="checkbox" id="ir-aspect" checked={keepAspect} onChange={(e) => setKeepAspect(e.target.checked)} /> {EN ? "Keep aspect ratio" : "Zachovat poměr stran"}
                 </label>
               </>
             ) : (
-              <div className="stack-sm"><label className="field-label" htmlFor="ir-pct">Velikost: <span id="ir-pct-v">{pct}</span> % (100 % = původní)</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="ir-pct">{EN ? "Size: " : "Velikost: "}<span id="ir-pct-v">{pct}</span>{EN ? " % (100 % = original)" : " % (100 % = původní)"}</label>
                 <input type="range" id="ir-pct" min={1} max={500} value={pct} style={{ width: "14rem" }} onChange={(e) => onPct(+e.target.value)} /></div>
             )}
-            <div className="stack-sm"><label className="field-label" htmlFor="ir-format">Formát</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="ir-format">{EN ? "Format" : "Formát"}</label>
               <select className="select" id="ir-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/png">PNG</option>
                 <option value="image/jpeg">JPEG</option>
                 <option value="image/webp">WebP</option>
               </select></div>
             {format !== "image/png" ? (
-              <div className="stack-sm"><label className="field-label" htmlFor="ir-q">Kvalita: <span id="ir-q-v">{quality}</span> %</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="ir-q">{EN ? "Quality: " : "Kvalita: "}<span id="ir-q-v">{quality}</span> %</label>
                 <input type="range" id="ir-q" min={10} max={100} value={quality} style={{ width: "10rem" }} onChange={(e) => setQuality(+e.target.value)} /></div>
             ) : null}
           </div>
-          <img id="ir-preview" src={previewUrl} alt="Náhled výsledku" style={{ maxWidth: "100%", maxHeight: "20rem", borderRadius: "0.5rem", border: "1px solid rgba(128,128,128,0.25)" }} />
-          <p className="muted" id="ir-info" style={{ fontSize: "0.85rem" }}>Výsledek: {tw}×{th} px · {fmtSize(outSize)}</p>
+          <img id="ir-preview" src={previewUrl} alt={EN ? "Result preview" : "Náhled výsledku"} style={{ maxWidth: "100%", maxHeight: "20rem", borderRadius: "0.5rem", border: "1px solid rgba(128,128,128,0.25)" }} />
+          <p className="muted" id="ir-info" style={{ fontSize: "0.85rem" }}>{EN ? "Result: " : "Výsledek: "}{tw}×{th} px · {fmtSize(outSize)}</p>
           <div>
             <button className="btn btn-primary" id="ir-dl" type="button" disabled={!previewUrl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout zmeneno.{EXT[format]}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {EN ? "Download zmeneno." : "Stáhnout zmeneno."}{EXT[format]}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="ir-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Převzorkování přes canvas (vysoce kvalitní), běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Resampling via canvas (high quality). Runs locally in your browser." : "Převzorkování přes canvas (vysoce kvalitní), běží lokálně."}</p>
     </div>
   );
 }

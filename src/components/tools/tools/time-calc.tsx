@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
-const S = {
+const S_CS = {
   segDur: "Trvání +/−",
   segClock: "Čas + trvání",
   result: "Výsledek",
@@ -14,6 +14,17 @@ const S = {
   clock: "Čas dne",
   plusDur: "+ trvání",
   note: "Formát HH:MM:SS (sekundy lze vynechat). Výpočet běží živě v prohlížeči.",
+};
+
+const S_EN = {
+  segDur: "Duration +/−",
+  segClock: "Time + duration",
+  result: "Result",
+  dur1: "Duration 1",
+  dur2: "Duration 2",
+  clock: "Time of day",
+  plusDur: "+ duration",
+  note: "HH:MM:SS format (seconds may be omitted). Calculated live in the browser.",
 };
 
 type Mode = "dur" | "clock";
@@ -64,7 +75,7 @@ function compute(mode: Mode) {
 }
 
 export default function TimeCalc({ locale }: ToolComponentProps) {
-  void locale;
+  const S = locale === "en" ? S_EN : S_CS;
   const [mode, setMode] = useState<Mode>("dur");
 
   useEffect(() => {
@@ -73,7 +84,7 @@ export default function TimeCalc({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
-      <div className="seg" id="tc-mode" role="tablist" aria-label="Režim časové kalkulačky">
+      <div className="seg" id="tc-mode" role="tablist" aria-label={locale === "en" ? "Time calculator mode" : "Režim časové kalkulačky"}>
         <button type="button" className={mode === "dur" ? "active" : ""} data-mode="dur" role="tab" aria-selected={mode === "dur"} onClick={() => setMode("dur")}>{S.segDur}</button>
         <button type="button" className={mode === "clock" ? "active" : ""} data-mode="clock" role="tab" aria-selected={mode === "clock"} onClick={() => setMode("clock")}>{S.segClock}</button>
       </div>

@@ -26,7 +26,7 @@ function minify(l: Lang, s: string): string {
 }
 
 export default function CssJsHtmlFormatter({ locale }: ToolComponentProps) {
-  void locale;
+  const EN = locale === "en";
   const { copied, copy } = useCopy(locale);
   const [lang, setLang] = useState<Lang>("css");
   const [act, setAct] = useState<Act>("beautify");
@@ -61,11 +61,11 @@ export default function CssJsHtmlFormatter({ locale }: ToolComponentProps) {
     if (!input) { setOutput(""); return; }
     if (act === "minify") {
       try { setOutput(minify(lang, input)); }
-      catch (e) { setOutput(""); setErr("Chyba: " + (e as Error).message); }
+      catch (e) { setOutput(""); setErr((EN ? "Error: " : "Chyba: ") + (e as Error).message); }
       return;
     }
     const ok = await ensureBeautify(lang);
-    if (!ok) { setErr("Knihovnu se nepodařilo načíst."); return; }
+    if (!ok) { setErr(EN ? "Failed to load the library." : "Knihovnu se nepodařilo načíst."); return; }
     const w = window as unknown as { js_beautify?: (s: string, o: Record<string, unknown>) => string; css_beautify?: (s: string, o: Record<string, unknown>) => string; html_beautify?: (s: string, o: Record<string, unknown>) => string };
     try {
       const opts = { indent_size: indent || 2, end_with_newline: false };
@@ -74,16 +74,16 @@ export default function CssJsHtmlFormatter({ locale }: ToolComponentProps) {
       else setOutput(w.html_beautify!(input, opts));
     } catch (e) {
       setOutput("");
-      setErr("Chyba: " + (e as Error).message);
+      setErr((EN ? "Error: " : "Chyba: ") + (e as Error).message);
     }
-  }, [input, act, lang, indent, ensureBeautify]);
+  }, [input, act, lang, indent, ensureBeautify, EN]);
 
-  const onCopy = async () => { if (output) { const ok = await copy(output); if (ok) toastSuccess("Zkopírováno"); } };
+  const onCopy = async () => { if (output) { const ok = await copy(output); if (ok) toastSuccess(EN ? "Copied" : "Zkopírováno"); } };
 
   return (
     <div className="stack" style={{ maxWidth: "56rem", margin: "0 auto" }}>
       <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem" }}>
-        <div className="seg" id="fj-lang" role="tablist" aria-label="Jazyk">
+        <div className="seg" id="fj-lang" role="tablist" aria-label={EN ? "Language" : "Jazyk"}>
           {(["css", "js", "html"] as Lang[]).map((l) => (
             <button key={l} type="button" role="tab" data-lang={l} aria-selected={lang === l}
               className={lang === l ? "active" : ""} onClick={() => setLang(l)}>
@@ -91,37 +91,37 @@ export default function CssJsHtmlFormatter({ locale }: ToolComponentProps) {
             </button>
           ))}
         </div>
-        <div className="seg" id="fj-act" role="tablist" aria-label="Akce">
+        <div className="seg" id="fj-act" role="tablist" aria-label={EN ? "Action" : "Akce"}>
           {(["beautify", "minify"] as Act[]).map((a) => (
             <button key={a} type="button" role="tab" data-act={a} aria-selected={act === a}
               className={act === a ? "active" : ""} onClick={() => setAct(a)}>
-              {a === "beautify" ? "Formátovat" : "Minifikovat"}
+              {a === "beautify" ? (EN ? "Beautify" : "Formátovat") : (EN ? "Minify" : "Minifikovat")}
             </button>
           ))}
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="fj-indent">Odsazení</label>
+          <label className="field-label" htmlFor="fj-indent">{EN ? "Indent" : "Odsazení"}</label>
           <input className="input" id="fj-indent" type="number" min={1} max={8} value={indent}
             style={{ width: "4rem" }} onChange={(e) => setIndent(parseInt(e.target.value, 10) || 2)} />
         </div>
       </div>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="fj-in">Vstup</label>
+          <label className="field-label" htmlFor="fj-in">{EN ? "Input" : "Vstup"}</label>
           <textarea className="textarea mono" id="fj-in" rows={12} value={input} onChange={(e) => setInput(e.target.value)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="fj-out">Výstup</label>
+          <label className="field-label" htmlFor="fj-out">{EN ? "Output" : "Výstup"}</label>
           <textarea className="textarea mono" id="fj-out" rows={12} readOnly value={output} />
         </div>
       </div>
       {err ? <p className="error-text" role="alert">{err}</p> : null}
       <div className="row">
         <button className="btn btn-primary" id="fj-run" type="button" onClick={compute}>
-          {act === "beautify" ? "Formátovat" : "Minifikovat"}
+          {act === "beautify" ? (EN ? "Beautify" : "Formátovat") : (EN ? "Minify" : "Minifikovat")}
         </button>
         <button className="btn btn-secondary" id="fj-copy" type="button" disabled={!output} onClick={onCopy}>
-          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} Kopírovat
+          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} {EN ? "Copy" : "Kopírovat"}
         </button>
       </div>
     </div>

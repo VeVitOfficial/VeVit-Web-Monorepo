@@ -21,10 +21,10 @@ interface XLSXLike {
 function xlsxLib(): XLSXLike | undefined {
   return (window as unknown as { XLSX?: XLSXLike }).XLSX;
 }
-async function ensureXlsx(): Promise<XLSXLike> {
+async function ensureXlsx(locale: string): Promise<XLSXLike> {
   if (!xlsxLib()) await loadScript("/tools/assets/js/lib/xlsx.full.min.js");
   const X = xlsxLib();
-  if (!X) throw new Error("Knihovnu SheetJS (xlsx) se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.");
+  if (!X) throw new Error(locale === "en" ? "Could not load the SheetJS (xlsx) library. Check your connection and try again." : "Knihovnu SheetJS (xlsx) se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.");
   return X;
 }
 
@@ -35,6 +35,7 @@ function fileNameFromSheet(sheet: string): string {
 }
 
 export default function ExcelToCsv({ locale }: ToolComponentProps) {
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { copied, copy } = useCopy(locale);
   const [file, setFile] = useState<File | null>(null);
   const [sheetNames, setSheetNames] = useState<string[]>([]);
@@ -66,11 +67,11 @@ export default function ExcelToCsv({ locale }: ToolComponentProps) {
     const f = arr[0];
     setError(null); setCsv(""); setBusy(true);
     try {
-      const X = await ensureXlsx();
+      const X = await ensureXlsx(locale);
       xlsxRef.current = X;
       const buf = await f.arrayBuffer();
       const wb = X.read(buf, { type: "array" });
-      if (!wb.SheetNames.length) throw new Error("Sešit neobsahuje žádný list.");
+      if (!wb.SheetNames.length) throw new Error(t("Sešit neobsahuje žádný list.", "The workbook contains no sheets."));
       wbRef.current = wb;
       setSheetNames(wb.SheetNames);
       const first = wb.SheetNames[0];
@@ -79,7 +80,7 @@ export default function ExcelToCsv({ locale }: ToolComponentProps) {
       setFile(f);
       setToolState("ready");
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Soubor se nepodařilo načíst (není to platný Excel?).";
+      const msg = e instanceof Error ? e.message : t("Soubor se nepodařilo načíst (není to platný Excel?).", "Could not load the file (is it a valid Excel file?).");
       setFile(null); wbRef.current = null;
       setError(msg);
       setToolState("error");
@@ -115,15 +116,15 @@ export default function ExcelToCsv({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={MAX}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte Excel soubor" locale={locale}
+        ariaLabel={t("Přetáhněte Excel soubor", "Drop an Excel file here")} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte Excel soubor</span>
-        <span className="dz-hint">XLSX / XLS → CSV, volba listu a oddělovače</span>
+        <span className="dz-title">{t("Přetáhněte Excel soubor", "Drop an Excel file here")}</span>
+        <span className="dz-hint">{t("XLSX / XLS → CSV, volba listu a oddělovače", "XLSX / XLS → CSV, sheet and delimiter choice")}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
@@ -131,27 +132,27 @@ export default function ExcelToCsv({ locale }: ToolComponentProps) {
       {file ? (
         <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }} id="ec-work">
           <div className="stack-sm">
-            <label className="field-label" htmlFor="ec-sheet">List</label>
+            <label className="field-label" htmlFor="ec-sheet">{t("List", "Sheet")}</label>
             <select className="select" id="ec-sheet" value={sheet} onChange={(e) => onSheet(e.target.value)}>
               {sheetNames.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="ec-delim">Oddělovač</label>
+            <label className="field-label" htmlFor="ec-delim">{t("Oddělovač", "Delimiter")}</label>
             <select className="select" id="ec-delim" value={delim} onChange={(e) => onDelim(e.target.value as typeof delim)}>
-              <option value=",">Čárka (,)</option>
-              <option value=";">Středník (;)</option>
-              <option value={"\t"}>Tabulátor</option>
+              <option value=",">{t("Čárka (,)", "Comma (,)")}</option>
+              <option value=";">{t("Středník (;)", "Semicolon (;)")}</option>
+              <option value={"\t"}>{t("Tabulátor", "Tab")}</option>
             </select>
           </div>
         </div>
       ) : null}
 
-      {busy ? <p className="muted">Načítám sešit…</p> : null}
+      {busy ? <p className="muted">{t("Načítám sešit…", "Loading workbook…")}</p> : null}
 
       {file && !busy ? (
         <div className="stack-sm">
-          <label className="field-label" htmlFor="ec-out">CSV náhled</label>
+          <label className="field-label" htmlFor="ec-out">{t("CSV náhled", "CSV preview")}</label>
           <textarea className="textarea mono" id="ec-out" rows={12} readOnly value={csv} />
         </div>
       ) : null}
@@ -161,16 +162,16 @@ export default function ExcelToCsv({ locale }: ToolComponentProps) {
       {file && !busy ? (
         <div className="row" style={{ flexWrap: "wrap" }}>
           <button className="btn btn-primary" id="ec-dl" type="button" disabled={!csv} onClick={download}>
-            <Icon name="Download" size={16} /> Stáhnout {fileNameFromSheet(sheet || "list")}
+            <Icon name="Download" size={16} /> {t("Stáhnout", "Download")} {fileNameFromSheet(sheet || "list")}
           </button>
           <button className="btn btn-secondary" id="ec-copy" type="button" disabled={!csv} onClick={onCopy}>
-            {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} Kopírovat
+            {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} {t("Kopírovat", "Copy")}
           </button>
         </div>
       ) : null}
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Stahovaný CSV má UTF-8 BOM, aby čeština v Excelu správně zobrazila. Hodnoty s oddělovači/uvozovkami se escapují. Běží lokálně, soubor se nikam neodesílá.
+        {t("Stahovaný CSV má UTF-8 BOM, aby čeština v Excelu správně zobrazila. Hodnoty s oddělovači/uvozovkami se escapují. Běží lokálně, soubor se nikam neodesílá.", "The downloaded CSV has a UTF-8 BOM so diacritics display correctly in Excel. Values with delimiters/quotes are escaped. Runs locally, the file is never uploaded.")}
       </p>
     </div>
   );

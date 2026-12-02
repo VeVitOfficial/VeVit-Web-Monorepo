@@ -28,6 +28,7 @@ type OrtApi = NonNullable<Window["ort"]>;
 
 export default function BlurBackground({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const inputRef = useRef<HTMLInputElement>(null);
   const fileRef = useRef<File | null>(null);
   const fileUrlRef = useRef<string | null>(null);
@@ -83,23 +84,23 @@ export default function BlurBackground({ locale }: ToolComponentProps) {
     if (!file) return;
     setError("");
     setRunning(true);
-    setProgress(5); setProgLabel("Načítám obrázek…");
+    setProgress(5); setProgLabel(EN ? "Loading image…" : "Načítám obrázek…");
     const url = URL.createObjectURL(file);
     try {
       const img = await new Promise<HTMLImageElement>((res, rej) => {
         const im = new Image();
         im.onload = () => res(im);
-        im.onerror = () => rej(new Error("Obrázek se nepodařilo načíst."));
+        im.onerror = () => rej(new Error(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."));
         im.src = url;
       });
       const W = img.naturalWidth, H = img.naturalHeight;
 
-      setProgress(20); setProgLabel("Načítám AI model (MODNet, první použití ~25 MB)…");
+      setProgress(20); setProgLabel(EN ? "Loading the AI model (MODNet, ~25 MB on first use)…" : "Načítám AI model (MODNet, první použití ~25 MB)…");
       const ok = await ensure();
-      if (!ok) throw new Error("Knihovnu pro AI se nepodařilo načíst. Zkontrolujte připojení.");
+      if (!ok) throw new Error(EN ? "Failed to load the AI library. Check your connection." : "Knihovnu pro AI se nepodařilo načíst. Zkontrolujte připojení.");
       const session = await window.ort!.InferenceSession.create(MODEL);
 
-      setProgress(50); setProgLabel("Rozpoznávám objekt v popředí…");
+      setProgress(50); setProgLabel(EN ? "Detecting the foreground object…" : "Rozpoznávám objekt v popředí…");
       // vstup: RGB 0..1, NCHW [1,3,256,256]
       const c = document.createElement("canvas"); c.width = SIZE; c.height = SIZE;
       const ctx = c.getContext("2d")!;
@@ -115,7 +116,7 @@ export default function BlurBackground({ locale }: ToolComponentProps) {
       const input = new window.ort!.Tensor("float32", rgb, [1, 3, SIZE, SIZE]);
       const out = await session.run({ input });
 
-      setProgress(75); setProgLabel("Rozostřuji pozadí…");
+      setProgress(75); setProgLabel(EN ? "Blurring the background…" : "Rozostřuji pozadí…");
       // alpha matte → canvas
       const alpha = Object.values(out)[0].data;
       const ac = document.createElement("canvas"); ac.width = SIZE; ac.height = SIZE;
@@ -143,7 +144,7 @@ export default function BlurBackground({ locale }: ToolComponentProps) {
       fctx.globalCompositeOperation = "source-over";
       octx.drawImage(fg, 0, 0);
 
-      setProgress(95); setProgLabel("Ukládám…");
+      setProgress(95); setProgLabel(EN ? "Saving…" : "Ukládám…");
       const blob = await new Promise<Blob>((res) => out2.toBlob((b) => res(b!), "image/png", 0.92));
       if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
       const rUrl = URL.createObjectURL(blob);
@@ -151,7 +152,7 @@ export default function BlurBackground({ locale }: ToolComponentProps) {
       setResult({ url: rUrl, size: blob.size });
       setProgress(100); setProgLabel("");
     } catch (e) {
-      setError((e as Error).message || "Zpracování selhalo.");
+      setError((e as Error).message || (EN ? "Processing failed." : "Zpracování selhalo."));
       setProgress(0); setProgLabel("");
     } finally {
       URL.revokeObjectURL(url);
@@ -168,13 +169,13 @@ export default function BlurBackground({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="bb-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="bb-drop" tabIndex={0} role="button" aria-label={EN ? "Drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek s objektem v popředí</span>
-        <span className="dz-hint">PNG, JPG, WebP — nejlépe funguje osoba/produkt</span>
+        <span className="dz-title">{EN ? "Drop an image with a foreground object" : "Přetáhněte obrázek s objektem v popředí"}</span>
+        <span className="dz-hint">{EN ? "PNG, JPG, WebP — works best with a person / product" : "PNG, JPG, WebP — nejlépe funguje osoba/produkt"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
 
@@ -182,11 +183,11 @@ export default function BlurBackground({ locale }: ToolComponentProps) {
         <div className="stack-sm" id="bb-work">
           <div className="file-item"><span className="fi-meta"><span className="fi-name">{fileName}</span><span className="fi-size">{fmtSize(fileSize)}</span></span></div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="bb-blur">Síla rozostření: <span id="bb-blur-v">{blur}</span> px</label>
+            <label className="field-label" htmlFor="bb-blur">{EN ? "Blur strength:" : "Síla rozostření:"} <span id="bb-blur-v">{blur}</span> px</label>
             <input type="range" id="bb-blur" min={4} max={24} value={blur} style={{ width: "100%" }} onChange={(e) => setBlur(+e.target.value)} />
           </div>
           <button className="btn btn-primary btn-touch" id="bb-run" type="button" disabled={running} onClick={() => { void run(blur); }}>
-            {running ? "Zpracovávám…" : "Rozostřit pozadí"}
+            {running ? (EN ? "Processing…" : "Zpracovávám…") : (EN ? "Blur background" : "Rozostřit pozadí")}
           </button>
         </div>
       ) : null}
@@ -202,13 +203,13 @@ export default function BlurBackground({ locale }: ToolComponentProps) {
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span>
           <div className="rc-meta"><span className="rc-title">s-rozmazanym-pozadim.png</span><span className="rc-sub">{fmtSize(result.size)}</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}>Stáhnout</button>
+          <button className="btn btn-primary" type="button" onClick={download}>{EN ? "Download" : "Stáhnout"}</button>
         </div>
       ) : null}
 
-      {result ? <img src={result.url} alt="Výsledek" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} /> : null}
+      {result ? <img src={result.url} alt={EN ? "Result" : "Výsledek"} style={{ maxWidth: "100%", borderRadius: "0.5rem" }} /> : null}
       {error ? <p className="error-text" id="bb-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Běží lokálně přes AI model MODNet (onnxruntime-web) — při prvním použití se stáhne ~25 MB modelu. Obrázek neopustí váš počítač.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Runs locally via the MODNet AI model (onnxruntime-web) — the first use downloads ~25 MB of model data. The image never leaves your computer." : "Běží lokálně přes AI model MODNet (onnxruntime-web) — při prvním použití se stáhne ~25 MB modelu. Obrázek neopustí váš počítač."}</p>
     </div>
   );
 }
