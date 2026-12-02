@@ -57,6 +57,7 @@ const eventTypes = [
   { index: "C", title: "Soukromé oslavy", copy: "Osobní momenty s prostorem pro emoci, detail i překvapení.", tone: "paper" },
   { index: "D", title: "Komunitní akce", copy: "Formáty, které přirozeně propojí lidi kolem společného tématu.", tone: "green" },
   { index: "E", title: "Festivaly a veřejné akce", copy: "Od prvního návštěvníka po poslední světlo — s jasným provozem v pozadí.", tone: "ink" },
+  { index: "F", title: "Afterparty", copy: "Pokračování večera, které drží energii až do rána — hudba, světla i bezpečný provoz.", tone: "green" },
 ];
 
 const concepts = [
@@ -254,6 +255,7 @@ export function EventsPage() {
                     <option>Soukromá oslava</option>
                     <option>Komunitní akce</option>
                     <option>Festival / veřejná akce</option>
+                    <option>Afterparty</option>
                     <option>Jiné</option>
                   </select>
                 </label>
