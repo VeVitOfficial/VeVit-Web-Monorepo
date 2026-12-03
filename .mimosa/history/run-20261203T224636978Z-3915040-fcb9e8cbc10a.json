@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "mimosa-finding-history/v1",
+  "runId": "20261203T224636978Z-3915040-fcb9e8cbc10a",
+  "runStatus": "inconclusive",
+  "errors": [
+    "scan:src/components/start/HomePreview.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/start/StartClient.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/start/StartPage.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/app/start/[locale]/page.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:next-env.d.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/start/start-data.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+  ],
+  "target": ".",
+  "revision": "028c2abcec7b28dbf6a5c4f6a5bda2da55fa525c",
+  "diffHash": "2521ef44c73ddf005e2ff29fd6d9174887180afe91b91eafcd413b20888cc2e2",
+  "rulesVersion": "unavailable",
+  "recordedAt": "2026-12-03T22:46:36.978Z",
+  "timing": {
+    "startedAt": "2026-12-03T22:46:28.401Z",
+    "completedAt": "2026-12-03T22:46:36.978Z",
+    "durationMs": 8577
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "modelCalls": 0,
+    "measurement": "known-zero"
+  },
+  "findings": {
+    "total": 0,
+    "bySeverity": {},
+    "byStatus": {}
+  },
+  "coverage": {
+    "status": "partial",
+    "reasonCounts": {
+      "scanner_failed": 6,
+      "project_check_failed": 6
+    }
+  },
+  "evidenceBoundary": "static_only",
+  "immutableReport": ".mimosa/reports/task-review-sess_1391fd05-6caf-4d34-a6d2-93afa280af26-20261203T224636978Z-3915040-fcb9e8cbc10a.json"
+}

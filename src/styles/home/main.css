@@ -1599,6 +1599,13 @@ a.eco-tile:hover .eco-foot svg { color: var(--c-text); }
   a.eco-tile:hover, a.eco-tile:focus-visible { transform: none; }
 }
 
+/* Vstupní fade-in po přechodu z úvodní stránky (/). Třídu nastavuje inline skript
+   v page.tsx ještě před prvním vykreslením (src/components/start/start-data.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  html.vv-fade-in body { animation: home-fade-in 0.5s ease-out; }
+}
+@keyframes home-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
 
 /* ============================================================
    SVĚTLÝ REŽIM — řídí ho nastavení systému (prefers-color-scheme)

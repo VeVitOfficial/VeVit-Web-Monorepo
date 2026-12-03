@@ -56,7 +56,17 @@ export function proxy(request: NextRequest) {
   if (pathname === "/robots.txt" || pathname === "/sitemap.xml" || publicFile.test(pathname) || publicHtml.has(pathname)) return NextResponse.next();
 
   const parts = pathname.split("/").filter(Boolean);
-  if (parts.length === 0) return redirect(request, `/${preferredLocale(request)}/home`);
+  // / a /<locale> → úvodní stránka (launchpad) v jazyce z cookie `vevit-lang`.
+  // Přepis (ne redirect), ať v prohlížeči zůstane URL beze změny.
+  if (parts.length === 0 || (parts.length === 1 && locales.has(parts[0]))) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/start/${parts[0] ?? preferredLocale(request)}`;
+    return NextResponse.rewrite(url);
+  }
+  // Interní routa launchpadu nemá vlastní veřejnou URL.
+  if (parts[0] === "start") {
+    return redirect(request, parts.length === 2 && locales.has(parts[1]) ? `/${parts[1]}` : "/");
+  }
   let locale: string | null = null;
   if (locales.has(parts[0])) locale = parts.shift() ?? null;
   const section = parts[0];

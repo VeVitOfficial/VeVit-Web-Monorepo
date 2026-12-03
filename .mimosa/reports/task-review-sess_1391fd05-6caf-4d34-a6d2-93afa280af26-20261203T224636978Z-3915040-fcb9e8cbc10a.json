@@ -1,0 +1,375 @@
+{
+  "schema_version": "mimosa-task-review/v2",
+  "run_id": "20261203T224636978Z-3915040-fcb9e8cbc10a",
+  "run_status": "inconclusive",
+  "errors": [
+    {
+      "stage": "scan",
+      "target": "src/components/start/HomePreview.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/start/StartClient.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/start/StartPage.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/app/start/[locale]/page.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "next-env.d.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/start/start-data.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    }
+  ],
+  "coverage": {
+    "schema_version": "mimosa-hook-coverage/v1",
+    "status": "partial",
+    "scope": "hook_observed_diff",
+    "baseline": {
+      "complete": true,
+      "captured_files": 1088,
+      "candidate_limit": 5000,
+      "truncated": false,
+      "enumeration_error_count": 0,
+      "snapshot_error_count": 0,
+      "compensated_target_count": 6
+    },
+    "change_tracking": {
+      "touched_observed": 4,
+      "touched_retained": 4,
+      "truncated": false,
+      "bash_mutation": true,
+      "bash_discovered": 6,
+      "bash_discovery_limit": 80,
+      "bash_discovery_truncated": false
+    },
+    "candidates": {
+      "eligible_files": 6,
+      "selected_files": 6,
+      "limit": 20,
+      "truncated": false
+    },
+    "scanning": {
+      "required_files": 6,
+      "scanned_files": 0,
+      "skipped_files": 0,
+      "failed_files": 6,
+      "project_checks_required": 0,
+      "project_checks_completed": 0
+    },
+    "notification": {
+      "eligible_findings": 0,
+      "detailed_findings": 0,
+      "detail_limit": 3,
+      "truncated": false
+    },
+    "reason_counts": {
+      "scanner_failed": 6,
+      "project_check_failed": 6
+    },
+    "reasons": [
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/start/HomePreview.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/start/StartClient.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/start/StartPage.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/app/start/[locale]/page.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "next-env.d.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/start/start-data.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/start/HomePreview.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/start/StartClient.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/start/StartPage.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/app/start/[locale]/page.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "next-env.d.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/start/start-data.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      }
+    ],
+    "reasons_truncated": false
+  },
+  "generated_at": "2026-12-03T22:46:36.978Z",
+  "session_id": "sess_1391fd05-6caf-4d34-a6d2-93afa280af26",
+  "target": ".",
+  "revision": "028c2abcec7b28dbf6a5c4f6a5bda2da55fa525c",
+  "rules_version": "unavailable",
+  "diff_hash": "2521ef44c73ddf005e2ff29fd6d9174887180afe91b91eafcd413b20888cc2e2",
+  "diff": {
+    "algorithm": "sha256",
+    "changed_file_count": 6,
+    "changed_files": [
+      {
+        "file": "next-env.d.ts",
+        "ranges": [
+          {
+            "start": 3,
+            "end": 4
+          }
+        ],
+        "before_hash": "0f70629890b72a0a82e91972cc032c04b658b26c265373cb711cf576bfbf8fcc",
+        "after_hash": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b"
+      },
+      {
+        "file": "src/app/start/[locale]/page.tsx",
+        "ranges": [
+          {
+            "start": 4,
+            "end": 4
+          },
+          {
+            "start": 10,
+            "end": 21
+          },
+          {
+            "start": 27,
+            "end": 46
+          }
+        ],
+        "before_hash": "938f0baca8d7e390aab7894f909053c7f4f0b7e1da112bc2aac1e4d2ce9e55be",
+        "after_hash": "b5577c8d964ab0958a0705fcbcb0cabf1244f06c3fad36c185cb9880db78a0f7"
+      },
+      {
+        "file": "src/components/start/HomePreview.tsx",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 87
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "51ffd7537aa4f7887e2c63e78945034e4074e6711454be01fa56e14e18fadd90"
+      },
+      {
+        "file": "src/components/start/start-data.ts",
+        "ranges": [
+          {
+            "start": 87,
+            "end": 88
+          },
+          {
+            "start": 102,
+            "end": 102
+          },
+          {
+            "start": 113,
+            "end": 113
+          },
+          {
+            "start": 124,
+            "end": 124
+          },
+          {
+            "start": 135,
+            "end": 135
+          },
+          {
+            "start": 146,
+            "end": 146
+          },
+          {
+            "start": 157,
+            "end": 157
+          },
+          {
+            "start": 168,
+            "end": 168
+          },
+          {
+            "start": 179,
+            "end": 182
+          }
+        ],
+        "before_hash": "0dea364c54a72353bc432a0b3838b0bad0bb8c8a2851dd2d95261d55cb888cf2",
+        "after_hash": "ebf42a226001558d0acddc9a77c0c37e3287a7141884bf18723290d4748b9bb7"
+      },
+      {
+        "file": "src/components/start/StartClient.tsx",
+        "ranges": [
+          {
+            "start": 4,
+            "end": 11
+          }
+        ],
+        "before_hash": "91ab46d3956b4a3c26d8079dc933e385caf29c7f3a173d6e4315dc24290df1b7",
+        "after_hash": "a3d754f419cdc9b6e224e3b1745b857e3df0cc525e6f7e69a0fc876742ef2314"
+      },
+      {
+        "file": "src/components/start/StartPage.tsx",
+        "ranges": [
+          {
+            "start": 3,
+            "end": 4
+          },
+          {
+            "start": 80,
+            "end": 80
+          },
+          {
+            "start": 87,
+            "end": 91
+          },
+          {
+            "start": 110,
+            "end": 110
+          },
+          {
+            "start": 112,
+            "end": 121
+          },
+          {
+            "start": 128,
+            "end": 129
+          },
+          {
+            "start": 134,
+            "end": 134
+          },
+          {
+            "start": 143,
+            "end": 143
+          },
+          {
+            "start": 153,
+            "end": 153
+          },
+          {
+            "start": 161,
+            "end": 161
+          }
+        ],
+        "before_hash": "6a761ac89848aab588948042d203eb17b71a628eda4e85ad541377ee938e35e2",
+        "after_hash": "084f7755ad112e71a0700290b8d2d04ce7fcaff10e823399eff4f295b0f7622a"
+      }
+    ]
+  },
+  "timing": {
+    "started_at": "2026-12-03T22:46:28.401Z",
+    "completed_at": "2026-12-03T22:46:36.978Z",
+    "duration_ms": 8577,
+    "measurement": "hook_wall_clock"
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "model_calls": 0,
+    "measurement": "known-zero"
+  },
+  "telemetry": {
+    "schemaVersion": "mimosa-gate-telemetry/v1",
+    "profile": "gate",
+    "operation": "Stop",
+    "outcome": "partial/INCONCLUSIVE",
+    "latencyMs": 8577,
+    "peakMemoryBytes": 119353344,
+    "memoryMeasurement": "max-observed-process-rss",
+    "scannedFiles": 0,
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "measurement": "not-applicable"
+    },
+    "denyCount": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "total": 0,
+      "modelCalls": 0,
+      "measurement": "known-zero"
+    }
+  },
+  "finding_count": 0,
+  "rewake_finding_count": 0,
+  "evidence_boundary": {
+    "scan": "candidate",
+    "static_fix_verification": "observed_static_only",
+    "runtime_verification": "not_performed"
+  },
+  "finding_events": [],
+  "findings": [],
+  "artifacts": {
+    "immutable_report": ".mimosa/reports/task-review-sess_1391fd05-6caf-4d34-a6d2-93afa280af26-20261203T224636978Z-3915040-fcb9e8cbc10a.json",
+    "latest_report": ".mimosa/reports/task-review-sess_1391fd05-6caf-4d34-a6d2-93afa280af26.json",
+    "history_summary": ".mimosa/history/run-20261203T224636978Z-3915040-fcb9e8cbc10a.json"
+  }
+}

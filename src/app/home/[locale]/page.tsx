@@ -8,6 +8,7 @@ import { EcoAtom } from "@/components/home/eco-atom";
 import { EcoBoard } from "@/components/home/eco-board";
 import { RoadTowers } from "@/components/home/road-towers";
 import { sceneStrings } from "@/components/home/scene-i18n";
+import { HOME_FADE_SCRIPT } from "@/components/start/start-data";
 
 // Legacy CSS — importujeme z public/ (jako account stránky importují
 // src/styles/account.css), aby styl zůstal jediný zdroj.
@@ -27,7 +28,8 @@ async function readLocale(params: Promise<{ locale: string }>): Promise<string> 
   return SUPPORTED.includes(value) ? value : "cs";
 }
 
-export const metadata: Metadata = {
+// Metadata vrací generateMetadata níže (canonical závisí na jazyku).
+const homeMetadata: Metadata = {
   title: { absolute: "VeVit | Nástroje, hry a vzdělávání" },
   description: "Nástroje, hry a lekce na jednom místě. Bez reklam.",
   openGraph: {
@@ -47,6 +49,13 @@ export const viewport: Viewport = {
   themeColor: "#0d0d0d",
 };
 
+// `/` je úvodní stránka (launchpad), home proto potřebuje vlastní canonical — výchozí
+// "/" z root layoutu by jinak tvrdil, že home je jeho duplikát.
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const url = `https://www.vevit.cz/${await readLocale(params)}/home`;
+  return { ...homeMetadata, alternates: { canonical: url }, openGraph: { ...homeMetadata.openGraph, url } };
+}
+
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await readLocale(params);
@@ -54,6 +63,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const SC = sceneStrings(locale);
   return (
     <>
+      {/* Fade-in po přechodu z úvodní stránky: přečte příznak dřív, než se cokoli vykreslí. */}
+      <script dangerouslySetInnerHTML={{ __html: HOME_FADE_SCRIPT }} />
       {/* ============ NAV ============ */}
       <header className="nav" data-nav role="banner">
         <div className="container nav-inner">
