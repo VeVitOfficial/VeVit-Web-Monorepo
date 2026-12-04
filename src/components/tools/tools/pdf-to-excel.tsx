@@ -34,6 +34,7 @@ const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.s
 
 export default function PdfToExcel({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [progress, setProgress] = useState<{ pct: number; label: string } | null>(null);
@@ -66,18 +67,18 @@ export default function PdfToExcel({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file) return;
-    setError(""); setInfo(""); setDone(false); setBlobUrl(""); setState("processing"); setProgress({ pct: 5, label: "Načítám knihovny…" });
+    setError(""); setInfo(""); setDone(false); setBlobUrl(""); setState("processing"); setProgress({ pct: 5, label: EN ? "Loading libraries…" : "Načítám knihovny…" });
     try {
       await ensurePdfjs();
       await loadScript("/tools/assets/js/lib/xlsx.full.min.js");
-      setProgress({ pct: 15, label: "Načítám PDF…" });
+      setProgress({ pct: 15, label: EN ? "Loading PDF…" : "Načítám PDF…" });
       const buf = await file.arrayBuffer();
       const doc = await pdfjs().getDocument({ data: new Uint8Array(buf) }).promise;
       const total = doc.numPages;
       const tables: { name: string; rows: string[][] }[] = [];
       const paragraphs: string[] = [];
       for (let i = 1; i <= total; i++) {
-        setProgress({ pct: 15 + Math.round((60 * i) / total), label: `Analyzuji stranu ${i}/${total}` });
+        setProgress({ pct: 15 + Math.round((60 * i) / total), label: EN ? `Analyzing page ${i}/${total}` : `Analyzuji stranu ${i}/${total}` });
         const page = await doc.getPage(i);
         const content = await page.getTextContent();
         const viewport = page.getViewport({ scale: 1 });
@@ -97,7 +98,7 @@ export default function PdfToExcel({ locale }: ToolComponentProps) {
           if (b.kind === "table") {
             tableOnPage += 1;
             // název listu: "Strana N", více tabulek na straně → "Strana N-2"
-            tables.push({ name: tableOnPage === 1 ? `Strana ${i}` : `Strana ${i}-${tableOnPage}`, rows: b.rows });
+            tables.push({ name: tableOnPage === 1 ? (EN ? `Page ${i}` : `Strana ${i}`) : (EN ? `Page ${i}-${tableOnPage}` : `Strana ${i}-${tableOnPage}`), rows: b.rows });
           } else if (b.text.trim()) {
             paragraphs.push(b.text.trim());
           }
@@ -107,28 +108,28 @@ export default function PdfToExcel({ locale }: ToolComponentProps) {
       const X = xlsx();
       const book = X.utils.book_new();
       if (tables.length) {
-        setInfo(`Detekováno ${tables.length} ${tables.length === 1 ? "tabulka" : tables.length < 5 ? "tabulky" : "tabulek"} — každá bude jako samostatný list.`);
+        setInfo(EN ? `Detected ${tables.length} ${tables.length === 1 ? "table" : "tables"} — each will become a separate sheet.` : `Detekováno ${tables.length} ${tables.length === 1 ? "tabulka" : tables.length < 5 ? "tabulky" : "tabulek"} — každá bude jako samostatný list.`);
         for (const tb of tables) X.utils.book_append_sheet(book, X.utils.aoa_to_sheet(tb.rows), tb.name.slice(0, 31));
       } else if (paragraphs.length) {
-        setInfo("Tabulky nenalezeny — exportuji text.");
+        setInfo(EN ? "No tables found — exporting text." : "Tabulky nenalezeny — exportuji text.");
         X.utils.book_append_sheet(book, X.utils.aoa_to_sheet(paragraphs.map((p) => [p])), "Text");
       } else {
         setProgress(null);
-        setInfo("PDF neobsahuje textovou vrstvu (pravděpodobně je to sken).");
-        setState("error", "PDF neobsahuje textovou vrstvu.");
+        setInfo(EN ? "The PDF has no text layer (it is probably a scan)." : "PDF neobsahuje textovou vrstvu (pravděpodobně je to sken).");
+        setState("error", EN ? "The PDF has no text layer." : "PDF neobsahuje textovou vrstvu.");
         return;
       }
 
-      setProgress({ pct: 85, label: "Zapisuji XLSX…" });
+      setProgress({ pct: 85, label: EN ? "Writing XLSX…" : "Zapisuji XLSX…" });
       const out = X.write(book, { type: "array", bookType: "xlsx" });
       const blob = new Blob([out], { type: XLSX_MIME });
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setDone(true); setState("success");
-      toastSuccess("PDF bylo převedeno do Excelu");
+      toastSuccess(EN ? "PDF converted to Excel" : "PDF bylo převedeno do Excelu");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Převod do Excelu selhal.";
+      const m = (e as Error).message || (EN ? "Excel conversion failed." : "Převod do Excelu selhal.");
       setError(m); setState("error", m);
     }
   };
@@ -137,7 +138,7 @@ export default function PdfToExcel({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="px-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="px-drop" role="button" tabIndex={0} aria-label={EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -145,14 +146,14 @@ export default function PdfToExcel({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to choose" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={EN ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -162,10 +163,10 @@ export default function PdfToExcel({ locale }: ToolComponentProps) {
       )}
 
       <div className="stack-sm" id="px-work">
-        <p className="muted" id="px-info" style={{ fontSize: "0.85rem" }}>{info || "Nástroj najde v PDF tabulky (faktury, výpisy) a převede je do listů XLSX. Bez tabulek exportuje text jako jeden sloupec — náhrada, ať nástroj není zbytečný."}</p>
+        <p className="muted" id="px-info" style={{ fontSize: "0.85rem" }}>{info || (EN ? "The tool finds tables in the PDF (invoices, statements) and converts them into XLSX sheets. Without tables it exports text as a single column — a fallback so the tool isn't useless." : "Nástroj najde v PDF tabulky (faktury, výpisy) a převede je do listů XLSX. Bez tabulek exportuje text jako jeden sloupec — náhrada, ať nástroj není zbytečný.")}</p>
         <div className="row" style={{ flexWrap: "wrap" }}>
           <button className="btn btn-primary btn-touch" id="px-run" type="button" disabled={!file} onClick={run}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h18v18H3z" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></svg> Převést do Excelu
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h18v18H3z" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /><path d="M15 3v18" /></svg> {EN ? "Convert to Excel" : "Převést do Excelu"}
           </button>
         </div>
       </div>
@@ -177,11 +178,11 @@ export default function PdfToExcel({ locale }: ToolComponentProps) {
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 3h18v18H3z" /><path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" /></svg></span>
           <div className="rc-meta"><span className="rc-title">tabulky.xlsx</span><span className="rc-sub">{info}</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download" : "Stáhnout"}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Převod běží lokálně přes pdf.js a SheetJS — soubor neopustí váš počítač.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Conversion runs locally via pdf.js and SheetJS — the file never leaves your computer." : "Převod běží lokálně přes pdf.js a SheetJS — soubor neopustí váš počítač."}</div>
     </div>
   );
 }

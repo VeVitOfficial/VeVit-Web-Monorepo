@@ -51,6 +51,7 @@ function generate(n: number, unit: Unit, classic: boolean): string {
 }
 
 export default function LoremIpsum({ locale }: ToolComponentProps) {
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [count, setCount] = useState(3);
   const [unit, setUnit] = useState<Unit>("paragraphs");
   const [classic, setClassic] = useState(true);
@@ -68,35 +69,35 @@ export default function LoremIpsum({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "46rem", margin: "0 auto" }}>
       <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="li-count">Počet</label>
+          <label className="field-label" htmlFor="li-count">{t("Počet", "Count")}</label>
           <input className="input" id="li-count" type="number" value={count} min={1} max={999} onChange={(e) => setCount(+e.target.value || 3)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="li-unit">Jednotka</label>
+          <label className="field-label" htmlFor="li-unit">{t("Jednotka", "Unit")}</label>
           <select className="select" id="li-unit" value={unit} onChange={(e) => setUnit(e.target.value as Unit)}>
-            <option value="paragraphs">Odstavce</option>
-            <option value="sentences">Věty</option>
-            <option value="words">Slova</option>
+            <option value="paragraphs">{t("Odstavce", "Paragraphs")}</option>
+            <option value="sentences">{t("Věty", "Sentences")}</option>
+            <option value="words">{t("Slova", "Words")}</option>
           </select>
         </div>
         <button className="btn btn-primary" id="li-gen" type="button" onClick={onGen}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M13 4v16" /><path d="M17 4v16" /><path d="M19 4H9.5a4.5 4.5 0 0 0 0 9H13" /></svg>
-          Generovat
+          {t("Generovat", "Generate")}
         </button>
         <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>
-          <input type="checkbox" id="li-classic" checked={classic} onChange={(e) => setClassic(e.target.checked)} /> Začít „Lorem ipsum…“
+          <input type="checkbox" id="li-classic" checked={classic} onChange={(e) => setClassic(e.target.checked)} /> {t("Začít „Lorem ipsum…“", "Start with \u201eLorem ipsum\u2026\u201c")}
         </label>
       </div>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="li-out">Text</label>
+        <label className="field-label" htmlFor="li-out">{t("Text", "Text")}</label>
         <textarea className="textarea" id="li-out" rows={10} readOnly value={out} />
         <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.5rem" }}>
           <button className="btn btn-secondary" id="li-copy" type="button" disabled={!out} onClick={onCopy}>
-            <Icon name="Copy" size={16} /> Kopírovat
+            <Icon name="Copy" size={16} /> {t("Kopírovat", "Copy")}
           </button>
         </div>
       </div>
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Generuje zástupný text lokálně (klasické lorem ipsum slovo po slově).</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{t("Generuje zástupný text lokálně (klasické lorem ipsum slovo po slově).", "Generates placeholder text locally (classic lorem ipsum, word by word).")}</p>
     </div>
   );
 }

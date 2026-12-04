@@ -17,10 +17,23 @@ const S = {
   note: "Modelový výpočet složeného úročení (nezohledňuje daň z úroků ani inflaci). Výpočet běží živě v prohlížeči.",
 };
 
+const S_EN = {
+  principal: "Initial deposit (CZK)",
+  pmt: "Monthly deposit (CZK)",
+  rate: "Interest rate p.a. (%)",
+  years: "Term (years)",
+  freq: "Compounding frequency",
+  invested: "Total invested",
+  gain: "Gain",
+  total: "Final value",
+  note: "Model calculation of compound interest (ignores interest tax and inflation). Computed live in the browser.",
+};
+
 const FREQS = [["1", "Ročně"], ["2", "Půletálně"], ["4", "Čtvrtletně"], ["12", "Měsíčně"]] as const;
+const FREQS_EN = [["1", "Annually"], ["2", "Semi-annually"], ["4", "Quarterly"], ["12", "Monthly"]] as const;
 
 function kc(n: number, locale: string) {
-  return n.toLocaleString(locale, { maximumFractionDigits: 0 }) + " Kč";
+  return n.toLocaleString(locale, { maximumFractionDigits: 0 }) + (locale === "en" ? " CZK" : " Kč");
 }
 
 // Výpočet 1:1 s legacy compound-interest-calc.js.
@@ -59,6 +72,9 @@ function liveCompute(locale: string) {
 }
 
 export default function CompoundInterestCalc({ locale }: ToolComponentProps) {
+  const EN = locale === "en";
+  const L = EN ? S_EN : S;
+  const FREQS_L = EN ? FREQS_EN : FREQS;
   // výchozí hodnoty z legacy HTML: P=10000, PMT=1000, rate=6, years=10, freq=12
   const initial = useMemo(() => compute(10000, 1000, 6 / 100, 10, 12, locale), [locale]);
 
@@ -66,38 +82,38 @@ export default function CompoundInterestCalc({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="ci-principal">{S.principal}</label>
+          <label className="field-label" htmlFor="ci-principal">{L.principal}</label>
           <input className="input" type="number" id="ci-principal" min={0} step={100} defaultValue={10000} inputMode="decimal" onInput={() => liveCompute(locale)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="ci-pmt">{S.pmt}</label>
+          <label className="field-label" htmlFor="ci-pmt">{L.pmt}</label>
           <input className="input" type="number" id="ci-pmt" min={0} step={100} defaultValue={1000} inputMode="decimal" onInput={() => liveCompute(locale)} />
         </div>
       </div>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="ci-rate">{S.rate}</label>
+          <label className="field-label" htmlFor="ci-rate">{L.rate}</label>
           <input className="input" type="number" id="ci-rate" min={0} step={0.01} defaultValue={6} inputMode="decimal" onInput={() => liveCompute(locale)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="ci-years">{S.years}</label>
+          <label className="field-label" htmlFor="ci-years">{L.years}</label>
           <input className="input" type="number" id="ci-years" min={1} max={80} step={1} defaultValue={10} inputMode="numeric" onInput={() => liveCompute(locale)} />
         </div>
       </div>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="ci-freq">{S.freq}</label>
+        <label className="field-label" htmlFor="ci-freq">{L.freq}</label>
         <select className="select" id="ci-freq" defaultValue="12" onChange={() => liveCompute(locale)}>
-          {FREQS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+          {FREQS_L.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
         </select>
       </div>
 
       <div className="glass" style={{ borderRadius: "0.75rem", padding: "0.5rem 1rem" }} role="status" aria-live="polite">
-        <div className="kv"><span className="k">{S.invested}</span><span className="v" id="ci-invested">{initial.invested}</span></div>
-        <div className="kv"><span className="k">{S.gain}</span><span className="v accent" id="ci-gain">{initial.gain}</span></div>
-        <div className="kv"><span className="k">{S.total}</span><span className="v" id="ci-total">{initial.total}</span></div>
+        <div className="kv"><span className="k">{L.invested}</span><span className="v" id="ci-invested">{initial.invested}</span></div>
+        <div className="kv"><span className="k">{L.gain}</span><span className="v accent" id="ci-gain">{initial.gain}</span></div>
+        <div className="kv"><span className="k">{L.total}</span><span className="v" id="ci-total">{initial.total}</span></div>
       </div>
 
-      <p className="muted" style={{ fontSize: "0.8rem" }}>{S.note}</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{L.note}</p>
     </div>
   );
 }

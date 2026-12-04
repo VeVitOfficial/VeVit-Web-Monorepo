@@ -65,7 +65,7 @@ export default function FileEncryption({ locale }: ToolComponentProps) {
     if (!file) return;
     if (!pass) { fail(L.errNoPass); return; }
     clearErr();
-    setProgress({ value: 10, label: mode === "enc" ? "Načítám soubor…" : "Načítám šifrovaný soubor…" });
+    setProgress({ value: 10, label: locale === "en" ? (mode === "enc" ? "Loading file…" : "Loading encrypted file…") : (mode === "enc" ? "Načítám soubor…" : "Načítám šifrovaný soubor…") });
     try {
       const buf = await file.arrayBuffer();
       const r = mode === "enc" ? await encrypt(buf) : await decrypt(buf);
@@ -84,13 +84,13 @@ export default function FileEncryption({ locale }: ToolComponentProps) {
   async function encrypt(buf: ArrayBuffer): Promise<{ blob: Blob; name: string }> {
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const iv = crypto.getRandomValues(new Uint8Array(12));
-    setProgress({ value: 25, label: "Odvozuji klíč (PBKDF2)…" });
+    setProgress({ value: 25, label: locale === "en" ? "Deriving key (PBKDF2)…" : "Odvozuji klíč (PBKDF2)…" });
     const key = await deriveKey(pass, salt);
-    setProgress({ value: 50, label: "Šifruji (AES-256-GCM)…" });
+    setProgress({ value: 50, label: locale === "en" ? "Encrypting (AES-256-GCM)…" : "Šifruji (AES-256-GCM)…" });
     const cipher = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv as BufferSource }, key, buf));
     const out = new Uint8Array(MAGIC.length + 1 + salt.length + iv.length + cipher.length);
     out.set(MAGIC, 0); out[8] = VER; out.set(salt, 9); out.set(iv, 25); out.set(cipher, 37);
-    return { blob: new Blob([out], { type: "application/octet-stream" }), name: (file?.name || "soubor") + ".vevitenc" };
+    return { blob: new Blob([out], { type: "application/octet-stream" }), name: (file?.name || (locale === "en" ? "file" : "soubor")) + ".vevitenc" };
   }
 
   async function decrypt(buf: ArrayBuffer): Promise<{ blob: Blob; name: string }> {
@@ -99,11 +99,11 @@ export default function FileEncryption({ locale }: ToolComponentProps) {
     const ver = data[8];
     if (ver !== VER) throw new Error(L.errBadVer.replace("{ver}", String(ver)));
     const salt = data.slice(9, 25), iv = data.slice(25, 37), cipher = data.slice(37);
-    setProgress({ value: 25, label: "Odvozuji klíč (PBKDF2)…" });
+    setProgress({ value: 25, label: locale === "en" ? "Deriving key (PBKDF2)…" : "Odvozuji klíč (PBKDF2)…" });
     const key = await deriveKey(pass, salt);
-    setProgress({ value: 55, label: "Dešifruji…" });
+    setProgress({ value: 55, label: locale === "en" ? "Decrypting…" : "Dešifruji…" });
     const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv as BufferSource }, key, cipher as BufferSource);
-    const name = (file?.name.replace(/\.vevitenc$/i, "") || "soubor");
+    const name = (file?.name.replace(/\.vevitenc$/i, "") || (locale === "en" ? "file" : "soubor"));
     return { blob: new Blob([plain], { type: "application/octet-stream" }), name };
   }
 

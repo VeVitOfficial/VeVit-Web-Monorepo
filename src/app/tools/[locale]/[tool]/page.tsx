@@ -7,8 +7,8 @@ import { RecordRecent } from "@/components/tools/record-recent";
 import { ToolIcon } from "@/components/tools/tool-icons";
 import { ToolHost } from "@/components/tools/tool-host";
 import {
-  getTool, TOOLS, HUB_I18N, TOOL_UI_I18N, SUPPORTED_LOCALES, CATEGORY_COLORS, CATEGORY_LABELS,
-  statusLabel, locationMeta, localizeTool, reverseSlug, type Locale, type ToolStatus,
+  getTool, TOOLS, HUB_I18N, TOOL_UI_I18N, SUPPORTED_LOCALES, CATEGORY_COLORS,
+  categoryLabel, statusLabel, locationMeta, localizeTool, reverseSlug, type Locale, type ToolStatus,
 } from "@/components/tools/registry/data";
 import { toolAlternates } from "@/lib/tools-seo";
 
@@ -33,8 +33,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).tool;
   const tool = getTool(slug);
-  if (!tool) return { title: "Nástroj nenalezen | EveryTool.cz" };
   const locale = await readLocale(params);
+  if (!tool) return { title: locale === "en" ? "Tool not found | EveryTool.cz" : "Nástroj nenalezen | EveryTool.cz" };
   const loc = localizeTool(tool, locale);
   return {
     title: `${loc.name} | EveryTool.cz`,
@@ -90,6 +90,7 @@ export default async function ToolPage({ params }: Props) {
           categories: strings.header_categories,
           login: strings.header_login,
           login_title: strings.header_login_title,
+          home_aria: strings.home_aria,
           brand_name: "EveryTool",
         }}
       />
@@ -104,7 +105,7 @@ export default async function ToolPage({ params }: Props) {
             {strings.header_categories}
           </a>
           <span className="sep">/</span>
-          <span style={{ color }}>{CATEGORY_LABELS[tool.category]}</span>
+          <span style={{ color }}>{categoryLabel(tool.category, locale)}</span>
           <span className="sep">/</span>
           <span>{L.name}</span>
         </nav>

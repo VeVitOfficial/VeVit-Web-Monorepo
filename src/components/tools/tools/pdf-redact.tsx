@@ -43,6 +43,7 @@ let boxSeq = 1;
 
 export default function PdfRedact({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [pageNum, setPageNum] = useState(1);
@@ -97,7 +98,7 @@ export default function PdfRedact({ locale }: ToolComponentProps) {
         }
       }
       await drawPage(doc, page);
-    } catch (e) { setError((e as Error).message || "Náhled se nepodařilo načíst."); }
+    } catch (e) { setError((e as Error).message || (EN ? "Failed to load the preview." : "Náhled se nepodařilo načíst.")); }
     finally { setLoading(false); }
   };
 
@@ -156,31 +157,31 @@ export default function PdfRedact({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file || !boxes.length) return;
-    setError(""); setState("processing"); setProgress({ pct: 10, label: "Načítám pdf-lib…" });
+    setError(""); setState("processing"); setProgress({ pct: 10, label: EN ? "Loading pdf-lib…" : "Načítám pdf-lib…" });
     try {
       await loadScript("/tools/assets/js/lib/pdf-lib.min.js");
       const P = pdfLib();
-      setProgress({ pct: 30, label: "Načítám PDF…" });
+      setProgress({ pct: 30, label: EN ? "Loading PDF…" : "Načítám PDF…" });
       const buf = await file.arrayBuffer();
       const doc = await P.PDFDocument.load(buf, { ignoreEncryption: true });
       const pages = doc.getPages();
       const black = P.rgb(0, 0, 0);
-      setProgress({ pct: 60, label: `Kreslím ${boxes.length} obdélníků…` });
+      setProgress({ pct: 60, label: EN ? `Drawing ${boxes.length} rectangles…` : `Kreslím ${boxes.length} obdélníků…` });
       for (const b of boxes) {
         const page = pages[b.page - 1];
         if (!page) continue;
         page.drawRectangle({ x: b.x, y: b.y, width: b.w, height: b.h, color: black });
       }
-      setProgress({ pct: 88, label: "Ukládám zakryté PDF…" });
+      setProgress({ pct: 88, label: EN ? "Saving redacted PDF…" : "Ukládám zakryté PDF…" });
       const bytes = await doc.save();
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setState("success");
-      toastSuccess("Citlivé části byly zakryty");
+      toastSuccess(EN ? "Sensitive parts redacted" : "Citlivé části byly zakryty");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Zakrytí selhalo.";
+      const m = (e as Error).message || (EN ? "Redaction failed." : "Zakrytí selhalo.");
       setError(m); setState("error", m);
     }
   };
@@ -209,7 +210,7 @@ export default function PdfRedact({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="rd-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="rd-drop" role="button" tabIndex={0} aria-label={EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -217,14 +218,14 @@ export default function PdfRedact({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to choose" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={EN ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -236,25 +237,25 @@ export default function PdfRedact({ locale }: ToolComponentProps) {
       {pageCount > 0 && (
         <div className="stack-sm" id="rd-work">
           <div className="row" style={{ alignItems: "center", flexWrap: "wrap" }}>
-            <button type="button" className="btn btn-ghost btn-icon-sm" aria-label="Předchozí strana" disabled={pageNum <= 1} onClick={() => goToPage(pageNum - 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
-            <span className="mono" style={{ fontSize: "0.85rem" }}>Strana {pageNum} / {pageCount}</span>
-            <button type="button" className="btn btn-ghost btn-icon-sm" aria-label="Další strana" disabled={pageNum >= pageCount} onClick={() => goToPage(pageNum + 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
-            <span className="muted" style={{ fontSize: "0.85rem" }}>· {boxes.length} obdélníků celkem</span>
+            <button type="button" className="btn btn-ghost btn-icon-sm" aria-label={EN ? "Previous page" : "Předchozí strana"} disabled={pageNum <= 1} onClick={() => goToPage(pageNum - 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg></button>
+            <span className="mono" style={{ fontSize: "0.85rem" }}>{EN ? "Page" : "Strana"} {pageNum} / {pageCount}</span>
+            <button type="button" className="btn btn-ghost btn-icon-sm" aria-label={EN ? "Next page" : "Další strana"} disabled={pageNum >= pageCount} onClick={() => goToPage(pageNum + 1)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6" /></svg></button>
+            <span className="muted" style={{ fontSize: "0.85rem" }}>· {EN ? `${boxes.length} rectangles total` : `${boxes.length} obdélníků celkem`}</span>
           </div>
-          <p className="muted" style={{ fontSize: "0.85rem" }}>Táhněte myší přes náhled a nakreslete černý obdélník přes citlivou část. Strany přepínáte šipkami. Pozor: zakrytí je vizuální, text zůstává v souboru vybratelný.</p>
+          <p className="muted" style={{ fontSize: "0.85rem" }}>{EN ? "Drag with the mouse over the preview to draw a black rectangle over the sensitive part. Switch pages with the arrows. Note: redaction is visual only, the text stays selectable in the file." : "Táhněte myší přes náhled a nakreslete černý obdélník přes citlivou část. Strany přepínáte šipkami. Pozor: zakrytí je vizuální, text zůstává v souboru vybratelný."}</p>
 
           <div className="pdf-preview-frame" style={{ position: "relative", display: "inline-block", maxWidth: "100%", userSelect: "none" }}>
-            <canvas ref={canvasRef} aria-label={`Náhled strany ${pageNum}`} style={{ maxWidth: "100%", display: "block", boxShadow: "0 3px 12px rgba(0,0,0,.28)" }} />
+            <canvas ref={canvasRef} aria-label={EN ? `Page ${pageNum} preview` : `Náhled strany ${pageNum}`} style={{ maxWidth: "100%", display: "block", boxShadow: "0 3px 12px rgba(0,0,0,.28)" }} />
             <div
               role="application"
-              aria-label={`Oblast kreslení na straně ${pageNum}`}
+              aria-label={EN ? `Drawing area on page ${pageNum}` : `Oblast kreslení na straně ${pageNum}`}
               style={{ position: "absolute", inset: 0, cursor: "crosshair", touchAction: "none" }}
               onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerUp}
             >
               {pageBoxes.map((b) => (
-                <div key={b.id} aria-hidden="true" title={`Zakrýt ${Math.round(b.w)}×${Math.round(b.h)} pt`}
+                <div key={b.id} aria-hidden="true" title={EN ? `Redact ${Math.round(b.w)}×${Math.round(b.h)} pt` : `Zakrýt ${Math.round(b.w)}×${Math.round(b.h)} pt`}
                   style={{ position: "absolute", left: b.x * SCALE, top: (pageSize.h - b.y - b.h) * SCALE, width: b.w * SCALE, height: b.h * SCALE, background: "#000", outline: "1px dashed rgba(255,255,255,.6)" }} />
               ))}
               {dragStyle && (
@@ -264,12 +265,12 @@ export default function PdfRedact({ locale }: ToolComponentProps) {
           </div>
 
           {boxes.length > 0 && (
-            <div className="file-list" aria-label="Nakreslené obdélníky">
+            <div className="file-list" aria-label={EN ? "Drawn rectangles" : "Nakreslené obdélníky"}>
               {boxes.map((b) => (
                 <div className="file-item" key={b.id}>
                   <span className="fi-ico" style={{ background: "#000", borderRadius: ".375rem" }} aria-hidden="true" />
-                  <span className="fi-meta"><span className="fi-name">Obdélník #{b.id}</span><span className="fi-size">strana {b.page} · {Math.round(b.w)}×{Math.round(b.h)} pt</span></span>
-                  <button type="button" className="btn btn-ghost btn-icon-sm fi-remove" aria-label={`Odebrat obdélník ${b.id}`} onClick={() => removeBox(b.id)}><Icon name="X" size={16} /></button>
+                  <span className="fi-meta"><span className="fi-name">{EN ? `Rectangle #${b.id}` : `Obdélník #${b.id}`}</span><span className="fi-size">{EN ? `page ${b.page}` : `strana ${b.page}`} · {Math.round(b.w)}×{Math.round(b.h)} pt</span></span>
+                  <button type="button" className="btn btn-ghost btn-icon-sm fi-remove" aria-label={EN ? `Remove rectangle ${b.id}` : `Odebrat obdélník ${b.id}`} onClick={() => removeBox(b.id)}><Icon name="X" size={16} /></button>
                 </div>
               ))}
             </div>
@@ -279,11 +280,11 @@ export default function PdfRedact({ locale }: ToolComponentProps) {
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="rd-run" type="button" disabled={!file || boxes.length === 0} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> Zakrýt a uložit{boxes.length ? ` (${boxes.length})` : ""}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> {EN ? "Redact and save" : "Zakrýt a uložit"}{boxes.length ? ` (${boxes.length})` : ""}
         </button>
       </div>
 
-      {loading && <p className="muted" aria-live="polite">Načítám náhled strany…</p>}
+      {loading && <p className="muted" aria-live="polite">{EN ? "Loading page preview…" : "Načítám náhled strany…"}</p>}
 
       {progress && (<><div className="progress-track" role="progressbar" aria-valuenow={progress.pct} aria-valuemin={0} aria-valuemax={100}><div className="progress-fill" style={{ width: `${progress.pct}%` }} /></div><p className="progress-label">{progress.label}</p></>)}
       {error && <p className="error-text" role="alert">{error}</p>}
@@ -291,12 +292,12 @@ export default function PdfRedact({ locale }: ToolComponentProps) {
       {blobUrl && (
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
-          <div className="rc-meta"><span className="rc-title">zakryto.pdf</span><span className="rc-sub">Zakryto {boxes.length} obdélníků</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <div className="rc-meta"><span className="rc-title">zakryto.pdf</span><span className="rc-sub">{EN ? `Redacted with ${boxes.length} rectangles` : `Zakryto ${boxes.length} obdélníků`}</span></div>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download" : "Stáhnout"}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Zakrytí běží lokálně přes pdf-lib a pdf.js.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Redaction runs locally via pdf-lib and pdf.js." : "Zakrytí běží lokálně přes pdf-lib a pdf.js."}</div>
     </div>
   );
 }

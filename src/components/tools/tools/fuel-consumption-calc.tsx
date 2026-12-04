@@ -51,8 +51,9 @@ function compute(mode: "l" | "mpg", locale: string) {
 }
 
 export default function FuelConsumptionCalc({ locale }: ToolComponentProps) {
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [mode, setMode] = useState<"l" | "mpg">("l");
-  const [inLabel, setInLabel] = useState(S.inL);
+  const [inLabel, setInLabel] = useState(() => t(S.inL, "Consumption (l/100 km)"));
   const [inValue, setInValue] = useState("7.5");
 
   // výchozí výsledek pro režim l, x=7.5
@@ -70,13 +71,13 @@ export default function FuelConsumptionCalc({ locale }: ToolComponentProps) {
 
   const switchMode = (m: "l" | "mpg") => {
     setMode(m);
-    if (m === "l") { setInLabel(S.inL); setInValue("7.5"); }
-    else { setInLabel(S.inMpg); setInValue("31"); }
+    if (m === "l") { setInLabel(t(S.inL, "Consumption (l/100 km)")); setInValue("7.5"); }
+    else { setInLabel(t(S.inMpg, "Consumption (mpg US)")); setInValue("31"); }
   };
 
   return (
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
-      <div className="seg" id="fc-mode" role="tablist" aria-label="Směr převodu spotřeby">
+      <div className="seg" id="fc-mode" role="tablist" aria-label={t("Směr převodu spotřeby", "Fuel consumption conversion direction")}>
         <button type="button" className={mode === "l" ? "active" : ""} data-mode="l" role="tab" aria-selected={mode === "l"} onClick={() => switchMode("l")}>{S.segL}</button>
         <button type="button" className={mode === "mpg" ? "active" : ""} data-mode="mpg" role="tab" aria-selected={mode === "mpg"} onClick={() => switchMode("mpg")}>{S.segMpg}</button>
       </div>
@@ -90,7 +91,7 @@ export default function FuelConsumptionCalc({ locale }: ToolComponentProps) {
         <div className={`kv${initial.show2 ? "" : " hidden"}`} id="fc-out2-row"><span className="k" id="fc-out2-k">{initial.out2K}</span><span className="v" id="fc-out2">{initial.out2}</span></div>
       </div>
 
-      <p className="muted" style={{ fontSize: "0.8rem" }}>{S.note}</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{t(S.note, "Conversion between l/100 km and mpg (US and UK). Calculated live in your browser.")}</p>
     </div>
   );
 }

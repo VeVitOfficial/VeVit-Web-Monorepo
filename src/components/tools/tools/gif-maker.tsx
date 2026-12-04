@@ -33,6 +33,7 @@ declare global {
 
 export default function GifMaker({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const inputRef = useRef<HTMLInputElement>(null);
   const itemsRef = useRef<ImgItem[]>([]);
   const seqRef = useRef(0);
@@ -79,10 +80,10 @@ export default function GifMaker({ locale }: ToolComponentProps) {
 
   const run = useCallback(async () => {
     const files = itemsRef.current;
-    if (files.length < 2) { setError("Přidejte alespoň dva obrázky."); return; }
+    if (files.length < 2) { setError(EN ? "Add at least two images." : "Přidejte alespoň dva obrázky."); return; }
     setError("");
     setRunning(true);
-    setProgress(5); setProgLabel("Načítám obrázky…");
+    setProgress(5); setProgLabel(EN ? "Loading images…" : "Načítám obrázky…");
     const imgs: (HTMLImageElement | null)[] = new Array(files.length);
     let loaded = 0;
     let failed = false;
@@ -91,20 +92,20 @@ export default function GifMaker({ locale }: ToolComponentProps) {
         const url = URL.createObjectURL(it.file);
         const img = new Image();
         img.onload = () => { URL.revokeObjectURL(url); if (failed) return; imgs[i] = img; loaded++; setProgress(5 + Math.round((loaded / files.length) * 25)); if (loaded === files.length) resolve(); };
-        img.onerror = () => { URL.revokeObjectURL(url); if (failed) return; failed = true; setError("Obrázek se nepodařilo načíst: " + it.name); setRunning(false); resolve(); };
+        img.onerror = () => { URL.revokeObjectURL(url); if (failed) return; failed = true; setError(EN ? "Failed to load image: " + it.name : "Obrázek se nepodařilo načíst: " + it.name); setRunning(false); resolve(); };
         img.src = url;
       });
     });
     if (failed || imgs.some((x) => !x)) { setRunning(false); return; }
 
     const ok = await ensure();
-    if (!ok || !window.gifenc) { setError("Knihovnu gifenc se nepodařilo načíst."); setRunning(false); return; }
+    if (!ok || !window.gifenc) { setError(EN ? "Failed to load the gifenc library." : "Knihovnu gifenc se nepodařilo načíst."); setRunning(false); return; }
     const g = window.gifenc;
     const first = imgs[0]!;
     let W: number, H: number;
     if (width > 0) { W = width; H = Math.round(first.naturalHeight * (width / first.naturalWidth)) || width; }
     else { W = first.naturalWidth || first.width; H = first.naturalHeight || first.height; }
-    if (W * H > 1280 * 1280) { setError("Příliš velký GIF (max cca 1280×1280). Zmenšete šířku."); setRunning(false); return; }
+    if (W * H > 1280 * 1280) { setError(EN ? "GIF is too large (max approx. 1280×1280). Reduce the width." : "Příliš velký GIF (max cca 1280×1280). Zmenšete šířku."); setRunning(false); return; }
     const enc = g.GIFEncoder();
     const dly = Math.max(20, delay);
     const n = imgs.length;
@@ -118,18 +119,18 @@ export default function GifMaker({ locale }: ToolComponentProps) {
       const idx = g.applyPalette(data, palette);
       enc.writeFrame(idx, W, H, { palette, delay: dly });
       setProgress(30 + Math.round(((i + 1) / n) * 65));
-      setProgLabel("Kóduji rámeček " + (i + 1) + "/" + n + "…");
+      setProgLabel(EN ? "Encoding frame " + (i + 1) + "/" + n + "…" : "Kóduji rámeček " + (i + 1) + "/" + n + "…");
     }
     enc.finish();
     const bytes = enc.bytes();
     const blob = new Blob([bytes as unknown as BlobPart], { type: "image/gif" });
-    setProgress(100); setProgLabel("Hotovo");
+    setProgress(100); setProgLabel(EN ? "Done" : "Hotovo");
     if (resultUrlRef.current) URL.revokeObjectURL(resultUrlRef.current);
     const url = URL.createObjectURL(blob);
     resultUrlRef.current = url;
     setResult({ url, size: blob.size });
     setRunning(false);
-    toastSuccess("GIF vytvořeno");
+    toastSuccess(EN ? "GIF created" : "GIF vytvořeno");
   }, [delay, width, ensure]);
 
   const dl = () => {
@@ -139,13 +140,13 @@ export default function GifMaker({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="gm-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázky (min. 2, max 15 MB každý)"
+      <div className="dropzone" id="gm-drop" tabIndex={0} role="button" aria-label={EN ? "Drop images here (min. 2, max 15 MB each)" : "Přetáhněte obrázky (min. 2, max 15 MB každý)"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="m7 12 3-3 3 3" /><path d="M10 9v6" /><path d="M14 18h4" /></svg></span>
-        <span className="dz-title">Přetáhněte obrázky (min. 2, max 15 MB každý)</span>
-        <span className="dz-hint">PNG, JPG, WebP, BMP, více souborů najednou</span>
+        <span className="dz-title">{EN ? "Drop images here (min. 2, max 15 MB each)" : "Přetáhněte obrázky (min. 2, max 15 MB každý)"}</span>
+        <span className="dz-hint">{EN ? "PNG, JPG, WebP, BMP, multiple files at once" : "PNG, JPG, WebP, BMP, více souborů najednou"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} multiple onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
 
@@ -159,8 +160,8 @@ export default function GifMaker({ locale }: ToolComponentProps) {
               itemsRef.current = arr; setItems(arr);
             }} />
           <div className="two-col" style={{ gap: "1rem", marginTop: "0.75rem" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="gm-delay">Zpoždění snímku: <span>{delay}</span> ms</label><input type="range" id="gm-delay" min={20} max={2000} step={20} value={delay} style={{ width: "100%" }} onChange={(e) => setDelay(+e.target.value)} /></div>
-            <div className="stack-sm"><label className="field-label" htmlFor="gm-width">Šířka (0 = originál)</label><input className="input" id="gm-width" type="number" min={0} step={10} value={width} onChange={(e) => setWidth(+e.target.value || 0)} /></div>
+            <div className="stack-sm"><label className="field-label" htmlFor="gm-delay">{EN ? "Frame delay:" : "Zpoždění snímku:"} <span>{delay}</span> ms</label><input type="range" id="gm-delay" min={20} max={2000} step={20} value={delay} style={{ width: "100%" }} onChange={(e) => setDelay(+e.target.value)} /></div>
+            <div className="stack-sm"><label className="field-label" htmlFor="gm-width">{EN ? "Width (0 = original)" : "Šířka (0 = originál)"}</label><input className="input" id="gm-width" type="number" min={0} step={10} value={width} onChange={(e) => setWidth(+e.target.value || 0)} /></div>
           </div>
           {running ? (
             <div className="stack-sm" style={{ marginTop: "0.75rem" }}>
@@ -169,7 +170,7 @@ export default function GifMaker({ locale }: ToolComponentProps) {
             </div>
           ) : null}
           <button className="btn btn-primary btn-touch" id="gm-run" type="button" disabled={running || items.length < 2} style={{ marginTop: "0.75rem" }} onClick={run}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg> Vytvořit GIF
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="6 3 20 12 6 21 6 3" /></svg> {EN ? "Create GIF" : "Vytvořit GIF"}
           </button>
         </div>
       ) : null}
@@ -177,12 +178,12 @@ export default function GifMaker({ locale }: ToolComponentProps) {
       {result ? (
         <div id="gm-out" className="stack-sm" style={{ marginTop: "0.75rem" }}>
           <img src={result.url} alt="GIF" style={{ maxWidth: "100%", borderRadius: "0.5rem" }} />
-          <button className="btn btn-secondary btn-touch" type="button" onClick={dl}>Stáhnout GIF ({fmtSize(result.size)})</button>
+          <button className="btn btn-secondary btn-touch" type="button" onClick={dl}>{EN ? "Download GIF" : "Stáhnout GIF"} ({fmtSize(result.size)})</button>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="gm-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Kódování přes gifenc (lazy-load). Běží lokálně, nic se neodesílá na server.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Encoding via gifenc (lazy-loaded). Runs locally, nothing is sent to a server." : "Kódování přes gifenc (lazy-load). Běží lokálně, nic se neodesílá na server."}</p>
     </div>
   );
 }

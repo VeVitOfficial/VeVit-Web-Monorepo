@@ -14,13 +14,6 @@ const ACCEPT = ["video/*", ".mp4", ".webm", ".mov", ".mkv", ".avi", ".ogv"];
 const MAX = 100 * 1024 * 1024;
 
 type VFormat = "mp4" | "webm" | "mkv" | "mov" | "avi";
-const FORMATS: FormatOption<VFormat>[] = [
-  { key: "mp4", label: "MP4", hint: "H.264/AAC, funguje všude" },
-  { key: "webm", label: "WebM", hint: "VP8/Vorbis, pro web" },
-  { key: "mkv", label: "MKV", hint: "H.264/AAC, kontejner Matroska" },
-  { key: "mov", label: "MOV", hint: "H.264/AAC, Apple/QuickTime" },
-  { key: "avi", label: "AVI", hint: "MPEG-4/MP3, starší přehrávače" },
-];
 const MIME: Record<VFormat, string> = { mp4: "video/mp4", webm: "video/webm", mkv: "video/x-matroska", mov: "video/quicktime", avi: "video/x-msvideo" };
 const ARGS: Record<VFormat, string[]> = {
   mp4: ["-c:v", "libx264", "-preset", "fast", "-c:a", "aac", "-movflags", "+faststart"],
@@ -37,6 +30,14 @@ function ext(name: string): string {
 
 export default function VideoConvert({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
+  const FORMATS: FormatOption<VFormat>[] = [
+    { key: "mp4", label: "MP4", hint: EN ? "H.264/AAC, works everywhere" : "H.264/AAC, funguje všude" },
+    { key: "webm", label: "WebM", hint: EN ? "VP8/Vorbis, for the web" : "VP8/Vorbis, pro web" },
+    { key: "mkv", label: "MKV", hint: EN ? "H.264/AAC, Matroska container" : "H.264/AAC, kontejner Matroska" },
+    { key: "mov", label: "MOV", hint: EN ? "H.264/AAC, Apple/QuickTime" : "H.264/AAC, Apple/QuickTime" },
+    { key: "avi", label: "AVI", hint: EN ? "MPEG-4/MP3, older players" : "MPEG-4/MP3, starší přehrávače" },
+  ];
   const [file, setFile] = useState<File | null>(null);
   const [format, setFormat] = useState<VFormat>("mp4");
   const [running, setRunning] = useState(false);
@@ -52,7 +53,7 @@ export default function VideoConvert({ locale }: ToolComponentProps) {
     const f = arr[0];
     setError(null);
     if (f.size > MAX) {
-      setError("Video je příliš velké (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
+      setError(EN ? "The video is too large (max " + fmtSize(MAX) + ", ffmpeg.wasm limit)." : "Video je příliš velké (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
       setToolState("error");
       return;
     }
@@ -84,7 +85,7 @@ export default function VideoConvert({ locale }: ToolComponentProps) {
         toastSuccess(locale === "en" ? "Video converted" : "Video převedeno");
       });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Převod selhal (možná nepodporovaný kodek ve ffmpeg.wasm).";
+      const msg = e instanceof Error ? e.message : EN ? "Conversion failed (possibly an unsupported codec in ffmpeg.wasm)." : "Převod selhal (možná nepodporovaný kodek ve ffmpeg.wasm).";
       Promise.resolve().then(() => { setProgress(null); setRunning(false); setError(msg); setToolState("error"); });
     }
   };
@@ -94,29 +95,29 @@ export default function VideoConvert({ locale }: ToolComponentProps) {
       hasFile={!!file}
       left={
         <>
-          <Dropzone accept={ACCEPT} multiple={false} maxSize={MAX} onFiles={onFiles} onError={(m) => setError(m)} ariaLabel="Přetáhněte video" locale={locale}>
+          <Dropzone accept={ACCEPT} multiple={false} maxSize={MAX} onFiles={onFiles} onError={(m) => setError(m)} ariaLabel={EN ? "Drop a video" : "Přetáhněte video"} locale={locale}>
             <span className="dz-ico">
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" />
               </svg>
             </span>
-            <span className="dz-title">{file ? "Vyměnit video" : "Přetáhněte video"}</span>
-            <span className="dz-hint">MP4, WebM, MOV, MKV…, převod přes ffmpeg.wasm</span>
+            <span className="dz-title">{file ? (EN ? "Replace video" : "Vyměnit video") : EN ? "Drop a video" : "Přetáhněte video"}</span>
+            <span className="dz-hint">{EN ? "MP4, WebM, MOV, MKV…, conversion via ffmpeg.wasm" : "MP4, WebM, MOV, MKV…, převod přes ffmpeg.wasm"}</span>
           </Dropzone>
           {file ? <FilePreview file={file} onRemove={reset} /> : null}
         </>
       }
       right={
         <>
-          <FormatMenu title="Převést na" formats={FORMATS} value={format} onChange={(k) => { setFormat(k); setResult(null); }} disabled={!file || running} />
+          <FormatMenu title={EN ? "Convert to" : "Převést na"} formats={FORMATS} value={format} onChange={(k) => { setFormat(k); setResult(null); }} disabled={!file || running} />
           <button className="btn btn-primary btn-touch btn-block" id="vc-run" type="button" disabled={!file || running} onClick={run}>
-            Převést na {format.toUpperCase()}
+            {EN ? "Convert to " : "Převést na "}{format.toUpperCase()}
           </button>
           <Progress pct={progress?.pct} label={progress?.label} hidden={!progress} indeterminate={progress != null && progress.pct <= 0} />
           {error ? <p className="error-text" role="alert">{error}</p> : null}
           <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
           <p className="muted" style={{ fontSize: "0.78rem", margin: 0 }}>
-            ffmpeg.wasm běží v prohlížeči a je pomalejší než nativní ffmpeg; limit ~100 MB. Video neopustí prohlížeč.
+            {EN ? "ffmpeg.wasm runs in the browser and is slower than native ffmpeg; ~100 MB limit. The video never leaves your browser." : "ffmpeg.wasm běží v prohlížeči a je pomalejší než nativní ffmpeg; limit ~100 MB. Video neopustí prohlížeč."}
           </p>
         </>
       }

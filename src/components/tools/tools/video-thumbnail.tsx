@@ -18,6 +18,7 @@ function youtubeId(url: string): string | null {
 interface YtInfo { id: string; }
 
 export default function VideoThumbnail({ locale }: ToolComponentProps) {
+  const EN = locale === "en";
   const [file, setFile] = useState<File | null>(null);
   const [time, setTime] = useState(1);
   const [format, setFormat] = useState<"image/png" | "image/jpeg" | "image/webp">("image/jpeg");
@@ -67,9 +68,9 @@ export default function VideoThumbnail({ locale }: ToolComponentProps) {
   const onFiles = (arr: File[]) => {
     const f = arr[0];
     setError(null);
-    if (f.size > 200 * 1024 * 1024) { setError("Video je příliš velké (max 200 MB)."); setToolState("error"); return; }
+    if (f.size > 200 * 1024 * 1024) { setError(EN ? "The video is too large (max 200 MB)." : "Video je příliš velké (max 200 MB)."); setToolState("error"); return; }
     if (!/video\//.test(f.type) && !/\.(mp4|webm|ogg|mov|mkv)$/i.test(f.name)) {
-      setError("Vyberte video soubor."); setToolState("error"); return;
+      setError(EN ? "Choose a video file." : "Vyberte video soubor."); setToolState("error"); return;
     }
     setYt(null); setIsRemote(false); setReady(false);
     setFile(f);
@@ -153,15 +154,15 @@ export default function VideoThumbnail({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
       <Dropzone
         accept={ACCEPT} multiple={false} onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte video" locale={locale}
+        ariaLabel={EN ? "Drop a video" : "Přetáhněte video"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte video</span>
-        <span className="dz-hint">MP4, WebM, OGG, náhled přes &lt;video&gt; + canvas (bez ffmpeg)</span>
+        <span className="dz-title">{EN ? "Drop a video" : "Přetáhněte video"}</span>
+        <span className="dz-hint">{EN ? "MP4, WebM, OGG — frame grab via <video> + canvas (no ffmpeg)" : "MP4, WebM, OGG, náhled přes <video> + canvas (bez ffmpeg)"}</span>
       </Dropzone>
 
       <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", alignItems: "end" }}>
@@ -215,11 +216,11 @@ export default function VideoThumbnail({ locale }: ToolComponentProps) {
       <div className={videoVisible && videoUrl ? "" : " hidden"} id="vt-work">
         <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vt-time">Čas snímku (s)</label>
+            <label className="field-label" htmlFor="vt-time">{EN ? "Frame time (s)" : "Čas snímku (s)"}</label>
             <input className="input" id="vt-time" type="number" value={time} min={0} step={0.1} style={{ width: "6rem" }} onChange={(e) => setTime(Number(e.target.value) || 0)} onBlur={onTimeChange} />
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vt-format">Formát</label>
+            <label className="field-label" htmlFor="vt-format">{EN ? "Format" : "Formát"}</label>
             <select className="select" id="vt-format" value={format} onChange={(e) => setFormat(e.target.value as typeof format)}>
               <option value="image/png">PNG</option>
               <option value="image/jpeg">JPEG</option>
@@ -244,7 +245,7 @@ export default function VideoThumbnail({ locale }: ToolComponentProps) {
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" />
             </svg>{" "}
-            Stáhnout
+            {EN ? "Download" : "Stáhnout"}
           </button>
         ) : null}
       </div>
@@ -252,7 +253,9 @@ export default function VideoThumbnail({ locale }: ToolComponentProps) {
       {error ? <p className="error-text" role="alert">{error}</p> : null}
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Bez ffmpeg, používá nativní dekodér prohlížeče přes element &lt;video&gt; a canvas. Odkazy na YouTube zobrazí přehrávač a náhled. Běží lokálně.
+        {EN
+          ? "No ffmpeg: it uses the browser’s built-in decoder through the <video> element and canvas. YouTube links show a player and a thumbnail. Runs locally."
+          : "Bez ffmpeg, používá nativní dekodér prohlížeče přes element <video> a canvas. Odkazy na YouTube zobrazí přehrávač a náhled. Běží lokálně."}
       </p>
     </div>
   );

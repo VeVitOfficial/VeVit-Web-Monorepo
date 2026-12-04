@@ -44,6 +44,7 @@ async function deriveKey(password: string, salt: Uint8Array): Promise<CryptoKey>
 
 export default function EncryptDecrypt({ locale }: ToolComponentProps) {
   const L = LBL[locale] ?? LBL.cs;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   void useToolUi(locale);
   const { copied, copy } = useCopy(locale);
   const [mode, setMode] = useState<Mode>("enc");
@@ -111,7 +112,7 @@ export default function EncryptDecrypt({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className="seg" id="ed-mode" role="tablist" aria-label="Režim">
+      <div className="seg" id="ed-mode" role="tablist" aria-label={t("Režim", "Mode")}>
         <button type="button" className={mode === "enc" ? "active" : ""} data-mode="enc" role="tab" aria-selected={mode === "enc"} onClick={() => setModeFn("enc")}>{L.enc}</button>
         <button type="button" className={mode === "dec" ? "active" : ""} data-mode="dec" role="tab" aria-selected={mode === "dec"} onClick={() => setModeFn("dec")}>{L.dec}</button>
       </div>
@@ -149,7 +150,7 @@ export default function EncryptDecrypt({ locale }: ToolComponentProps) {
             <Icon name={copied ? "Check" : "Copy"} size={16} /> <span className="label">{L.copy}</span>
           </button>
         </div>
-        <textarea className="textarea input-mono" id="ed-output" readOnly placeholder="Výsledek se zobrazí zde…" style={{ minHeight: "9rem", background: "rgba(19,19,22,0.3)" }} value={out} onChange={() => {}} />
+        <textarea className="textarea input-mono" id="ed-output" readOnly placeholder={t("Výsledek se zobrazí zde…", "The result will appear here…")} style={{ minHeight: "9rem", background: "rgba(19,19,22,0.3)" }} value={out} onChange={() => {}} />
       </div>
 
       <div className="privacy-note">

@@ -5,7 +5,7 @@
 import { useMemo } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
-const S = {
+const S_CS = {
   gross: "Hrubá mzda měsíčně (Kč)",
   children: "Počet dětí",
   discount: "Sleva na poplatníka",
@@ -16,6 +16,19 @@ const S = {
   net: "Čistá mzda",
   eff: "Efektivní zdanění",
   note: "Orientační odhad pro rok 2024 (sazba 15 %, superhrubá = hrubá × 1,34, odvody zaměstnance 6,5 % + 4,5 %, sleva na poplatníka 2 570 Kč, daňové zvýhodnění na dítě 1 467 / 2 170 / 2 520 Kč). Nejedná se o daňové poradenství. Výpočet běží živě v prohlížeči.",
+};
+
+const S_EN: typeof S_CS = {
+  gross: "Gross salary per month (CZK)",
+  children: "Number of children",
+  discount: "Taxpayer credit",
+  discYes: "Yes (2 570 Kč / month)",
+  discNo: "No",
+  levy: "Employee contributions (11 %)",
+  tax: "Tax advance",
+  net: "Net salary",
+  eff: "Effective taxation",
+  note: "Rough estimate for 2024 (15 % rate, supergross = gross × 1.34, employee contributions 6.5 % + 4.5 %, taxpayer credit 2 570 Kč, child tax benefit 1 467 / 2 170 / 2 520 Kč). This is not tax advice. The calculation runs live in your browser.",
 };
 
 // Daňové zvýhodnění na dítě (měsíční), 2024.
@@ -75,6 +88,7 @@ function liveCompute(locale: string) {
 }
 
 export default function NetSalaryCalc({ locale }: ToolComponentProps) {
+  const S = locale === "en" ? S_EN : S_CS;
   // výchozí z legacy HTML: gross=40000, children=0, discount=1
   const initial = useMemo(() => compute(40000, 0, true, locale), [locale]);
 

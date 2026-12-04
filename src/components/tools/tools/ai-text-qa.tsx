@@ -26,7 +26,7 @@ async function ensureMarkdown(): Promise<void> {
   })();
   return mdLibP;
 }
-interface AiOpts { prompt: string; onToken: (full: string) => void; onDone: (full: string) => void; onError: (msg: string) => void; }
+interface AiOpts { prompt: string; locale?: ToolComponentProps["locale"]; onToken: (full: string) => void; onDone: (full: string) => void; onError: (msg: string) => void; }
 function runAi(opts: AiOpts): { abort: () => void } {
   const controller = new AbortController();
   let full = "";
@@ -64,12 +64,15 @@ function runAi(opts: AiOpts): { abort: () => void } {
     })
     .catch((e: unknown) => {
       if ((e instanceof DOMException || e instanceof Error) && e.name === "AbortError") { if (!done) opts.onDone(full); return; }
-      opts.onError(e instanceof Error ? e.message || "Nastala neznámá chyba. Zkuste to znovu." : "Nastala neznámá chyba. Zkuste to znovu.");
+      opts.onError(e instanceof Error ? e.message || FALLBACK_ERR(opts.locale) : FALLBACK_ERR(opts.locale));
     });
   return { abort: () => controller.abort() };
 }
 
-const TXT = {
+const FALLBACK_ERR = (locale?: ToolComponentProps["locale"]): string =>
+  locale === "en" ? "An unknown error occurred. Please try again." : "Nastala neznámá chyba. Zkuste to znovu.";
+
+const TXT_CS = {
   model: "",
   ctxLabel: "Kontext (text, nad kterým se ptáte)",
   qLabel: "Otázka",
@@ -84,7 +87,23 @@ const TXT = {
   qPh: "Na co se chcete zeptat?",
 };
 
+const TXT_EN: typeof TXT_CS = {
+  model: "",
+  ctxLabel: "Context (text you are asking about)",
+  qLabel: "Question",
+  run: "Ask",
+  stop: "Stop",
+  copy: "Copy",
+  errCtx: "Paste the context (text).",
+  errQ: "Type a question.",
+  working: "Thinking…",
+  note: "Answers only from the provided context (does not make things up). Runs locally via Ollama. Input max 20,000 characters.",
+  ctxPh: "Paste the text the AI should answer from…",
+  qPh: "What would you like to ask?",
+};
+
 export default function AiTextQa({ locale }: ToolComponentProps) {
+  const TXT = locale === "en" ? TXT_EN : TXT_CS;
   const [ctx, setCtx] = useState("");
   const [q, setQ] = useState("");
   const [running, setRunning] = useState(false);
@@ -120,6 +139,7 @@ export default function AiTextQa({ locale }: ToolComponentProps) {
     const prompt = `KONTEXT:\n${context}\n\nOTÁZKA:\n${question}`;
     handleRef.current = runAi({
       prompt,
+      locale,
       onToken: (full) => renderMd(full),
       onDone: (full) => { setRunning(false); handleRef.current = null; if (!full && mdRef.current) mdRef.current.textContent = ""; },
       onError: (m) => { setRunning(false); handleRef.current = null; setHasOut(false); setError(m); },

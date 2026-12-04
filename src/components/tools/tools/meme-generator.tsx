@@ -32,6 +32,7 @@ function wrap(text: string, maxChars: number): string[] {
 
 export default function MemeGenerator({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const tr = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const inputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -87,7 +88,7 @@ export default function MemeGenerator({ locale }: ToolComponentProps) {
     const url = URL.createObjectURL(ok[0]);
     const img = new Image();
     img.onload = () => { imgRef.current = img; URL.revokeObjectURL(url); Promise.resolve().then(() => setHasFile(true)); draw(); };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(tr("Obrázek se nepodařilo načíst.", "The image failed to load.")); };
     img.src = url;
   };
 
@@ -101,38 +102,38 @@ export default function MemeGenerator({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="mm-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek pro meme"
+      <div className="dropzone" id="mm-drop" tabIndex={0} role="button" aria-label={tr("Přetáhněte obrázek pro meme", "Drag an image here to make a meme")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z" /><line x1="9" x2="9.01" y1="9" y2="9" /><line x1="15" x2="15.01" y1="9" y2="9" /></svg></span>
-        <span className="dz-title">Přetáhněte obrázek pro meme</span>
+        <span className="dz-title">{tr("Přetáhněte obrázek pro meme", "Drag an image here to make a meme")}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
 
       {hasFile ? (
         <div id="mm-work">
-          <div className="stack-sm"><label className="field-label" htmlFor="mm-top">Horní text</label>
+          <div className="stack-sm"><label className="field-label" htmlFor="mm-top">{tr("Horní text", "Top text")}</label>
             <input className="input" id="mm-top" type="text" placeholder="ONE DOES NOT SIMPLY…" value={top} onChange={(e) => setTop(e.target.value)} /></div>
-          <div className="stack-sm"><label className="field-label" htmlFor="mm-bottom">Dolní text</label>
+          <div className="stack-sm"><label className="field-label" htmlFor="mm-bottom">{tr("Dolní text", "Bottom text")}</label>
             <input className="input" id="mm-bottom" type="text" placeholder="…VYTVOŘIT MEME V PROHLÍŽEČI" value={bottom} onChange={(e) => setBottom(e.target.value)} /></div>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="mm-size">Velikost textu (% šířky)</label><input type="range" id="mm-size" min={3} max={15} value={size} style={{ width: "12rem" }} onChange={(e) => setSize(+e.target.value)} /></div>
-            <div className="stack-sm"><label className="field-label" htmlFor="mm-format">Formát</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="mm-size">{tr("Velikost textu (% šířky)", "Text size (% of width)")}</label><input type="range" id="mm-size" min={3} max={15} value={size} style={{ width: "12rem" }} onChange={(e) => setSize(+e.target.value)} /></div>
+            <div className="stack-sm"><label className="field-label" htmlFor="mm-format">{tr("Formát", "Format")}</label>
               <select className="select" id="mm-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
               </select></div>
           </div>
           <canvas ref={canvasRef} id="mm-canvas" style={{ maxWidth: "100%", borderRadius: "0.5rem", marginTop: "0.75rem" }} />
           <button className="btn btn-primary" id="mm-dl" type="button" disabled={!canDl} style={{ marginTop: "0.75rem" }} onClick={download}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout meme
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {tr("Stáhnout meme", "Download meme")}
           </button>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="mm-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Klasický meme styl (Impact, bílý text s černým obrysem). Běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{tr("Klasický meme styl (Impact, bílý text s černým obrysem). Běží lokálně.", "Classic meme style (Impact, white text with black outline). Runs locally.")}</p>
     </div>
   );
 }

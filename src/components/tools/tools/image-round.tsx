@@ -69,6 +69,7 @@ function compose(img: HTMLImageElement, shape: "circle" | "roundrect", radius: n
 
 export default function ImageRound({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -107,7 +108,7 @@ export default function ImageRound({ locale }: ToolComponentProps) {
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => { imgRef.current = img; URL.revokeObjectURL(url); Promise.resolve().then(() => { setHasFile(true); setState("ready"); }); render(); };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); };
     img.src = url;
   };
 
@@ -125,12 +126,12 @@ export default function ImageRound({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="rd-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="rd-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{EN ? "Drag and drop an image" : "Přetáhněte obrázek"}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -140,39 +141,39 @@ export default function ImageRound({ locale }: ToolComponentProps) {
           <img ref={previewRef} id="rd-preview" style={{ maxWidth: "100%", borderRadius: "0.5rem", marginBottom: "1rem" }} alt="" />
           <div className="two-col" style={{ gap: "1rem" }}>
             <div className="stack-sm">
-              <div className="stack-sm"><label className="field-label" htmlFor="rd-shape">Tvar výstupu</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="rd-shape">{EN ? "Output shape" : "Tvar výstupu"}</label>
                 <select className="select" id="rd-shape" value={shape} onChange={(e) => setShape(e.target.value as "circle" | "roundrect")}>
-                  <option value="circle">Kruh</option>
-                  <option value="roundrect">Zaoblený obdélník</option>
+                  <option value="circle">{EN ? "Circle" : "Kruh"}</option>
+                  <option value="roundrect">{EN ? "Rounded rectangle" : "Zaoblený obdélník"}</option>
                 </select></div>
               {shape === "roundrect" ? (
-                <div className="stack-sm"><label className="field-label" htmlFor="rd-radius">Radius rohů: <span id="rd-radius-v">{radius}</span> px</label>
+                <div className="stack-sm"><label className="field-label" htmlFor="rd-radius">{EN ? "Corner radius: " : "Radius rohů: "}<span id="rd-radius-v">{radius}</span> px</label>
                   <input type="range" id="rd-radius" min={4} max={200} value={radius} style={{ width: "100%" }} onChange={(e) => setRadius(+e.target.value)} /></div>
               ) : null}
             </div>
             <div className="stack-sm">
-              <div className="stack-sm"><label className="field-label" htmlFor="rd-bg">Pozadí</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="rd-bg">{EN ? "Background" : "Pozadí"}</label>
                 <select className="select" id="rd-bg" value={bgSel} onChange={(e) => setBgSel(e.target.value as "transparent" | "white" | "custom")}>
-                  <option value="transparent">Průhledné (PNG)</option>
-                  <option value="white">Bílé</option>
-                  <option value="custom">Vlastní barva</option>
+                  <option value="transparent">{EN ? "Transparent (PNG)" : "Průhledné (PNG)"}</option>
+                  <option value="white">{EN ? "White" : "Bílé"}</option>
+                  <option value="custom">{EN ? "Custom color" : "Vlastní barva"}</option>
                 </select></div>
               {bgSel === "custom" ? (
-                <div className="stack-sm"><label className="field-label" htmlFor="rd-bgc">Barva pozadí</label>
+                <div className="stack-sm"><label className="field-label" htmlFor="rd-bgc">{EN ? "Background color" : "Barva pozadí"}</label>
                   <input type="color" id="rd-bgc" value={bgColor} style={{ width: "3rem", height: "2rem" }} onChange={(e) => setBgColor(e.target.value)} /></div>
               ) : null}
             </div>
           </div>
           <div style={{ marginTop: "0.75rem" }}>
             <button className="btn btn-primary" id="rd-dl" type="button" disabled={!canDl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout kulate.png
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {EN ? "Download kulate.png" : "Stáhnout kulate.png"}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="rd-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Ořez do kruhu / zaoblení rohů přes canvas, běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Circle crop / corner rounding via canvas. Runs locally in your browser." : "Ořez do kruhu / zaoblení rohů přes canvas, běží lokálně."}</p>
     </div>
   );
 }

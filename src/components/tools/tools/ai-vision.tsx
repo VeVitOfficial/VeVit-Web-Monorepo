@@ -27,7 +27,7 @@ async function ensureMarkdown(): Promise<void> {
   })();
   return mdLibP;
 }
-interface AiOpts { prompt: string; images: string[]; onToken: (full: string) => void; onDone: (full: string) => void; onError: (msg: string) => void; }
+interface AiOpts { prompt: string; images: string[]; locale?: ToolComponentProps["locale"]; onToken: (full: string) => void; onDone: (full: string) => void; onError: (msg: string) => void; }
 function runAi(opts: AiOpts): { abort: () => void } {
   const controller = new AbortController();
   let full = "";
@@ -65,7 +65,7 @@ function runAi(opts: AiOpts): { abort: () => void } {
     })
     .catch((e: unknown) => {
       if ((e instanceof DOMException || e instanceof Error) && e.name === "AbortError") { if (!done) opts.onDone(full); return; }
-      opts.onError(e instanceof Error ? e.message || "Nastala neznámá chyba. Zkuste to znovu." : "Nastala neznámá chyba. Zkuste to znovu.");
+      opts.onError(e instanceof Error ? e.message || FALLBACK_ERR(opts.locale) : FALLBACK_ERR(opts.locale));
     });
   return { abort: () => controller.abort() };
 }
@@ -86,7 +86,10 @@ function fileToBase64(file: File): Promise<string | null> {
 
 const ACCEPT = ["image/png", "image/jpeg", "image/webp", "image/bmp"];
 const MAX = 8 * 1024 * 1024;
-const TXT = {
+const FALLBACK_ERR = (locale?: ToolComponentProps["locale"]): string =>
+  locale === "en" ? "An unknown error occurred. Please try again." : "Nastala neznámá chyba. Zkuste to znovu.";
+
+const TXT_CS = {
   model: "",
   dzTitle: "Přetáhněte obrázek",
   dzHint: "PNG / JPG / WEBP, analýza přes vision model",
@@ -101,8 +104,24 @@ const TXT = {
   note: "Obrázek se odešle na AI inferenci (AWS Bedrock nebo lokální Ollama dle nastavení serveru). Maximálně 4 obrázky, 8 MB/obrázek. Text otázky max 20 000 znaků.",
 };
 
+const TXT_EN: typeof TXT_CS = {
+  model: "",
+  dzTitle: "Drop an image here",
+  dzHint: "PNG / JPG / WEBP, analysis via vision model",
+  run: "Analyze",
+  stop: "Stop",
+  copy: "Copy",
+  errBig: "The image is too large (max 8 MB).",
+  errFile: "Add an image.",
+  errRead: "The image could not be loaded.",
+  working: "Analyzing image…",
+  qPh: "What to ask? (empty = describe the image)",
+  note: "The image is sent to AI inference (AWS Bedrock or local Ollama depending on server settings). Max 4 images, 8 MB per image. Question text max 20,000 characters.",
+};
+
 export default function AiVision({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const TXT = locale === "en" ? TXT_EN : TXT_CS;
   const [file, setFile] = useState<File | null>(null);
   const [question, setQuestion] = useState("");
   const [running, setRunning] = useState(false);
@@ -166,6 +185,7 @@ export default function AiVision({ locale }: ToolComponentProps) {
       handleRef.current = runAi({
         prompt: q,
         images: [b64],
+        locale,
         onToken: (full) => renderMd(full),
         onDone: (full) => { setRunning(false); handleRef.current = null; if (!full && mdRef.current) mdRef.current.textContent = ""; },
         onError: (m) => { setRunning(false); handleRef.current = null; setHasOut(false); setError(m); },
@@ -198,7 +218,7 @@ export default function AiVision({ locale }: ToolComponentProps) {
       </div>
 
       {file ? (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={locale === "en" ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></svg></span>
             <span className="fi-meta">

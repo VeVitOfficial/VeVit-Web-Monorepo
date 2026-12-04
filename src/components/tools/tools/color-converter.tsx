@@ -37,6 +37,7 @@ function rgbToHsl(r: number, g: number, b: number) {
 }
 
 export default function ColorConverter({ locale }: ToolComponentProps) {
+  const EN = locale === "en";
   const [hex, setHex] = useState("var(--vv-green)");
   const [rgb, setRgb] = useState("16, 185, 129");
   const [hsl, setHsl] = useState("153, 84%, 40%");
@@ -67,7 +68,7 @@ export default function ColorConverter({ locale }: ToolComponentProps) {
   return (
     <div className="stack" style={{ maxWidth: "36rem", margin: "0 auto" }}>
       <div className="row" style={{ gap: "0.5rem", marginBottom: "0.25rem" }}>
-        <span className="badge badge-loc-local">{S.local}</span>
+        <span className="badge badge-loc-local">{EN ? "Local" : S.local}</span>
       </div>
 
       <div className="row" style={{ gap: "1rem", alignItems: "center", marginBottom: "0.5rem" }}>
@@ -79,7 +80,7 @@ export default function ColorConverter({ locale }: ToolComponentProps) {
         <label className="field-label" htmlFor="cc-hex">{S.hex}</label>
         <div className="row" style={{ gap: "0.5rem" }}>
           <input className="input input-mono" id="cc-hex" value={hex} onChange={(e) => update(e.target.value)} />
-          <button className="btn btn-ghost btn-icon cc-copy" type="button" onClick={() => doCopy("hex", hex)} aria-label="Kopírovat HEX">
+          <button className="btn btn-ghost btn-icon cc-copy" type="button" onClick={() => doCopy("hex", hex)} aria-label={EN ? "Copy HEX" : "Kopírovat HEX"}>
             <Icon name={copiedKey === "hex" ? "Check" : "Copy"} size={16} />
           </button>
         </div>
@@ -89,7 +90,7 @@ export default function ColorConverter({ locale }: ToolComponentProps) {
         <label className="field-label" htmlFor="cc-rgb">{S.rgb}</label>
         <div className="row" style={{ gap: "0.5rem" }}>
           <input className="input input-mono" id="cc-rgb" value={rgb} readOnly />
-          <button className="btn btn-ghost btn-icon cc-copy" type="button" onClick={() => doCopy("rgb", rgb)} aria-label="Kopírovat RGB">
+          <button className="btn btn-ghost btn-icon cc-copy" type="button" onClick={() => doCopy("rgb", rgb)} aria-label={EN ? "Copy RGB" : "Kopírovat RGB"}>
             <Icon name={copiedKey === "rgb" ? "Check" : "Copy"} size={16} />
           </button>
         </div>
@@ -99,7 +100,7 @@ export default function ColorConverter({ locale }: ToolComponentProps) {
         <label className="field-label" htmlFor="cc-hsl">{S.hsl}</label>
         <div className="row" style={{ gap: "0.5rem" }}>
           <input className="input input-mono" id="cc-hsl" value={hsl} readOnly />
-          <button className="btn btn-ghost btn-icon cc-copy" type="button" onClick={() => doCopy("hsl", hsl)} aria-label="Kopírovat HSL">
+          <button className="btn btn-ghost btn-icon cc-copy" type="button" onClick={() => doCopy("hsl", hsl)} aria-label={EN ? "Copy HSL" : "Kopírovat HSL"}>
             <Icon name={copiedKey === "hsl" ? "Check" : "Copy"} size={16} />
           </button>
         </div>

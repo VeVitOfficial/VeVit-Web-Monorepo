@@ -6,13 +6,24 @@ import { useMemo } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
 const S = {
-  price: "Původní cena (Kč)",
-  d1: "Sleva 1 (%)",
-  d2: "Sleva 2 (%), volitelné",
-  final: "Cena po slevě",
-  saved: "Ušetříte",
-  total: "Celková sleva",
-  note: "Slevy se uplatňují postupně (druhá se počítá z ceny po první). Výpočet běží živě v prohlížeči.",
+  cs: {
+    price: "Původní cena (Kč)",
+    d1: "Sleva 1 (%)",
+    d2: "Sleva 2 (%), volitelné",
+    final: "Cena po slevě",
+    saved: "Ušetříte",
+    total: "Celková sleva",
+    note: "Slevy se uplatňují postupně (druhá se počítá z ceny po první). Výpočet běží živě v prohlížeči.",
+  },
+  en: {
+    price: "Original price (CZK)",
+    d1: "Discount 1 (%)",
+    d2: "Discount 2 (%), optional",
+    final: "Price after discount",
+    saved: "You save",
+    total: "Total discount",
+    note: "Discounts are applied sequentially (the second is calculated from the price after the first). The computation runs live in your browser.",
+  },
 };
 
 function kc(n: number, locale: string) {
@@ -53,33 +64,34 @@ function liveCompute(locale: string) {
 }
 
 export default function DiscountCalc({ locale }: ToolComponentProps) {
+  const s = locale === "en" ? S.en : S.cs;
   // výchozí hodnoty z legacy HTML: price=1000, d1=20, d2=0
   const initial = useMemo(() => compute(1000, 20, 0, locale), [locale]);
 
   return (
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="dc-price">{S.price}</label>
+        <label className="field-label" htmlFor="dc-price">{s.price}</label>
         <input className="input" type="number" id="dc-price" min={0} step={1} defaultValue={1000} inputMode="decimal" onInput={() => liveCompute(locale)} />
       </div>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="dc-d1">{S.d1}</label>
+          <label className="field-label" htmlFor="dc-d1">{s.d1}</label>
           <input className="input" type="number" id="dc-d1" min={0} max={100} step={1} defaultValue={20} inputMode="decimal" onInput={() => liveCompute(locale)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="dc-d2">{S.d2}</label>
+          <label className="field-label" htmlFor="dc-d2">{s.d2}</label>
           <input className="input" type="number" id="dc-d2" min={0} max={100} step={1} defaultValue={0} inputMode="decimal" onInput={() => liveCompute(locale)} />
         </div>
       </div>
 
       <div className="glass" style={{ borderRadius: "0.75rem", padding: "0.5rem 1rem" }} role="status" aria-live="polite">
-        <div className="kv"><span className="k">{S.final}</span><span className="v accent" id="dc-final">{initial.final}</span></div>
-        <div className="kv"><span className="k">{S.saved}</span><span className="v" id="dc-saved">{initial.saved}</span></div>
-        <div className="kv"><span className="k">{S.total}</span><span className="v" id="dc-total">{initial.total}</span></div>
+        <div className="kv"><span className="k">{s.final}</span><span className="v accent" id="dc-final">{initial.final}</span></div>
+        <div className="kv"><span className="k">{s.saved}</span><span className="v" id="dc-saved">{initial.saved}</span></div>
+        <div className="kv"><span className="k">{s.total}</span><span className="v" id="dc-total">{initial.total}</span></div>
       </div>
 
-      <p className="muted" style={{ fontSize: "0.8rem" }}>{S.note}</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{s.note}</p>
     </div>
   );
 }

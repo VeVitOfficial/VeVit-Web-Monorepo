@@ -16,7 +16,7 @@ function b64urlStr(str: string): string {
 }
 
 export default function JwtGenerator({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { copied, copy } = useCopy(locale);
   const [secret, setSecret] = useState("");
   const [payload, setPayload] = useState('{\n  "sub": "1234567890",\n  "name": "Jan Novák",\n  "iat": 1516239022\n}');
@@ -25,15 +25,15 @@ export default function JwtGenerator({ locale }: ToolComponentProps) {
 
   const generate = async () => {
     setErr(null);
-    if (!secret) { setErr("Zadejte tajný klíč (HMAC)."); return; }
+    if (!secret) { setErr(t("Zadejte tajný klíč (HMAC).", "Enter the secret key (HMAC).")); return; }
     let obj: unknown;
     try { obj = JSON.parse(payload); }
-    catch (e) { setErr("Payload není platný JSON: " + (e as Error).message); return; }
+    catch (e) { setErr(t("Payload není platný JSON: ", "Payload is not valid JSON: ") + (e as Error).message); return; }
     let key: CryptoKey;
     try {
       key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     } catch {
-      setErr("Tajný klíč nelze použít.");
+      setErr(t("Tajný klíč nelze použít.", "The secret key cannot be used."));
       return;
     }
     try {
@@ -43,16 +43,16 @@ export default function JwtGenerator({ locale }: ToolComponentProps) {
       const sig = b64url(new Uint8Array(sigBuf));
       setOut(header + "." + body + "." + sig);
     } catch (e) {
-      setErr("Generování selhalo: " + (e as Error).message);
+      setErr(t("Generování selhalo: ", "Generation failed: ") + (e as Error).message);
     }
   };
 
-  const onCopy = async () => { if (out) { const ok = await copy(out); if (ok) toastSuccess("Zkopírováno"); } };
+  const onCopy = async () => { if (out) { const ok = await copy(out); if (ok) toastSuccess(t("Zkopírováno", "Copied")); } };
 
   return (
     <div className="stack" style={{ maxWidth: "46rem", margin: "0 auto" }}>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="jwg-secret">Tajný klíč (HMAC)</label>
+        <label className="field-label" htmlFor="jwg-secret">{t("Tajný klíč (HMAC)", "Secret key (HMAC)")}</label>
         <input className="input mono" id="jwg-secret" type="text" value={secret}
           onChange={(e) => setSecret(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); void generate(); } }} />
@@ -61,13 +61,13 @@ export default function JwtGenerator({ locale }: ToolComponentProps) {
         <label className="field-label" htmlFor="jwg-payload">Payload (JSON)</label>
         <textarea className="textarea mono" id="jwg-payload" rows={8} value={payload} onChange={(e) => setPayload(e.target.value)} />
       </div>
-      <button className="btn btn-primary" id="jwg-gen" type="button" onClick={generate}>Vygenerovat JWT</button>
+      <button className="btn btn-primary" id="jwg-gen" type="button" onClick={generate}>{t("Vygenerovat JWT", "Generate JWT")}</button>
       {err ? <p className="error-text" role="alert">{err}</p> : null}
       <div className="stack-sm">
         <label className="field-label" htmlFor="jwg-out">Token</label>
         <textarea className="textarea mono" id="jwg-out" rows={5} readOnly value={out} />
         <button className="btn btn-secondary" id="jwg-copy" type="button" disabled={!out} onClick={onCopy}>
-          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} Kopírovat
+          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} {t("Kopírovat", "Copy")}
         </button>
       </div>
     </div>

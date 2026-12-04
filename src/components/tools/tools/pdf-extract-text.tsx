@@ -25,6 +25,7 @@ function pdfjs(): PdfjsLib { return (window as unknown as { pdfjsLib: PdfjsLib }
 const ACCEPT = ".pdf,application/pdf";
 
 export default function PdfExtractText({ locale }: ToolComponentProps) {
+  const EN = locale === "en";
   const { t } = useToolUi(locale);
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
@@ -59,16 +60,16 @@ export default function PdfExtractText({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file) return;
-    setError(""); setText(""); setDone(false); setState("processing"); setProgress({ pct: 5, label: "Načítám pdf.js…" });
+    setError(""); setText(""); setDone(false); setState("processing"); setProgress({ pct: 5, label: EN ? "Loading pdf.js…" : "Načítám pdf.js…" });
     try {
       await ensurePdfjs();
-      setProgress({ pct: 15, label: "Načítám PDF…" });
+      setProgress({ pct: 15, label: EN ? "Loading PDF…" : "Načítám PDF…" });
       const buf = await file.arrayBuffer();
       const doc = await pdfjs().getDocument({ data: new Uint8Array(buf) }).promise;
       const total = doc.numPages;
       const pageTexts: string[] = [];
       for (let i = 1; i <= total; i++) {
-        setProgress({ pct: 15 + Math.round((75 * i) / total), label: `Extrahuji stranu ${i}/${total}` });
+        setProgress({ pct: 15 + Math.round((75 * i) / total), label: EN ? `Extracting page ${i}/${total}` : `Extrahuji stranu ${i}/${total}` });
         const page = await doc.getPage(i);
         const content = await page.getTextContent();
         const viewport = page.getViewport({ scale: 1 });
@@ -84,16 +85,16 @@ export default function PdfExtractText({ locale }: ToolComponentProps) {
         const pageBlocks = buildPageBlocks({ items, width: viewport.width, height: viewport.height });
         pageTexts.push(blocksToPlainText([pageBlocks]).trimEnd());
       }
-      const out = pageTexts.map((txt, i) => `--- Strana ${i + 1} ---\n${txt}`).join("\n\n");
+      const out = pageTexts.map((txt, i) => `--- ${EN ? `Page ${i + 1}` : `Strana ${i + 1}`} ---\n${txt}`).join("\n\n");
       setText(out); setDone(true);
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setState("success");
       if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
       blobUrlRef.current = URL.createObjectURL(new Blob([out], { type: "text/plain;charset=utf-8" }));
-      toastSuccess("Text byl extrahován");
+      toastSuccess(EN ? "Text extracted" : "Text byl extrahován");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Extrakce textu selhala.";
+      const m = (e as Error).message || (EN ? "Text extraction failed." : "Extrakce textu selhala.");
       setError(m); setState("error", m);
     }
   };
@@ -103,7 +104,7 @@ export default function PdfExtractText({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pe-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pe-drop" role="button" tabIndex={0} aria-label={EN ? "Drop a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -111,9 +112,9 @@ export default function PdfExtractText({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drop a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to browse" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · single file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 

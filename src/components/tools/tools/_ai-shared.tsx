@@ -25,6 +25,7 @@ function ensureMarkdown(): Promise<void> {
 type Opts = {
   tool: string;
   prompt: string;
+  locale?: Locale;
   onToken: (piece: string, full: string) => void;
   onDone: (full: string) => void;
   onError: (msg: string) => void;
@@ -79,20 +80,21 @@ export function aiRun(opts: Opts): AbortController {
     })
     .catch((e: Error) => {
       if (e?.name === "AbortError") { if (!done) opts.onDone(full); return; }
-      opts.onError(e?.message || "Nastala neznámá chyba. Zkuste to znovu.");
+      opts.onError(e?.message || (opts.locale === "en" ? "An unknown error occurred. Please try again." : "Nastala neznámá chyba. Zkuste to znovu."));
     });
   return controller;
 }
 
 /** Bezpečně vyrenderuje markdown do elementu (DOMPurify sanitize). */
-async function renderMarkdown(el: HTMLElement, text: string): Promise<boolean> {
+async function renderMarkdown(el: HTMLElement, text: string, locale?: Locale): Promise<boolean> {
+  const unsafeMsg = locale === "en" ? "Preview cannot be rendered safely." : "Náhled nelze bezpečně vykreslit.";
   try {
     await ensureMarkdown();
     const vm = (window as unknown as { VeVitMarkdown?: { renderInto: (el: HTMLElement, md: string) => boolean } }).VeVitMarkdown;
-    if (!vm) { el.replaceChildren(document.createTextNode("Náhled nelze bezpečně vykreslit.")); return false; }
+    if (!vm) { el.replaceChildren(document.createTextNode(unsafeMsg)); return false; }
     return vm.renderInto(el, text);
   } catch {
-    el.replaceChildren(document.createTextNode("Náhled nelze bezpečně vykreslit."));
+    el.replaceChildren(document.createTextNode(unsafeMsg));
     return false;
   }
 }
@@ -118,7 +120,8 @@ export function useAiSingle(tool: string, locale: Locale, idleMsg: string, empty
     ctrlRef.current = aiRun({
       tool,
       prompt: trimmed,
-      onToken: (_piece, full) => { fullRef.current = full; if (mdRef.current) void renderMarkdown(mdRef.current, full); },
+      locale,
+      onToken: (_piece, full) => { fullRef.current = full; if (mdRef.current) void renderMarkdown(mdRef.current, full, locale); },
       onDone: (full) => {
         ctrlRef.current = null;
         Promise.resolve().then(() => { setRunning(false); setHasResult(full.length > 0); });
@@ -129,7 +132,7 @@ export function useAiSingle(tool: string, locale: Locale, idleMsg: string, empty
         Promise.resolve().then(() => { setRunning(false); setErrMsg(msg); setShowOut(false); });
       },
     });
-  }, [tool, idleMsg, emptyErr]);
+  }, [tool, locale, idleMsg, emptyErr]);
 
   const copyResult = useCallback(async () => {
     const txt = mdRef.current?.innerText || mdRef.current?.textContent || "";

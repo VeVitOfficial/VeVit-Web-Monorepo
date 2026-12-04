@@ -9,7 +9,7 @@
 //   denně; bez reklam má už verze Zdarma.
 import { useState } from "react";
 import { TOOLS, type HubI18n, type Locale } from "@/components/tools/registry/data";
-import { VEVIT_TIERS, VEVIT_PLATINUM } from "@/lib/premium-tiers";
+import { VEVIT_TIERS, VEVIT_TIERS_EN, VEVIT_PLATINUM } from "@/lib/premium-tiers";
 
 const CHECK = (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -33,6 +33,9 @@ export function HubPremium({ locale, strings }: { locale: Locale; strings: HubI1
   const [yearly, setYearly] = useState(false);
   const [tierIdx, setTierIdx] = useState(1); // Silver jako výchozí (dle makety)
   const tier = VEVIT_TIERS[tierIdx];
+  // Anglická verze bere přeložené výhody a formát ceny (199 CZK, 1,990).
+  const EN = locale === "en";
+  const tierEn = EN ? VEVIT_TIERS_EN[tier.key] : null;
 
   return (
     <section className="et-sec et-premium-sec" id="et-premium" aria-labelledby="et-premium-h">
@@ -107,13 +110,13 @@ export function HubPremium({ locale, strings }: { locale: Locale; strings: HubI1
             ))}
           </div>
           <div className="et-price et-plan-rel">
-            <b key={`${tier.key}-${yearly}`} className="et-bump">{yearly ? tier.yearlyLabel : tier.monthly} Kč</b>
+            <b key={`${tier.key}-${yearly}`} className="et-bump">{yearly ? (EN ? tier.yearly.toLocaleString("en-US") : tier.yearlyLabel) : tier.monthly}{EN ? " CZK" : " Kč"}</b>
             <span className="et-unit">{yearly ? strings.unit_year : strings.unit_month}</span>
-            <span className="et-valt">{yearly ? strings.vevit_2m_free : tier.altMonthly}</span>
+            <span className="et-valt">{yearly ? strings.vevit_2m_free : (tierEn?.altMonthly ?? tier.altMonthly)}</span>
           </div>
           <ul className="et-perks et-plan-rel">
             <li key={strings.vevit_everytool_perk}><i aria-hidden="true">{CHECK}</i>{strings.vevit_everytool_perk}</li>
-            {tier.perks.map((perk) => (
+            {(tierEn?.perks ?? tier.perks).map((perk) => (
               <li key={perk}><i aria-hidden="true">{CHECK}</i>{perk}</li>
             ))}
           </ul>

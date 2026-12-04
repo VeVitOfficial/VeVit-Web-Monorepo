@@ -318,10 +318,19 @@ const FORMATS: FormatOption<"mp3" | "wav" | "ogg" | "flac" | "m4a">[] = [
   { key: "wav", label: "WAV", hint: "nekomprimovaný" },
   { key: "flac", label: "FLAC", hint: "bezztrátový" },
 ];
+const FORMAT_HINT_EN: Partial<Record<"mp3" | "wav" | "ogg" | "flac" | "m4a", string>> = {
+  mp3: "universal, lossy",
+  m4a: "Apple/mobile, lossy",
+  ogg: "open, lossy",
+  wav: "uncompressed",
+  flac: "lossless",
+};
 const ACCEPT = ["audio/*", ".mp3", ".wav", ".ogg", ".m4a", ".flac", ".aac"];
 
 export default function AudioConvert({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
+  const formats: FormatOption<"mp3" | "wav" | "ogg" | "flac" | "m4a">[] = FORMATS.map((f) => (EN && FORMAT_HINT_EN[f.key] ? { ...f, hint: FORMAT_HINT_EN[f.key] } : f));
   const [file, setFile] = useState<File | null>(null);
   const [format, setFormat] = useState<"mp3" | "wav" | "ogg" | "flac" | "m4a">("mp3");
   const [bitrate, setBitrate] = useState(192);
@@ -368,7 +377,7 @@ export default function AudioConvert({ locale }: ToolComponentProps) {
         onBlob: (blob) => Promise.resolve().then(() => {
           setResult({ blob, filename: "prevedeno." + f });
           setProgress(null); setRunning(false); setToolState("success");
-          toastSuccess(locale === "en" ? "Audio converted" : "Audio převedeno");
+          toastSuccess(EN ? "Audio converted" : "Audio převedeno");
         }),
       });
     } catch (e) {
@@ -382,32 +391,32 @@ export default function AudioConvert({ locale }: ToolComponentProps) {
       hasFile={!!file}
       left={
         <>
-          <Dropzone accept={ACCEPT} multiple={false} maxSize={100 * 1024 * 1024} onFiles={onFiles} onError={(m) => setError(m)} ariaLabel="Přetáhněte audio" locale={locale}>
+          <Dropzone accept={ACCEPT} multiple={false} maxSize={100 * 1024 * 1024} onFiles={onFiles} onError={(m) => setError(m)} ariaLabel={EN ? "Drop an audio file" : "Přetáhněte audio"} locale={locale}>
             <span className="dz-ico">
               <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" />
               </svg>
             </span>
-            <span className="dz-title">{file ? "Vyměnit audio" : "Přetáhněte audio"}</span>
-            <span className="dz-hint">MP3, WAV, OGG, M4A, FLAC, převod přes ffmpeg.wasm</span>
+            <span className="dz-title">{file ? (EN ? "Replace audio" : "Vyměnit audio") : (EN ? "Drop an audio file" : "Přetáhněte audio")}</span>
+            <span className="dz-hint">{EN ? "MP3, WAV, OGG, M4A, FLAC — convert via ffmpeg.wasm" : "MP3, WAV, OGG, M4A, FLAC, převod přes ffmpeg.wasm"}</span>
           </Dropzone>
           {file ? <FilePreview file={file} onRemove={reset} /> : null}
         </>
       }
       right={
         <>
-          <FormatMenu title="Převést na" formats={FORMATS} value={format} onChange={(k) => { setFormat(k); setResult(null); }} disabled={!file || running} />
+          <FormatMenu title={EN ? "Convert to" : "Převést na"} formats={formats} value={format} onChange={(k) => { setFormat(k); setResult(null); }} disabled={!file || running} />
           <div className={`stack-sm${LOSSY[format] ? "" : " hidden"}`} id="ac-br-grp">
-            <label className="field-label" htmlFor="ac-br">Bitrate (kbps, ztrátové)</label>
+            <label className="field-label" htmlFor="ac-br">{EN ? "Bitrate (kbps, lossy)" : "Bitrate (kbps, ztrátové)"}</label>
             <input className="input" id="ac-br" type="number" value={bitrate} min={64} max={320} style={{ width: "6rem" }} onChange={(e) => setBitrate(Number(e.target.value) || 192)} />
           </div>
           <button className="btn btn-primary btn-touch btn-block" id="ac-run" type="button" disabled={!file || running} onClick={run}>
-            Převést na {FORMATS.find((f) => f.key === format)?.label}
+            {EN ? "Convert to" : "Převést na"} {FORMATS.find((f) => f.key === format)?.label}
           </button>
           <Progress pct={progress?.pct} label={progress?.label} hidden={!progress} indeterminate={progress != null && progress.pct <= 0} />
           {error ? <p className="error-text" role="alert">{error}</p> : null}
           <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
-          <p className="muted" style={{ fontSize: "0.78rem", margin: 0 }}>Převod přes ffmpeg.wasm, limit ~100 MB. Běží lokálně, soubor neopouští prohlížeč.</p>
+          <p className="muted" style={{ fontSize: "0.78rem", margin: 0 }}>{EN ? "Conversion via ffmpeg.wasm, ~100 MB limit. Runs locally, the file never leaves your browser." : "Převod přes ffmpeg.wasm, limit ~100 MB. Běží lokálně, soubor neopouští prohlížeč."}</p>
         </>
       }
     />

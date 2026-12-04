@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
 export default function RegexTester({ locale }: ToolComponentProps) {
-  void locale;
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [pattern, setPattern] = useState("");
   const [flags, setFlags] = useState("g");
   const [text, setText] = useState("");
@@ -29,8 +29,8 @@ export default function RegexTester({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
       <div className="row" style={{ gap: "0.75rem", alignItems: "flex-end" }}>
         <div className="stack-sm" style={{ flex: 1 }}>
-          <label className="field-label" htmlFor="rx-pattern">Regulární výraz</label>
-          <input className="input input-mono" id="rx-pattern" placeholder="např. \d+" value={pattern} onChange={(e) => setPattern(e.target.value)} />
+          <label className="field-label" htmlFor="rx-pattern">{t("Regulární výraz", "Regular expression")}</label>
+          <input className="input input-mono" id="rx-pattern" placeholder={t("např. \d+", "e.g. \d+")} value={pattern} onChange={(e) => setPattern(e.target.value)} />
         </div>
         <div className="stack-sm" style={{ width: "6rem" }}>
           <label className="field-label" htmlFor="rx-flags">Flags</label>
@@ -39,8 +39,8 @@ export default function RegexTester({ locale }: ToolComponentProps) {
       </div>
 
       <div className="stack-sm">
-        <label className="field-label" htmlFor="rx-text">Testovací text</label>
-        <textarea className="textarea input-mono" id="rx-text" placeholder="Vložte text k testování..."
+        <label className="field-label" htmlFor="rx-text">{t("Testovací text", "Test text")}</label>
+        <textarea className="textarea input-mono" id="rx-text" placeholder={t("Vložte text k testování...", "Paste text to test...")}
           style={{ minHeight: "120px", background: "rgba(19,19,22,0.5)" }}
           value={text} onChange={(e) => setText(e.target.value)} />
       </div>
@@ -51,7 +51,7 @@ export default function RegexTester({ locale }: ToolComponentProps) {
         <div className="stack-sm" id="rx-out-wrap">
           <div className="regex-out input-mono" id="rx-highlight">{result.highlighted}</div>
           <div style={{ fontSize: "0.875rem" }}>
-            <span style={{ fontWeight: 500 }}>Nalezeno shod: </span><span id="rx-count">{result.count}</span>
+            <span style={{ fontWeight: 500 }}>{t("Nalezeno shod: ", "Matches found: ")}</span><span id="rx-count">{result.count}</span>
           </div>
         </div>
       ) : null}

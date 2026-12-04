@@ -117,13 +117,13 @@ export default function Steganography({ locale }: ToolComponentProps) {
   async function encode() {
     if (!file || !text.trim()) return;
     clearErr();
-    setProgress({ value: 30, label: "Kóduji zprávu…" });
+    setProgress({ value: 30, label: locale === "en" ? "Encoding message…" : "Kóduji zprávu…" });
     try {
       const info = imgData();
       const bytes = new TextEncoder().encode(text);
       encodeInto(info.data, bytes, L);
       info.cx.putImageData(info.data, 0, 0);
-      setProgress({ value: 80, label: "Ukládám PNG…" });
+      setProgress({ value: 80, label: locale === "en" ? "Saving PNG…" : "Ukládám PNG…" });
       const blob: Blob = await new Promise((resolve) => info.c.toBlob((b) => resolve(b as Blob), "image/png"));
       setProgress(null);
       if (result) URL.revokeObjectURL(result.url);
@@ -139,7 +139,7 @@ export default function Steganography({ locale }: ToolComponentProps) {
   function decode() {
     if (!file) return;
     clearErr();
-    setProgress({ value: 40, label: "Dekóduji zprávu…" });
+    setProgress({ value: 40, label: locale === "en" ? "Decoding message…" : "Dekóduji zprávu…" });
     try {
       const info = imgData();
       const msg = decodeFrom(info.data, L);

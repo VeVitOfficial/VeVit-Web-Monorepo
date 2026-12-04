@@ -24,7 +24,7 @@ function lum(rgb: [number, number, number]): number { return 0.2126 * lin(rgb[0]
 function toHex(rgb: [number, number, number]): string { return "#" + rgb.map((c) => { const h = c.toString(16); return h.length < 2 ? "0" + h : h; }).join(""); }
 
 export default function ContrastChecker({ locale }: ToolComponentProps) {
-  void locale;
+  const EN = locale === "en";
   const [fg, setFg] = useState("#ffffff");
   const [bg, setBg] = useState("#0f172a");
   const [fgText, setFgText] = useState("#ffffff");
@@ -33,12 +33,12 @@ export default function ContrastChecker({ locale }: ToolComponentProps) {
   const res = useMemo(() => {
     const f = parseColor(fgText);
     const b = parseColor(bgText);
-    if (!f) return { err: 'Neplatná barva textu: "' + fgText + '".' };
-    if (!b) return { err: 'Neplatná barva pozadí: "' + bgText + '".' };
+    if (!f) return { err: (EN ? 'Invalid text color: "' : 'Neplatná barva textu: "') + fgText + '".' };
+    if (!b) return { err: (EN ? 'Invalid background color: "' : 'Neplatná barva pozadí: "') + bgText + '".' };
     const L1 = lum(f), L2 = lum(b);
     const r = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
     return { ratio: r, fgHex: toHex(f), bgHex: toHex(b) };
-  }, [fgText, bgText]);
+  }, [fgText, bgText, EN]);
 
   const ratioText = res && "ratio" in res ? res.ratio!.toFixed(2) + " : 1" : ", ";
   const badges = res && "ratio" in res
@@ -49,12 +49,12 @@ export default function ContrastChecker({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cc-fg">Barva textu</label>
+          <label className="field-label" htmlFor="cc-fg">{EN ? "Text color" : "Barva textu"}</label>
           <input className="input mono" id="cc-fg" value={fgText} onChange={(e) => setFgText(e.target.value)} />
           <input type="color" id="cc-fg-pick" value={fg} onChange={(e) => { setFg(e.target.value); setFgText(e.target.value); }} style={{ width: "100%", height: "2.5rem" }} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cc-bg">Barva pozadí</label>
+          <label className="field-label" htmlFor="cc-bg">{EN ? "Background color" : "Barva pozadí"}</label>
           <input className="input mono" id="cc-bg" value={bgText} onChange={(e) => setBgText(e.target.value)} />
           <input type="color" id="cc-bg-pick" value={bg} onChange={(e) => { setBg(e.target.value); setBgText(e.target.value); }} style={{ width: "100%", height: "2.5rem" }} />
         </div>
@@ -62,20 +62,20 @@ export default function ContrastChecker({ locale }: ToolComponentProps) {
 
       <div className="glass" style={{ borderRadius: "0.75rem", padding: "1.5rem", textAlign: "center" }}>
         <div id="cc-preview" style={{ color: fgText, background: bgText, padding: "1rem", borderRadius: "0.5rem", fontSize: "1.25rem", fontWeight: 600 }}>
-          Aa Bb Cc ěščřžýáíé
+          {EN ? "Aa Bb Cc Xx Yy Zz" : "Aa Bb Cc ěščřžýáíé"}
         </div>
       </div>
 
-      <div className="kv"><span className="k">Kontrastní poměr</span><span className="v accent" id="cc-ratio">{ratioText}</span></div>
+      <div className="kv"><span className="k">{EN ? "Contrast ratio" : "Kontrastní poměr"}</span><span className="v accent" id="cc-ratio">{ratioText}</span></div>
 
       {res && "err" in res ? <p className="error-text" role="alert">{res.err}</p> : null}
 
       {badges ? (
         <div className="two-col">
-          <div className="kv"><span className="k">WCAG AA (normální)</span><span className="v" id="cc-aa">{badges.aa ? "✅ Splňuje" : "❌ Nesplňuje"}</span></div>
-          <div className="kv"><span className="k">WCAG AA (velký text)</span><span className="v" id="cc-aa-large">{badges.aaL ? "✅ Splňuje" : "❌ Nesplňuje"}</span></div>
-          <div className="kv"><span className="k">WCAG AAA (normální)</span><span className="v" id="cc-aaa">{badges.aaa ? "✅ Splňuje" : "❌ Nesplňuje"}</span></div>
-          <div className="kv"><span className="k">WCAG AAA (velký text)</span><span className="v" id="cc-aaa-large">{badges.aaaL ? "✅ Splňuje" : "❌ Nesplňuje"}</span></div>
+          <div className="kv"><span className="k">{EN ? "WCAG AA (normal)" : "WCAG AA (normální)"}</span><span className="v" id="cc-aa">{badges.aa ? (EN ? "✅ Pass" : "✅ Splňuje") : (EN ? "❌ Fail" : "❌ Nesplňuje")}</span></div>
+          <div className="kv"><span className="k">{EN ? "WCAG AA (large text)" : "WCAG AA (velký text)"}</span><span className="v" id="cc-aa-large">{badges.aaL ? (EN ? "✅ Pass" : "✅ Splňuje") : (EN ? "❌ Fail" : "❌ Nesplňuje")}</span></div>
+          <div className="kv"><span className="k">{EN ? "WCAG AAA (normal)" : "WCAG AAA (normální)"}</span><span className="v" id="cc-aaa">{badges.aaa ? (EN ? "✅ Pass" : "✅ Splňuje") : (EN ? "❌ Fail" : "❌ Nesplňuje")}</span></div>
+          <div className="kv"><span className="k">{EN ? "WCAG AAA (large text)" : "WCAG AAA (velký text)"}</span><span className="v" id="cc-aaa-large">{badges.aaaL ? (EN ? "✅ Pass" : "✅ Splňuje") : (EN ? "❌ Fail" : "❌ Nesplňuje")}</span></div>
         </div>
       ) : null}
     </div>

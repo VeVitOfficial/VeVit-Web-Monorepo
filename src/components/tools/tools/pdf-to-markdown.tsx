@@ -60,6 +60,7 @@ function blocksToMarkdown(blocks: TextBlock[], bodySize: number): string {
 
 export default function PdfToMarkdown({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [progress, setProgress] = useState<{ pct: number; label: string } | null>(null);
@@ -94,16 +95,16 @@ export default function PdfToMarkdown({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file) return;
-    setError(""); setInfo(""); setMarkdown(""); setDone(false); setState("processing"); setProgress({ pct: 5, label: "Načítám pdf.js…" });
+    setError(""); setInfo(""); setMarkdown(""); setDone(false); setState("processing"); setProgress({ pct: 5, label: EN ? "Loading pdf.js…" : "Načítám pdf.js…" });
     try {
       await ensurePdfjs();
-      setProgress({ pct: 15, label: "Načítám PDF…" });
+      setProgress({ pct: 15, label: EN ? "Loading PDF…" : "Načítám PDF…" });
       const buf = await file.arrayBuffer();
       const doc = await pdfjs().getDocument({ data: new Uint8Array(buf) }).promise;
       const total = doc.numPages;
       const pages: PageBlocks[] = [];
       for (let i = 1; i <= total; i++) {
-        setProgress({ pct: 15 + Math.round((70 * i) / total), label: `Extrahuji stranu ${i}/${total}` });
+        setProgress({ pct: 15 + Math.round((70 * i) / total), label: EN ? `Extracting page ${i}/${total}` : `Extrahuji stranu ${i}/${total}` });
         const page = await doc.getPage(i);
         const content = await page.getTextContent();
         const viewport = page.getViewport({ scale: 1 });
@@ -121,24 +122,24 @@ export default function PdfToMarkdown({ locale }: ToolComponentProps) {
       }
       const blockCount = pages.reduce((n, p) => n + p.blocks.length, 0);
       if (!blockCount) {
-        setInfo("PDF neobsahuje textovou vrstvu (pravděpodobně je to sken). Převod nelze provést.");
-        setProgress(null); setState("error", "PDF neobsahuje textovou vrstvu.");
+        setInfo(EN ? "The PDF has no text layer (it is probably a scan). Conversion is not possible." : "PDF neobsahuje textovou vrstvu (pravděpodobně je to sken). Převod nelze provést.");
+        setProgress(null); setState("error", EN ? "The PDF has no text layer." : "PDF neobsahuje textovou vrstvu.");
         return;
       }
       // medián velikosti písma přes celý dokument → reference pro úrovně nadpisů
       const sizes = pages.flatMap((p) => p.blocks).filter((b) => b.kind !== "table").map((b) => b.fontSize).sort((a, b) => a - b);
       const bodySize = sizes[Math.floor(sizes.length / 2)] || 11;
-      setProgress({ pct: 92, label: "Sestavuji Markdown…" });
+      setProgress({ pct: 92, label: EN ? "Assembling Markdown…" : "Sestavuji Markdown…" });
       const md = pages.map((p) => blocksToMarkdown(p.blocks, bodySize)).join("\n\n---\n\n");
       setMarkdown(md);
       if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
       blobUrlRef.current = URL.createObjectURL(new Blob([md], { type: "text/markdown;charset=utf-8" }));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setDone(true); setState("success");
-      toastSuccess("PDF bylo převedeno na Markdown");
+      toastSuccess(EN ? "PDF converted to Markdown" : "PDF bylo převedeno na Markdown");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Převod na Markdown selhal.";
+      const m = (e as Error).message || (EN ? "Markdown conversion failed." : "Převod na Markdown selhal.");
       setError(m); setState("error", m);
     }
   };
@@ -148,7 +149,7 @@ export default function PdfToMarkdown({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pm-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pm-drop" role="button" tabIndex={0} aria-label={EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -156,14 +157,14 @@ export default function PdfToMarkdown({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to choose" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={EN ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -173,10 +174,10 @@ export default function PdfToMarkdown({ locale }: ToolComponentProps) {
       )}
 
       <div className="stack-sm" id="pm-work">
-        <p className="muted" id="pm-info" style={{ fontSize: "0.85rem" }}>{info || "Nástroj převede textovou vrstvu PDF do Markdownu — nadpisy (##/###), centrované odstavce a tabulky. Skeny bez textové vrstvy nelze převést."}</p>
+        <p className="muted" id="pm-info" style={{ fontSize: "0.85rem" }}>{info || (EN ? "The tool converts the PDF's text layer into Markdown — headings (##/###), centered paragraphs and tables. Scans without a text layer cannot be converted." : "Nástroj převede textovou vrstvu PDF do Markdownu — nadpisy (##/###), centrované odstavce a tabulky. Skeny bez textové vrstvy nelze převést.")}</p>
         <div className="row" style={{ flexWrap: "wrap" }}>
           <button className="btn btn-primary btn-touch" id="pm-run" type="button" disabled={!file} onClick={run}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v6h6" /><path d="M4 4h10l6 6v10H4z" /><path d="M8 14h8" /><path d="M8 18h5" /></svg> Převést na Markdown
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v6h6" /><path d="M4 4h10l6 6v10H4z" /><path d="M8 14h8" /><path d="M8 18h5" /></svg> {EN ? "Convert to Markdown" : "Převést na Markdown"}
           </button>
         </div>
       </div>
@@ -191,14 +192,14 @@ export default function PdfToMarkdown({ locale }: ToolComponentProps) {
               {copy.copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} {copy.copied ? t("copied") : t("copy")}
             </button>
             <button className="btn btn-primary" id="pm-dl" type="button" onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout .md
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download .md" : "Stáhnout .md"}
             </button>
           </div>
           <textarea id="pm-out" className="textarea" readOnly value={markdown} aria-label={t("result_ready")} rows={14} style={{ fontFamily: "var(--mono, monospace)", fontSize: "0.85rem" }} />
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Převod běží lokálně přes pdf.js — soubor neopustí váš počítač. Přenáší se text, struktura odstavců a tabulky, ne obrázky.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Conversion runs locally via pdf.js — the file never leaves your computer. Text, paragraph structure and tables are transferred, not images." : "Převod běží lokálně přes pdf.js — soubor neopustí váš počítač. Přenáší se text, struktura odstavců a tabulky, ne obrázky."}</div>
     </div>
   );
 }

@@ -5,7 +5,7 @@
 import { useEffect, useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
-const S = {
+const S_CS = {
   segAdd: "Přidat DPH (bez → s)",
   segRem: "Odebrat DPH (s → bez)",
   amount: "Částka (Kč)",
@@ -21,12 +21,28 @@ const S = {
   note: "Orientační výpočet. Aktuální sazby DPH v ČR ověřte u svého daňového poradce. Výpočet běží živě v prohlížeči.",
 };
 
+const S_EN = {
+  segAdd: "Add VAT (excl. → incl.)",
+  segRem: "Remove VAT (incl. → excl.)",
+  amount: "Amount (CZK)",
+  rate: "VAT rate",
+  rate21: "21%, standard",
+  rate12: "12%, reduced",
+  rate0: "0%",
+  rateCustom: "custom…",
+  custom: "Custom rate (%)",
+  net: "Excl. VAT",
+  vat: "VAT",
+  gross: "Incl. VAT",
+  note: "Indicative calculation. Verify current Czech VAT rates with your tax advisor. Runs live in your browser.",
+};
+
 type Mode = "add" | "rem";
 
-const RATES = [["21", S.rate21], ["12", S.rate12], ["0", S.rate0], ["custom", S.rateCustom]] as const;
+const RATES = [["21", "rate21"], ["12", "rate12"], ["0", "rate0"], ["custom", "rateCustom"]] as const;
 
 function kc(n: number, locale: string) {
-  return n.toLocaleString(locale, { maximumFractionDigits: 2 }) + " Kč";
+  return n.toLocaleString(locale, { maximumFractionDigits: 2 }) + (locale === "en" ? " CZK" : " Kč");
 }
 
 function num(id: string): number | null {
@@ -63,6 +79,8 @@ function compute(mode: Mode, locale: string) {
 }
 
 export default function VatCalc({ locale }: ToolComponentProps) {
+  const EN = locale === "en";
+  const S = EN ? S_EN : S_CS;
   const [mode, setMode] = useState<Mode>("add");
   const [rateSel, setRateSel] = useState("21");
   const [custom, setCustom] = useState("21");
@@ -73,7 +91,7 @@ export default function VatCalc({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
-      <div className="seg" id="vat-mode" role="tablist" aria-label="Směr výpočtu DPH">
+      <div className="seg" id="vat-mode" role="tablist" aria-label={EN ? "VAT calculation direction" : "Směr výpočtu DPH"}>
         <button type="button" className={mode === "add" ? "active" : ""} data-mode="add" role="tab" aria-selected={mode === "add"} onClick={() => setMode("add")}>{S.segAdd}</button>
         <button type="button" className={mode === "rem" ? "active" : ""} data-mode="rem" role="tab" aria-selected={mode === "rem"} onClick={() => setMode("rem")}>{S.segRem}</button>
       </div>
@@ -87,7 +105,7 @@ export default function VatCalc({ locale }: ToolComponentProps) {
         <div className="stack-sm">
           <label className="field-label" htmlFor="vat-rate">{S.rate}</label>
           <select className="select" id="vat-rate" value={rateSel} onChange={(e) => setRateSel(e.target.value)}>
-            {RATES.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+            {RATES.map(([v, k]) => <option key={v} value={v}>{S[k]}</option>)}
           </select>
         </div>
         <div className={`stack-sm${rateSel === "custom" ? "" : " hidden"}`} id="vat-custom-wrap">

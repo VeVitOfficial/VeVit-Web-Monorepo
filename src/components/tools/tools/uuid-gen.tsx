@@ -34,6 +34,7 @@ function uuidV7(): string {
 }
 
 export default function UuidGen({ locale }: ToolComponentProps) {
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { copied, copy } = useCopy(locale);
   const [count, setCount] = useState(5);
   const [ids, setIds] = useState<string[] | null>(null);
@@ -56,19 +57,19 @@ export default function UuidGen({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
       <div className="row" style={{ flexWrap: "wrap" }}>
         <div className="row" style={{ gap: "0.5rem" }}>
-          <span className="muted" style={{ fontSize: "0.875rem" }}>Počet:</span>
+          <span className="muted" style={{ fontSize: "0.875rem" }}>{t("Počet:", "Count:")}</span>
           <input className="input" style={{ width: "5rem" }} type="number" min={1} max={100} value={count}
             onChange={(e) => setCount(parseInt(e.target.value, 10) || 5)} />
         </div>
         <button className="btn btn-primary" onClick={() => generate(4)}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
-          Generovat UUID v4
+          {t("Generovat UUID v4", "Generate UUID v4")}
         </button>
-        <button className="btn btn-secondary" onClick={() => generate(7)}>Generovat UUID v7</button>
+        <button className="btn btn-secondary" onClick={() => generate(7)}>{t("Generovat UUID v7", "Generate UUID v7")}</button>
       </div>
       <div className="stack-sm" id="uuid-list">
         {ids && ids.length === 0 ? null : !ids ? (
-          <p className="muted" style={{ fontSize: "0.875rem" }}>Klikněte na tlačítko pro generování UUID.</p>
+          <p className="muted" style={{ fontSize: "0.875rem" }}>{t("Klikněte na tlačítko pro generování UUID.", "Click a button to generate UUIDs.")}</p>
         ) : (
           ids.map((id, idx) => (
             <div className="uuid-row" key={idx}>

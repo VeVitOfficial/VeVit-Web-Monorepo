@@ -15,6 +15,7 @@ const TS = /^\d{1,2}:\d{2}:\d{2}$/;
 
 export default function AudioTrimNormalize({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [file, setFile] = useState<File | null>(null);
   const [start, setStart] = useState("00:00:00");
   const [end, setEnd] = useState("00:00:30");
@@ -38,7 +39,7 @@ export default function AudioTrimNormalize({ locale }: ToolComponentProps) {
     if (!file) return;
     setError(null);
     if (!TS.test(start) || !TS.test(end)) {
-      setError("Čas zadávejte ve formátu HH:MM:SS (např. 00:00:05).");
+      setError(EN ? "Enter time as HH:MM:SS (e.g. 00:00:05)." : "Čas zadávejte ve formátu HH:MM:SS (např. 00:00:05).");
       setToolState("error");
       return;
     }
@@ -83,7 +84,7 @@ export default function AudioTrimNormalize({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={100 * 1024 * 1024}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte audio" locale={locale}
+        ariaLabel={EN ? "Drop an audio file" : "Přetáhněte audio"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -91,8 +92,8 @@ export default function AudioTrimNormalize({ locale }: ToolComponentProps) {
             <path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte audio</span>
-        <span className="dz-hint">Ořez + normalizace hlasitosti (ffmpeg.wasm)</span>
+        <span className="dz-title">{EN ? "Drop an audio file" : "Přetáhněte audio"}</span>
+        <span className="dz-hint">{EN ? "Trim + volume normalization (ffmpeg.wasm)" : "Ořez + normalizace hlasitosti (ffmpeg.wasm)"}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
@@ -100,15 +101,15 @@ export default function AudioTrimNormalize({ locale }: ToolComponentProps) {
       <div className={file ? "" : " hidden"} id="atn-work">
         <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="atn-start">Začátek (HH:MM:SS)</label>
+            <label className="field-label" htmlFor="atn-start">{EN ? "Start (HH:MM:SS)" : "Začátek (HH:MM:SS)"}</label>
             <input className="input" id="atn-start" type="text" value={start} placeholder="00:00:00" style={{ width: "7rem" }} onChange={(e) => setStart(e.target.value)} />
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="atn-end">Konec (HH:MM:SS)</label>
+            <label className="field-label" htmlFor="atn-end">{EN ? "End (HH:MM:SS)" : "Konec (HH:MM:SS)"}</label>
             <input className="input" id="atn-end" type="text" value={end} placeholder="00:00:30" style={{ width: "7rem" }} onChange={(e) => setEnd(e.target.value)} />
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="atn-format">Výstup</label>
+            <label className="field-label" htmlFor="atn-format">{EN ? "Output" : "Výstup"}</label>
             <select className="select" id="atn-format" value={format} onChange={(e) => setFormat(e.target.value as typeof format)}>
               <option value="mp3">MP3</option>
               <option value="wav">WAV</option>
@@ -117,14 +118,14 @@ export default function AudioTrimNormalize({ locale }: ToolComponentProps) {
           </div>
         </div>
         <label className="row" style={{ gap: "0.5rem", alignItems: "center", fontSize: "0.9rem" }}>
-          <input type="checkbox" id="atn-norm" checked={norm} onChange={(e) => setNorm(e.target.checked)} /> Normalizovat hlasitost (loudnorm)
+          <input type="checkbox" id="atn-norm" checked={norm} onChange={(e) => setNorm(e.target.checked)} /> {EN ? "Normalize volume (loudnorm)" : "Normalizovat hlasitost (loudnorm)"}
         </label>
         <button className="btn btn-primary btn-touch" id="atn-run" type="button" disabled={!file || running} onClick={run}>
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M10 5H3" /><path d="M12 19H3" /><path d="M14 3v4" /><path d="M16 17v4" />
             <path d="M21 12h-9" /><path d="M21 19h-5" /><path d="M21 5h-7" /><path d="M8 10v4" /><path d="M8 12H3" />
           </svg>{" "}
-          Oříznout a normalizovat
+          {EN ? "Trim and normalize" : "Oříznout a normalizovat"}
         </button>
       </div>
 
@@ -135,7 +136,7 @@ export default function AudioTrimNormalize({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Ořez (-ss/-to) + volitelná normalizace (loudnorm). Limit ~100 MB. Běží lokálně.
+        {EN ? "Trim (-ss/-to) + optional normalization (loudnorm). ~100 MB limit. Runs locally." : "Ořez (-ss/-to) + volitelná normalizace (loudnorm). Limit ~100 MB. Běží lokálně."}
       </p>
     </div>
   );

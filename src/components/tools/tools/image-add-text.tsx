@@ -21,20 +21,21 @@ function matchesAccept(f: File, accept: string[]): boolean {
 // 9 pozic mřížky: řádek (nahoře/uprostřed/dole) × sloupec (vlevo/střed/vpravo).
 type PosRow = "t" | "m" | "b";
 type PosCol = "l" | "c" | "r";
-const POSITIONS: { value: string; row: PosRow; col: PosCol; label: string }[] = [
-  { value: "tl", row: "t", col: "l", label: "Nahoře vlevo" },
-  { value: "tc", row: "t", col: "c", label: "Nahoře střed" },
-  { value: "tr", row: "t", col: "r", label: "Nahoře vpravo" },
-  { value: "ml", row: "m", col: "l", label: "Uprostřed vlevo" },
-  { value: "mc", row: "m", col: "c", label: "Uprostřed (střed)" },
-  { value: "mr", row: "m", col: "r", label: "Uprostřed vpravo" },
-  { value: "bl", row: "b", col: "l", label: "Dole vlevo" },
-  { value: "bc", row: "b", col: "c", label: "Dole střed" },
-  { value: "br", row: "b", col: "r", label: "Dole vpravo" },
+const POSITIONS: { value: string; row: PosRow; col: PosCol; label: string; labelEn: string }[] = [
+  { value: "tl", row: "t", col: "l", label: "Nahoře vlevo", labelEn: "Top left" },
+  { value: "tc", row: "t", col: "c", label: "Nahoře střed", labelEn: "Top center" },
+  { value: "tr", row: "t", col: "r", label: "Nahoře vpravo", labelEn: "Top right" },
+  { value: "ml", row: "m", col: "l", label: "Uprostřed vlevo", labelEn: "Middle left" },
+  { value: "mc", row: "m", col: "c", label: "Uprostřed (střed)", labelEn: "Middle (center)" },
+  { value: "mr", row: "m", col: "r", label: "Uprostřed vpravo", labelEn: "Middle right" },
+  { value: "bl", row: "b", col: "l", label: "Dole vlevo", labelEn: "Bottom left" },
+  { value: "bc", row: "b", col: "c", label: "Dole střed", labelEn: "Bottom center" },
+  { value: "br", row: "b", col: "r", label: "Dole vpravo", labelEn: "Bottom right" },
 ];
 
 export default function ImageAddText({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -43,7 +44,7 @@ export default function ImageAddText({ locale }: ToolComponentProps) {
   const ctxRef = useRef<CanvasRenderingContext2D | null>(null);
 
   const [hasFile, setHasFile] = useState(false);
-  const [text, setText] = useState("Ukázka textu");
+  const [text, setText] = useState(EN ? "Sample text" : "Ukázka textu");
   const [size, setSize] = useState(48);
   const [color, setColor] = useState("#ffffff");
   const [pos, setPos] = useState("bc");
@@ -98,7 +99,7 @@ export default function ImageAddText({ locale }: ToolComponentProps) {
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => { imgRef.current = img; URL.revokeObjectURL(url); Promise.resolve().then(() => { setHasFile(true); setState("ready"); }); render(); };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); };
     img.src = url;
   };
 
@@ -113,12 +114,12 @@ export default function ImageAddText({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="at-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="at-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{EN ? "Drag and drop an image" : "Přetáhněte obrázek"}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -130,35 +131,35 @@ export default function ImageAddText({ locale }: ToolComponentProps) {
             <div className="stack-sm">
               <div className="stack-sm"><label className="field-label" htmlFor="at-text">Text</label>
                 <input className="input" id="at-text" type="text" value={text} onChange={(e) => setText(e.target.value)} /></div>
-              <div className="stack-sm"><label className="field-label" htmlFor="at-size">Velikost písma: <span id="at-size-v">{size}</span> px</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="at-size">{EN ? "Font size: " : "Velikost písma: "}<span id="at-size-v">{size}</span> px</label>
                 <input type="range" id="at-size" min={12} max={200} value={size} style={{ width: "100%" }} onChange={(e) => setSize(+e.target.value)} /></div>
               <label style={{ display: "flex", gap: "0.4rem", alignItems: "center", fontSize: "0.85rem" }}>
-                <input type="checkbox" id="at-bold" checked={bold} onChange={(e) => setBold(e.target.checked)} /> Tučné písmo
+                <input type="checkbox" id="at-bold" checked={bold} onChange={(e) => setBold(e.target.checked)} />{EN ? "Bold font" : "Tučné písmo"}
               </label>
             </div>
             <div className="stack-sm">
-              <div className="stack-sm"><label className="field-label" htmlFor="at-pos">Pozice</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="at-pos">{EN ? "Position" : "Pozice"}</label>
                 <select className="select" id="at-pos" value={pos} onChange={(e) => setPos(e.target.value)}>
-                  {POSITIONS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
+                  {POSITIONS.map((p) => <option key={p.value} value={p.value}>{EN ? p.labelEn : p.label}</option>)}
                 </select></div>
-              <div className="stack-sm"><label className="field-label" htmlFor="at-color">Barva textu</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="at-color">{EN ? "Text color" : "Barva textu"}</label>
                 <input type="color" id="at-color" value={color} style={{ width: "3rem", height: "2rem" }} onChange={(e) => setColor(e.target.value)} /></div>
-              <div className="stack-sm"><label className="field-label" htmlFor="at-ox">Posun X: <span id="at-ox-v">{offX}</span> px</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="at-ox">{EN ? "Offset X: " : "Posun X: "}<span id="at-ox-v">{offX}</span> px</label>
                 <input type="range" id="at-ox" min={-200} max={200} value={offX} style={{ width: "100%" }} onChange={(e) => setOffX(+e.target.value)} /></div>
-              <div className="stack-sm"><label className="field-label" htmlFor="at-oy">Posun Y: <span id="at-oy-v">{offY}</span> px</label>
+              <div className="stack-sm"><label className="field-label" htmlFor="at-oy">{EN ? "Offset Y: " : "Posun Y: "}<span id="at-oy-v">{offY}</span> px</label>
                 <input type="range" id="at-oy" min={-200} max={200} value={offY} style={{ width: "100%" }} onChange={(e) => setOffY(+e.target.value)} /></div>
             </div>
           </div>
           <div style={{ marginTop: "0.75rem" }}>
             <button className="btn btn-primary" id="at-dl" type="button" disabled={!canDl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout s-textem.png
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {EN ? "Download s-textem.png" : "Stáhnout s-textem.png"}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="at-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Vkládání textu přes canvas, živý náhled. Běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Text is drawn via canvas with a live preview. Runs locally in your browser." : "Vkládání textu přes canvas, živý náhled. Běží lokálně."}</p>
     </div>
   );
 }

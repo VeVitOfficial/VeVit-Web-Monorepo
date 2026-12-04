@@ -6,7 +6,7 @@
 // kontaktní karta. Klient kvůli IntersectionObserver (scrollspy).
 import { useEffect, useState } from "react";
 import { TOOLS, type Locale } from "@/components/tools/registry/data";
-import type { LegalDoc } from "@/components/tools/terms-content";
+import { termsFor, privacyFor, type LegalDoc } from "@/components/tools/terms-content";
 import { ConsentSettingsButton } from "@/components/tools/consent-banner";
 import { ThemeToggle } from "@/components/theme-toggle";
 
@@ -23,6 +23,7 @@ export interface LegalStrings {
   contact_text: string;
   back: string;
   back_aria: string;
+  home_aria: string;
 }
 
 const STRINGS: Record<"cs" | "en", LegalStrings> = {
@@ -36,6 +37,7 @@ const STRINGS: Record<"cs" | "en", LegalStrings> = {
     contact_text: "Napište nám. Odpovíme bez zbytečného odkladu, nejpozději do 30 dnů.",
     back: "Zpět na nástroje",
     back_aria: "Zpět na všechny nástroje",
+    home_aria: "EveryTool.cz – domů",
   },
   en: {
     eyebrow: "LEGAL INFORMATION",
@@ -47,6 +49,7 @@ const STRINGS: Record<"cs" | "en", LegalStrings> = {
     contact_text: "Write to us. We reply without undue delay, at the latest within 30 days.",
     back: "Back to tools",
     back_aria: "Back to all tools",
+    home_aria: "EveryTool.cz – home",
   },
 };
 
@@ -60,7 +63,7 @@ export function LegalHeader({ locale }: { locale: Locale }) {
   return (
     <header className="site-header et-hdr">
       <div className="et-wrap et-hdr-in">
-        <a className="et-logo" href={`/${locale}/tools/`} aria-label="EveryTool.cz – domů" style={{ flex: "1 1 auto" }}>
+        <a className="et-logo" href={`/${locale}/tools/`} aria-label={s.home_aria} style={{ flex: "1 1 auto" }}>
           <span className="et-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span className="et-logo-t">
             <b>EveryTool<span>.cz</span></b>
@@ -106,9 +109,11 @@ export function LegalDocView({ locale, doc }: { locale: Locale; doc: LegalDoc })
           <span className="et-eyebrow">{s.eyebrow}</span>
           <h1>{s.hero_title}</h1>
           <p className="et-lead">{s.hero_lead}</p>
+          {/* Popisky přepínače bereme z přeložených dokumentů; aktivní dokument
+              poznáme podle identity (termsFor/privacyFor vrací stálý objekt). */}
           <nav className="et-docseg" aria-label={s.eyebrow}>
-            <a href={`/${locale}/tools/podminky-uziti`} aria-current={doc.title === "Podmínky užití" || doc.title === "Terms of Use" ? "page" : undefined}>Podmínky užití</a>
-            <a href={`/${locale}/tools/ochrana-soukromi`} aria-current={doc.title === "Ochrana soukromí" || doc.title === "Privacy Notice" ? "page" : undefined}>Ochrana soukromí</a>
+            <a href={`/${locale}/tools/podminky-uziti`} aria-current={doc === termsFor(locale) ? "page" : undefined}>{termsFor(locale).title}</a>
+            <a href={`/${locale}/tools/ochrana-soukromi`} aria-current={doc === privacyFor(locale) ? "page" : undefined}>{privacyFor(locale).title}</a>
           </nav>
         </div>
       </section>

@@ -56,6 +56,7 @@ type Mode = "set" | "remove";
 
 export default function PdfPassword({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [mode, setMode] = useState<Mode>("set");
@@ -108,10 +109,10 @@ export default function PdfPassword({ locale }: ToolComponentProps) {
   const run = async () => {
     if (!file) return;
     if (mode === "set" && userPassword.trim() === "" && ownerPassword.trim() === "") {
-      setError("Zadejte alespoň jedno heslo (uživatelské nebo vlastnické)."); return;
+      setError(EN ? "Enter at least one password (user or owner)." : "Zadejte alespoň jedno heslo (uživatelské nebo vlastnické)."); return;
     }
     if (mode === "remove" && removePassword.trim() === "") {
-      setError("Zadejte aktuální heslo PDF."); return;
+      setError(EN ? "Enter the current PDF password." : "Zadejte aktuální heslo PDF."); return;
     }
     setError(""); setResult(null); setRunning(true);
     setState("processing");
@@ -125,11 +126,11 @@ export default function PdfPassword({ locale }: ToolComponentProps) {
             userPassword: userPassword.trim(),
             ownerPassword: ownerPassword.trim() || userPassword.trim(),
             keyLength: 256,
-            callback: (err, arrayBuffer) => (err || !arrayBuffer ? reject(err ?? new Error("Šifrování selhalo.")) : resolve(arrayBuffer)),
+            callback: (err, arrayBuffer) => (err || !arrayBuffer ? reject(err ?? new Error(EN ? "Encryption failed." : "Šifrování selhalo.")) : resolve(arrayBuffer)),
           });
         } else {
           qpdfDecrypt(QPDF, buf, removePassword.trim(), (err, arrayBuffer) =>
-            (err || !arrayBuffer ? reject(err ?? new Error("Odstranění hesla selhalo. Zkontrolujte heslo.")) : resolve(arrayBuffer)));
+            (err || !arrayBuffer ? reject(err ?? new Error(EN ? "Removing the password failed. Check the password." : "Odstranění hesla selhalo. Zkontrolujte heslo.")) : resolve(arrayBuffer)));
         }
       });
       const blob = new Blob([out], { type: "application/pdf" });
@@ -139,10 +140,10 @@ export default function PdfPassword({ locale }: ToolComponentProps) {
       setResult({ name: outName, sub: fmtSize(blob.size) });
       setRunning(false);
       setState("success");
-      toastSuccess(mode === "set" ? "Heslo bylo nastaveno" : "Heslo bylo odstraněno");
+      toastSuccess(mode === "set" ? (EN ? "Password set" : "Heslo bylo nastaveno") : (EN ? "Password removed" : "Heslo bylo odstraněno"));
     } catch (e) {
       setRunning(false);
-      const msg = (e as Error)?.message || (mode === "set" ? "Šifrování selhalo." : "Zkontrolujte heslo, odstranění se nezdařilo.");
+      const msg = (e as Error)?.message || (mode === "set" ? (EN ? "Encryption failed." : "Šifrování selhalo.") : (EN ? "Check the password, removal failed." : "Zkontrolujte heslo, odstranění se nezdařilo."));
       setError(msg);
       setState("error", msg);
     }
@@ -156,7 +157,7 @@ export default function PdfPassword({ locale }: ToolComponentProps) {
     }
   };
 
-  const dzTitle = "Přetáhněte sem PDF soubor";
+  const dzTitle = EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor";
   return (
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
       <div
@@ -173,46 +174,46 @@ export default function PdfPassword({ locale }: ToolComponentProps) {
       >
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg></span>
         <span className="dz-title">{file ? file.name : dzTitle}</span>
-        <span className="dz-hint">{file ? fmtSize(file.size) : "nebo klikněte pro výběr"}</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-hint">{file ? fmtSize(file.size) : (EN ? "or click to choose" : "nebo klikněte pro výběr")}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
         <>
-          <div className="row" role="radiogroup" aria-label="Operace" style={{ flexWrap: "wrap" }}>
+          <div className="row" role="radiogroup" aria-label={EN ? "Operation" : "Operace"} style={{ flexWrap: "wrap" }}>
             <button type="button" className={`btn ${mode === "set" ? "btn-primary" : "btn-ghost"}`} role="radio" aria-checked={mode === "set"} onClick={() => { setMode("set"); setError(""); }}>
-              Nastavit heslo
+              {EN ? "Set password" : "Nastavit heslo"}
             </button>
             <button type="button" className={`btn ${mode === "remove" ? "btn-primary" : "btn-ghost"}`} role="radio" aria-checked={mode === "remove"} onClick={() => { setMode("remove"); setError(""); }}>
-              Odstranit heslo
+              {EN ? "Remove password" : "Odstranit heslo"}
             </button>
           </div>
 
           {mode === "set" ? (
             <div className="stack" style={{ gap: "0.5rem" }}>
               <div className="stack-sm">
-                <label className="field-label" htmlFor="pp-user-pw">Uživatelské heslo (pro otevření)</label>
+                <label className="field-label" htmlFor="pp-user-pw">{EN ? "User password (to open)" : "Uživatelské heslo (pro otevření)"}</label>
                 <input id="pp-user-pw" type="password" className="input" value={userPassword} onChange={(e) => setUserPassword(e.target.value)} autoComplete="new-password" />
               </div>
               <div className="stack-sm">
-                <label className="field-label" htmlFor="pp-owner-pw">Vlastnické heslo (volitelné, pro úpravy/tisk; jinak stejné jako výše)</label>
+                <label className="field-label" htmlFor="pp-owner-pw">{EN ? "Owner password (optional, for editing/printing; otherwise same as above)" : "Vlastnické heslo (volitelné, pro úpravy/tisk; jinak stejné jako výše)"}</label>
                 <input id="pp-owner-pw" type="password" className="input" value={ownerPassword} onChange={(e) => setOwnerPassword(e.target.value)} autoComplete="new-password" />
               </div>
             </div>
           ) : (
             <div className="stack-sm">
-              <label className="field-label" htmlFor="pp-remove-pw">Aktuální heslo PDF</label>
+              <label className="field-label" htmlFor="pp-remove-pw">{EN ? "Current PDF password" : "Aktuální heslo PDF"}</label>
               <input id="pp-remove-pw" type="password" className="input" value={removePassword} onChange={(e) => setRemovePassword(e.target.value)} autoComplete="current-password" />
             </div>
           )}
 
           <div className="row" style={{ flexWrap: "wrap" }}>
             <button className="btn btn-primary btn-touch" type="button" disabled={running} onClick={run}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> {mode === "set" ? "Zašifrovat PDF" : "Odstranit heslo"}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg> {mode === "set" ? (EN ? "Encrypt PDF" : "Zašifrovat PDF") : (EN ? "Remove password" : "Odstranit heslo")}
             </button>
             <button className="btn btn-ghost" type="button" disabled={running} onClick={clearAll}>
-              <Icon name="X" size={16} /> Vyčistit
+              <Icon name="X" size={16} /> {EN ? "Clear" : "Vyčistit"}
             </button>
           </div>
         </>
@@ -221,7 +222,7 @@ export default function PdfPassword({ locale }: ToolComponentProps) {
       {running && (
         <>
           <div className="progress-track" role="progressbar" aria-valuenow={50} aria-valuemin={0} aria-valuemax={100}><div className="progress-fill" style={{ width: "50%" }} /></div>
-          <p className="progress-label">Zpracovávám PDF…</p>
+          <p className="progress-label">{EN ? "Processing PDF…" : "Zpracovávám PDF…"}</p>
         </>
       )}
       {error && <p className="error-text" role="alert">{error}</p>}
@@ -234,12 +235,12 @@ export default function PdfPassword({ locale }: ToolComponentProps) {
             <span className="rc-sub">{result.sub}</span>
           </div>
           <button className="btn btn-primary" type="button" onClick={download}>
-            <Icon name="Download" size={16} /> Stáhnout
+            <Icon name="Download" size={16} /> {EN ? "Download" : "Stáhnout"}
           </button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> PDF se zpracovává lokálně v prohlížeči přes qpdf.js (WASM). Soubor ani heslo se nikdy neodesílají na server.
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "PDF is processed locally in the browser via qpdf.js (WASM). The file and password never leave your device." : "PDF se zpracovává lokálně v prohlížeči přes qpdf.js (WASM). Soubor ani heslo se nikdy neodesílají na server."}
       </div>
     </div>
   );

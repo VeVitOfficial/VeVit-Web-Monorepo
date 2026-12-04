@@ -24,6 +24,7 @@ function matchesAccept(f: File, accept: string[]): boolean {
 
 export default function ImageConvert({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [img, setImg] = useState<HTMLImageElement | null>(null);
@@ -42,7 +43,7 @@ export default function ImageConvert({ locale }: ToolComponentProps) {
     const url = URL.createObjectURL(file);
     const el = new Image();
     el.onload = () => { if (!off) setImg(el); };
-    el.onerror = () => { if (!off) setError("Obrázek se nepodařilo načíst."); };
+    el.onerror = () => { if (!off) setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); };
     el.src = url;
     return () => { off = true; URL.revokeObjectURL(url); };
   }, [file]);
@@ -61,7 +62,7 @@ export default function ImageConvert({ locale }: ToolComponentProps) {
       setOut((prev) => { if (prev) URL.revokeObjectURL(prev.preview); return { blob, ext: meta.ext, preview: URL.createObjectURL(pv ?? blob) }; });
     } catch (e) {
       setOut(null);
-      setError((e as Error).message || "Převod selhal.");
+      setError((e as Error).message || (EN ? "Conversion failed." : "Převod selhal."));
     }
   }, [img, format, quality, meta.ext]);
   useEffect(() => { Promise.resolve().then(convert); }, [convert]);
@@ -90,7 +91,7 @@ export default function ImageConvert({ locale }: ToolComponentProps) {
       hasFile={!!file}
       left={
         <>
-          <div className={`dropzone${dragOver ? " dragover" : ""}`} id="ic-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+          <div className={`dropzone${dragOver ? " dragover" : ""}`} id="ic-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
             onClick={() => inputRef.current?.click()}
             onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
             onDrop={(e) => { e.preventDefault(); e.stopPropagation(); setDragOver(false); pick(e.dataTransfer.files); }}
@@ -98,7 +99,7 @@ export default function ImageConvert({ locale }: ToolComponentProps) {
             onDragEnter={(e) => { e.preventDefault(); setDragOver(true); }}
             onDragLeave={(e) => { e.preventDefault(); if (e.target === e.currentTarget) setDragOver(false); }}>
             <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-            <span className="dz-title">{file ? "Vyměnit obrázek" : "Přetáhněte obrázek"}</span>
+            <span className="dz-title">{file ? (EN ? "Replace image" : "Vyměnit obrázek") : (EN ? "Drag and drop an image" : "Přetáhněte obrázek")}</span>
             <span className="dz-hint">PNG, JPG, WebP, GIF, BMP, AVIF</span>
             <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
           </div>
@@ -107,24 +108,24 @@ export default function ImageConvert({ locale }: ToolComponentProps) {
       }
       right={
         <>
-          <FormatMenu title="Převést na" formats={FORMATS} value={format} onChange={setFormat} disabled={!file} />
+          <FormatMenu title={EN ? "Convert to" : "Převést na"} formats={FORMATS} value={format} onChange={setFormat} disabled={!file} />
           {meta.lossy ? (
             <div className="stack-sm" id="ic-q-wrap">
-              <label className="field-label" htmlFor="ic-q">Kvalita: <span id="ic-q-v">{quality}</span> %</label>
+              <label className="field-label" htmlFor="ic-q">{EN ? "Quality: " : "Kvalita: "}<span id="ic-q-v">{quality}</span> %</label>
               <input type="range" id="ic-q" min={10} max={100} value={quality} style={{ width: "100%" }} onChange={(e) => setQuality(+e.target.value)} />
             </div>
           ) : null}
           {out ? (
             <figure className="conv-preview-box">
-              <div className="conv-preview-media"><img src={out.preview} alt="Náhled výstupu" /></div>
-              <figcaption><span className="fi-meta"><span className="fi-name">Výstup .{out.ext}</span><span className="fi-size">{fmtSize(out.blob.size)}</span></span></figcaption>
+              <div className="conv-preview-media"><img src={out.preview} alt={EN ? "Output preview" : "Náhled výstupu"} /></div>
+              <figcaption><span className="fi-meta"><span className="fi-name">{EN ? "Output" : "Výstup"} .{out.ext}</span><span className="fi-size">{fmtSize(out.blob.size)}</span></span></figcaption>
             </figure>
           ) : null}
           {error && <p className="error-text" role="alert">{error}</p>}
           <button className="btn btn-primary btn-touch btn-block" id="ic-dl" type="button" disabled={!out} onClick={download}>
-            Stáhnout {meta.label}
+            {EN ? "Download" : "Stáhnout"} {meta.label}
           </button>
-          <p className="muted" id="ic-info" style={{ fontSize: "0.78rem", margin: 0 }}>Převod probíhá lokálně v prohlížeči.</p>
+          <p className="muted" id="ic-info" style={{ fontSize: "0.78rem", margin: 0 }}>{EN ? "Conversion runs locally in your browser." : "Převod probíhá lokálně v prohlížeči."}</p>
         </>
       }
     />

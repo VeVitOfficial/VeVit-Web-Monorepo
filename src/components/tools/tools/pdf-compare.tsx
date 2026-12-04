@@ -60,20 +60,21 @@ function itemsToLines(items: PdfjsTextItem[]): string[] {
 }
 
 /** celý text PDF po stranách, se značkami "--- Strana N ---" */
-async function extractPdfText(file: File, onProgress: (label: string) => void): Promise<string> {
+async function extractPdfText(file: File, onProgress: (label: string) => void, en: boolean): Promise<string> {
   const buf = await file.arrayBuffer();
   const doc = await pdfjs().getDocument({ data: new Uint8Array(buf) }).promise;
   const pageTexts: string[] = [];
   for (let i = 1; i <= doc.numPages; i++) {
-    onProgress(`Extrahuji stranu ${i}/${doc.numPages} (${file.name})`);
+    onProgress(`${en ? `Extracting page ${i}/${doc.numPages}` : `Extrahuji stranu ${i}/${doc.numPages}`} (${file.name})`);
     const page = await doc.getPage(i);
     const content = await page.getTextContent();
-    pageTexts.push(`--- Strana ${i} ---\n${itemsToLines(content.items).join("\n")}`);
+    pageTexts.push(`--- ${en ? `Page ${i}` : `Strana ${i}`} ---\n${itemsToLines(content.items).join("\n")}`);
   }
   return pageTexts.join("\n\n");
 }
 
 export default function PdfCompare({ locale }: ToolComponentProps) {
+  const EN = locale === "en";
   const { t } = useToolUi(locale);
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [fileA, setFileA] = useState<File | null>(null);
@@ -116,16 +117,16 @@ export default function PdfCompare({ locale }: ToolComponentProps) {
     setError(""); setParts(null); setStat(""); setRunning(true);
     setState("processing");
     try {
-      setProgress({ pct: 5, label: "Načítám pdf.js…" });
+      setProgress({ pct: 5, label: EN ? "Loading pdf.js…" : "Načítám pdf.js…" });
       await ensurePdfjs();
-      setProgress({ pct: 10, label: "Extrahuji text PDF A…" });
-      const textA = await extractPdfText(fileA, (label) => setProgress({ pct: 10, label }));
-      setProgress({ pct: 55, label: "Extrahuji text PDF B…" });
-      const textB = await extractPdfText(fileB, (label) => setProgress({ pct: 55, label }));
-      setProgress({ pct: 90, label: "Porovnávám…" });
+      setProgress({ pct: 10, label: EN ? "Extracting text of PDF A…" : "Extrahuji text PDF A…" });
+      const textA = await extractPdfText(fileA, (label) => setProgress({ pct: 10, label }), EN);
+      setProgress({ pct: 55, label: EN ? "Extracting text of PDF B…" : "Extrahuji text PDF B…" });
+      const textB = await extractPdfText(fileB, (label) => setProgress({ pct: 55, label }), EN);
+      setProgress({ pct: 90, label: EN ? "Comparing…" : "Porovnávám…" });
       await loadScript("/tools/assets/js/lib/diff.min.js");
       const Diff = diffLib();
-      if (!Diff) throw new Error("Knihovnu diff se nepodařilo načíst.");
+      if (!Diff) throw new Error(EN ? "Failed to load the diff library." : "Knihovnu diff se nepodařilo načíst.");
       const res = Diff.diffLines(textA, textB);
       let added = 0, removed = 0;
       for (const p of res) {
@@ -133,14 +134,14 @@ export default function PdfCompare({ locale }: ToolComponentProps) {
         else if (p.removed) removed += p.value.split("\n").filter(Boolean).length;
       }
       setParts(res);
-      setStat(`+${added} -${removed} řádků`);
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setStat(`+${added} -${removed} ${EN ? "lines" : "řádků"}`);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setRunning(false);
       setState("success");
-      toastSuccess("PDF byla porovnána");
+      toastSuccess(EN ? "PDFs compared" : "PDF byla porovnána");
     } catch (e) {
       setProgress(null); setRunning(false);
-      const m = (e as Error).message || "Porovnání selhalo.";
+      const m = (e as Error).message || (EN ? "Comparison failed." : "Porovnání selhalo.");
       setError(m); setState("error", m);
     }
   };
@@ -148,7 +149,7 @@ export default function PdfCompare({ locale }: ToolComponentProps) {
   const dropzone = (which: "a" | "b") => {
     const file = which === "a" ? fileA : fileB;
     const inputRef = which === "a" ? inputARef : inputBRef;
-    const title = `Přetáhněte sem PDF ${which === "a" ? "A (původní)" : "B (upravený)"}`;
+    const title = EN ? `Drop PDF ${which === "a" ? "A (original)" : "B (modified)"} here` : `Přetáhněte sem PDF ${which === "a" ? "A (původní)" : "B (upravený)"}`;
     return (
       <div className={`dropzone${dragOver === which ? " dragover" : ""}`} id={`pc-drop-${which}`} role="button" tabIndex={0} aria-label={title}
         onClick={() => inputRef.current?.click()}
@@ -159,8 +160,8 @@ export default function PdfCompare({ locale }: ToolComponentProps) {
         onDrop={onDrop(which)}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
         <span className="dz-title">{file ? `PDF ${which === "a" ? "A" : "B"}: ${file.name}` : title}</span>
-        <span className="dz-hint">{file ? fmtSize(file.size) : "nebo klikněte pro výběr"}</span>
-        <span className="dz-accept">Pouze .pdf · {which === "a" ? "PDF A" : "PDF B"}</span>
+        <span className="dz-hint">{file ? fmtSize(file.size) : EN ? "or click to browse" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · " : "Pouze .pdf · "}{which === "a" ? "PDF A" : "PDF B"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={(e) => { pickFile(which, Array.from(e.target.files ?? [])); e.target.value = ""; }} />
       </div>
     );
@@ -176,10 +177,10 @@ export default function PdfCompare({ locale }: ToolComponentProps) {
       {(fileA || fileB) && (
         <div className="row" style={{ flexWrap: "wrap" }}>
           <button className="btn btn-primary btn-touch" id="pc-run" type="button" disabled={!fileA || !fileB || running} onClick={run}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3v6H2" /><path d="M16 21v-6h6" /><path d="M22 6a10 10 0 0 0-18.36-2.6L2 9" /><path d="M2 18a10 10 0 0 0 18.36 2.6L22 15" /></svg> Porovnat PDF
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 3v6H2" /><path d="M16 21v-6h6" /><path d="M22 6a10 10 0 0 0-18.36-2.6L2 9" /><path d="M2 18a10 10 0 0 0 18.36 2.6L22 15" /></svg> {EN ? "Compare PDFs" : "Porovnat PDF"}
           </button>
           <button className="btn btn-ghost" type="button" onClick={clearAll} disabled={running}>
-            <Icon name="X" size={16} /> Vyčistit
+            <Icon name="X" size={16} /> {EN ? "Clear" : "Vyčistit"}
           </button>
         </div>
       )}
@@ -190,8 +191,8 @@ export default function PdfCompare({ locale }: ToolComponentProps) {
       {parts && (
         <>
           <div className="row" aria-hidden="true" style={{ gap: "0.75rem", fontSize: "0.8rem" }}>
-            <span style={{ color: "#fca5a5" }}>◀ jen v PDF A (odebráno)</span>
-            <span style={{ color: "var(--vv-green)" }}>jen v PDF B (přidáno) ▶</span>
+            <span style={{ color: "#fca5a5" }}>{EN ? "◀ only in PDF A (removed)" : "◀ jen v PDF A (odebráno)"}</span>
+            <span style={{ color: "var(--vv-green)" }}>{EN ? "only in PDF B (added) ▶" : "jen v PDF B (přidáno) ▶"}</span>
           </div>
           <div id="pc-out">
             {parts.map((p, pi) => {
@@ -213,7 +214,7 @@ export default function PdfCompare({ locale }: ToolComponentProps) {
         </>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Porovnání běží lokálně přes pdf.js a jsdiff. Porovnává textovou vrstvu, ne vzhled — čistě grafické změny (obrázky, rozložení) se nezobrazí.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Comparison runs locally via pdf.js and jsdiff. It compares the text layer, not appearance — purely graphical changes (images, layout) are not shown." : "Porovnání běží lokálně přes pdf.js a jsdiff. Porovnává textovou vrstvu, ne vzhled — čistě grafické změny (obrázky, rozložení) se nezobrazí."}</div>
     </div>
   );
 }

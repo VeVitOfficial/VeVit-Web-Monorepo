@@ -22,7 +22,7 @@ const STRINGS = {
   },
   en: {
     title: "Fancy a cookie?",
-    body: "We use essential browser storage to make the site work (theme, language, favourite tools and this choice). With your consent we also turn on anonymous traffic and speed measurement (Vercel Analytics). AI and server-side tools process inputs on AWS servers.",
+    body: "We use essential browser storage to make the site work (theme, language, favorite tools and this choice). With your consent we also turn on anonymous traffic and speed measurement (Vercel Analytics). AI and server-side tools process inputs on AWS servers.",
     terms_pre: "By clicking either button you accept the ",
     terms: "Terms of Use",
     terms_mid: " and the ",

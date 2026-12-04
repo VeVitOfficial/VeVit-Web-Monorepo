@@ -437,6 +437,70 @@ export const TOOL_I18N: Partial<Record<Locale, Record<string, { name?: string; d
     "totp-generator": { name: "TOTP generator", desc: "Generate 2FA TOTP codes (RFC 6238) from a secret." },
     "password-breach-check": { name: "Password breach check", desc: "Verify whether a password leaked (HIBP k-anonymity)." },
     "email-breach-check": { name: "Email breach check", desc: "Check whether your email address appears in known data breaches." },
+    // Doplněno 2026-11: dosud bez EN překladu (na /en/tools padaly do češtiny).
+    "pdf-remove-pages": { name: "Remove PDF pages", desc: "Remove selected pages from a PDF (page ranges)." },
+    "pdf-extract-pages": { name: "Extract PDF pages", desc: "Pull selected pages into a new PDF." },
+    "pdf-crop": { name: "Crop PDF", desc: "Crop the margins of PDF pages (crop box)." },
+    "pdf-redact": { name: "Redact PDF", desc: "Black out sensitive passages in a PDF." },
+    "pdf-sign": { name: "Sign PDF", desc: "Draw a signature and place it in a PDF." },
+    "pdf-forms": { name: "Fill PDF forms", desc: "Fill in PDF forms (AcroForm fields)." },
+    "pdf-repair": { name: "Repair PDF", desc: "Best-effort repair of a damaged PDF." },
+    "scan-to-pdf": { name: "Scan to PDF", desc: "Create a PDF from photos or scans (camera, files)." },
+    "pdf-compare": { name: "Compare PDF", desc: "Compare the text of two PDFs and highlight the differences." },
+    "pdf-to-markdown": { name: "PDF → Markdown", desc: "Convert a PDF to Markdown, tables included." },
+    "excel-to-pdf": { name: "Excel → PDF", desc: "Convert an .xlsx or .csv spreadsheet to PDF." },
+    "pdf-to-excel": { name: "PDF → Excel", desc: "Extract tables from a PDF into .xlsx." },
+    "pptx-to-pdf": { name: "PowerPoint → PDF", desc: "Convert a .pptx presentation to PDF." },
+    "pdf-to-pptx": { name: "PDF → PowerPoint", desc: "Turn PDF pages into .pptx slides." },
+    "translate-pdf": { name: "Translate PDF", desc: "Translate the text layer of a PDF into another language." },
+    "ocr-pdf": { name: "OCR PDF", desc: "Recognize text in scans (Tesseract, 45 languages, locally)." },
+    "pdf-edit": { name: "Edit PDF", desc: "Add text, signatures and stamps to a PDF." },
+    "pdf-to-pdfa": { name: "PDF → PDF/A", desc: "Convert a PDF to the archival PDF/A format." },
+    "epub-to-mobi": { name: "EPUB → MOBI", desc: "Convert an EPUB e-book to MOBI." },
+    "epub-to-azw3": { name: "EPUB → AZW3", desc: "Convert an EPUB e-book to AZW3 (Kindle)." },
+    "image-resize": { name: "Resize image", desc: "Change image dimensions (px, %, aspect ratio)." },
+    "image-add-text": { name: "Add text to image", desc: "Add text to an image (font, color, position)." },
+    "image-border": { name: "Image border", desc: "Add a border (color, thickness)." },
+    "image-pixelate": { name: "Pixelate image", desc: "Pixelate a whole image or just part of it." },
+    "image-round": { name: "Round profile picture", desc: "Make a round profile picture from a photo." },
+    "image-splitter": { name: "Split image", desc: "Cut an image into a grid (2×2, 3×3…) → ZIP." },
+    "chart-maker": { name: "Chart maker", desc: "Create a bar, line or pie chart from your data → PNG." },
+    "image-bw": { name: "Black & white image", desc: "Threshold-based black and white conversion." },
+    "blur-background": { name: "Blur background", desc: "Blur the background and keep the subject sharp." },
+    "heic-to-jpg": { name: "HEIC → JPG", desc: "Convert iPhone HEIC photos to JPG or PNG." },
+    "video-resize": { name: "Resize video", desc: "Change video resolution (720p, 1080p, custom)." },
+    "video-mute": { name: "Mute video", desc: "Remove the audio track from a video." },
+    "video-to-webp": { name: "Video → WebP", desc: "Create an animated WebP from a video." },
+    "audio-to-text": { name: "Audio to text (Whisper)", desc: "Transcribe speech from audio to text." },
+    "paragraph-writer": { name: "AI paragraph writer", desc: "Write a paragraph on a given topic." },
+    "sentence-rewriter": { name: "AI sentence rewriter", desc: "Rephrase sentences in other words." },
+    "essay-writer": { name: "AI essay writer", desc: "Write an essay or article on a given topic." },
+    "article-writer": { name: "AI article writer", desc: "Create an article from a title or outline." },
+    "paragraph-completer": { name: "AI text completer", desc: "Finish an unfinished paragraph." },
+    "content-improver": { name: "AI text improver", desc: "Improve the style and readability of your text." },
+    "story-generator": { name: "AI story generator", desc: "Generate a story from your prompt." },
+    "ai-humanizer": { name: "AI humanizer", desc: "Make AI text sound more naturally human." },
+    "tone-of-voice": { name: "AI tone of voice", desc: "Rewrite text in a different tone (formal…)." },
+    "faq-generator": { name: "AI FAQ generator", desc: "Generate frequently asked questions and answers." },
+    "business-name-generator": { name: "AI business name generator", desc: "Suggest names for your company or project." },
+    "blog-outline-generator": { name: "AI blog outline", desc: "Create the structure of a blog post." },
+    "blog-post-ideas": { name: "AI blog post ideas", desc: "Get topics for your articles." },
+    "instagram-caption": { name: "AI Instagram captions", desc: "Create catchy captions and hashtags." },
+    "linkedin-post": { name: "AI LinkedIn post", desc: "Write a professional LinkedIn post." },
+    "fb-headline-generator": { name: "AI Facebook headlines", desc: "Generate headlines for Facebook." },
+    "youtube-script": { name: "AI YouTube script", desc: "Write a script for a YouTube video." },
+    "ai-restore-photo": { name: "AI photo restoration", desc: "Restore damaged or old photographs." },
+    "ai-colorize": { name: "AI colorization", desc: "Colorize black and white photographs." },
+    "ai-remove-object": { name: "AI object remover", desc: "Remove unwanted objects or people from a photo." },
+    "create-zip": { name: "Create ZIP", desc: "Pack multiple files into a ZIP archive." },
+    "split-csv": { name: "Split CSV", desc: "Split a large CSV into several files." },
+    "split-excel": { name: "Split Excel", desc: "Split an .xlsx file into several files (rows or sheets)." },
+    "csv-to-excel": { name: "CSV → Excel", desc: "Convert CSV to a formatted .xlsx." },
+    "excel-to-csv": { name: "Excel → CSV", desc: "Convert .xlsx to CSV (chosen sheet)." },
+    "excel-to-xml": { name: "Excel → XML", desc: "Export a spreadsheet to XML." },
+    "xml-to-excel": { name: "XML → Excel", desc: "Convert XML data to .xlsx." },
+    "xml-to-json": { name: "XML → JSON", desc: "Convert XML to JSON (browser parser)." },
+    "json-to-xml": { name: "JSON → XML", desc: "Convert JSON to XML." },
     "file-encryption": { name: "File encryption", desc: "Encrypt/decrypt a file with AES-256-GCM (Web Crypto)." },
     "token-generator": { name: "Token generator", desc: "Generate random tokens (length, character set)." },
     "percentage-calc": { name: "Percentage calculator", desc: "Quickly compute percentages, increase and decrease." },
@@ -594,6 +658,7 @@ export interface HubI18n {
   header_categories: string;
   header_login: string;
   header_login_title: string;
+  home_aria: string;
   footer_blurb: string;
   footer_categories: string;
   footer_everytool: string;
@@ -664,7 +729,7 @@ const HUB_CS: HubI18n = {
   why2_h: "Žádné čekání",
   why2_t: "Bez instalace a bez účtu. Otevřete nástroj, přetáhnete soubor a máte hotovo.",
   why3_h: "Česky a srozumitelně",
-  why3_t: "Nástroje i nápověda v češtině a dalších šesti jazycích. Žádný technický žargon.",
+  why3_t: "Nástroje i nápověda v češtině a angličtině. Žádný technický žargon.",
   privacy_band_title: "Kde se vaše data zpracovávají",
   favorite_add: "Přidat do oblíbených",
   favorite_remove: "Odebrat z oblíbených",
@@ -691,10 +756,10 @@ const HUB_CS: HubI18n = {
   pro_name: "Premium",
   pro_sub: "Pro ty, kdo s nástroji pracují denně",
   pro_price_placeholder: "130 Kč",
-  pro_price_placeholder_yearly: "[CENA] Kč",
+  pro_price_placeholder_yearly: "1 300 Kč",
   pro_unit_m: "/ měsíc",
   pro_unit_y: "/ rok",
-  pro_save_placeholder: "Ušetříte [X] %",
+  pro_save_placeholder: "Ušetříte 17 % (260 Kč)",
   pro_perks: [
     "Vše, co nabízí verze Zdarma",
     "200 AI dotazů denně",
@@ -726,7 +791,8 @@ const HUB_CS: HubI18n = {
   header_categories: "Kategorie",
   header_login: "Přihlásit se",
   header_login_title: "Přihlášení k účtu je volitelné, všechny nástroje fungují i bez něj.",
-  footer_blurb: "{count} nástrojů na jednom místě. Vyrobeno s radostí ve VeVit web applications.",
+  home_aria: "EveryTool.cz – domů",
+  footer_blurb: "{count} nástrojů na jednom místě. Vyrobeno s radostí ve VeVit web studiu.",
   footer_categories: "Kategorie",
   footer_everytool: "EveryTool",
   footer_about: "O projektu",
@@ -737,7 +803,7 @@ const HUB_CS: HubI18n = {
   footer_copyright: "© 2026 EveryTool.cz by VeVit web applications",
   footer_languages: "Čeština · English · Deutsch · Español · Français · Slovenčina · Українська",
   doc_title: "EveryTool.cz – všechny nástroje na jednom místě",
-  doc_description: "171 online nástrojů na PDF, obrázky, video, text i AI. Bez instalace a bez registrace. Většina běží přímo ve vašem prohlížeči, takže soubory zůstávají u vás.",
+  doc_description: "Více než 170 online nástrojů na PDF, obrázky, video, text i AI. Bez instalace a bez registrace. Většina běží přímo ve vašem prohlížeči, takže soubory zůstávají u vás.",
 };
 
 const HUB_EN: HubI18n = {
@@ -750,7 +816,7 @@ const HUB_EN: HubI18n = {
   hero_title: "Every tool you need.",
   hero_rot_sr: "Free, fast, local and secure.",
   hero_rot_words: ["Free.", "Fast.", "Local.", "Secure."],
-  rot_dots_label: "Switching slogans",
+  rot_dots_label: "Choose a slogan",
   rot_dot_aria: "Show “{word}”",
   hero_lead: "{tools} online tools for PDF, images, video, text and AI. No install, no sign-up. Most run right in your browser, so your files stay with you.",
   search_label: "Search tools",
@@ -767,7 +833,7 @@ const HUB_EN: HubI18n = {
   tiles_title: "What do you need help with?",
   tiles_sub: "Pick a category and we will show you everything we can do in it.",
   popular_title: "Start here",
-  popular_sub: "Handy everyday tools. One click and you are off.",
+  popular_sub: "Handy everyday tools. One click and you’re on your way.",
   hero_pill_count: "{count} tools",
   recent_title: "Where you left off",
   recent_desc: "Saved only in your browser. Nothing is sent anywhere and no account is needed.",
@@ -794,9 +860,9 @@ const HUB_EN: HubI18n = {
   why1_h: "Your files stay with you",
   why1_t: "Most tools work right in the browser. Each one shows whether anything is sent to a server.",
   why2_h: "No waiting",
-  why2_t: "No install and no account. Open a tool, drop a file and you are done.",
+  why2_t: "No install and no account. Open a tool, drop a file and you’re done.",
   why3_h: "Clear and friendly",
-  why3_t: "Tools and help in English and six other languages. No technical jargon.",
+  why3_t: "Tools and help in English and Czech. No technical jargon.",
   privacy_band_title: "Where your data is processed",
   favorite_add: "Add to favorites",
   favorite_remove: "Remove from favorites",
@@ -823,15 +889,15 @@ const HUB_EN: HubI18n = {
   pro_name: "Premium",
   pro_sub: "For people who work with tools every day",
   pro_price_placeholder: "130 CZK",
-  pro_price_placeholder_yearly: "[PRICE] CZK",
+  pro_price_placeholder_yearly: "1,300 CZK",
   pro_unit_m: "/ month",
   pro_unit_y: "/ year",
-  pro_save_placeholder: "Save [X] %",
+  pro_save_placeholder: "Save 17% (260 CZK)",
   pro_perks: [
     "Everything in the Free plan",
     "200 AI queries per day",
     "Bigger files and batch processing",
-    "Favourites and history on all devices",
+    "Favorites and history on all devices",
     "Priority support",
   ],
   pro_cta: "Try Premium",
@@ -858,6 +924,7 @@ const HUB_EN: HubI18n = {
   header_categories: "Categories",
   header_login: "Sign in",
   header_login_title: "An account is optional, all tools work without one.",
+  home_aria: "EveryTool.cz – home",
   footer_blurb: "{count} tools in one place. Made with joy at VeVit web applications.",
   footer_categories: "Categories",
   footer_everytool: "EveryTool",
@@ -869,7 +936,7 @@ const HUB_EN: HubI18n = {
   footer_copyright: "© 2026 EveryTool.cz by VeVit web applications",
   footer_languages: "Čeština · English · Deutsch · Español · Français · Slovenčina · Українська",
   doc_title: "EveryTool.cz – all tools in one place",
-  doc_description: "171 online tools for PDF, images, video, text and AI. No install, no sign-up. Most run right in your browser, so your files stay with you.",
+  doc_description: "More than 170 online tools for PDF, images, video, text and AI. No install, no sign-up. Most run right in your browser, so your files stay with you.",
 };
 
 export const HUB_I18N: Record<Locale, HubI18n> = {
@@ -990,11 +1057,20 @@ export function categoryLabel(cat: Category, locale: Locale): string {
   return CATEGORY_LABELS[cat];
 }
 
+const CATEGORY_DESCRIPTIONS_EN: Record<Category, string> = {
+  pdf: "Merge, split, compress and convert PDF documents.",
+  image: "Compress, edit and enhance images.",
+  media: "Work with video and audio: convert, compress and trim.",
+  text: "Translation, summarization, Markdown and mind maps.",
+  ai: "An assistant, plus AI-generated content and images.",
+  dev: "Regex, JSON, UUID, JWT and other developer helpers.",
+  security: "Hashes, passwords, encryption and certificate checks.",
+  calc: "Percentages, loans, unit and color conversions.",
+};
+
+/** Lokalizovaný popis kategorie (ostatní jazyky než en padají do cs). */
 export function categoryDesc(cat: Category, locale: Locale): string {
-  // Popisy kategorií jsou zatím pouze cs (stejné jako v registry.php).
-  // Lokalizace může být doplněna pozdějšími batch agenty přes override slovník.
-  void locale;
-  return CATEGORY_DESCRIPTIONS[cat];
+  return locale === "en" ? CATEGORY_DESCRIPTIONS_EN[cat] : CATEGORY_DESCRIPTIONS[cat];
 }
 
 export function locationMeta(loc: ProcessingLocation, locale: Locale): LocationMeta {

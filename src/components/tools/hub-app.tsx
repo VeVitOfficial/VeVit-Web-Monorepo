@@ -7,8 +7,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  TOOLS, CATEGORY_LABELS, CATEGORY_DESCRIPTIONS, CATEGORY_ORDER,
-  statusLabel, locationMeta, getTool, SUPPORTED_LOCALES,
+  TOOLS, CATEGORY_ORDER,
+  categoryLabel, categoryDesc, localizeTool,
+  statusLabel, locationMeta,
   type Category, type Locale, type ProcessingLocation, type Tool, type ToolStatus, type HubI18n,
 } from "@/components/tools/registry/data";
 import {
@@ -73,19 +74,30 @@ const CATEGORY_COUNTS: Record<Category, number> = CATEGORY_ORDER.reduce((acc, c)
   return acc;
 }, {} as Record<Category, number>);
 
-// Rychlé návrhy pod vyhledávacím polem — hledá se vždy proti českým polím
-// TOOLS (viz search-core.tsx), takže fungují bez ohledu na locale UI.
-const SEARCH_SUGGESTIONS: readonly { label: string; term: string }[] = [
-  { label: "PDF → Word", term: "pdf word" },
-  { label: "pozadí", term: "pozadí" },
-  { label: "komprese", term: "komprese" },
-  { label: "QR", term: "qr" },
-  { label: "heslo", term: "heslo" },
-  { label: "DPH", term: "dph" },
-];
+// Rychlé návrhy pod vyhledávacím polem. Termíny odpovídají jazyku rozhraní —
+// hledá se proti lokalizovaným názvům a popisům (viz `catalog` v HubApp).
+const SEARCH_SUGGESTIONS: Record<"cs" | "en", readonly { label: string; term: string }[]> = {
+  cs: [
+    { label: "PDF → Word", term: "pdf word" },
+    { label: "pozadí", term: "pozadí" },
+    { label: "komprese", term: "komprese" },
+    { label: "QR", term: "qr" },
+    { label: "heslo", term: "heslo" },
+    { label: "DPH", term: "dph" },
+  ],
+  en: [
+    { label: "PDF → Word", term: "pdf word" },
+    { label: "background", term: "background" },
+    { label: "compress", term: "compress" },
+    { label: "QR", term: "qr" },
+    { label: "password", term: "password" },
+    { label: "VAT", term: "vat" },
+  ],
+};
+const suggestionsFor = (locale: Locale) => (locale === "en" ? SEARCH_SUGGESTIONS.en : SEARCH_SUGGESTIONS.cs);
 
-// „Začněte tady“ — ručně vybrané evergreen nástroje (slugy ověřeny proti
-// registru, getTool je při renderu zahodí neexistující).
+// „Začněte tady“ — ručně vybrané evergreen nástroje (neexistující slug se
+// při renderu přeskočí; texty bereme z `catalog`, tedy v jazyce rozhraní).
 const POPULAR: readonly string[] = [
   "pdf-merge", "pdf-compress", "bg-remover", "img-compress",
   "video-compress", "ai-chat", "qr-generator", "net-salary-calc",
@@ -205,9 +217,18 @@ export function HubApp({ locale, strings }: Props) {
     window.history.replaceState(null, "", url);
   }, [state]);
 
+  // Katalog v jazyce rozhraní: anglické názvy a popisy z TOOL_I18N se použijí
+  // k zobrazení i k vyhledávání (jinak by /en/tools ukazoval češtinu, přestože
+  // překlady v registru jsou). Ostatní jazyky padají do cs. Vlastní logika
+  // vyhledávání zůstává v search-core.tsx beze změny.
+  const catalog = useMemo<readonly Tool[]>(
+    () => (locale === "cs" ? TOOLS : TOOLS.map((t) => ({ ...t, ...localizeTool(t, locale) }))),
+    [locale],
+  );
+
   const hasQuery = state.q.trim().length > 0;
   const showResults = Boolean(hasQuery || state.category || state.processing || state.status);
-  const results = useMemo(() => (showResults ? applyFilters(TOOLS, state) : []), [showResults, state]);
+  const results = useMemo(() => (showResults ? applyFilters(catalog, state) : []), [showResults, state, catalog]);
   const quick = useMemo(() => (hasQuery ? results.slice(0, 6) : []), [hasQuery, results]);
 
   const update = useCallback((patch: Partial<HubState>) => {
@@ -336,7 +357,8 @@ export function HubApp({ locale, strings }: Props) {
   const stats = [
     { n: TOOLS.length, l: strings.stat_tools_label },
     { n: CATEGORY_ORDER.length, l: strings.hero_stats_categories },
-    { n: SUPPORTED_LOCALES.length, l: strings.hero_stats_languages },
+    // Skutečně přeložené jazyky obsahu (cs + en) — další lokalizace fallbackují na češtinu.
+    { n: 2, l: strings.hero_stats_languages },
   ];
 
   return (
@@ -426,7 +448,7 @@ export function HubApp({ locale, strings }: Props) {
                       <b>{highlight(t.name, state.q)}</b>
                       <span>{highlight(t.description, state.q)}</span>
                     </span>
-                    <span className="et-q-cat">{CATEGORY_LABELS[t.category]}</span>
+                    <span className="et-q-cat">{categoryLabel(t.category, locale)}</span>
                   </a>
                 )) : (
                   <div className="et-q-empty">{strings.quick_empty}</div>
@@ -446,7 +468,7 @@ export function HubApp({ locale, strings }: Props) {
 
           <div className="et-sugg">
             <span>{strings.suggestions_label}</span>
-            {SEARCH_SUGGESTIONS.map((s) => (
+            {suggestionsFor(locale).map((s) => (
               <button key={s.term} type="button" className="et-pill" onClick={() => setQuery(s.term)}>{s.label}</button>
             ))}
           </div>
@@ -477,8 +499,8 @@ export function HubApp({ locale, strings }: Props) {
             >
               <span className="ic et-tile-ic"><CategoryTileIcon d={CATEGORY_ICON_PATH[c]} /></span>
               <span className="et-tile-body">
-                <b>{CATEGORY_LABELS[c]}</b>
-                <span className="d">{CATEGORY_DESCRIPTIONS[c]}</span>
+                <b>{categoryLabel(c, locale)}</b>
+                <span className="d">{categoryDesc(c, locale)}</span>
               </span>
               <span className="cnt">{strings.hero_pill_count.replace("{count}", String(CATEGORY_COUNTS[c]))}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -496,7 +518,7 @@ export function HubApp({ locale, strings }: Props) {
         </header>
         <div className="et-grid">
           {POPULAR.map((slug, i) => {
-            const t = getTool(slug);
+            const t = catalog.find((tool) => tool.slug === slug);
             if (!t) return null;
             return (
               <a
@@ -520,7 +542,7 @@ export function HubApp({ locale, strings }: Props) {
       </section>
 
       {/* ── Kde jste skončili (recenty + oblíbené) ────────────────────── */}
-      <RecentRail locale={locale} strings={strings} />
+      <RecentRail locale={locale} strings={strings} catalog={catalog} />
 
       {/* ── Konvertory ────────────────────────────────────────────────── */}
       <section className="et-sec et-wrap" aria-label={strings.conv_docs_title}>
@@ -592,7 +614,7 @@ export function HubApp({ locale, strings }: Props) {
               onClick={() => update({ category: state.category === c ? "" : c })}
             >
               <span className="et-dot" aria-hidden="true"></span>
-              {CATEGORY_LABELS[c]}
+              {categoryLabel(c, locale)}
               <span className="n">{CATEGORY_COUNTS[c]}</span>
             </button>
           ))}
@@ -626,7 +648,7 @@ export function HubApp({ locale, strings }: Props) {
         {showResults ? (
           <div className="et-results" aria-live="polite">
             <div className="et-cat-h">
-              <h3>{hasQuery ? strings.results_title.replace("{count}", String(results.length)).replace("{q}", state.q.trim()) : CATEGORY_LABELS[state.category as Category] ?? strings.pill_all}</h3>
+              <h3>{hasQuery ? strings.results_title.replace("{count}", String(results.length)).replace("{q}", state.q.trim()) : categoryLabel(state.category as Category, locale) ?? strings.pill_all}</h3>
               <span className="et-count">{results.length}</span>
               <span className="et-grow"></span>
               <button type="button" className="et-ghost" onClick={resetFilters}>{strings.cancel_filter}</button>
@@ -651,9 +673,9 @@ export function HubApp({ locale, strings }: Props) {
               <CategorySection
                 key={c}
                 id={c}
-                title={CATEGORY_LABELS[c]}
+                title={categoryLabel(c, locale)}
                 color={ET_CATEGORY_COLORS[c]}
-                tools={sectionTools(TOOLS, state, c)}
+                tools={sectionTools(catalog, state, c)}
                 locale={locale}
                 strings={strings}
                 query={state.q}
@@ -825,11 +847,11 @@ function CategorySection({ id, title, color, tools, locale, strings, query, open
 
 // ── "Kde jste skončili" (recenty + oblíbené) ─────────────────────────────
 
-function RecentRail({ locale, strings }: { locale: Locale; strings: HubI18n }) {
+function RecentRail({ locale, strings, catalog }: { locale: Locale; strings: HubI18n; catalog: readonly Tool[] }) {
   const { recents, favorites } = useToolsLibrary();
   // Oblíbené první, pak recenty (bez duplicit), ať se hned vidí, co si uživatel uložil.
   const slugs = [...favorites, ...recents.filter((s) => !favorites.includes(s))].slice(0, 12);
-  const tools = slugs.map((s) => getTool(s)).filter((t): t is Tool => t != null);
+  const tools = slugs.map((s) => catalog.find((t) => t.slug === s)).filter((t): t is Tool => t != null);
   if (tools.length === 0) return null;
 
   return (

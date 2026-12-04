@@ -20,6 +20,7 @@ function ext(name: string): string {
 
 export default function VideoToWebp({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [file, setFile] = useState<File | null>(null);
   const [quality, setQuality] = useState(80);
   const [fps, setFps] = useState(15);
@@ -37,7 +38,7 @@ export default function VideoToWebp({ locale }: ToolComponentProps) {
     const f = arr[0];
     setError(null);
     if (f.size > MAX) {
-      setError("Video je příliš velké (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
+      setError(EN ? "The video is too large (max " + fmtSize(MAX) + ", ffmpeg.wasm limit)." : "Video je příliš velké (max " + fmtSize(MAX) + ", limit ffmpeg.wasm).");
       setToolState("error");
       return;
     }
@@ -78,7 +79,7 @@ export default function VideoToWebp({ locale }: ToolComponentProps) {
         toastSuccess(locale === "en" ? "WebP created" : "WebP vytvořeno");
       });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Vytvoření WebP selhalo (možná nepodporovaný kodek ve ffmpeg.wasm).";
+      const msg = e instanceof Error ? e.message : EN ? "WebP creation failed (possibly an unsupported codec in ffmpeg.wasm)." : "Vytvoření WebP selhalo (možná nepodporovaný kodek ve ffmpeg.wasm).";
       Promise.resolve().then(() => { setProgress(null); setRunning(false); setError(msg); setToolState("error"); });
     }
   };
@@ -88,22 +89,22 @@ export default function VideoToWebp({ locale }: ToolComponentProps) {
       <Dropzone
         accept={ACCEPT} multiple={false} maxSize={MAX}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte video" locale={locale}
+        ariaLabel={EN ? "Drop a video" : "Přetáhněte video"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte video</span>
-        <span className="dz-hint">Vytvoří animovaný WebP (ffmpeg.wasm, libwebp)</span>
+        <span className="dz-title">{EN ? "Drop a video" : "Přetáhněte video"}</span>
+        <span className="dz-hint">{EN ? "Creates an animated WebP (ffmpeg.wasm, libwebp)" : "Vytvoří animovaný WebP (ffmpeg.wasm, libwebp)"}</span>
       </Dropzone>
 
       {file ? <FileList files={[{ name: file.name, size: file.size }]} onRemove={() => reset()} locale={locale} /> : null}
 
       <div className={file ? "" : " hidden"} id="vw-work">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="vw-q">Kvalita: {quality}</label>
+          <label className="field-label" htmlFor="vw-q">{EN ? "Quality: " : "Kvalita: "}{quality}</label>
           <input
             className="input" id="vw-q" type="range" min={1} max={100} value={quality}
             style={{ width: "100%" }} onChange={(e) => setQuality(Number(e.target.value) || 80)}
@@ -111,22 +112,22 @@ export default function VideoToWebp({ locale }: ToolComponentProps) {
         </div>
         <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vw-fps">Snímky/s</label>
+            <label className="field-label" htmlFor="vw-fps">{EN ? "Frames/s" : "Snímky/s"}</label>
             <input className="input" id="vw-fps" type="number" value={fps} min={1} max={60} style={{ width: "5rem" }} onChange={(e) => setFps(Number(e.target.value) || 15)} />
           </div>
           <div className="stack-sm">
-            <label className="field-label" htmlFor="vw-dur">Max. délka (s, 0 = celé)</label>
+            <label className="field-label" htmlFor="vw-dur">{EN ? "Max. duration (s, 0 = whole)" : "Max. délka (s, 0 = celé)"}</label>
             <input className="input" id="vw-dur" type="number" value={dur} min={0} max={120} style={{ width: "7rem" }} onChange={(e) => setDur(Number(e.target.value) || 0)} />
           </div>
         </div>
         <p className="muted" style={{ fontSize: "0.8rem" }}>
-          Tip: u dlouhých videí zadejte maximální délku (doporučujeme do 10 s) — animované WebP roste s počtem snímků.
+          {EN ? "Tip: for long videos set a maximum duration (10 s or less recommended) — animated WebP size grows with the number of frames." : "Tip: u dlouhých videí zadejte maximální délku (doporučujeme do 10 s) — animované WebP roste s počtem snímků."}
         </p>
         <button className="btn btn-primary btn-touch" id="vw-run" type="button" disabled={!file || running} onClick={run}>
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect width="18" height="18" x="3" y="3" rx="2" /><path d="M7 3v18" /><path d="M3 7.5h4" /><path d="M3 12h18" /><path d="M3 16.5h4" /><path d="M17 3v18" /><path d="M17 7.5h4" /><path d="M17 16.5h4" />
           </svg>{" "}
-          Vytvořit WebP
+          {EN ? "Create WebP" : "Vytvořit WebP"}
         </button>
       </div>
 
@@ -137,7 +138,7 @@ export default function VideoToWebp({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Animované WebP přes ffmpeg.wasm (ztrátové, kvalita 1–100). Oproti GIF obvykle výrazně menší soubor. Limit ~100 MB. Běží lokálně.
+        {EN ? "Animated WebP via ffmpeg.wasm (lossy, quality 1–100). Usually much smaller than GIF. ~100 MB limit. Runs locally." : "Animované WebP přes ffmpeg.wasm (ztrátové, kvalita 1–100). Oproti GIF obvykle výrazně menší soubor. Limit ~100 MB. Běží lokálně."}
       </p>
     </div>
   );

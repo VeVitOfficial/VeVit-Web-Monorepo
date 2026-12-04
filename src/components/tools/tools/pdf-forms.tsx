@@ -59,9 +59,9 @@ function detectKind(field: PdfFieldLoose): FieldKind {
   return "other";
 }
 
-function readField(field: PdfFieldLoose, kind: FieldKind): FieldDesc {
+function readField(field: PdfFieldLoose, kind: FieldKind, en: boolean): FieldDesc {
   const desc: FieldDesc = { name: "", kind, options: [], textValue: "", checked: false };
-  try { desc.name = field.getName(); } catch { desc.name = "(bez názvu)"; }
+  try { desc.name = field.getName(); } catch { desc.name = en ? "(unnamed)" : "(bez názvu)"; }
   try { if (kind === "choice") desc.options = (field.getOptions?.() ?? []).map(String); } catch { desc.options = []; }
   try { if (kind === "text") desc.textValue = field.getText?.() ?? ""; } catch { desc.textValue = ""; }
   try { if (kind === "checkbox") desc.checked = !!field.isChecked?.(); } catch { desc.checked = false; }
@@ -70,6 +70,7 @@ function readField(field: PdfFieldLoose, kind: FieldKind): FieldDesc {
 
 export default function PdfForms({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [fields, setFields] = useState<FieldDesc[]>([]);
@@ -119,7 +120,7 @@ export default function PdfForms({ locale }: ToolComponentProps) {
       const objs: PdfFieldLoose[] = [];
       for (const field of raw) {
         try {
-          descs.push(readField(field, detectKind(field)));
+          descs.push(readField(field, detectKind(field), EN));
           objs.push(field);
         } catch { /* pole přeskočíme, ať nerozbije zbytek formuláře */ }
       }
@@ -127,7 +128,7 @@ export default function PdfForms({ locale }: ToolComponentProps) {
       setFields(descs);
       setNoFields(descs.length === 0);
     } catch (e) {
-      const m = (e as Error).message || "Pole formuláře se nepodařilo načíst.";
+      const m = (e as Error).message || (EN ? "Failed to read the form fields." : "Pole formuláře se nepodařilo načíst.");
       setError(m);
       setNoFields(true);
     } finally { setParsing(false); }
@@ -139,7 +140,7 @@ export default function PdfForms({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file || !docRef.current) return;
-    setError(""); setState("processing"); setProgress({ pct: 30, label: "Zapisuji hodnoty…" });
+    setError(""); setState("processing"); setProgress({ pct: 30, label: EN ? "Writing values…" : "Zapisuji hodnoty…" });
     try {
       const doc = docRef.current;
       fields.forEach((desc, idx) => {
@@ -151,16 +152,16 @@ export default function PdfForms({ locale }: ToolComponentProps) {
           else if (desc.kind === "choice" && desc.textValue) field.select?.(desc.textValue);
         } catch { /* jednotlivá pole můžou selhat, ostatní se vyplní */ }
       });
-      setProgress({ pct: 75, label: "Ukládám vyplněné PDF…" });
+      setProgress({ pct: 75, label: EN ? "Saving the filled PDF…" : "Ukládám vyplněné PDF…" });
       const bytes = await doc.save();
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setState("success");
-      toastSuccess("Formulář byl vyplněn");
+      toastSuccess(EN ? "Form filled" : "Formulář byl vyplněn");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Uložení formuláře selhalo.";
+      const m = (e as Error).message || (EN ? "Saving the form failed." : "Uložení formuláře selhalo.");
       setError(m); setState("error", m);
     }
   };
@@ -171,7 +172,7 @@ export default function PdfForms({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="fm-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="fm-drop" role="button" tabIndex={0} aria-label={EN ? "Drop a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -179,14 +180,14 @@ export default function PdfForms({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drop a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to browse" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={EN ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -195,15 +196,15 @@ export default function PdfForms({ locale }: ToolComponentProps) {
         </div>
       )}
 
-      {parsing && <p className="muted" aria-live="polite">Načítám pole formuláře…</p>}
+      {parsing && <p className="muted" aria-live="polite">{EN ? "Reading form fields…" : "Načítám pole formuláře…"}</p>}
 
       {noFields && !parsing && file && (
-        <p className="muted" role="status">PDF neobsahuje vyplnitelná pole.</p>
+        <p className="muted" role="status">{EN ? "The PDF contains no fillable fields." : "PDF neobsahuje vyplnitelná pole."}</p>
       )}
 
       {fields.length > 0 && (
         <div className="stack-sm" id="fm-work">
-          <p className="muted" style={{ fontSize: "0.85rem" }}>Nalezeno {fields.length} polí ({filledCount} vyplněných). Doplňte hodnoty a uložte.</p>
+          <p className="muted" style={{ fontSize: "0.85rem" }}>{EN ? `Found ${fields.length} fields (${filledCount} filled). Fill in the values and save.` : `Nalezeno ${fields.length} polí (${filledCount} vyplněných). Doplňte hodnoty a uložte.`}</p>
           <div className="stack-sm">
             {fields.map((f, idx) => (
               <div className="stack-sm" key={`${f.name}-${idx}`}>
@@ -220,12 +221,12 @@ export default function PdfForms({ locale }: ToolComponentProps) {
                     )}
                     {f.kind === "choice" && (
                       <select id={`fm-${idx}`} className="select" value={f.textValue} onChange={(e) => setChoice(idx, e.target.value)}>
-                        <option value="">— nevybráno —</option>
+                        <option value="">{EN ? "— not selected —" : "— nevybráno —"}</option>
                         {f.options.map((o) => <option key={o} value={o}>{o}</option>)}
                       </select>
                     )}
                     {f.kind === "other" && (
-                      <input className="input" type="text" value="Tento typ pole nelze vyplnit" readOnly aria-readonly="true" />
+                      <input className="input" type="text" value={EN ? "This field type cannot be filled" : "Tento typ pole nelze vyplnit"} readOnly aria-readonly="true" />
                     )}
                   </>
                 )}
@@ -237,7 +238,7 @@ export default function PdfForms({ locale }: ToolComponentProps) {
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="fm-run" type="button" disabled={!file || fields.length === 0 || parsing} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v6h6" /><path d="M4 4h10l6 6v10H4z" /><path d="M8 12h8" /><path d="M8 16h5" /></svg> Uložit vyplněné
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2v6h6" /><path d="M4 4h10l6 6v10H4z" /><path d="M8 12h8" /><path d="M8 16h5" /></svg> {EN ? "Save filled" : "Uložit vyplněné"}
         </button>
       </div>
 
@@ -247,12 +248,12 @@ export default function PdfForms({ locale }: ToolComponentProps) {
       {blobUrl && (
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
-          <div className="rc-meta"><span className="rc-title">vyplneno.pdf</span><span className="rc-sub">{fields.length} polí · {filledCount} vyplněno</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <div className="rc-meta"><span className="rc-title">vyplneno.pdf</span><span className="rc-sub">{EN ? `${fields.length} fields · ${filledCount} filled` : `${fields.length} polí · ${filledCount} vyplněno`}</span></div>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download" : "Stáhnout"}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Vyplňování formulářů běží lokálně přes pdf-lib.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Form filling runs locally via pdf-lib." : "Vyplňování formulářů běží lokálně přes pdf-lib."}</div>
     </div>
   );
 }

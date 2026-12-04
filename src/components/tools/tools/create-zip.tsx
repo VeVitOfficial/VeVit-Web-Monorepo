@@ -18,10 +18,10 @@ type JSZipCtor = new () => JSZipLike;
 function zipCtor(): JSZipCtor | undefined {
   return (window as unknown as { JSZip?: JSZipCtor }).JSZip;
 }
-async function ensureZip(): Promise<JSZipCtor> {
+async function ensureZip(en: boolean): Promise<JSZipCtor> {
   if (!zipCtor()) await loadScript("/tools/assets/js/lib/jszip.min.js");
   const C = zipCtor();
-  if (!C) throw new Error("Knihovnu JSZip se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.");
+  if (!C) throw new Error(en ? "Failed to load the JSZip library. Check your connection and try again." : "Knihovnu JSZip se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.");
   return C;
 }
 
@@ -33,6 +33,7 @@ function sanitizeName(raw: string): string {
 
 export default function CreateZip({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const [files, setFiles] = useState<File[]>([]);
   const [archiveName, setArchiveName] = useState("archiv");
   const [running, setRunning] = useState(false);
@@ -57,10 +58,10 @@ export default function CreateZip({ locale }: ToolComponentProps) {
   const run = async () => {
     if (!files.length) return;
     setError(null); setResult(null); setRunning(true); doneRef.current = 0;
-    setProgress({ pct: 5, label: "Načítám JSZip…" });
+    setProgress({ pct: 5, label: EN ? "Loading JSZip…" : "Načítám JSZip…" });
     setToolState("processing");
     try {
-      const ZipCtor = await ensureZip();
+      const ZipCtor = await ensureZip(EN);
       const zip = new ZipCtor();
       // Duplicitní názvy: JSZip by si přepsal soubor → dopočítáme jedinečný název.
       const used = new Set<string>();
@@ -79,10 +80,10 @@ export default function CreateZip({ locale }: ToolComponentProps) {
         doneRef.current += 1;
         Promise.resolve().then(() => setProgress({
           pct: 10 + Math.round((70 * doneRef.current) / files.length),
-          label: `Přidávám ${doneRef.current}/${files.length}: ${f.name}`,
+          label: (EN ? "Adding " : "Přidávám ") + `${doneRef.current}/${files.length}: ${f.name}`,
         }));
       }
-      Promise.resolve().then(() => setProgress({ pct: 85, label: "Komprimuji archiv…" }));
+      Promise.resolve().then(() => setProgress({ pct: 85, label: EN ? "Compressing archive…" : "Komprimuji archiv…" }));
       const blob = await zip.generateAsync({ type: "blob" });
       const filename = sanitizeName(archiveName) + ".zip";
       Promise.resolve().then(() => {
@@ -91,7 +92,7 @@ export default function CreateZip({ locale }: ToolComponentProps) {
         toastSuccess(locale === "en" ? "ZIP archive created" : "ZIP archiv vytvořen");
       });
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "Vytvoření archivu selhalo.";
+      const msg = e instanceof Error ? e.message : (EN ? "Archive creation failed." : "Vytvoření archivu selhalo.");
       Promise.resolve().then(() => { setProgress(null); setRunning(false); setError(msg); setToolState("error"); });
     }
   };
@@ -101,38 +102,38 @@ export default function CreateZip({ locale }: ToolComponentProps) {
       <Dropzone
         accept={[]} multiple maxSize={200 * 1024 * 1024}
         onFiles={onFiles} onError={(m) => setError(m)}
-        ariaLabel="Přetáhněte soubory" locale={locale}
+        ariaLabel={EN ? "Drop files" : "Přetáhněte soubory"} locale={locale}
       >
         <span className="dz-ico">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
           </svg>
         </span>
-        <span className="dz-title">Přetáhněte soubory</span>
-        <span className="dz-hint">Libovolné typy souborů · více souborů najednou</span>
+        <span className="dz-title">{EN ? "Drop files" : "Přetáhněte soubory"}</span>
+        <span className="dz-hint">{EN ? "Any file types · multiple files at once" : "Libovolné typy souborů · více souborů najednou"}</span>
       </Dropzone>
 
       {files.length ? (
-        <SortableFileList files={files} onChange={setFiles} onAddFiles={onFiles} locale={locale} ariaLabel="Soubory do archivu" />
+        <SortableFileList files={files} onChange={setFiles} onAddFiles={onFiles} locale={locale} ariaLabel={EN ? "Files for the archive" : "Soubory do archivu"} />
       ) : null}
 
       <div className={files.length ? "" : " hidden"} id="cz-work">
         <p className="muted" style={{ fontSize: "0.85rem" }} id="cz-summary">
-          {files.length} {files.length === 1 ? "soubor" : files.length < 5 ? "soubory" : "souborů"} · celkem {fmtSize(totalSize)}
+          {EN ? `${files.length} ${files.length === 1 ? "file" : "files"} · total ` : `${files.length} ${files.length === 1 ? "soubor" : files.length < 5 ? "soubory" : "souborů"} · celkem `}{fmtSize(totalSize)}
         </p>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cz-name">Název archivu</label>
+          <label className="field-label" htmlFor="cz-name">{EN ? "Archive name" : "Název archivu"}</label>
           <input
             className="input" id="cz-name" type="text" value={archiveName}
             style={{ width: "16rem" }} onChange={(e) => setArchiveName(e.target.value)}
-            placeholder="archiv"
+            placeholder={EN ? "archive" : "archiv"}
           />
         </div>
         <button className="btn btn-primary btn-touch" id="cz-run" type="button" disabled={!files.length || running} onClick={run}>
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" />
           </svg>{" "}
-          Vytvořit ZIP
+          {EN ? "Create ZIP" : "Vytvořit ZIP"}
         </button>
       </div>
 
@@ -143,7 +144,7 @@ export default function CreateZip({ locale }: ToolComponentProps) {
       <ResultArea blob={result?.blob ?? null} filename={result?.filename ?? ""} onReset={reset} locale={locale} title={t("result_ready")} />
 
       <p className="muted" style={{ fontSize: "0.8rem" }}>
-        Komprese přes JSZip (lazy-load), vše běží lokálně v prohlížeči — soubory se nikam neodesílají.
+        {EN ? "Compression via JSZip (lazy-load), everything runs locally in the browser — files are never uploaded." : "Komprese přes JSZip (lazy-load), vše běží lokálně v prohlížeči — soubory se nikam neodesílají."}
       </p>
     </div>
   );

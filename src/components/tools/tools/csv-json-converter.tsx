@@ -56,9 +56,9 @@ function esc(v: unknown, d: string): string {
   return s;
 }
 
-function jsonToCSV(text: string, d: string): string {
+function jsonToCSV(text: string, d: string, en: boolean): string {
   const data = JSON.parse(text);
-  if (!Array.isArray(data)) throw new Error("JSON musí být pole (objektů nebo polí).");
+  if (!Array.isArray(data)) throw new Error(en ? "JSON must be an array (of objects or arrays)." : "JSON musí být pole (objektů nebo polí).");
   if (!data.length) return "";
   let headers: string[];
   const isArr = Array.isArray(data[0]);
@@ -79,7 +79,7 @@ function jsonToCSV(text: string, d: string): string {
 }
 
 export default function CsvJsonConverter({ locale }: ToolComponentProps) {
-  void locale;
+  const EN = locale === "en";
   const { copied, copy } = useCopy(locale);
   const [mode, setMode] = useState<Mode>("c2j");
   const [input, setInput] = useState("");
@@ -91,12 +91,12 @@ export default function CsvJsonConverter({ locale }: ToolComponentProps) {
     setErr(null);
     if (!input.trim()) { setOutput(""); return; }
     try {
-      setOutput(mode === "c2j" ? csvToJSON(input, delim) : jsonToCSV(input, delim));
+      setOutput(mode === "c2j" ? csvToJSON(input, delim) : jsonToCSV(input, delim, EN));
     } catch (e) {
       setOutput("");
-      setErr(mode === "c2j" ? "Neplatný CSV: " + (e as Error).message : "Neplatný JSON: " + (e as Error).message);
+      setErr(mode === "c2j" ? (EN ? "Invalid CSV: " : "Neplatný CSV: ") + (e as Error).message : (EN ? "Invalid JSON: " : "Neplatný JSON: ") + (e as Error).message);
     }
-  }, [input, mode, delim]);
+  }, [input, mode, delim, EN]);
 
   const onSwap = () => {
     setInput(output);
@@ -104,12 +104,12 @@ export default function CsvJsonConverter({ locale }: ToolComponentProps) {
     setMode(other);
   };
 
-  const onCopy = async () => { if (output) { const ok = await copy(output); if (ok) toastSuccess("Zkopírováno"); } };
+  const onCopy = async () => { if (output) { const ok = await copy(output); if (ok) toastSuccess(EN ? "Copied" : "Zkopírováno"); } };
 
   return (
     <div className="stack" style={{ maxWidth: "56rem", margin: "0 auto" }}>
       <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
-        <div className="seg" id="cj-mode" role="tablist" aria-label="Režim">
+        <div className="seg" id="cj-mode" role="tablist" aria-label={EN ? "Mode" : "Režim"}>
           {(["c2j", "j2c"] as Mode[]).map((m) => (
             <button key={m} type="button" role="tab" data-mode={m} aria-selected={mode === m}
               className={mode === m ? "active" : ""} onClick={() => setMode(m)}>
@@ -118,30 +118,30 @@ export default function CsvJsonConverter({ locale }: ToolComponentProps) {
           ))}
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cj-delim">Oddělovač</label>
+          <label className="field-label" htmlFor="cj-delim">{EN ? "Delimiter" : "Oddělovač"}</label>
           <select className="select" id="cj-delim" value={delim} onChange={(e) => setDelim(e.target.value)}>
-            <option value=",">Čárka (,)</option>
-            <option value=";">Středník (;)</option>
-            <option value={"\t"}>Tabulátor</option>
+            <option value=",">{EN ? "Comma (,)" : "Čárka (,)"}</option>
+            <option value=";">{EN ? "Semicolon (;)" : "Středník (;)"}</option>
+            <option value={"\t"}>{EN ? "Tab" : "Tabulátor"}</option>
           </select>
         </div>
       </div>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cj-in">Vstup</label>
+          <label className="field-label" htmlFor="cj-in">{EN ? "Input" : "Vstup"}</label>
           <textarea className="textarea mono" id="cj-in" rows={12} value={input} onChange={(e) => setInput(e.target.value)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="cj-out">Výstup</label>
+          <label className="field-label" htmlFor="cj-out">{EN ? "Output" : "Výstup"}</label>
           <textarea className="textarea mono" id="cj-out" rows={12} readOnly value={output} />
         </div>
       </div>
       {err ? <p className="error-text" role="alert">{err}</p> : null}
       <div className="row">
-        <button className="btn btn-primary" id="cj-run" type="button" onClick={convert}>Převést</button>
-        <button className="btn btn-ghost" id="cj-swap" type="button" title="Použít výstup jako vstup" onClick={onSwap}>⇅ Prohodit</button>
+        <button className="btn btn-primary" id="cj-run" type="button" onClick={convert}>{EN ? "Convert" : "Převést"}</button>
+        <button className="btn btn-ghost" id="cj-swap" type="button" title={EN ? "Use output as input" : "Použít výstup jako vstup"} onClick={onSwap}>⇅ {EN ? "Swap" : "Prohodit"}</button>
         <button className="btn btn-secondary" id="cj-copy" type="button" disabled={!output} onClick={onCopy}>
-          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} Kopírovat
+          {copied ? <Icon name="Check" size={16} /> : <Icon name="Copy" size={16} />} {EN ? "Copy" : "Kopírovat"}
         </button>
       </div>
     </div>

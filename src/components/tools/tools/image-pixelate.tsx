@@ -21,6 +21,7 @@ function matchesAccept(f: File, accept: string[]): boolean {
 
 export default function ImagePixelate({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -91,7 +92,7 @@ export default function ImagePixelate({ locale }: ToolComponentProps) {
     const url = URL.createObjectURL(f);
     const img = new Image();
     img.onload = () => { imgRef.current = img; URL.revokeObjectURL(url); Promise.resolve().then(() => { setHasFile(true); setState("ready"); }); render(); };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(EN ? "The image could not be loaded." : "Obrázek se nepodařilo načíst."); };
     img.src = url;
   };
 
@@ -113,12 +114,12 @@ export default function ImagePixelate({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="px-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="px-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><path d="M7 7h.01"/><path d="M11 7h.01"/><path d="M15 7h.01"/><path d="M7 11h.01"/><path d="M11 11h.01"/><path d="M15 11h.01"/><path d="M7 15h.01"/><path d="M11 15h.01"/><path d="M15 15h.01"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{EN ? "Drag and drop an image" : "Přetáhněte obrázek"}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -127,34 +128,34 @@ export default function ImagePixelate({ locale }: ToolComponentProps) {
         <div id="px-work">
           <img ref={previewRef} id="px-preview" style={{ maxWidth: "100%", borderRadius: "0.5rem", marginBottom: "1rem" }} alt="" />
           <div className="stack-sm">
-            <div className="stack-sm"><label className="field-label" htmlFor="px-pixel">Velikost pixelu: <span id="px-pixel-v">{pixel}</span> px</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="px-pixel">{EN ? "Pixel size: " : "Velikost pixelu: "}<span id="px-pixel-v">{pixel}</span> px</label>
               <input type="range" id="px-pixel" min={4} max={64} value={pixel} style={{ width: "100%" }} onChange={(e) => setPixel(+e.target.value)} /></div>
             <label style={{ display: "flex", gap: "0.4rem", alignItems: "center", fontSize: "0.85rem" }}>
-              <input type="checkbox" id="px-whole" checked={whole} onChange={(e) => setWhole(e.target.checked)} /> Celý obrázek (jinak vyberte oblast níže)
+              <input type="checkbox" id="px-whole" checked={whole} onChange={(e) => setWhole(e.target.checked)} /> {EN ? "Whole image (otherwise select a region below)" : "Celý obrázek (jinak vyberte oblast níže)"}
             </label>
             {!whole ? (
               <div className="two-col" style={{ gap: "1rem" }}>
                 <div className="stack-sm">
-                  {slider("px-rx", "Začátek X", rx, setRx, 0, 99)}
-                  {slider("px-ry", "Začátek Y", ry, setRy, 0, 99)}
+                  {slider("px-rx", EN ? "Start X" : "Začátek X", rx, setRx, 0, 99)}
+                  {slider("px-ry", EN ? "Start Y" : "Začátek Y", ry, setRy, 0, 99)}
                 </div>
                 <div className="stack-sm">
-                  {slider("px-rw", "Šířka oblasti", rw, setRw, 1, 100)}
-                  {slider("px-rh", "Výška oblasti", rh, setRh, 1, 100)}
+                  {slider("px-rw", EN ? "Region width" : "Šířka oblasti", rw, setRw, 1, 100)}
+                  {slider("px-rh", EN ? "Region height" : "Výška oblasti", rh, setRh, 1, 100)}
                 </div>
               </div>
             ) : null}
           </div>
           <div style={{ marginTop: "0.75rem" }}>
             <button className="btn btn-primary" id="px-dl" type="button" disabled={!canDl} onClick={download}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> Stáhnout pixelovano.png
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg> {EN ? "Download pixelovano.png" : "Stáhnout pixelovano.png"}
             </button>
           </div>
         </div>
       ) : null}
 
       {error ? <p className="error-text" id="px-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Pixelace přes canvas (zmenšení a zvětšení bez vyhlazování), běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Pixelation via canvas (downscale and upscale without smoothing). Runs locally in your browser." : "Pixelace přes canvas (zmenšení a zvětšení bez vyhlazování), běží lokálně."}</p>
     </div>
   );
 }

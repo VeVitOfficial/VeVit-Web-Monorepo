@@ -6,12 +6,12 @@ import { useState } from "react";
 import type { ToolComponentProps, Locale } from "@/components/tools/registry/data";
 import { useToolUi, Icon } from "@/components/tools/tool-runtime";
 
-interface Set { re: RegExp; name: string; size: number; }
+interface Set { re: RegExp; name: string; nameEn: string; size: number; }
 const SETS: Set[] = [
-  { re: /[a-z]/, name: "malá", size: 26 },
-  { re: /[A-Z]/, name: "velká", size: 26 },
-  { re: /[0-9]/, name: "číslice", size: 10 },
-  { re: /[^a-zA-Z0-9]/, name: "speciální", size: 33 },
+  { re: /[a-z]/, name: "malá", nameEn: "lowercase", size: 26 },
+  { re: /[A-Z]/, name: "velká", nameEn: "uppercase", size: 26 },
+  { re: /[0-9]/, name: "číslice", nameEn: "digits", size: 10 },
+  { re: /[^a-zA-Z0-9]/, name: "speciální", nameEn: "special", size: 33 },
 ];
 
 const LBL: Record<Locale, { local: string; label: string; ph: string; show: string; entropy: string; length: string; sets: string; crack: string; none: string; note: string }> = {
@@ -51,7 +51,8 @@ interface Analysis { entropy: string; len: string; setsText: string; crack: stri
 function analyze(pw: string, L: typeof LBL.cs, locale: Locale): Analysis | null {
   if (!pw) return null;
   let pool = 0; const used: string[] = [];
-  for (const s of SETS) if (s.re.test(pw)) { pool += s.size; used.push(s.name); }
+  const EN = locale === "en";
+  for (const s of SETS) if (s.re.test(pw)) { pool += s.size; used.push(EN ? s.nameEn : s.name); }
   if (pool === 0) pool = 1;
   const entropy = pw.length * Math.log2(pool);
   const guesses = Math.pow(2, entropy);
@@ -61,12 +62,12 @@ function analyze(pw: string, L: typeof LBL.cs, locale: Locale): Analysis | null 
   const toneList = locale === "en" ? TONE_EN : TONE_CS;
   const color = entropy < 28 ? "var(--vv-danger)" : entropy < 36 ? "var(--vv-warning)" : entropy < 60 ? "var(--vv-warning)" : entropy < 80 ? "var(--vv-green)" : "var(--vv-green)";
   return {
-    entropy: `${entropy.toFixed(1).replace(".", ",")} bitů`,
+    entropy: `${entropy.toFixed(1).replace(".", ",")} ${EN ? "bits" : "bitů"}`,
     len: String(pw.length),
     setsText: used.join(", ") || L.none,
     crack: fmtTimeSafe(secs, locale),
     pct,
-    tone: `${toneList[toneIdx]} · ${entropy.toFixed(0)} bitů`,
+    tone: `${toneList[toneIdx]} · ${entropy.toFixed(0)} ${EN ? "bits" : "bitů"}`,
     color,
   };
 }

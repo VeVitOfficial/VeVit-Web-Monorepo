@@ -72,6 +72,23 @@ export const VEVIT_TIERS: readonly VevitTier[] = [
   },
 ];
 
+/** Anglické výhody a alternativní cena — používá je hub EveryTool.cz (/en).
+ *  Domovská stránka je česká a bere `perks` / `altMonthly` přímo z tarifu. */
+export const VEVIT_TIERS_EN: Record<VevitTierKey, { perks: readonly string[]; altMonthly: string }> = {
+  bronze: {
+    altMonthly: "or 990 CZK / year",
+    perks: ["No ads", "Selected Premium courses in Edu", "50 AI queries per day", "5 % off in VeVit Store", "+10 % XP for activity"],
+  },
+  silver: {
+    altMonthly: "or 1,990 CZK / year",
+    perks: ["All Premium courses in Edu", "Offline lessons and certificates", "200 AI queries per day", "10 % off in VeVit Store", "Free shipping in VeVit Store", "+25 % XP for activity"],
+  },
+  gold: {
+    altMonthly: "or 3,990 CZK / year",
+    perks: ["Everything in Silver", "AI with no daily limit", "Priority support and earlier beta features", "20 % off in VeVit Store", "+50 % XP for activity"],
+  },
+};
+
 /** Platinum — školy a firmy, cena na domluvu (není v plans API). */
 export const VEVIT_PLATINUM = {
   name: "Platinum",

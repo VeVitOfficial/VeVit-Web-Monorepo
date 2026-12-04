@@ -6,15 +6,36 @@ import { useMemo } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
 const S = {
-  from: "Od (datum)",
-  to: "Do (datum)",
-  diff: "Rozdíl",
-  weeks: "V týdnech",
-  months: "V měsících",
-  years: "V letech",
-  hours: "V hodinách",
-  note: "Počítá se rozdíl kalendářních dnů. Výpočet běží živě v prohlížeči.",
+  cs: {
+    from: "Od (datum)",
+    to: "Do (datum)",
+    diff: "Rozdíl",
+    weeks: "V týdnech",
+    months: "V měsících",
+    years: "V letech",
+    hours: "V hodinách",
+    note: "Počítá se rozdíl kalendářních dnů. Výpočet běží živě v prohlížeči.",
+  },
+  en: {
+    from: "From (date)",
+    to: "To (date)",
+    diff: "Difference",
+    weeks: "In weeks",
+    months: "In months",
+    years: "In years",
+    hours: "In hours",
+    note: "Calculates the difference in calendar days. The computation runs live in your browser.",
+  },
 };
+
+const UNITS = {
+  cs: ["dní", "týdnů", "měsíců", "roků", "hodin"],
+  en: ["days", "weeks", "months", "years", "hours"],
+};
+
+function units(locale: string) {
+  return locale === "en" ? UNITS.en : UNITS.cs;
+}
 
 function pad(n: number) {
   return (n < 10 ? "0" : "") + n;
@@ -53,14 +74,16 @@ function liveCompute(locale: string) {
     const el = document.getElementById(id);
     if (el) el.textContent = v;
   };
-  set("dd-days", fmt(d, "dní", locale));
-  set("dd-weeks", fmt(d / 7, "týdnů", locale));
-  set("dd-months", fmt(Math.abs(monthsBetween(f, t)), "měsíců", locale));
-  set("dd-years", fmt(d / 365.25, "roků", locale));
-  set("dd-hours", fmt(Math.abs(Math.round(ms / 3600000)), "hodin", locale));
+  const u = units(locale);
+  set("dd-days", fmt(d, u[0], locale));
+  set("dd-weeks", fmt(d / 7, u[1], locale));
+  set("dd-months", fmt(Math.abs(monthsBetween(f, t)), u[2], locale));
+  set("dd-years", fmt(d / 365.25, u[3], locale));
+  set("dd-hours", fmt(Math.abs(Math.round(ms / 3600000)), u[4], locale));
 }
 
 export default function DateDiffCalc({ locale }: ToolComponentProps) {
+  const s = locale === "en" ? S.en : S.cs;
   // výchozí: dnes a za měsíc (jako v legacy)
   const defaults = useMemo(() => {
     const now = new Date();
@@ -77,12 +100,13 @@ export default function DateDiffCalc({ locale }: ToolComponentProps) {
     const t = new Date(defaults.to + "T00:00:00");
     const ms = t.getTime() - f.getTime();
     const d = Math.abs(Math.round(ms / 86400000));
+    const u = units(locale);
     return {
-      days: fmt(d, "dní", locale),
-      weeks: fmt(d / 7, "týdnů", locale),
-      months: fmt(Math.abs(monthsBetween(f, t)), "měsíců", locale),
-      years: fmt(d / 365.25, "roků", locale),
-      hours: fmt(Math.abs(Math.round(ms / 3600000)), "hodin", locale),
+      days: fmt(d, u[0], locale),
+      weeks: fmt(d / 7, u[1], locale),
+      months: fmt(Math.abs(monthsBetween(f, t)), u[2], locale),
+      years: fmt(d / 365.25, u[3], locale),
+      hours: fmt(Math.abs(Math.round(ms / 3600000)), u[4], locale),
     };
   }, [defaults, locale]);
 
@@ -90,24 +114,24 @@ export default function DateDiffCalc({ locale }: ToolComponentProps) {
     <div className="stack" style={{ maxWidth: "42rem", margin: "0 auto" }}>
       <div className="two-col">
         <div className="stack-sm">
-          <label className="field-label" htmlFor="dd-from">{S.from}</label>
+          <label className="field-label" htmlFor="dd-from">{s.from}</label>
           <input className="input" type="date" id="dd-from" defaultValue={defaults.from} onInput={() => liveCompute(locale)} />
         </div>
         <div className="stack-sm">
-          <label className="field-label" htmlFor="dd-to">{S.to}</label>
+          <label className="field-label" htmlFor="dd-to">{s.to}</label>
           <input className="input" type="date" id="dd-to" defaultValue={defaults.to} onInput={() => liveCompute(locale)} />
         </div>
       </div>
 
       <div className="glass" style={{ borderRadius: "0.75rem", padding: "0.5rem 1rem" }} role="status" aria-live="polite">
-        <div className="kv"><span className="k">{S.diff}</span><span className="v accent" id="dd-days">{initial.days}</span></div>
-        <div className="kv"><span className="k">{S.weeks}</span><span className="v" id="dd-weeks">{initial.weeks}</span></div>
-        <div className="kv"><span className="k">{S.months}</span><span className="v" id="dd-months">{initial.months}</span></div>
-        <div className="kv"><span className="k">{S.years}</span><span className="v" id="dd-years">{initial.years}</span></div>
-        <div className="kv"><span className="k">{S.hours}</span><span className="v" id="dd-hours">{initial.hours}</span></div>
+        <div className="kv"><span className="k">{s.diff}</span><span className="v accent" id="dd-days">{initial.days}</span></div>
+        <div className="kv"><span className="k">{s.weeks}</span><span className="v" id="dd-weeks">{initial.weeks}</span></div>
+        <div className="kv"><span className="k">{s.months}</span><span className="v" id="dd-months">{initial.months}</span></div>
+        <div className="kv"><span className="k">{s.years}</span><span className="v" id="dd-years">{initial.years}</span></div>
+        <div className="kv"><span className="k">{s.hours}</span><span className="v" id="dd-hours">{initial.hours}</span></div>
       </div>
 
-      <p className="muted" style={{ fontSize: "0.8rem" }}>{S.note}</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{s.note}</p>
     </div>
   );
 }

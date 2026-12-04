@@ -33,19 +33,20 @@ const OPS: Record<Op, (l: string[]) => string[]> = {
   },
 };
 
-const BUTTONS: { op: Op; label: string }[] = [
-  { op: "sort", label: "Seřadit A→Z" },
-  { op: "sortdesc", label: "Seřadit Z→A" },
-  { op: "unique", label: "Odstranit duplicity" },
-  { op: "trim", label: "Oříznout mezery" },
-  { op: "nonempty", label: "Smazat prázdné" },
-  { op: "reverse", label: "Obrátit pořadí" },
-  { op: "shuffle", label: "Náhodně" },
-  { op: "number", label: "Očíslovat" },
-  { op: "dedup-blank", label: "Sbalit prázdné" },
+const BUTTONS: { op: Op; label: string; en: string }[] = [
+  { op: "sort", label: "Seřadit A→Z", en: "Sort A→Z" },
+  { op: "sortdesc", label: "Seřadit Z→A", en: "Sort Z→A" },
+  { op: "unique", label: "Odstranit duplicity", en: "Remove duplicates" },
+  { op: "trim", label: "Oříznout mezery", en: "Trim spaces" },
+  { op: "nonempty", label: "Smazat prázdné", en: "Delete empty" },
+  { op: "reverse", label: "Obrátit pořadí", en: "Reverse order" },
+  { op: "shuffle", label: "Náhodně", en: "Shuffle" },
+  { op: "number", label: "Očíslovat", en: "Number" },
+  { op: "dedup-blank", label: "Sbalit prázdné", en: "Collapse blanks" },
 ];
 
 export default function TextLinesTool({ locale }: ToolComponentProps) {
+  const t = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
 
@@ -66,25 +67,25 @@ export default function TextLinesTool({ locale }: ToolComponentProps) {
   return (
     <div className="stack" style={{ maxWidth: "46rem", margin: "0 auto" }}>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="lt-in">Vstup (řádek = jeden záznam)</label>
-        <textarea className="textarea mono" id="lt-in" rows={8} placeholder="řádek 1\nřádek 2…" value={input} onChange={(e) => setInput(e.target.value)} />
+        <label className="field-label" htmlFor="lt-in">{t("Vstup (řádek = jeden záznam)", "Input (one line = one entry)")}</label>
+        <textarea className="textarea mono" id="lt-in" rows={8} placeholder={t("řádek 1\nřádek 2…", "line 1\nline 2…")} value={input} onChange={(e) => setInput(e.target.value)} />
       </div>
       <div className="row" id="lt-btns" style={{ flexWrap: "wrap", gap: "0.5rem" }}>
         {BUTTONS.map((b) => (
-          <button key={b.op} className="btn btn-ghost" type="button" data-op={b.op} onClick={() => apply(b.op)}>{b.label}</button>
+          <button key={b.op} className="btn btn-ghost" type="button" data-op={b.op} onClick={() => apply(b.op)}>{locale === "en" ? b.en : b.label}</button>
         ))}
       </div>
       <div className="stack-sm">
-        <label className="field-label" htmlFor="lt-out">Výstup</label>
+        <label className="field-label" htmlFor="lt-out">{t("Výstup", "Output")}</label>
         <textarea className="textarea mono" id="lt-out" rows={8} readOnly value={output} />
         <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.5rem" }}>
           <button className="btn btn-secondary" id="lt-copy" type="button" disabled={!output} onClick={onCopy}>
-            <Icon name="Copy" size={16} /> Kopírovat
+            <Icon name="Copy" size={16} /> {t("Kopírovat", "Copy")}
           </button>
-          <button className="btn btn-ghost" id="lt-back" type="button" onClick={useAsInput}>⇅ Použít výstup jako vstup</button>
+          <button className="btn btn-ghost" id="lt-back" type="button" onClick={useAsInput}>{t("⇅ Použít výstup jako vstup", "⇅ Use output as input")}</button>
         </div>
       </div>
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Vše běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{t("Vše běží lokálně.", "Everything runs locally.")}</p>
     </div>
   );
 }

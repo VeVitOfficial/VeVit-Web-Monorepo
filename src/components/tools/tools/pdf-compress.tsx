@@ -5,7 +5,7 @@
 // lossless: pdf-lib re-save (useObjectStreams). raster: pdf.js render → JPEG →
 // pdf-lib. Čistě client-side, 1:1 s legacy. Renderuje POUZE vnitřní tělo (.stack).
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ToolComponentProps, ToolUiI18n } from "@/components/tools/registry/data";
+import type { ToolComponentProps, ToolUiI18n, Locale } from "@/components/tools/registry/data";
 import {
   useToolUi, fmtSize, loadScript, toastSuccess, Icon, useToolState,
 } from "@/components/tools/tool-runtime";
@@ -39,12 +39,19 @@ function pdfLib(): PdfLib { return (window as unknown as { PDFLib: PdfLib }).PDF
 function pdfjs(): PdfjsLib { return (window as unknown as { pdfjsLib: PdfjsLib }).pdfjsLib; }
 
 const ACCEPT = ".pdf,application/pdf";
-const HINTS: Record<string, string> = {
-  lossless: "Přeuloží PDF beze ztráty, text zůstává výběratelný. Redukce je obvykle malá.",
-  raster: "Strany se vyrenderují jako JPEG v daném rozlišení. Větší redukce, ale text přestane být výběratelný.",
+const HINTS: Record<string, { cs: string; en: string }> = {
+  lossless: {
+    cs: "Přeuloží PDF beze ztráty, text zůstává výběratelný. Redukce je obvykle malá.",
+    en: "Re-saves the PDF losslessly; text stays selectable. The reduction is usually small.",
+  },
+  raster: {
+    cs: "Strany se vyrenderují jako JPEG v daném rozlišení. Větší redukce, ale text přestane být výběratelný.",
+    en: "Pages are re-rendered as JPEG at the chosen resolution. Larger reduction, but text stops being selectable.",
+  },
 };
 
 export default function PdfCompress({ locale }: ToolComponentProps) {
+  const EN = locale === "en";
   const { t } = useToolUi(locale);
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
@@ -116,30 +123,30 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
     if (!file) return;
     setError(""); setResult(null); setResFile(null); setResImg("");
     setState("processing");
-    setProgress({ pct: 5, label: "Načítám pdf-lib…" });
+    setProgress({ pct: 5, label: EN ? "Loading pdf-lib…" : "Načítám pdf-lib…" });
     try {
       await loadScript("/tools/assets/js/lib/pdf-lib.min.js");
       const blob = mode === "lossless" && !gray ? await lossless() : await raster();
       if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
       blobUrlRef.current = URL.createObjectURL(blob);
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setResFile(new File([blob], "komprimovano.pdf", { type: "application/pdf" }));
       setResult({ sub: `${fmtSize(origSizeRef.current)} → ${fmtSize(blob.size)} · ${pct(origSizeRef.current, blob.size)}` });
       setState("success");
-      toastSuccess("PDF bylo komprimováno");
+      toastSuccess(EN ? "PDF compressed" : "PDF bylo komprimováno");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Komprese selhala.";
+      const m = (e as Error).message || (EN ? "Compression failed." : "Komprese selhala.");
       setError(m); setState("error", m);
     }
   };
 
   const lossless = async (): Promise<Blob> => {
-    setProgress({ pct: 30, label: "Načítám PDF…" });
+    setProgress({ pct: 30, label: EN ? "Loading PDF…" : "Načítám PDF…" });
     const P = pdfLib();
     const buf = await file!.arrayBuffer();
     const doc = await P.PDFDocument.load(buf, { ignoreEncryption: true });
-    setProgress({ pct: 70, label: "Optimalizuji a ukládám…" });
+    setProgress({ pct: 70, label: EN ? "Optimizing and saving…" : "Optimalizuji a ukládám…" });
     const bytes = await doc.save({ useObjectStreams: true });
     return new Blob([bytes as BlobPart], { type: "application/pdf" });
   };
@@ -147,7 +154,7 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
   const raster = async (): Promise<Blob> => {
     const DPI = dpi; const QUAL = q;
     await ensurePdfjs();
-    setProgress({ pct: 10, label: "Načítám PDF…" });
+    setProgress({ pct: 10, label: EN ? "Loading PDF…" : "Načítám PDF…" });
     const buf = await file!.arrayBuffer();
     const bufView = new Uint8Array(buf);
     const pdfDoc = await pdfjs().getDocument({ data: bufView }).promise;
@@ -155,8 +162,8 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
     const P = pdfLib();
     const newDoc = await P.PDFDocument.create();
     const step = async (i: number): Promise<Uint8Array> => {
-      if (i > total) { setProgress({ pct: 92, label: "Ukládám komprimované PDF…" }); return newDoc.save(); }
-      setProgress({ pct: 10 + Math.round((78 * (i - 1)) / total), label: `Renderuji stranu ${i}/${total}` });
+      if (i > total) { setProgress({ pct: 92, label: EN ? "Saving compressed PDF…" : "Ukládám komprimované PDF…" }); return newDoc.save(); }
+      setProgress({ pct: 10 + Math.round((78 * (i - 1)) / total), label: EN ? `Rendering page ${i}/${total}` : `Renderuji stranu ${i}/${total}` });
       const page = await pdfDoc.getPage(i);
       const viewport = page.getViewport({ scale: DPI / 72 });
       const canvas = document.createElement("canvas");
@@ -164,7 +171,7 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
       const ctx = canvas.getContext("2d")!;
       await page.render({ canvasContext: ctx, viewport }).promise;
       if (gray) toGray(canvas);
-      const blob: Blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => b ? res(b) : rej(new Error("Rasterizace stránky selhala.")), "image/jpeg", QUAL));
+      const blob: Blob = await new Promise<Blob>((res, rej) => canvas.toBlob((b) => b ? res(b) : rej(new Error(EN ? "Page rasterization failed." : "Rasterizace stránky selhala.")), "image/jpeg", QUAL));
       const jpgBuf = await blob.arrayBuffer();
       const img = await newDoc.embedJpg(jpgBuf);
       const wPt = (viewport.width / DPI) * 72; const hPt = (viewport.height / DPI) * 72;
@@ -180,7 +187,7 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "44rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pc-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pc-drop" role="button" tabIndex={0} aria-label={EN ? "Drop a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -188,14 +195,14 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drop a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to browse" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · single file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={EN ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -205,32 +212,32 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
       )}
 
       <div className="stack-sm">
-        <span className="field-label">Režim komprese</span>
+        <span className="field-label">{EN ? "Compression mode" : "Režim komprese"}</span>
         <div className="seg" id="pc-mode" role="tablist">
-          <button type="button" className={mode === "lossless" ? "active" : ""} data-mode="lossless" role="tab" aria-selected={mode === "lossless"} onClick={() => setMode("lossless")}>Optimalizovat (bezztrátové)</button>
-          <button type="button" className={mode === "raster" ? "active" : ""} data-mode="raster" role="tab" aria-selected={mode === "raster"} onClick={() => setMode("raster")}>Silná komprese (rastr)</button>
+          <button type="button" className={mode === "lossless" ? "active" : ""} data-mode="lossless" role="tab" aria-selected={mode === "lossless"} onClick={() => setMode("lossless")}>{EN ? "Optimize (lossless)" : "Optimalizovat (bezztrátové)"}</button>
+          <button type="button" className={mode === "raster" ? "active" : ""} data-mode="raster" role="tab" aria-selected={mode === "raster"} onClick={() => setMode("raster")}>{EN ? "Strong compression (raster)" : "Silná komprese (rastr)"}</button>
         </div>
-        <p className="muted" id="pc-mode-hint" style={{ fontSize: "0.8rem" }}>{HINTS[mode]}</p>
+        <p className="muted" id="pc-mode-hint" style={{ fontSize: "0.8rem" }}>{HINTS[mode][EN ? "en" : "cs"]}</p>
         <label className="checkbox-row">
           <input id="pc-gray" type="checkbox" checked={gray} onChange={(e) => { setGray(e.target.checked); if (e.target.checked) setMode("raster"); }} />
-          <span>Převést na černobílé <span className="muted">(strany se vyrenderují jako obrázky v odstínech šedi, text přestane být výběrný)</span></span>
+          <span>{EN ? "Convert to black & white " : "Převést na černobílé "}<span className="muted">{EN ? "(pages are re-rendered as grayscale images; text stops being selectable)" : "(strany se vyrenderují jako obrázky v odstínech šedi, text přestane být výběrný)"}</span></span>
         </label>
       </div>
 
       {mode === "raster" && (
         <details className="accordion" id="pc-raster-opt">
-          <summary>Pokročilé nastavení rastru <span className="acc-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg></span></summary>
+          <summary>{EN ? "Advanced raster settings" : "Pokročilé nastavení rastru"} <span className="acc-chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg></span></summary>
           <div className="acc-body">
             <div className="stack-sm">
               <div>
-                <label className="field-label">Rozlišení: <span id="pc-dpi-val" className="mono">{dpi}</span> DPI</label>
+                <label className="field-label">{EN ? "Resolution" : "Rozlišení"}: <span id="pc-dpi-val" className="mono">{dpi}</span> DPI</label>
                 <div className="range-row"><input type="range" id="pc-dpi" min={72} max={200} step={6} value={dpi} onChange={(e) => setDpi(+e.target.value)} /><span className="range-val">72–200</span></div>
               </div>
               <div>
-                <label className="field-label">Kvalita JPEG: <span id="pc-q-val" className="mono">{q.toLocaleString(document.documentElement.lang || "cs")}</span></label>
-                <div className="range-row"><input type="range" id="pc-q" min={0.4} max={0.95} step={0.01} value={q} onChange={(e) => setQ(+e.target.value)} /><span className="range-val">0,4–0,95</span></div>
+                <label className="field-label">{EN ? "JPEG quality" : "Kvalita JPEG"}: <span id="pc-q-val" className="mono">{q.toLocaleString(document.documentElement.lang || "cs")}</span></label>
+                <div className="range-row"><input type="range" id="pc-q" min={0.4} max={0.95} step={0.01} value={q} onChange={(e) => setQ(+e.target.value)} /><span className="range-val">{EN ? "0.4–0.95" : "0,4–0,95"}</span></div>
               </div>
-              <p className="muted" style={{ fontSize: "0.78rem" }}>Strany se vyrenderují jako obrázky v daném DPI a uloží se jako JPEG. Text přestane být výběratelný, vhodné pro skeny a grafiku, ne pro dokumenty k editaci.</p>
+              <p className="muted" style={{ fontSize: "0.78rem" }}>{EN ? "Pages are re-rendered as images at the given DPI and saved as JPEG. Text stops being selectable — suitable for scans and graphics, not for documents meant for editing." : "Strany se vyrenderují jako obrázky v daném DPI a uloží se jako JPEG. Text přestane být výběratelný, vhodné pro skeny a grafiku, ne pro dokumenty k editaci."}</p>
             </div>
           </div>
         </details>
@@ -238,10 +245,10 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="pc-run" type="button" disabled={!file} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8" /><path d="M9 19.8V15m0 0H4.2M9 15l-6 6" /><path d="M15 4.2V9m0 0h4.8M15 9l6-6" /><path d="M9 4.2V9m0 0H4.2M9 9 3 3" /></svg> Komprimovat
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 15 6 6m-6-6v4.8m0-4.8h4.8" /><path d="M9 19.8V15m0 0H4.2M9 15l-6 6" /><path d="M15 4.2V9m0 0h4.8M15 9l6-6" /><path d="M9 4.2V9m0 0H4.2M9 9 3 3" /></svg> {EN ? "Compress" : "Komprimovat"}
         </button>
         <button className="btn btn-ghost" id="pc-clear" type="button" disabled={!file} onClick={clearAll}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg> Vyčistit
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg> {EN ? "Clear" : "Vyčistit"}
         </button>
       </div>
 
@@ -251,14 +258,14 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
       {file && (origImg || resImg) && (
         <div className="before-after" id="pc-preview">
           <div className="ba-pane">
-            <span className="ba-label">Původní (1. strana){origImg ? " · klik pro zvětšení" : ""}</span>
-            <div className="ba-frame">{origImg ? <button type="button" className="ba-zoom" onClick={() => setLightbox("orig")} aria-label="Zvětšit původní náhled"><img src={origImg} alt="Původní 1. strana" /></button> : null}</div>
+            <span className="ba-label">{EN ? "Original (page 1)" : "Původní (1. strana)"}{origImg ? (EN ? " · click to enlarge" : " · klik pro zvětšení") : ""}</span>
+            <div className="ba-frame">{origImg ? <button type="button" className="ba-zoom" onClick={() => setLightbox("orig")} aria-label={EN ? "Enlarge original preview" : "Zvětšit původní náhled"}><img src={origImg} alt={EN ? "Original page 1" : "Původní 1. strana"} /></button> : null}</div>
           </div>
           <div className="ba-pane">
-            <span className="ba-label">{resImg ? "Komprimované (1. strana) · klik pro zvětšení" : gray ? "Náhled černobíle (před komprimací)" : "Výsledek se zobrazí po komprimaci"}</span>
+            <span className="ba-label">{resImg ? (EN ? "Compressed (page 1) · click to enlarge" : "Komprimované (1. strana) · klik pro zvětšení") : gray ? (EN ? "Grayscale preview (before compression)" : "Náhled černobíle (před komprimací)") : (EN ? "Result will appear after compression" : "Výsledek se zobrazí po komprimaci")}</span>
             <div className="ba-frame">
-              {resImg ? <button type="button" className="ba-zoom" onClick={() => setLightbox("res")} aria-label="Zvětšit výsledek"><img src={resImg} alt="Komprimovaná 1. strana" /></button>
-                : gray && origImg ? <img src={origImg} alt="Náhled černobíle" style={{ filter: "grayscale(1)" }} /> : null}
+              {resImg ? <button type="button" className="ba-zoom" onClick={() => setLightbox("res")} aria-label={EN ? "Enlarge result" : "Zvětšit výsledek"}><img src={resImg} alt={EN ? "Compressed page 1" : "Komprimovaná 1. strana"} /></button>
+                : gray && origImg ? <img src={origImg} alt={EN ? "Grayscale preview" : "Náhled černobíle"} style={{ filter: "grayscale(1)" }} /> : null}
             </div>
           </div>
         </div>
@@ -270,11 +277,11 @@ export default function PdfCompress({ locale }: ToolComponentProps) {
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span>
           <div className="rc-meta"><span className="rc-title">komprimovano.pdf</span><span className="rc-sub">{result.sub}</span></div>
-          <button className="btn btn-primary" id="pc-download" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <button className="btn btn-primary" id="pc-download" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download" : "Stáhnout"}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Komprese běží lokálně přes pdf-lib a pdf.js. Soubor se neodesílá na server.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Compression runs locally via pdf-lib and pdf.js. The file is never uploaded to a server." : "Komprese běží lokálně přes pdf-lib a pdf.js. Soubor se neodesílá na server."}</div>
     </div>
   );
 }

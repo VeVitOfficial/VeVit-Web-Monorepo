@@ -31,6 +31,7 @@ function gridDims(grid: string, rows: number, cols: number): { r: number; c: num
 
 export default function ImageSplitter({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const te = (cs: string, en: string): string => (locale === "en" ? en : cs);
   const { setState: setToolState, rootRef } = useToolState("idle");
   const inputRef = useRef<HTMLInputElement>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -69,7 +70,7 @@ export default function ImageSplitter({ locale }: ToolComponentProps) {
     setFileUrl(url);
     const img = new Image();
     img.onload = () => { imgRef.current = img; Promise.resolve().then(() => { setHasFile(true); setState("ready"); }); };
-    img.onerror = () => { URL.revokeObjectURL(url); setError("Obrázek se nepodařilo načíst."); };
+    img.onerror = () => { URL.revokeObjectURL(url); setError(te("Obrázek se nepodařilo načíst.", "Failed to load the image.")); };
     img.src = url;
   };
 
@@ -83,10 +84,10 @@ export default function ImageSplitter({ locale }: ToolComponentProps) {
     const img = imgRef.current;
     if (!img || !img.naturalWidth) return;
     setError(""); setRunning(true); setState("processing");
-    setProgress({ pct: 5, label: "Načítám JSZip…" });
+    setProgress({ pct: 5, label: te("Načítám JSZip…", "Loading JSZip…") });
     try {
       const ok = window.JSZip ? true : await loadScript("/tools/assets/js/lib/jszip.min.js").then(() => !!window.JSZip).catch(() => false);
-      if (!ok || !window.JSZip) throw new Error("Knihovnu JSZip se nepodařilo načíst.");
+      if (!ok || !window.JSZip) throw new Error(te("Knihovnu JSZip se nepodařilo načíst.", "Failed to load the JSZip library."));
       const zip = new window.JSZip();
       const W = img.naturalWidth, H = img.naturalHeight;
       let done = 0;
@@ -100,27 +101,27 @@ export default function ImageSplitter({ locale }: ToolComponentProps) {
           tile.width = ex - sx; tile.height = ey - sy;
           tile.getContext("2d")!.drawImage(img, sx, sy, tile.width, tile.height, 0, 0, tile.width, tile.height);
           const blob: Blob | null = await new Promise((res) => tile.toBlob((b) => res(b), "image/png"));
-          if (!blob) throw new Error("Dílek se nepodařilo vygenerovat.");
+          if (!blob) throw new Error(te("Dílek se nepodařilo vygenerovat.", "Failed to generate a tile."));
           zip.file(`cast-r${r + 1}c${c + 1}.png`, blob);
           done++;
-          setProgress({ pct: 5 + Math.round((70 * done) / total), label: `Řežu dílek ${done}/${total}…` });
+          setProgress({ pct: 5 + Math.round((70 * done) / total), label: te(`Řežu dílek ${done}/${total}…`, `Cutting tile ${done}/${total}…`) });
         }
       }
-      setProgress({ pct: 80, label: "Balím ZIP…" });
+      setProgress({ pct: 80, label: te("Balím ZIP…", "Packing ZIP…") });
       const zipBlob = await zip.generateAsync({ type: "blob" });
       if (zipUrlRef.current) URL.revokeObjectURL(zipUrlRef.current);
       const url = URL.createObjectURL(zipBlob);
       zipUrlRef.current = url;
       setResult({ url, size: zipBlob.size, count: total });
-      setProgress({ pct: 100, label: "Hotovo" });
+      setProgress({ pct: 100, label: te("Hotovo", "Done") });
       Promise.resolve().then(() => setProgress(null));
       setRunning(false);
       setState("success");
-      toastSuccess(`Obrázek rozřezán na ${total} dílků`);
+      toastSuccess(te(`Obrázek rozřezán na ${total} dílků`, `Image split into ${total} tiles`));
     } catch (e) {
       setProgress(null);
       setRunning(false);
-      const m = e instanceof Error ? e.message : "Řezení selhalo.";
+      const m = e instanceof Error ? e.message : te("Řezení selhalo.", "Splitting failed.");
       setError(m); setState("error", m);
     }
   };
@@ -134,12 +135,12 @@ export default function ImageSplitter({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className="dropzone" id="sp-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="sp-drop" tabIndex={0} role="button" aria-label={te("Přetáhněte obrázek", "Drag an image here")}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 12h16"/><path d="M12 4v16"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{te("Přetáhněte obrázek", "Drag an image here")}</span>
         <span className="dz-hint">PNG, JPG, WebP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -157,20 +158,20 @@ export default function ImageSplitter({ locale }: ToolComponentProps) {
             }} />
           </div>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="sp-grid">Mřížka</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="sp-grid">{te("Mřížka", "Grid")}</label>
               <select className="select" id="sp-grid" value={grid} onChange={(e) => setGrid(e.target.value)}>
-                {GRIDS.map((g) => <option key={g} value={g}>{g === "custom" ? "Vlastní (sloupce × řádky)" : `${g.replace("x", "×")} (sloupce×řádky)`}</option>)}
+                {GRIDS.map((g) => <option key={g} value={g}>{g === "custom" ? te("Vlastní (sloupce × řádky)", "Custom (columns × rows)") : te(`${g.replace("x", "×")} (sloupce×řádky)`, `${g.replace("x", "×")} (columns×rows)`)}</option>)}
               </select></div>
             {grid === "custom" ? (
               <>
-                <div className="stack-sm"><label className="field-label" htmlFor="sp-rows">Řádky</label>
+                <div className="stack-sm"><label className="field-label" htmlFor="sp-rows">{te("Řádky", "Rows")}</label>
                   <input className="input" id="sp-rows" type="number" min={1} max={10} value={rows} onChange={(e) => setRows(+e.target.value || 1)} /></div>
-                <div className="stack-sm"><label className="field-label" htmlFor="sp-cols">Sloupce</label>
+                <div className="stack-sm"><label className="field-label" htmlFor="sp-cols">{te("Sloupce", "Columns")}</label>
                   <input className="input" id="sp-cols" type="number" min={1} max={10} value={cols} onChange={(e) => setCols(+e.target.value || 1)} /></div>
               </>
             ) : null}
             <button className="btn btn-primary" id="sp-run" type="button" disabled={running} onClick={run}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 12h16"/><path d="M12 4v16"/></svg> Rozřezat ({C} sloupce × {R} řádky = {R * C} dílků)
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 12h16"/><path d="M12 4v16"/></svg> {te(`Rozřezat (${C} sloupce × ${R} řádky = ${R * C} dílků)`, `Split (${C} columns × ${R} rows = ${R * C} tiles)`)}
             </button>
           </div>
           {running && progress ? <ProgressBar value={progress.pct} label={progress.label} /> : null}
@@ -180,8 +181,8 @@ export default function ImageSplitter({ locale }: ToolComponentProps) {
       {result ? (
         <ResultCard
           locale={locale}
-          title={`Rozřezáno na ${result.count} dílků (ZIP)`}
-          meta={`${R} řádků × ${C} sloupců · ${fmtSize(result.size)}`}
+          title={te(`Rozřezáno na ${result.count} dílků (ZIP)`, `Split into ${result.count} tiles (ZIP)`)}
+          meta={te(`${R} řádků × ${C} sloupců · ${fmtSize(result.size)}`, `${R} rows × ${C} columns · ${fmtSize(result.size)}`)}
           downloadHref={result.url}
           downloadName="rozrezano.zip"
           onReset={reset}
@@ -189,7 +190,7 @@ export default function ImageSplitter({ locale }: ToolComponentProps) {
       ) : null}
 
       {error ? <p className="error-text" id="sp-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Řezení přes canvas, balení přes JSZip (lazy-load). Běží lokálně.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{te("Řezení přes canvas, balení přes JSZip (lazy-load). Běží lokálně.", "Splitting via canvas, packing via JSZip (lazy-loaded). Runs locally.")}</p>
     </div>
   );
 }

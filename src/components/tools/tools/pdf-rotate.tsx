@@ -6,7 +6,7 @@
 // Ukládání přes pdf-lib setRotation in-place (metadata dokumentu zůstávají).
 // Čistě client-side.
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ToolComponentProps, ToolUiI18n } from "@/components/tools/registry/data";
+import type { Locale, ToolComponentProps, ToolUiI18n } from "@/components/tools/registry/data";
 import {
   useToolUi, fmtSize, loadScript, toastSuccess, Icon, useToolState,
 } from "@/components/tools/tool-runtime";
@@ -37,6 +37,7 @@ type Angle = 0 | 90 | 180 | 270;
 
 export default function PdfRotate({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const { setState: setToolState, rootRef } = useToolState("idle");
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
@@ -91,7 +92,7 @@ export default function PdfRotate({ locale }: ToolComponentProps) {
         await page.render({ canvasContext: ctx, viewport: vp }).promise;
         thumbsRef.current.set(i, canvas);
       }
-    } catch (e) { setError((e as Error).message || "Náhledy se nepodařilo načíst."); }
+    } catch (e) { setError((e as Error).message || (EN ? "Failed to load the previews." : "Náhledy se nepodařilo načíst.")); }
     finally { setLoading(false); }
   };
 
@@ -117,15 +118,15 @@ export default function PdfRotate({ locale }: ToolComponentProps) {
 
   const run = async () => {
     if (!file) return;
-    setError(""); setState("processing"); setProgress({ pct: 5, label: "Načítám knihovny…" });
+    setError(""); setState("processing"); setProgress({ pct: 5, label: EN ? "Loading libraries…" : "Načítám knihovny…" });
     try {
       await loadScript("/tools/assets/js/lib/pdf-lib.min.js");
-      setProgress({ pct: 30, label: "Načítám PDF…" });
+      setProgress({ pct: 30, label: EN ? "Loading PDF…" : "Načítám PDF…" });
       const buf = await file.arrayBuffer();
       const P = pdfLib();
       const doc = await P.PDFDocument.load(buf, { ignoreEncryption: true });
       const pages = doc.getPages();
-      setProgress({ pct: 60, label: "Otáčím strany…" });
+      setProgress({ pct: 60, label: EN ? "Rotating pages…" : "Otáčím strany…" });
       for (const [numStr, angle] of Object.entries(angles)) {
         const page = pages[+numStr - 1];
         if (!page) continue;
@@ -133,16 +134,16 @@ export default function PdfRotate({ locale }: ToolComponentProps) {
         const current = page.getRotation?.()?.angle ?? 0;
         page.setRotation(P.degrees((current + angle) % 360) as unknown as 90);
       }
-      setProgress({ pct: 85, label: "Ukládám otočené PDF…" });
+      setProgress({ pct: 85, label: EN ? "Saving rotated PDF…" : "Ukládám otočené PDF…" });
       const bytes = await doc.save();
       const blob = new Blob([bytes as BlobPart], { type: "application/pdf" });
       setBlobUrl(URL.createObjectURL(blob));
-      setProgress({ pct: 100, label: "Hotovo" }); setProgress(null);
+      setProgress({ pct: 100, label: EN ? "Done" : "Hotovo" }); setProgress(null);
       setState("success");
-      toastSuccess("PDF bylo otočeno");
+      toastSuccess(EN ? "PDF rotated" : "PDF bylo otočeno");
     } catch (e) {
       setProgress(null);
-      const m = (e as Error).message || "Otáčení selhalo.";
+      const m = (e as Error).message || (EN ? "Rotation failed." : "Otáčení selhalo.");
       setError(m); setState("error", m);
     }
   };
@@ -153,7 +154,7 @@ export default function PdfRotate({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "48rem", margin: "0 auto" }}>
-      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pr-drop" role="button" tabIndex={0} aria-label="Přetáhněte sem PDF soubor"
+      <div className={`dropzone${dragOver ? " dragover" : ""}`} id="pr-drop" role="button" tabIndex={0} aria-label={EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDragEnter={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current += 1; setDragOver(true); }}
@@ -161,14 +162,14 @@ export default function PdfRotate({ locale }: ToolComponentProps) {
         onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); dragDepth.current -= 1; if (dragDepth.current <= 0) setDragOver(false); }}
         onDrop={onDrop}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M17 8l-5-5-5 5" /><path d="M12 3v12" /></svg></span>
-        <span className="dz-title">Přetáhněte sem PDF soubor</span>
-        <span className="dz-hint">nebo klikněte pro výběr</span>
-        <span className="dz-accept">Pouze .pdf · jeden soubor</span>
+        <span className="dz-title">{EN ? "Drag a PDF file here" : "Přetáhněte sem PDF soubor"}</span>
+        <span className="dz-hint">{EN ? "or click to choose" : "nebo klikněte pro výběr"}</span>
+        <span className="dz-accept">{EN ? ".pdf only · one file" : "Pouze .pdf · jeden soubor"}</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT} aria-hidden="true" onChange={onInputChange} />
       </div>
 
       {file && (
-        <div className="file-list" aria-label="Vybraný soubor">
+        <div className="file-list" aria-label={EN ? "Selected file" : "Vybraný soubor"}>
           <div className="file-item">
             <span className="fi-ico"><Icon name="File" size={18} /></span>
             <span className="fi-meta"><span className="fi-name">{file.name}</span><span className="fi-size">{fmtSize(file.size)}</span></span>
@@ -179,34 +180,34 @@ export default function PdfRotate({ locale }: ToolComponentProps) {
 
       {pageCount > 0 && (
         <div className="stack-sm" id="pr-work">
-          <p className="muted" style={{ fontSize: "0.85rem" }}>Klikněte na náhled strany a otočte ji o 90°. Každá strana se otočí zvlášť — náhled se překreslí hned.</p>
+          <p className="muted" style={{ fontSize: "0.85rem" }}>{EN ? "Click a page preview to rotate it by 90°. Each page rotates individually — the preview redraws immediately." : "Klikněte na náhled strany a otočte ji o 90°. Každá strana se otočí zvlášť — náhled se překreslí hned."}</p>
           <div className="row" style={{ flexWrap: "wrap", alignItems: "flex-end" }}>
             <div>
-              <label className="field-label" htmlFor="pr-all-angle">Otočit všechny strany o</label>
+              <label className="field-label" htmlFor="pr-all-angle">{EN ? "Rotate all pages by" : "Otočit všechny strany o"}</label>
               <select id="pr-all-angle" className="select" value={allAngle} onChange={(e) => setAllAngle(+e.target.value as Angle)}>
-                <option value={90}>90° vpravo</option>
+                <option value={90}>{EN ? "90° right" : "90° vpravo"}</option>
                 <option value={180}>180°</option>
-                <option value={270}>90° vlevo (270°)</option>
+                <option value={270}>{EN ? "90° left (270°)" : "90° vlevo (270°)"}</option>
               </select>
             </div>
-            <button type="button" className="btn btn-outline" id="pr-apply-all" onClick={applyToAll} disabled={pageCount === 0}>Aplikovat na všechny</button>
-            <button type="button" className="btn btn-ghost" id="pr-reset" onClick={resetAll} disabled={rotatedCount === 0}>Zrušit rotace</button>
+            <button type="button" className="btn btn-outline" id="pr-apply-all" onClick={applyToAll} disabled={pageCount === 0}>{EN ? "Apply to all" : "Aplikovat na všechny"}</button>
+            <button type="button" className="btn btn-ghost" id="pr-reset" onClick={resetAll} disabled={rotatedCount === 0}>{EN ? "Reset rotations" : "Zrušit rotace"}</button>
           </div>
         </div>
       )}
 
       <div className="row" style={{ flexWrap: "wrap" }}>
         <button className="btn btn-primary btn-touch" id="pr-run" type="button" disabled={!file || rotatedCount === 0} onClick={run}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg> Uložit otočené PDF{rotatedCount > 0 ? ` (${rotatedCount})` : ""}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></svg> {EN ? "Save rotated PDF" : "Uložit otočené PDF"}{rotatedCount > 0 ? ` (${rotatedCount})` : ""}
         </button>
       </div>
 
-      {loading && <p className="muted" aria-live="polite">Načítám náhledy stran…</p>}
+      {loading && <p className="muted" aria-live="polite">{EN ? "Loading page previews…" : "Načítám náhledy stran…"}</p>}
 
       {pageCount > 0 && (
-        <div className="pdf-page-grid pdf-page-grid-organize" id="pr-preview" role="list" aria-label="Strany PDF, klikněte pro otočení">
+        <div className="pdf-page-grid pdf-page-grid-organize" id="pr-preview" role="list" aria-label={EN ? "PDF pages, click to rotate" : "Strany PDF, klikněte pro otočení"}>
           {pages.map((page) => (
-            <RotateThumb key={page} page={page} angle={angles[page] ?? 0} thumbsRef={thumbsRef} onClick={() => cyclePage(page)} />
+            <RotateThumb key={page} page={page} angle={angles[page] ?? 0} thumbsRef={thumbsRef} onClick={() => cyclePage(page)} locale={locale} />
           ))}
         </div>
       )}
@@ -217,24 +218,26 @@ export default function PdfRotate({ locale }: ToolComponentProps) {
       {blobUrl && (
         <div className="result-card">
           <span className="rc-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span>
-          <div className="rc-meta"><span className="rc-title">otoceno.pdf</span><span className="rc-sub">Otočeno {rotatedCount} stran</span></div>
-          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> Stáhnout</button>
+          <div className="rc-meta"><span className="rc-title">otoceno.pdf</span><span className="rc-sub">{EN ? `Rotated ${rotatedCount} pages` : `Otočeno ${rotatedCount} stran`}</span></div>
+          <button className="btn btn-primary" type="button" onClick={download}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="M7 10l5 5 5-5" /><path d="M12 15V3" /></svg> {EN ? "Download" : "Stáhnout"}</button>
         </div>
       )}
 
-      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> Otáčení běží lokálně přes pdf-lib a pdf.js.</div>
+      <div className="privacy-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg> {EN ? "Rotation runs locally via pdf-lib and pdf.js." : "Otáčení běží lokálně přes pdf-lib a pdf.js."}</div>
     </div>
   );
 }
 
 // Náhled strany s rotací — canvas se překresluje z ref mapy, otočení dělá
 // CSS transform (bez zbytečného re-renderu náhledu).
-function RotateThumb({ page, angle, thumbsRef, onClick }: {
+function RotateThumb({ page, angle, thumbsRef, onClick, locale }: {
   page: number;
   angle: Angle;
   thumbsRef: React.MutableRefObject<Map<number, HTMLCanvasElement>>;
   onClick: () => void;
+  locale: Locale;
 }) {
+  const EN = locale === "en";
   const ref = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
     const el = ref.current; if (!el) return;
@@ -245,7 +248,7 @@ function RotateThumb({ page, angle, thumbsRef, onClick }: {
   const swap = angle === 90 || angle === 270;
   return (
     <button type="button" className={`pdf-thumb pdf-thumb-rotate${angle ? " rotated" : ""}`} role="listitem" onClick={onClick}
-      aria-label={`Strana ${page}: otočeno o ${angle}°, klikněte pro další otočení`} title={`Strana ${page} — klik pro otočení o 90°`}>
+      aria-label={EN ? `Page ${page}: rotated by ${angle}°, click to rotate again` : `Strana ${page}: otočeno o ${angle}°, klikněte pro další otočení`} title={EN ? `Page ${page} — click to rotate by 90°` : `Strana ${page} — klik pro otočení o 90°`}>
       <span className="pdf-thumb-canvas-wrap" style={{ display: "block", transform: angle ? `rotate(${angle}deg)` : undefined }}>
         <span ref={ref} className="pdf-thumb-canvas" style={swap ? { display: "inline-block", margin: "1.4rem 0" } : undefined} />
       </span>

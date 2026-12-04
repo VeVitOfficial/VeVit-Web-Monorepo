@@ -35,6 +35,7 @@ async function ensureMarkdown(): Promise<void> {
 interface AiOpts {
   tool: string;
   prompt: string;
+  locale?: ToolComponentProps["locale"];
   images?: string[];
   onToken: (full: string) => void;
   onDone: (full: string) => void;
@@ -83,13 +84,13 @@ function runAi(opts: AiOpts): { abort: () => void } {
         return;
       }
       const msg = e instanceof Error ? e.message : "";
-      opts.onError(msg || "Nastala neznámá chyba. Zkuste to znovu.");
+      opts.onError(msg || (opts.locale === "en" ? "An unknown error occurred. Please try again." : "Nastala neznámá chyba. Zkuste to znovu."));
     });
   return { abort: () => controller.abort() };
 }
 
 // ── cs řetězce (legacy cs-only, ostatní locale fallback na cs) ──────────
-const TXT = {
+const TXT_CS = {
   model: "",
   connReady: "Připraveno ke zpracování",
   connProc: "Probíhá zpracování",
@@ -107,10 +108,29 @@ const TXT = {
   disclaimer: "AI může chybovat. Nezadávejte citlivé údaje a důležité informace si ověřte.",
 };
 
+const TXT_EN: typeof TXT_CS = {
+  model: "",
+  connReady: "Ready to process",
+  connProc: "Processing",
+  newChat: "New chat",
+  emptyTitle: "AI assistant",
+  emptyMuted: "Ask about anything. Answers are generated locally via Ollama.",
+  starters: ["Explain a complex topic simply", "Help me create a practical plan", "Improve the clarity of my text"],
+  placeholder: "Type a message...",
+  stop: "Stop",
+  copyLabel: "Copy answer",
+  retryLabel: "Retry question",
+  thinking: "Thinking…",
+  interrupted: "The response was stopped.",
+  unknownError: "An unknown error occurred. Please try again.",
+  disclaimer: "AI can make mistakes. Do not enter sensitive data and verify important information.",
+};
+
 interface Msg { id: number; role: "user" | "bot"; text: string; }
 let msgSeq = 0;
 
 export default function AiChat({ locale }: ToolComponentProps) {
+  const TXT = locale === "en" ? TXT_EN : TXT_CS;
   const [messages, setMessages] = useState<Msg[]>([]);
   const [isLoading, setLoading] = useState(false);
   const [error, setError] = useState<string>("");
@@ -148,6 +168,7 @@ export default function AiChat({ locale }: ToolComponentProps) {
     controllerRef.current = runAi({
       tool: "ai-chat",
       prompt,
+      locale,
       onToken: (full) => {
         setMessages((prev) => prev.map((m) => (m.id === botMsg.id ? { ...m, text: full } : m)));
         scrollBottom();

@@ -130,7 +130,9 @@ export function scoreTool(tool: Tool, query: string): number {
     for (const a of aliases) probe(a);
     if (best !== Infinity) return 220 - best * 30;
   }
-  return 300;
+  // Neshoda = 0 (filtruje se přes sc > 0). Původní JS vracel 300, takže
+  // hledání nikdy nic nezobrazilo a „nic nenalezeno“ nebylo dosažitelné.
+  return 0;
 }
 
 // ── filter + sort (port hub.js applyFilters + render) ───────────────────

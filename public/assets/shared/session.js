@@ -2,6 +2,63 @@ let csrfToken = '';
 
 const ME_ENDPOINT = '/account/api/me.php';
 
+// Popisky přihlášení a menu účtu. Výchozí je čeština (chování ostatních aplikací
+// se nemění); aplikace angličtinu zapne atributem data-vv-session-locale="en"
+// na slotu <span data-vevit-session> (EveryTool, /en/tools). Anglické názvy
+// položek odpovídají slovníku účtu (src/lib/account-i18n-dict.ts).
+const LABELS = {
+  cs: {
+    signIn: 'Přihlásit se',
+    unavailable: 'Přihlášení je dočasně nedostupné',
+    loading: 'Ověřuji přihlášení…',
+    account: 'Účet',
+    veVitAccount: 'VeVit účet',
+    accountFallbackName: 'Účet VEVIT',
+    level: (level, xp) => `Level ${level} · ${xp} XP`,
+    numberLocale: 'cs-CZ',
+    myAccount: ['Můj účet', 'Přehled, level a aktivita'],
+    profile: ['Profil'],
+    subscription: ['Předplatné', 'Vyzkoušet Premium'],
+    security: ['Zabezpečení', '2FA, heslo, relace'],
+    preferences: ['Předvolby'],
+    console: ['Konzole', 'Správa uživatelů a ranků'],
+    signOut: 'Odhlásit se',
+    ranks: {
+      novacek: 'Nováček', ucen: 'Učeň', pruzkumnik: 'Průzkumník', tvurce: 'Tvůrce', expert: 'Expert',
+      mistr: 'Mistr', legenda: 'Legenda', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum',
+      betatester: 'Betatester', partner: 'Partner', moderator: 'Moderátor', admin: 'Admin', owner: 'Owner',
+    },
+    tiers: { free: 'Free', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum' },
+  },
+  en: {
+    signIn: 'Sign in',
+    unavailable: 'Sign-in is temporarily unavailable',
+    loading: 'Checking sign-in…',
+    account: 'Account',
+    veVitAccount: 'VeVit account',
+    accountFallbackName: 'VeVit account',
+    level: (level, xp) => `Level ${level} · ${xp} XP`,
+    numberLocale: 'en-US',
+    myAccount: ['My account', 'Overview, level and activity'],
+    profile: ['Profile'],
+    subscription: ['Subscription', 'Try Premium'],
+    security: ['Security', '2FA, password, sessions'],
+    preferences: ['Preferences'],
+    console: ['Admin console', 'Manage users and ranks'],
+    signOut: 'Sign out',
+    ranks: {
+      novacek: 'Newcomer', ucen: 'Apprentice', pruzkumnik: 'Explorer', tvurce: 'Creator', expert: 'Expert',
+      mistr: 'Master', legenda: 'Legend', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum',
+      betatester: 'Beta tester', partner: 'Partner', moderator: 'Moderator', admin: 'Admin', owner: 'Owner',
+    },
+    tiers: { free: 'Free', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum' },
+  },
+};
+
+function labelsFor(root) {
+  return LABELS[root?.dataset?.vvSessionLocale] ?? LABELS.cs;
+}
+
 export function getCsrfToken() {
   return csrfToken;
 }
@@ -37,11 +94,11 @@ export async function loadSession({ fetchImpl = globalThis.fetch } = {}) {
   }
 }
 
-function displayName(user) {
+function displayName(user, fallbackName = LABELS.cs.accountFallbackName) {
   for (const value of [user.full_name, user.nickname, user.email]) {
     if (typeof value === 'string' && value.trim() !== '') return value.trim();
   }
-  return 'Účet VEVIT';
+  return fallbackName;
 }
 
 function initials(name) {
@@ -78,13 +135,6 @@ function clear(root) {
   root.removeAttribute('aria-busy');
 }
 
-const RANK_LABELS = {
-  novacek: 'Nováček', ucen: 'Učeň', pruzkumnik: 'Průzkumník', tvurce: 'Tvůrce', expert: 'Expert',
-  mistr: 'Mistr', legenda: 'Legenda', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum',
-  betatester: 'Betatester', partner: 'Partner', moderator: 'Moderátor', admin: 'Admin', owner: 'Owner',
-};
-const TIER_LABELS = { free: 'Free', bronze: 'Bronze', silver: 'Silver', gold: 'Gold', platinum: 'Platinum' };
-
 function menuLink(href, label, hint) {
   const item = document.createElement('a');
   item.className = 'vv-session-menu__item';
@@ -118,7 +168,8 @@ async function logout() {
 
 function renderAuthenticated(root, user, access) {
   clear(root);
-  const name = displayName(user);
+  const L = labelsFor(root);
+  const name = displayName(user, L.accountFallbackName);
   const wrap = document.createElement('div');
   wrap.className = 'vv-session-wrap';
 
@@ -127,7 +178,7 @@ function renderAuthenticated(root, user, access) {
   button.className = 'vv-session vv-session--authenticated';
   button.setAttribute('aria-haspopup', 'menu');
   button.setAttribute('aria-expanded', 'false');
-  button.setAttribute('aria-label', `Účet: ${name}`);
+  button.setAttribute('aria-label', `${L.account}: ${name}`);
 
   const avatar = document.createElement('span');
   avatar.className = 'vv-session__avatar';
@@ -151,7 +202,7 @@ function renderAuthenticated(root, user, access) {
   label.textContent = name;
   const email = document.createElement('small');
   email.className = 'vv-session__email';
-  email.textContent = typeof user.email === 'string' && user.email.trim() !== '' ? user.email.trim() : 'VeVit účet';
+  email.textContent = typeof user.email === 'string' && user.email.trim() !== '' ? user.email.trim() : L.veVitAccount;
   const chevron = document.createElement('span');
   chevron.className = 'vv-session__chevron';
   chevron.setAttribute('aria-hidden', 'true');
@@ -162,7 +213,7 @@ function renderAuthenticated(root, user, access) {
   const menu = document.createElement('div');
   menu.className = 'vv-session-menu';
   menu.setAttribute('role', 'menu');
-  menu.setAttribute('aria-label', 'Účet');
+  menu.setAttribute('aria-label', L.account);
   menu.hidden = true;
 
   const head = document.createElement('div');
@@ -172,7 +223,7 @@ function renderAuthenticated(root, user, access) {
   const headMeta = document.createElement('small');
   const level = Number(user.level) || 1;
   const xp = Number(user.xp) || 0;
-  headMeta.textContent = `Level ${level} · ${xp.toLocaleString('cs-CZ')} XP`;
+  headMeta.textContent = L.level(level, xp.toLocaleString(L.numberLocale));
   head.append(headName, headMeta);
   const ranks = Array.isArray(access?.ranks) ? access.ranks : [];
   if (ranks.length) {
@@ -180,7 +231,7 @@ function renderAuthenticated(root, user, access) {
     chips.className = 'vv-session-menu__ranks';
     for (const key of ranks) {
       const chip = document.createElement('span');
-      chip.textContent = RANK_LABELS[key] ?? key;
+      chip.textContent = L.ranks[key] ?? key;
       chips.append(chip);
     }
     head.append(chips);
@@ -189,14 +240,15 @@ function renderAuthenticated(root, user, access) {
   const tier = typeof access?.tier === 'string' ? access.tier : 'free';
   const permissions = Array.isArray(access?.permissions) ? access.permissions : [];
   const items = [
-    menuLink('/account', 'Můj účet', 'Přehled, level a aktivita'),
-    menuLink('/account/profile', 'Profil'),
-    menuLink('/account/billing', 'Předplatné', tier === 'free' ? 'Vyzkoušet Premium' : TIER_LABELS[tier] ?? tier),
-    menuLink('/account/security', 'Zabezpečení', '2FA, heslo, relace'),
-    menuLink('/account/preferences', 'Předvolby'),
+    menuLink('/account', ...L.myAccount),
+    menuLink('/account/profile', ...L.profile),
+    // Předplatné: u free tarifu výzva k vyzkoušení, jinak název aktuálního tarifu.
+    menuLink('/account/billing', L.subscription[0], tier === 'free' ? L.subscription[1] : (L.tiers[tier] ?? tier)),
+    menuLink('/account/security', ...L.security),
+    menuLink('/account/preferences', ...L.preferences),
   ];
   if (permissions.includes('*') || permissions.includes('admin.console')) {
-    items.push(menuLink('/account/admin', 'Konzole', 'Správa uživatelů a ranků'));
+    items.push(menuLink('/account/admin', ...L.console));
   }
   const separator = document.createElement('div');
   separator.className = 'vv-session-menu__sep';
@@ -206,7 +258,7 @@ function renderAuthenticated(root, user, access) {
   out.className = 'vv-session-menu__item vv-session-menu__item--danger';
   out.setAttribute('role', 'menuitem');
   out.tabIndex = -1;
-  out.textContent = 'Odhlásit se';
+  out.textContent = L.signOut;
   out.addEventListener('click', () => {
     out.disabled = true;
     logout();
@@ -256,7 +308,7 @@ function renderAnonymous(root, locationRef) {
   const link = document.createElement('a');
   link.className = 'vv-session vv-session--anonymous';
   link.href = loginHref(locationRef);
-  link.textContent = 'Přihlásit se';
+  link.textContent = labelsFor(root).signIn;
   root.append(link);
 }
 
@@ -265,7 +317,7 @@ function renderUnavailable(root) {
   const message = document.createElement('span');
   message.className = 'vv-session vv-session--unavailable';
   message.setAttribute('role', 'status');
-  message.textContent = 'Přihlášení je dočasně nedostupné';
+  message.textContent = labelsFor(root).unavailable;
   root.append(message);
 }
 
@@ -274,7 +326,7 @@ function renderLoading(root) {
   root.setAttribute('aria-busy', 'true');
   const message = document.createElement('span');
   message.className = 'vv-session vv-session--loading';
-  message.textContent = 'Ověřuji přihlášení…';
+  message.textContent = labelsFor(root).loading;
   root.append(message);
 }
 

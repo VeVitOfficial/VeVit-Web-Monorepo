@@ -23,6 +23,7 @@ interface Sel { x: number; y: number; w: number; h: number; }
 
 export default function ImageCrop({ locale }: ToolComponentProps) {
   const { t } = useToolUi(locale);
+  const EN = locale === "en";
   const inputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
@@ -37,7 +38,7 @@ export default function ImageCrop({ locale }: ToolComponentProps) {
   const [format, setFormat] = useState("image/png");
   const [error, setError] = useState("");
   const [canApply, setCanApply] = useState(false);
-  const [coords, setCoords] = useState("Tažením myši/táhnutím nakreslete obdélník pro oříznutí.");
+  const [coords, setCoords] = useState(EN ? "Drag with the mouse/finger to draw the crop rectangle." : "Tažením myši/táhnutím nakreslete obdélník pro oříznutí.");
   const [fields, setFields] = useState({ x: "", y: "", w: "", h: "" });
   const [showResult, setShowResult] = useState(false);
 
@@ -206,12 +207,12 @@ export default function ImageCrop({ locale }: ToolComponentProps) {
 
   return (
     <div className="stack" style={{ maxWidth: "50rem", margin: "0 auto" }}>
-      <div className="dropzone" id="cr-drop" tabIndex={0} role="button" aria-label="Přetáhněte obrázek"
+      <div className="dropzone" id="cr-drop" tabIndex={0} role="button" aria-label={EN ? "Drag and drop an image" : "Přetáhněte obrázek"}
         onClick={() => inputRef.current?.click()}
         onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
         onDrop={onDrop} onDragOver={onDragOver} onDragEnter={onDragOver} onDragLeave={onDragLeave}>
         <span className="dz-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span>
-        <span className="dz-title">Přetáhněte obrázek</span>
+        <span className="dz-title">{EN ? "Drag and drop an image" : "Přetáhněte obrázek"}</span>
         <span className="dz-hint">PNG, JPG, WebP, GIF, BMP</span>
         <input ref={inputRef} type="file" className="hidden" accept={ACCEPT.join(",")} onChange={(e) => { pick(e.target.files); e.target.value = ""; }} aria-hidden="true" />
       </div>
@@ -219,40 +220,40 @@ export default function ImageCrop({ locale }: ToolComponentProps) {
       {hasFile ? (
         <div id="cr-work">
           <div className="row" style={{ flexWrap: "wrap", gap: "0.75rem", alignItems: "end", marginBottom: "0.75rem" }}>
-            <div className="stack-sm"><label className="field-label" htmlFor="cr-ratio">Poměr stran</label>
+            <div className="stack-sm"><label className="field-label" htmlFor="cr-ratio">{EN ? "Aspect ratio" : "Poměr stran"}</label>
               <select className="select" id="cr-ratio" value={ratio} onChange={(e) => setRatio(+e.target.value)}>
-                <option value={0}>Volný</option><option value={1}>1:1</option><option value={1.333}>4:3</option><option value={1.778}>16:9</option><option value={1.5}>3:2</option>
+                <option value={0}>{EN ? "Free" : "Volný"}</option><option value={1}>1:1</option><option value={1.333}>4:3</option><option value={1.778}>16:9</option><option value={1.5}>3:2</option>
               </select></div>
-            <button className="btn btn-ghost" id="cr-clear" type="button" onClick={clear}>Zrušit výběr</button>
+            <button className="btn btn-ghost" id="cr-clear" type="button" onClick={clear}>{EN ? "Clear selection" : "Zrušit výběr"}</button>
           </div>
           <canvas ref={canvasRef} id="cr-canvas" style={{ maxWidth: "100%", touchAction: "none", borderRadius: "0.5rem", cursor: "crosshair", background: "#0001" }}
             onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag} />
           <p className="muted" id="cr-coords" style={{ fontSize: "0.8rem", marginTop: "0.5rem" }}>{coords}</p>
-          <fieldset className="crop-fields"><legend className="sr-only">Tažením myši/táhnutím nakreslete obdélník pro oříznutí.</legend>
+          <fieldset className="crop-fields"><legend className="sr-only">{EN ? "Drag with the mouse/finger to draw the crop rectangle." : "Tažením myši/táhnutím nakreslete obdélník pro oříznutí."}</legend>
             <label><span>X</span><input className="input" id="cr-x" type="number" min={0} step={1} inputMode="numeric" value={fields.x} onChange={(e) => setFields((p) => ({ ...p, x: e.target.value }))} onBlur={syncFromFields} /></label>
             <label><span>Y</span><input className="input" id="cr-y" type="number" min={0} step={1} inputMode="numeric" value={fields.y} onChange={(e) => setFields((p) => ({ ...p, y: e.target.value }))} onBlur={syncFromFields} /></label>
             <label><span>W</span><input className="input" id="cr-w" type="number" min={0} step={1} inputMode="numeric" value={fields.w} onChange={(e) => setFields((p) => ({ ...p, w: e.target.value }))} onBlur={syncFromFields} /></label>
             <label><span>H</span><input className="input" id="cr-h" type="number" min={0} step={1} inputMode="numeric" value={fields.h} onChange={(e) => setFields((p) => ({ ...p, h: e.target.value }))} onBlur={syncFromFields} /></label>
           </fieldset>
           <div className="row" style={{ flexWrap: "wrap", gap: "0.5rem", marginTop: "0.75rem", alignItems: "end" }}>
-            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>Formát:
+            <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", fontSize: "0.85rem" }}>{EN ? "Format:" : "Formát:"}
               <select className="select" id="cr-format" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option>
               </select>
             </label>
             <button className="btn btn-primary btn-touch" id="cr-apply" type="button" disabled={!canApply} onClick={apply}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14" /><path d="M18 22V8a2 2 0 0 0-2-2H2" /></svg> Oříznout a stáhnout
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14" /><path d="M18 22V8a2 2 0 0 0-2-2H2" /></svg> {EN ? "Crop and download" : "Oříznout a stáhnout"}
             </button>
           </div>
         </div>
       ) : null}
 
       {showResult ? (
-        <div className="before-after" id="cr-result-preview"><div className="ba-pane"><span className="ba-label">Výsledek</span><div className="ba-frame"><img ref={resultImgRef} id="cr-result-image" alt="" /></div></div></div>
+        <div className="before-after" id="cr-result-preview"><div className="ba-pane"><span className="ba-label">{EN ? "Result" : "Výsledek"}</span><div className="ba-frame"><img ref={resultImgRef} id="cr-result-image" alt="" /></div></div></div>
       ) : null}
 
       {error ? <p className="error-text" id="cr-error" role="alert">{error}</p> : null}
-      <p className="muted" style={{ fontSize: "0.8rem" }}>Ořez v prohlížeči přes canvas. Nic se neodesílá.</p>
+      <p className="muted" style={{ fontSize: "0.8rem" }}>{EN ? "Cropping runs in your browser via canvas. Nothing is uploaded." : "Ořez v prohlížeči přes canvas. Nic se neodesílá."}</p>
     </div>
   );
 }
