@@ -60,6 +60,9 @@ export function HomePreview({ href, text }: { href: string; text: string }) {
             alt=""
             fill
             priority
+            // Statický webp snímek — optimalizace přes _next/image na něj
+            // zbytečně čerpá Vercel image limit (402 po vyčerpání).
+            unoptimized
             sizes="(max-width: 40rem) 100vw, 40rem"
           />
           <Image
@@ -68,6 +71,7 @@ export function HomePreview({ href, text }: { href: string; text: string }) {
             alt=""
             fill
             priority
+            unoptimized
             sizes="(max-width: 40rem) 100vw, 40rem"
           />
         </span>
