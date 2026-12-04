@@ -388,3 +388,18 @@
   .hs-road-legend { justify-content: center; }
   .hs-caption { padding: 0 16px; text-align: center; }
 }
+
+/* ---------- VeVit Events — karta o trochu větší než ostatní ---------- */
+.hs-explore a.hs-ex-events {
+  padding: 34px 26px;
+  margin-top: -10px;
+  background: var(--accent-soft);
+  border-top: 2px solid var(--accent);
+}
+.hs-ex-events .hs-ex-name { font-size: 23px; }
+.hs-ex-events .hs-ex-text { font-size: 15px; }
+.hs-ex-events .hs-ex-ico { width: 54px; height: 54px; }
+@media (max-width: 640px) {
+  .hs-explore a.hs-ex-events { padding: 26px 16px; margin-top: 0; }
+  .hs-ex-events .hs-ex-name { font-size: 21px; }
+}

@@ -29,6 +29,8 @@ export interface SceneStrings {
   studiosText: string;
   artTag: string;
   artText: string;
+  eventsTag: string;
+  eventsText: string;
   soon: {
     badge: string;
     soon: string;
@@ -88,6 +90,8 @@ const cs: SceneStrings = {
   studiosText: "Vyvíjíme webové aplikace, interní systémy a integrace na míru firmám i jednotlivcům.",
   artTag: "Platforma pro umělce",
   artText: "VeVit Art připravujeme pro začínající umělce, kteří chtějí sdílet svou tvorbu.",
+  eventsTag: "Eventová agentura",
+  eventsText: "VeVit Events plánuje, připravuje a koordinuje akce — od maturitních plesů po festivaly.",
   soon: {
     badge: "Připravuje se",
     soon: "Již brzy",
@@ -177,6 +181,8 @@ const en: SceneStrings = {
   studiosText: "We build web apps, internal systems and integrations for companies and individuals.",
   artTag: "Platform for artists",
   artText: "We are preparing VeVit Art for emerging artists who want to share their work.",
+  eventsTag: "Event agency",
+  eventsText: "VeVit Events plans, prepares and coordinates events — from proms to festivals.",
   soon: {
     badge: "In preparation",
     soon: "Coming soon",

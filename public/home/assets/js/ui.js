@@ -697,7 +697,17 @@ const UI = {
 
     apply(root = document, lang = document.documentElement.lang || 'cs') {
         root.querySelectorAll('[data-ui-text]').forEach((element) => {
-            element.textContent = this.t(element.dataset.uiText, lang);
+            const text = this.t(element.dataset.uiText, lang);
+            const first = element.firstChild;
+            // React vlastní tyto uzly: u jednoho textového potomka updátneme
+            // nodeValue, aby Reactova reference zůstala živá. textContent by
+            // text node zahodil a pozdější React re-render končil
+            // „NotFoundError: Node.removeChild“.
+            if (first && first === element.lastChild && first.nodeType === 3) {
+                first.nodeValue = text;
+            } else {
+                element.textContent = text;
+            }
         });
 
         root.querySelectorAll('[data-ui-attr]').forEach((element) => {
