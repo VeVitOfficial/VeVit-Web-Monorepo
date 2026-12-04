@@ -16,6 +16,14 @@ import "./storefront.css";
 export default function StoreLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="store-theme min-h-screen flex flex-col bg-background text-on-surface font-body-md text-body-md antialiased pb-16 md:pb-0">
+      {/* Výchozí vzhled obchodu je světlý (bílá) i pro uživatele s tmavým systémem.
+          Přepínač témat volbu uloží do localStorage a ta pak má přednost
+          (obnoví ji head skript v root layoutu, tenhle fallback dobírá jen chybějící volbu). */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: "try{if(!document.documentElement.getAttribute('data-theme'))document.documentElement.setAttribute('data-theme','light')}catch(e){}",
+        }}
+      />
       <StoreHeader />
       {children}
       <StoreFooter />
