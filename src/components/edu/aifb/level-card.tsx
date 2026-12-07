@@ -1,5 +1,5 @@
 // Karta levelu (seznamový pohled i podklad pro mapy): kód, název, podtitul, ročníky, hodiny,
-// počet lekcí, označení rozšiřujících úrovní „Pro zájemce“ a štítek certifikace („Připravuje se").
+// počet lekcí, označení rozšiřujících úrovní „Pro zájemce“ a štítek získaného osvědčení.
 // Pracuje s LevelSummary (malý podstrom obsahu), aby se na klienta neposílal celý obsah.
 
 import Link from "next/link";
@@ -11,7 +11,7 @@ import { levelPath, levelSlug } from "@/lib/edu/aifb/routes";
 import type { Certification, CategoryId, Level, Visual } from "@/lib/edu/aifb/types";
 import type { EduLocale } from "@/lib/edu/i18n-data";
 import { LockBadge } from "./access-ui";
-import { CertBadge } from "./shared";
+import { CertificateBadge } from "./certificate";
 
 /** Co o levelu potřebují přehledy (karty, mapy, tabulka); posílá se do klientských komponent. */
 export type LevelSummary = {
@@ -87,7 +87,7 @@ export function LevelCard({
         </span>
         <span className="aifb-level-card__badges">
           {level.advanced ? <span className="aifb-badge">{t("aifb.level.advanced")}</span> : null}
-          <CertBadge certification={level.certification} t={t} />
+          <CertificateBadge categoryId={categoryId} lessonIds={level.lessonIds} />
           {level.unlocked !== undefined ? <LockBadge unlocked={level.unlocked} total={level.lessonCount} t={t} /> : null}
         </span>
         {progress}

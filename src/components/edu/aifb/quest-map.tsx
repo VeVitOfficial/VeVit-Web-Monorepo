@@ -18,7 +18,8 @@ import type { EduLocale } from "@/lib/edu/i18n-data";
 import { LockBadge } from "./access-ui";
 import { GuidePortrait } from "./guide-character";
 import type { LevelSummary } from "./level-card";
-import { CertBadge, ProgressBadge } from "./shared";
+import { CertificateBadge } from "./certificate";
+import { ProgressBadge } from "./shared";
 import { getProgressNow } from "./use-progress";
 
 export type LevelProgress = Record<string, { done: number; total: number }>;
@@ -368,7 +369,7 @@ export function QuestMap({
                     {current ? <span className="qm-tag">{t(`aifb.motif.${motif}.current`)}</span> : null}
                     {done ? <span className="qm-tag">{t(`aifb.motif.${motif}.done`)}</span> : null}
                     {level.advanced ? <span className="aifb-badge">{t("aifb.level.advanced")}</span> : null}
-                    <CertBadge certification={level.certification} t={t} />
+                    <CertificateBadge categoryId={categoryId} lessonIds={level.lessonIds} />
                     {level.unlocked !== undefined ? <LockBadge unlocked={level.unlocked} total={level.lessonCount} t={t} /> : null}
                   </span>
                   {p ? <ProgressBadge done={p.done} total={p.total} label={t("aifb.progress.label")} /> : null}

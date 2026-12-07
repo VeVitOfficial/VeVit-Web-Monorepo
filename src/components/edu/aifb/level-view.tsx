@@ -7,6 +7,7 @@ import { levelEditPath } from "@/lib/edu/aifb/edits";
 import { getGuideVoice } from "@/lib/edu/aifb/content";
 import { aifbT } from "@/lib/edu/aifb/i18n";
 import { motifOf } from "@/lib/edu/aifb/voice";
+import { CERTIFICATE_SEGMENT, certificateAvailable } from "@/lib/edu/aifb/certificate";
 import { categoryPath, guidePath, hubPath, lessonPath, lessonSlug, levelPath, levelSlug } from "@/lib/edu/aifb/routes";
 import { readingMinutes, type ResolvedTheory } from "@/lib/edu/aifb/theory";
 import type { AifbContent, Level } from "@/lib/edu/aifb/types";
@@ -18,7 +19,8 @@ import { GuideSays } from "./guide-character";
 import { LessonStatusBadge } from "./lesson-progress";
 import { LevelProgressSummary } from "./level-progress";
 import { RichText, type RichTextContext } from "./rich-text";
-import { CertBadge, LessonRow, lessonKindLabel } from "./shared";
+import { LessonRow, lessonKindLabel } from "./shared";
+import { LevelCertificateCard } from "./certificate";
 
 export function LevelView({
   locale, content, level, theory, viewer,
@@ -59,7 +61,6 @@ export function LevelView({
           <span className="aifb-badge">{t("aifb.level.hours")}: {level.hours}</span>
           <span className="aifb-badge">{t("aifb.level.structure", { lessons: lessonsLabel(exercises.length, locale) })}</span>
           {advanced ? <span className="aifb-badge">{t("aifb.level.advanced")}</span> : null}
-          <CertBadge certification={level.certification} t={t} />
         </p>
         <LevelProgressSummary lessonIds={level.lessons.map((lesson) => lesson.id)} />
       </header>
@@ -114,6 +115,16 @@ export function LevelView({
           ))}
         </ol>
       </section>
+
+      {certificateAvailable(category.id) ? (
+        <section className="aifb-section" aria-labelledby="aifb-certificate">
+          <h2 className="eh-h2" id="aifb-certificate"><span className="aifb-step" aria-hidden="true">3</span>{t("aifb.cert.sectionTitle")}</h2>
+          <LevelCertificateCard
+            lessonIds={level.lessons.map((lesson) => lesson.id)}
+            href={`${levelPath(locale, category.id, slug)}/${CERTIFICATE_SEGMENT}`}
+          />
+        </section>
+      ) : null}
 
       <section className="aifb-section aifb-prose">
         <details className="aifb-details">
