@@ -43,7 +43,7 @@ export interface SceneApp {
 
 export const SCENE_APPS: readonly SceneApp[] = [
   { id: "account", name: "Account", color: "#b2ae34", status: "beta", progress: 90, url: "vevit.cz/account", icon: "user", live: true, href: "/account", ring: 0, phase: 0.875 },
-  { id: "tools", name: "Tools", color: "#41983e", status: "beta", progress: 85, url: "vevit.cz/tools", icon: "wrench", live: true, href: "/tools", ring: 0, phase: 0.125 },
+  { id: "tools", name: "EveryTool", color: "#41983e", status: "beta", progress: 85, url: "vevit.cz/tools", icon: "wrench", live: true, href: "/tools", ring: 0, phase: 0.125 },
   { id: "games", name: "Games", color: "#d06639", status: "online", progress: 100, url: "www.vevit.fun", icon: "gamepad", live: true, href: "https://www.vevit.fun", ring: 0, phase: 0.375 },
   { id: "edu", name: "Edu", color: "#966ac8", status: "beta", progress: 30, url: "vevit.cz/edu", icon: "graduation", live: true, href: "/edu", ring: 0, phase: 0.625 },
   { id: "mail", name: "Mail", color: "oklch(0.64 0.1 190)", status: "planned", progress: 10, url: "mail.vevit.cz", icon: "mail", live: false, href: "/home/soon/mail", ring: 1, phase: 0.08 },

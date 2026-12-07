@@ -692,6 +692,8 @@ section[id] { scroll-margin-top: 84px; }
   transition: color 150ms var(--ease);
 }
 .footer-col a:hover { color: var(--text); }
+.footer-col .consent-link { font-size: 14px; color: var(--text-secondary); text-align: left; }
+.footer-col .consent-link:hover { color: var(--text); }
 
 .footer-base {
   margin-top: 48px;

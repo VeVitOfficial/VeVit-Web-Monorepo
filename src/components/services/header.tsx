@@ -5,9 +5,10 @@ import { useEffect } from "react";
 import { SvcIcon } from "./icons";
 
 import { ThemeToggle } from "@/components/theme-toggle";
+import { MobileMenuButton } from "@/components/mobile-menu";
 // Sdílené moduly (jazyk, přepínač aplikací, účet) — stejné jako v Tools a Edu.
 const MODULE_SCRIPTS = [
-  "/assets/shared/app-switcher.js?v=20260928b",
+  "/assets/shared/app-switcher.js?v=20261206a",
   "/assets/shared/localization.js?v=20261113a",
   "/assets/shared/session.js?v=20261117a",
 ] as const;
@@ -51,17 +52,21 @@ export function ServicesHeader({ locale, unread = 0 }: { locale: string; unread?
           <a href={`/${locale}/home`}>VeVit</a>
           <a href={base}>Services</a>
         </span>
-        <nav className="svc-nav" aria-label="Navigace VeVit Services">{nav}</nav>
-        <a className="svc-btn svc-btn--primary svc-btn--sm svc-header__cta" href={`${base}/poptavka/nova`}>
-          <SvcIcon name="plus" size={15} /> Zadat poptávku
-        </a>
-        <div className="svc-actions vv-app-actions">
-          <ThemeToggle />
-          <span data-vevit-language />
-          <span data-vevit-app-switcher data-vevit-app="Services" />
-          <span data-vevit-session>
-            <a className="vv-session vv-session--anonymous" href={`/${locale}/account/login`}>Přihlásit se</a>
-          </span>
+        {/* Mobil (≤ 640 px): odkazy i ovládání v burger menu (sdílené mobile-menu). */}
+        <MobileMenuButton controls="svc-mm" locale={locale} />
+        <div className="vv-mm-panel" id="svc-mm">
+          <nav className="svc-nav vv-mm-links" aria-label="Navigace VeVit Services">{nav}</nav>
+          <a className="svc-btn svc-btn--primary svc-btn--sm svc-header__cta" href={`${base}/poptavka/nova`}>
+            <SvcIcon name="plus" size={15} /> Zadat poptávku
+          </a>
+          <div className="svc-actions vv-app-actions vv-mm-actions">
+            <ThemeToggle />
+            <span data-vevit-language />
+            <span data-vevit-app-switcher data-vevit-app="Services" />
+            <span data-vevit-session>
+              <a className="vv-session vv-session--anonymous" href={`/${locale}/account/login`}>Přihlásit se</a>
+            </span>
+          </div>
         </div>
       </div>
       <nav className="svc-subnav" aria-label="Navigace VeVit Services">{nav}</nav>

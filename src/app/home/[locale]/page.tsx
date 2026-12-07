@@ -5,7 +5,20 @@ import { PremiumBehaviors } from "@/components/home/premium-behaviors";
 import { TierTilt } from "@/components/home/tier-tilt";
 import { FreeMediaBanner } from "@/components/free-media-banner";
 import { EcoAtom } from "@/components/home/eco-atom";
-import { EcoBoard } from "@/components/home/eco-board";
+import { OPERATOR_FULL } from "@/lib/operator";
+import { CookieSettingsButton } from "@/components/consent/site-consent";
+
+// Odkazy na právní stránky v patičce (dokumenty jsou česky, popisky v jazyce stránky).
+const LEGAL_LABELS: Record<string, [string, string]> = {
+  cs: ["Právní informace", "Ochrana osobních údajů"],
+  sk: ["Právne informácie", "Ochrana osobných údajov"],
+  en: ["Legal information", "Privacy policy"],
+  de: ["Rechtliche Hinweise", "Datenschutz"],
+  es: ["Información legal", "Privacidad"],
+  fr: ["Informations légales", "Confidentialité"],
+  uk: ["Правова інформація", "Захист персональних даних"],
+};
+import { AppsGrid } from "@/components/home/apps-grid";
 import { RoadTowers } from "@/components/home/road-towers";
 import { sceneStrings } from "@/components/home/scene-i18n";
 import { HOME_FADE_SCRIPT } from "@/components/start/start-data";
@@ -106,7 +119,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   </span>
                   <span>
                     <span className="dd-name">
-                      Tools{" "}
+                      EveryTool{" "}
                       <span
                         className="dd-soon-tag"
                         style={{
@@ -410,7 +423,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             Webové aplikace
           </li>
           <li>
-            <a href={`${L}/tools`}>Tools</a>
+            <a href={`${L}/tools`}>EveryTool</a>
           </li>
           <li>
             <a href="https://www.vevit.fun">Games</a>
@@ -494,7 +507,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     href={`${L}/tools`}
                     data-track="hero:tools"
                   >
-                    <span data-ui-text="page.hero.ctaTools">Otevřít Tools</span>
+                    <span data-ui-text="page.hero.ctaTools">Otevřít EveryTool</span>
                     <Icon name="arrow-right" size={16} />
                   </a>
                   <a
@@ -556,61 +569,26 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 O projektu
               </span>
               <p data-ui-text="page.soloNote.text">
-                VeVit ve volném čase vyvíjí jeden člověk, Vít. Account je spuštěný, Tools a Edu
+                VeVit ve volném čase vyvíjí jeden člověk, Vít. Account je spuštěný, EveryTool a Edu
                 běží v betě, zbytek ekosystému postupně přibývá.
               </p>
             </div>
           </div>
         </section>
 
-        {/* ============ DALŠÍ PROJEKTY ============ */}
-        <section className="section eco-section" id="platforms" aria-labelledby="platforms-h2">
+        {/* ============ APLIKACE VEVIT (dříve 3D deska) ============ */}
+        <section className="section" id="apps" aria-labelledby="apps-h2">
+          {/* Kotvy starých odkazů (#platforms, #explore) vedou sem. */}
+          <span id="platforms" aria-hidden="true" />
           <span id="explore" aria-hidden="true" />
           <div className="container">
             <header className="section-head-c">
-              <span className="eyebrow">
-                <Icon name="grid-3x3" size={12} /> {SC.exploreEyebrow}
-              </span>
-              <h2 id="platforms-h2" className="t-2xl">{SC.exploreTitle}</h2>
-              <p>{SC.exploreText}</p>
+              <span className="eyebrow">{SC.appsEyebrow}</span>
+              <h2 id="apps-h2" className="t-2xl">{SC.appsTitle}</h2>
+              <p>{SC.appsText}</p>
             </header>
-            <div className="hs-explore">
-              <a href="https://www.vevit.space" data-track="eco:software-studio">
-                <span className="hs-ex-ico"><Icon name="code-2" size={24} /></span>
-                <span className="hs-ex-name">VeVit Software Studios</span>
-                <span className="hs-ex-url">vevit.space <Icon name="arrow-up-right" size={14} /></span>
-                <span className="hs-ex-text">{SC.studiosText}</span>
-                <span className="hs-ex-tag">{SC.studiosTag}</span>
-              </a>
-              {/* VeVit Events — nová eventová agentura; trochu větší karta (hs-ex-events) */}
-              <a className="hs-ex-events" href={`${L}/events`} data-track="eco:vevit-events">
-                <span className="hs-ex-ico"><Icon name="calendar" size={24} /></span>
-                <span className="hs-ex-name">VeVit Events</span>
-                <span className="hs-ex-url">{`${L}/events`} <Icon name="arrow-up-right" size={14} /></span>
-                <span className="hs-ex-text">{SC.eventsText}</span>
-                <span className="hs-ex-tag">{SC.eventsTag}</span>
-              </a>
-              <a href="https://vevit.art" data-track="eco:vevit-art">
-                <span className="hs-ex-ico"><Icon name="palette" size={24} /></span>
-                <span className="hs-ex-name">VeVit Art</span>
-                <span className="hs-ex-url">vevit.art <Icon name="arrow-up-right" size={14} /></span>
-                <span className="hs-ex-text">{SC.artText}</span>
-                <span className="hs-ex-tag">{SC.artTag}</span>
-              </a>
-            </div>
+            <AppsGrid locale={locale} />
           </div>
-        </section>
-
-        {/* ============ 3D DESKA ============ */}
-        <section className="section" id="board" aria-labelledby="board-h2" style={{ paddingBottom: 48 }}>
-          <div className="container">
-            <header className="section-head-c">
-              <span className="eyebrow">{SC.boardEyebrow}</span>
-              <h2 id="board-h2" className="t-2xl">{SC.boardTitle}</h2>
-              <p>{SC.boardText}</p>
-            </header>
-          </div>
-          <EcoBoard locale={locale} />
         </section>
 
         <section className="section" id="tools" aria-labelledby="tools-h2">
@@ -964,7 +942,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     2023 start
                   </span>
                   <span className="done" data-ui-text="page.why.timeline4.1">
-                    2024 Tools
+                    2024 EveryTool
                   </span>
                   <span className="now" data-ui-text="page.why.timeline4.2">
                     2025 Premium
@@ -1011,7 +989,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 Co chystáme
               </h2>
               <p data-ui-text="page.roadmap.subtitle">
-                Account, Tools a Edu jsou v betě. Ostatní aplikace dál
+                Account, EveryTool a Edu jsou v betě. Ostatní aplikace dál
                 připravujeme.
               </p>
             </header>
@@ -1184,12 +1162,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
           <div className="kontakt-grid">
             <form className="kontakt-form" id="kontaktForm" noValidate>
-              <input
-                type="hidden"
-                name="_subject"
-                defaultValue="Zpráva z VeVit portálu"
-              />
-              <input type="hidden" name="_template" defaultValue="table" />
+              {/* Skryté pole proti botům (člověk ho nevidí); odesílá home-behaviors → /home/api/contact. */}
+              <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                <label>Web <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
+              </div>
               <div className="field">
                 <label htmlFor="kf-name" data-ui-text="contact.form.name">
                   Jméno
@@ -1430,6 +1406,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     Support
                   </a>
                 </li>
+                <li><a href={`${L}/pravni`}>{LEGAL_LABELS[locale]?.[0] ?? LEGAL_LABELS.en[0]}</a></li>
+                <li><a href={`${L}/pravni/ochrana-osobnich-udaju`}>{LEGAL_LABELS[locale]?.[1] ?? LEGAL_LABELS.en[1]}</a></li>
+                <li><CookieSettingsButton locale={locale} /></li>
               </ul>
             </div>
           </div>
@@ -1440,6 +1419,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <span data-ui-text="page.footer.copy">Dělá Vít Vedral,</span>{" "}
               <span data-ui-text="page.footer.madeIn">Česko.</span>
             </p>
+            <p className="footer-copy">{OPERATOR_FULL}</p>
             <div
               className="social-row"
               data-ui-attr="aria-label:page.footer.socialsAria"

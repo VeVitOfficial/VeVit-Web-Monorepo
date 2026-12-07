@@ -142,6 +142,8 @@ html[data-theme="dark"] .svc {
 .svc-header__cta { flex: 0 0 auto; }
 .svc-navbadge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 700; }
 .svc-subnav { display: none; }
+/* Burger menu na mobilu: sdílené src/styles/mobile-menu.css. */
+.svc-header { --vv-mm-bg: var(--surface); --vv-mm-line: var(--border); --vv-mm-hover: var(--surface-2); }
 @media (max-width: 900px) {
   .svc-header__bar { gap: 12px; }
   .svc-nav { display: none; }
@@ -152,8 +154,10 @@ html[data-theme="dark"] .svc {
   .svc-actions .vv-locale__btn { padding-inline: 6px; }
   .svc-actions .vv-locale__label { display: none; }
 }
-@media (max-width: 420px) {
-  .svc-actions [data-vevit-language] { display: none; }
+@media (max-width: 640px) {
+  /* Odkazy jsou v burger menu, pruh pod hlavičkou už není potřeba. */
+  .svc-subnav { display: none; }
+  .svc-header .vv-mm-panel .svc-header__cta { justify-content: center; }
 }
 
 /* ═══ Karty ═══ */

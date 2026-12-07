@@ -2,6 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { HomePreview } from "./HomePreview";
 import { StartScripts } from "./StartClient";
+import { AdventCalendar, ChristmasDecor } from "./Christmas";
+import { StartMenu } from "./StartMenu";
 import {
   START_DESKTOP,
   START_DIVISIONS,
@@ -107,7 +109,9 @@ export function StartPage({ locale }: { locale: string }) {
           VeVit <span className="vv-start__brand-suffix">Technologies</span>
         </span>
 
-        <div className="vv-start__actions">
+        <StartMenu locale={locale} controls="vv-start-actions" />
+
+        <div className="vv-start__actions" id="vv-start-actions">
           <ThemeToggle />
           <span className="vv-start__lang">
             <span data-vevit-language />
@@ -120,6 +124,8 @@ export function StartPage({ locale }: { locale: string }) {
           </span>
         </div>
       </header>
+
+      <ChristmasDecor />
 
       <main className="vv-start__main">
         <h1 className="vv-start__title">{S.title}</h1>
@@ -160,6 +166,8 @@ export function StartPage({ locale }: { locale: string }) {
           </h2>
           <ul className="vv-start__grid">{tiles(START_DIVISIONS, divisionsIndex)}</ul>
         </section>
+
+        <AdventCalendar locale={locale} />
       </main>
 
       <StartScripts locale={locale} />

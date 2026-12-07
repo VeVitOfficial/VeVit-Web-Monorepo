@@ -1,10 +1,11 @@
-// Volba cookies a přijetí podmínek užití nástrojů. Uložené jen v prohlížeči (localStorage);
-// volba sama je nezbytné úložiště. Analytika (Vercel Analytics, Speed Insights) běží na
-// stránkách nástrojů až po souhlasu „Přijmout vše“ (AnalyticsGate).
+// Volba cookies pro celý web VeVit (lišta SiteConsent v kořenovém layoutu). Uložené jen
+// v prohlížeči (localStorage, s datem a verzí jako doklad souhlasu); volba sama je nezbytné
+// úložiště. Analytika (Vercel Analytics, Speed Insights) běží všude až po „Přijmout vše“
+// (AnalyticsGate). Seznam cookies: src/lib/legal/cookies.ts.
 
 export const CONSENT_KEY = "vv-consent";
-/** Verze podmínek užití — po změně podmínek se lišta zobrazí znovu. */
-export const TERMS_VERSION = "2026-11-27";
+/** Verze lišty a podmínek — po změně se lišta zobrazí znovu (12/2026: lišta pro celý web). */
+export const TERMS_VERSION = "2026-12-06";
 const CHANGE_EVENT = "vv-consent-change";
 const OPEN_EVENT = "vv-consent-open";
 

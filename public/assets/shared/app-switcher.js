@@ -1,5 +1,10 @@
 // App switcher — lokalizovaná rozhraní. Popisky aplikací per-lang.
 // Jazyk se čte z <html lang> (nastavuje localization.js) a z localStorage 'vevit-lang'.
+//
+// Interní odkazy dostávají prefix aktuálního jazyka (/cs/tools místo /tools):
+// bez prefixu by každé přepnutí aplikace končilo 308 redirectem z proxy
+// (/tools → /cs/tools) a Vercel Security Checkpoint na redirectu selhává
+// („Failed to verify your browser — Code 705").
 
 const SUPPORTED_LANGS = ['cs', 'en', 'de', 'es', 'uk', 'fr', 'sk'];
 
@@ -44,7 +49,7 @@ const ICONS = {
 const APPS = Object.freeze([
   { id: 'Home', labelKey: 'home', href: '/home' },
   { id: 'Account', label: 'Account', href: '/account' },
-  { id: 'Tools', label: 'Tools', href: '/tools' },
+  { id: 'Tools', label: 'EveryTool', href: '/tools' },
   { id: 'Edu', label: 'Edu', href: '/edu' },
   { id: 'Store', label: 'Store', href: '/store' },
   { id: 'Services', label: 'Services', href: '/services' },
@@ -117,7 +122,9 @@ function renderSwitcher(host) {
   const makeLink = (app, external) => {
     const link = document.createElement('a');
     link.className = 'vv-app-switcher__link';
-    link.href = app.href;
+    // Interní cesty dostávají locale prefix (viz hlavičku souboru), aby
+    // navigace nekončila 308 redirectem z proxy.
+    link.href = external ? app.href : `/${lang}${app.href}`;
     const current = app.id === currentApp;
     if (current) link.setAttribute('aria-current', 'page');
     if (external) link.rel = 'noopener';

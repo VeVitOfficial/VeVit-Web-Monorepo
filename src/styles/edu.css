@@ -225,13 +225,19 @@ html.light .edu-navbar .vv-app-switcher__trigger[aria-expanded="true"] { backgro
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42);
 }
 @media (min-width: 960px) { .edu-navbar__links { display: flex; } }
+/* Burger menu na mobilu: sdílené src/styles/mobile-menu.css. */
+.edu-navbar { --vv-mm-bg: var(--color-card-bg); --vv-mm-line: var(--color-glass-border); --vv-mm-hover: var(--color-glass-highlight); }
+@media (max-width: 640px) {
+  .edu-navbar .vv-mm-panel { color: var(--color-foreground); }
+  .edu-navbar .vv-mm-panel .edu-navbar__link--active::after { display: none; }
+  .edu-navbar .vv-mm-panel .edu-navbar__link--active { background: color-mix(in srgb, var(--vv-green) 12%, transparent); }
+}
 /* Drobečková navigace se pod 1200 px nevejde. (Dřív nav[aria-label], což
    schovalo i menu aplikací — to je taky <nav aria-label>.) */
 @media (max-width: 1199px) { .edu-navbar__crumbs { display: none; } }
 @media (max-width: 640px) {
   .edu-navbar__inner { width: calc(100% - 16px); gap: 6px; }
   .edu-navbar__actions.vv-app-actions { gap: 6px; }
-  .edu-navbar .edu-navbar__icon-button { display: none; }
   .edu-navbar .vv-locale { grid-template-columns: repeat(var(--vv-locale-count), minmax(34px, 1fr)); }
   .edu-navbar .vv-locale__btn { padding-inline: 6px; }
 }

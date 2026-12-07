@@ -354,6 +354,9 @@ button { color: inherit; }
   justify-content: space-between;
 }
 
+/* Burger menu na mobilu: sdílené src/styles/mobile-menu.css. */
+.account-topbar { --vv-mm-bg: var(--bg); --vv-mm-line: var(--card-border); }
+
 .account-topbar .brand:hover { color: var(--text); text-decoration: none; }
 .account-shell {
   width: min(calc(100% - 40px), var(--shell-max));

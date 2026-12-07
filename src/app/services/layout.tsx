@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { servicesLocale } from "@/lib/services-locale";
 import { unreadCounts, viewer } from "@/lib/services";
 import { ServicesHeader } from "@/components/services/header";
+import { CookieSettingsButton } from "@/components/consent/site-consent";
 
 import "../../../public/assets/fonts/vevit-fonts.css";
 import "../../../public/assets/shared/session.css";
@@ -27,12 +28,15 @@ export default async function ServicesLayout({ children }: { children: ReactNode
       </main>
       <footer className="svc-footer">
         <div className="svc-container svc-spread">
-          <span>VeVit Services · beta. VeVit zakázky jen propojuje a za jejich provedení neručí.</span>
+          <span>VeVit Services · beta. VeVit zakázky jen propojuje, není stranou smlouvy a za jejich provedení neručí. Nezákonný obsah nahlaste tlačítkem Nahlásit nebo na info@vevit.cz.</span>
           <nav className="svc-row" aria-label="Odkazy v patičce">
             <a href={`/${locale}/services/poptavky`}>Poptávky</a>
             <a href={`/${locale}/services/poskytovatele`}>Poskytovatelé</a>
             <a href={`/${locale}/account/services`}>Services v účtu</a>
             <a href={`/${locale}/home/support`}>Podpora</a>
+            <a href={`/${locale}/pravni/podminky#services`}>Podmínky</a>
+            <a href={`/${locale}/pravni/ochrana-osobnich-udaju`}>Ochrana údajů</a>
+            <CookieSettingsButton locale={locale} />
           </nav>
         </div>
       </footer>

@@ -4,9 +4,8 @@
 // VeVit Premium. Tarify VeVit čte ze sdíleného src/lib/premium-tiers.ts
 // (stejný zdroj jako domovská stránka), takže ceny a výhody nejsou duplicitní.
 //
-// ⚠ Roční cena EveryTool Premium a sleva ([CENA] / [X] %) jsou záměrné
-//   placeholdery — doplní se po rozhodnutí. Měsíčně 130 Kč, 200 AI dotazů
-//   denně; bez reklam má už verze Zdarma.
+// EveryTool Premium: 59 Kč / měsíc nebo 590 Kč / rok (tarif „everytool“ v tabulkách
+// tiers / tier_prices / premium_price_catalog). Bez reklam má už verze Zdarma.
 import { useState } from "react";
 import { TOOLS, type HubI18n, type Locale } from "@/components/tools/registry/data";
 import { VEVIT_TIERS, VEVIT_TIERS_EN, VEVIT_PLATINUM } from "@/lib/premium-tiers";
@@ -79,7 +78,7 @@ export function HubPremium({ locale, strings }: { locale: Locale; strings: HubI1
             <div className="et-plan-sub">{strings.pro_sub}</div>
           </div>
           <div className="et-price et-plan-rel">
-            {/* Měsíční cena 130 Kč; roční cena a sleva se doplní (viz plán). */}
+            {/* 59 Kč / měsíc, 590 Kč / rok — stejné ceny jako tier_prices „everytool“. */}
             <b>{yearly ? strings.pro_price_placeholder_yearly : strings.pro_price_placeholder}</b>
             <span className="et-unit">{yearly ? strings.pro_unit_y : strings.pro_unit_m}</span>
             {yearly ? <span className="et-save">{strings.pro_save_placeholder}</span> : null}
@@ -89,7 +88,7 @@ export function HubPremium({ locale, strings }: { locale: Locale; strings: HubI1
               <li key={perk}><i aria-hidden="true">{CHECK}</i>{perk}</li>
             ))}
           </ul>
-          <a className="et-big et-big-yellow" href={`/${locale}/account/billing`}>{strings.pro_cta}{ARROW}</a>
+          <a className="et-big et-big-yellow" href={`/${locale}/account/billing?plan=everytool&cycle=${yearly ? "yearly" : "monthly"}#plans`}>{strings.pro_cta}{ARROW}</a>
         </article>
 
         {/* ── VeVit Premium ── */}

@@ -7,11 +7,8 @@ export interface SceneStrings {
   card: Record<AppId, string>;
   roadmap: Record<AppId, string>;
   open: string;
-  lofiOn: string;
-  lofiOff: string;
   notify: string;
   drag: string;
-  dragBoard: string;
   hint: string;
   done: string;
   target: string;
@@ -19,9 +16,12 @@ export interface SceneStrings {
   plannedEdge: string;
   roadHint: string;
   progress: string;
-  boardTitle: string;
-  boardEyebrow: string;
-  boardText: string;
+  groups: { tools: string; edu: string; account: string; market: string; biz: string; creative: string };
+  /** Další projekty ve výpisu aplikací: názvy a popisy. */
+  more: { names: Record<'eduSchools' | 'platinum' | 'studios' | 'events' | 'art', string>; desc: Record<'eduSchools' | 'platinum', string>; contact: string };
+  appsTitle: string;
+  appsEyebrow: string;
+  appsText: string;
   exploreEyebrow: string;
   exploreTitle: string;
   exploreText: string;
@@ -68,11 +68,8 @@ const cs: SceneStrings = {
     store: "Merch, digitální produkty, e-knihy a kurzy. Premium uživatelé mají 20 % slevu, faktury s DPH automaticky.",
   },
   open: "Otevřít",
-  lofiOn: "Pustit lo-fi",
-  lofiOff: "Zastavit lo-fi",
   notify: "Upozornit mě",
   drag: "Táhni pro otočení · klikni na aplikaci",
-  dragBoard: "Kliknutím aplikaci vybereš, dvojklikem ji otevřeš.",
   hint: "Táhni pro otočení · klikni na sloupec",
   done: "hotovo",
   target: "cíl 100 %",
@@ -80,9 +77,18 @@ const cs: SceneStrings = {
   plannedEdge: "V PLÁNU →",
   roadHint: "Táhni pro otočení · klikni na sloupec",
   progress: "% hotovo",
-  boardTitle: "Vyber si aplikaci",
-  boardEyebrow: "Propojení",
-  boardText: "Account je procesor celé desky a každá aplikace k němu má vlastní linku. Kliknutím aplikaci vybereš, dvojklikem ji otevřeš.",
+  groups: { tools: "Počítej, převáděj, hraj si.", edu: "Uč se v praxi, ne nazpaměť.", account: "Jeden účet pro všechno.", market: "Hledej, objednávej, nabízej.", biz: "Pro firmy a na míru.", creative: "Akce, umění, nálada." },
+  more: {
+    names: { eduSchools: "VeVit Edu pro školy", platinum: "VeVit Platinum for Business", studios: "VeVit Software Studios", events: "VeVit Events", art: "VeVit Art" },
+    desc: {
+      eduSchools: "Třídy, učitelé a přehled pokroku žáků. Hotové kurzy i vlastní obsah pro školu.",
+      platinum: "Licence pro celou organizaci: vše z Gold, třídy a učitelé, vlastní kurzy, faktura na převod a osobní kontakt.",
+    },
+    contact: "Napsat poptávku",
+  },
+  appsTitle: "Vyber si aplikaci",
+  appsEyebrow: "Aplikace VeVit",
+  appsText: "Všechny aplikace sdílí jeden VeVit účet — zaregistruješ se jednou a máš všude.",
   exploreEyebrow: "Více než web",
   exploreTitle: "Další projekty VeVit",
   exploreText: "Vedle webových aplikací vyvíjíme software na míru a připravujeme platformu pro umělce.",
@@ -159,11 +165,8 @@ const en: SceneStrings = {
     store: "Merch, digital products, e-books and courses. Premium users get 20 % off, invoices with VAT automatically.",
   },
   open: "Open",
-  lofiOn: "Play lo-fi",
-  lofiOff: "Stop lo-fi",
   notify: "Notify me",
   drag: "Drag to rotate · click an app",
-  dragBoard: "Click to select an app, double-click to open it.",
   hint: "Drag to rotate · click a column",
   done: "done",
   target: "target 100 %",
@@ -171,9 +174,18 @@ const en: SceneStrings = {
   plannedEdge: "PLANNED →",
   roadHint: "Drag to rotate · click a column",
   progress: "% done",
-  boardTitle: "Pick an app",
-  boardEyebrow: "Connections",
-  boardText: "Account is the processor of the whole board and every app has its own link to it. Click to select an app, double-click to open it.",
+  groups: { tools: "Calculate, convert, play.", edu: "Learn by doing, not by memorising.", account: "One account for everything.", market: "Search, order, offer.", biz: "For business, made to measure.", creative: "Events, art, good vibes." },
+  more: {
+    names: { eduSchools: "VeVit Edu for Schools", platinum: "VeVit Platinum for Business", studios: "VeVit Software Studios", events: "VeVit Events", art: "VeVit Art" },
+    desc: {
+      eduSchools: "Classes, teachers and pupil progress overview. Ready-made courses and your own school content.",
+      platinum: "Licences for the whole organisation: everything in Gold, classes and teachers, custom courses, invoice payment and a personal contact.",
+    },
+    contact: "Get in touch",
+  },
+  appsTitle: "Pick an app",
+  appsEyebrow: "VeVit apps",
+  appsText: "Every app shares one VeVit account — sign up once and you are set everywhere.",
   exploreEyebrow: "More than the web",
   exploreTitle: "More VeVit projects",
   exploreText: "Besides web apps we build custom software and are preparing a platform for artists.",

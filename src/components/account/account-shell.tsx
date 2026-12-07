@@ -11,6 +11,7 @@ import { LanguagePill } from "./language-pill";
 import { useAccountLocale } from "./use-account-locale";
 import { Avatar } from "./ui";
 
+import { MobileMenuButton } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { forgetMe } from "@/lib/me-client";
 /**
@@ -161,11 +162,15 @@ export function AccountShell({ children, showConsole = false }: { children: Reac
             <a href="/home">VeVit</a>
             <a href="/account">Account</a>
           </span>
-          <div className="vv-app-actions">
-            <ThemeToggle />
-            <LanguagePill baseLanguage={user.language === "en" ? "cs" : user.language} currentUrl={pathname} locale={locale} />
-            <AppSwitcher locale={locale} currentApp="Account" />
-            <UserMenu user={user} locale={locale} />
+          {/* Mobil (≤ 640 px): ovládání v burger menu (sdílené mobile-menu). */}
+          <MobileMenuButton controls="account-mm" locale={locale} />
+          <div className="vv-mm-panel" id="account-mm">
+            <div className="vv-app-actions vv-mm-actions">
+              <ThemeToggle />
+              <LanguagePill baseLanguage={user.language === "en" ? "cs" : user.language} currentUrl={pathname} locale={locale} />
+              <AppSwitcher locale={locale} currentApp="Account" />
+              <UserMenu user={user} locale={locale} />
+            </div>
           </div>
         </div>
       </header>

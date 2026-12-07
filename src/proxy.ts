@@ -19,7 +19,7 @@ const HOST_REDIRECTS: Record<string, string> = {
 };
 
 const locales = new Set(["cs", "en", "de", "es", "uk", "fr", "sk"]);
-const sections = new Set(["home", "account", "edu", "store", "tools", "services", "events"]);
+const sections = new Set(["home", "account", "edu", "store", "tools", "services", "events", "pravni"]);
 const publicFile = /\.(?:css|js|mjs|json|map|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|wasm|onnx|pdf|bin|data|traineddata|gz|bcmap|pfb|txt|mp3|wav|mp4|webm)$/i;
 // Statické HTML v public/, které se servíruje přímo (bez locale prefixu).
 const publicHtml = new Set(["/edu/sandbox-frame.html"]);
@@ -106,7 +106,17 @@ export function proxy(request: NextRequest) {
   if (section === "events") {
     // VeVit Events — landing page /{locale}/events → /home/{locale}/events.
     const url = request.nextUrl.clone();
-    url.pathname = `/home/${locale}/events`;
+    const legal = sectionParts[0] === "podminky" || sectionParts[0] === "ochrana-osobnich-udaju" ? `/${sectionParts[0]}` : "";
+    url.pathname = `/home/${locale}/events${legal}`;
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-vv-locale", locale);
+    return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+  }
+  if (section === "pravni") {
+    // Právní informace VeVit — /{locale}/pravni[/<dokument>] → /home/{locale}/pravni[/<dokument>].
+    const doc = sectionParts[0] && /^[a-z0-9-]+$/.test(sectionParts[0]) ? `/${sectionParts[0]}` : "";
+    const url = request.nextUrl.clone();
+    url.pathname = `/home/${locale}/pravni${doc}`;
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-vv-locale", locale);
     return NextResponse.rewrite(url, { request: { headers: requestHeaders } });

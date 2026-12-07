@@ -3,7 +3,6 @@
 import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
-const KEY = "vv-theme";
 
 /** Skutečně platné téma: ruční volba (data-theme), jinak nastavení systému. */
 function effectiveTheme(): Theme {
@@ -14,7 +13,9 @@ function effectiveTheme(): Theme {
 
 /**
  * Přepínač světlého a tmavého režimu. Výchozí je nastavení systému; ruční volba
- * se uloží do localStorage (klíč vv-theme) a platí na všech stránkách vevit.cz.
+ * se uloží do localStorage a platí na všech stránkách vevit.cz. Aplikace,
+ * které mají vynucené vlastní výchozí téma (tools = light), předají vlastní
+ * `storageKey`, aby přepnutá volba nepřetékala do ostatních aplikací.
  */
 const listeners = new Set<() => void>();
 function subscribe(cb: () => void) {
@@ -27,7 +28,7 @@ function subscribe(cb: () => void) {
   };
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ storageKey = "vv-theme" }: { storageKey?: string }) {
   // Na serveru a při hydrataci je téma neznámé (null), po připojení se čte z dokumentu.
   const theme = useSyncExternalStore<Theme | null>(subscribe, effectiveTheme, () => null);
 
@@ -44,7 +45,7 @@ export function ThemeToggle() {
         const next: Theme = effectiveTheme() === "light" ? "dark" : "light";
         document.documentElement.setAttribute("data-theme", next);
         try {
-          localStorage.setItem(KEY, next);
+          localStorage.setItem(storageKey, next);
         } catch {
           /* soukromý režim: volba platí jen do zavření stránky */
         }

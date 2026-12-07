@@ -43,7 +43,7 @@ function Icon({ name, className }: { name: string; className?: string }) {
 const APPS = [
   { id: "Home", label: "Home", href: "/home" },
   { id: "Account", label: "Account", href: "/account" },
-  { id: "Tools", label: "Tools", href: "/tools" },
+  { id: "Tools", label: "EveryTool", href: "/tools" },
   { id: "Edu", label: "Edu", href: "/edu" },
   { id: "Store", label: "Store", href: "/store" },
   { id: "Services", label: "Services", href: "/services" },
@@ -75,11 +75,15 @@ export function AppSwitcher({ locale, currentApp }: { locale: string; currentApp
   const strings = STRINGS[locale] ?? STRINGS.cs;
   const renderLink = (app: { id: string; label: string; href: string }, external: boolean) => {
     const current = app.id === currentApp;
+    // Interní cesty dostávají locale prefix (jako sdílený app-switcher.js),
+    // aby navigace nekončila 308 redirectem z proxy — na redirectu selhává
+    // Vercel Security Checkpoint („Failed to verify your browser — Code 705").
+    const href = external ? app.href : `/${locale}${app.href}`;
     return (
       <a
         key={app.id}
         className="vv-app-switcher__link"
-        href={app.href}
+        href={href}
         aria-current={current ? "page" : undefined}
         rel={external ? "noopener" : undefined}
         onClick={() => setOpen(false)}

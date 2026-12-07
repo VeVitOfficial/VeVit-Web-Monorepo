@@ -31,6 +31,7 @@ export default async function ToolsHubPage({ params }: { params: Promise<{ local
         locale={locale}
         strings={{
           categories: strings.header_categories,
+          apps: strings.header_apps,
           login: strings.header_login,
           login_title: strings.header_login_title,
           home_aria: strings.home_aria,

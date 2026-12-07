@@ -67,11 +67,11 @@ export function LegalHeader({ locale }: { locale: Locale }) {
           <span className="et-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           <span className="et-logo-t">
             <b>EveryTool<span>.cz</span></b>
-            <small>by <span className="et-vevit">VeVit</span> web applications</small>
+            <small>powered by <span className="et-vevit">VeVit</span></small>
           </span>
         </a>
         <div className="et-actions">
-          <ThemeToggle />
+          <ThemeToggle storageKey="vv-theme-tools" />
           <a className="et-btn" href={`/${locale}/tools/`} aria-label={s.back_aria}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
             {s.back}
@@ -172,7 +172,7 @@ export function LegalDocView({ locale, doc }: { locale: Locale; doc: LegalDoc })
         </div>
       </div>
       <footer className="et-legal-foot">
-        <span><b className="et-legal-brand">EveryTool<span>.cz</span></b> · by VeVit web applications</span>
+        <span><b className="et-legal-brand">EveryTool<span>.cz</span></b> · powered by VeVit</span>
         <span>© 2026 EveryTool.cz · <ConsentSettingsButton locale={locale} /></span>
       </footer>
     </main>

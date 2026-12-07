@@ -91,7 +91,7 @@
 .ev-vertical { display: block; color: var(--ev-smoke); writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
 .ev-intro-main { max-width: 880px; }
 .ev-kicker { margin-bottom: 17px; color: var(--ev-green); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
-.ev-intro h2, .ev-services h2, .ev-concepts h2, .ev-process h2, .ev-contact h2 { margin-bottom: 36px; font-family: var(--ev-font-display); font-size: clamp(2.7rem, 5vw, 5.8rem); font-weight: 500; letter-spacing: -.08em; line-height: .96; }
+.ev-intro h2, .ev-services h2, .ev-concepts h2, .ev-decks h2, .ev-process h2, .ev-contact h2 { margin-bottom: 36px; font-family: var(--ev-font-display); font-size: clamp(2.7rem, 5vw, 5.8rem); font-weight: 500; letter-spacing: -.08em; line-height: .96; }
 .ev-intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; max-width: 760px; color: var(--ev-smoke); }
 .ev-intro-grid p { margin: 0; }
 
@@ -127,7 +127,6 @@
 .ev-type h3 { margin: 0; font-family: var(--ev-font-display); font-size: 24px; font-weight: 500; letter-spacing: -.04em; }
 .ev-type p { margin: 0; color: var(--ev-smoke-dark-bg); font-size: 14px; }
 .ev-type .ev-type-arrow { justify-self: end; }
-.ev-tone-paper { color: #d9ddd3; }
 
 .ev-concepts { background: var(--ev-paper); }
 .ev-co-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding: 48px 0 46px; }
@@ -151,7 +150,7 @@
 .ev-co-detail div { display: grid; gap: 2px; }
 .ev-co-detail b { color: var(--ev-green); font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
 .ev-co-detail span { color: var(--ev-smoke); font-size: 14px; line-height: 1.45; }
-.ev-honesty { display: flex; align-items: center; gap: 12px; max-width: 800px; margin: 35px 0 0; color: var(--ev-smoke); font-size: 14px; }
+.ev-shell .ev-honesty { display: flex; align-items: center; gap: 12px; max-width: 800px; margin: 35px 0 0; color: var(--ev-smoke); font-size: 14px; }
 .ev-honesty svg { flex: 0 0 auto; color: var(--ev-green); }
 
 .ev-process { display: grid; grid-template-columns: .85fr 1.15fr; gap: 9vw; background: var(--ev-green); color: var(--ev-white); }
@@ -189,6 +188,7 @@
 .ev-consent input { width: 15px; height: 15px; accent-color: var(--ev-green); }
 .ev-consent small { display: block; margin-top: 5px; }
 .ev-f-note { margin: 15px 0 0; color: #5d655d; font-size: 12px; }
+.ev-f-note.ev-f-error { color: #b3261e; font-weight: 600; font-size: 13px; }
 .ev-ok { min-height: 410px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .ev-ok-ico { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 25px; color: var(--ev-white); background: var(--ev-green); }
 .ev-ok h3 { margin-bottom: 12px; font-family: var(--ev-font-display); font-size: 30px; font-weight: 500; letter-spacing: -.06em; }
@@ -238,7 +238,7 @@
   .ev-intro-aside { display: flex; justify-content: space-between; }
   .ev-vertical { writing-mode: initial; transform: none; }
   .ev-intro-main { margin-top: 43px; }
-  .ev-intro h2, .ev-services h2, .ev-concepts h2, .ev-process h2, .ev-contact h2 { font-size: clamp(2.75rem, 13vw, 4.3rem); }
+  .ev-intro h2, .ev-services h2, .ev-concepts h2, .ev-decks h2, .ev-process h2, .ev-contact h2 { font-size: clamp(2.75rem, 13vw, 4.3rem); }
   .ev-intro-grid { grid-template-columns: 1fr; gap: 18px; }
   .ev-sv-head, .ev-co-head { display: block; padding: 37px 0 32px; }
   .ev-sv-head p, .ev-co-head p { margin-top: 23px; }
@@ -267,6 +267,112 @@
   .ev-ft-top > p { grid-column: 1 / 3; }
   .ev-ft-bottom { flex-direction: column; gap: 7px; }
 }
+
+/* ── redesign: barevné akcenty, světelná scéna, lístky, prezentace ─────── */
+
+/* hero: tmavá scéna se světelnými paprsky a konfetami */
+.ev-hero h1 span { background: linear-gradient(100deg, var(--ev-green) 10%, #7fc46f 55%, #d4a63a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ev-hero-panel { background: radial-gradient(90% 90% at 70% 0%, #24442a 0%, #121a13 62%); border-radius: 6px; isolation: isolate; }
+.ev-beam { position: absolute; top: -8%; left: 50%; width: 46%; height: 120%; transform-origin: 50% 0; background: linear-gradient(180deg, color-mix(in srgb, var(--bc) 70%, transparent), transparent 80%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); opacity: .5; animation: ev-sweep 9s ease-in-out infinite alternate; z-index: -1; }
+.ev-beam.b1 { --bc: #d4a63a; margin-left: -23%; transform: rotate(-34deg); animation-delay: -2s; }
+.ev-beam.b2 { --bc: #4aa3a0; margin-left: -23%; transform: rotate(-8deg); animation-delay: -5s; opacity: .38; }
+.ev-beam.b3 { --bc: #e5735c; margin-left: -23%; transform: rotate(14deg); animation-delay: -7s; opacity: .42; }
+.ev-beam.b4 { --bc: #7a6bd6; margin-left: -23%; transform: rotate(38deg); animation-delay: -3s; }
+@keyframes ev-sweep { from { translate: -4% 0; rotate: -5deg; } to { translate: 4% 0; rotate: 5deg; } }
+.ev-ring { position: absolute; border-radius: 50%; border: 1.5px solid rgba(184, 221, 174, .28); left: 50%; top: 50%; translate: -50% -50%; }
+.ev-ring.r1 { width: 46%; aspect-ratio: 1; } .ev-ring.r2 { width: 74%; aspect-ratio: 1; opacity: .6; } .ev-ring.r3 { width: 104%; aspect-ratio: 1; opacity: .35; }
+.ev-hero-mark { color: #fff; filter: drop-shadow(0 0 28px rgba(184, 221, 174, .5)); position: relative; z-index: 1; }
+.ev-hero-word { color: #b8ddae; z-index: 1; }
+.ev-conf { position: absolute; top: -6%; width: 9px; height: 15px; border-radius: 2px; background: var(--k); opacity: .9; animation: ev-fall 7s linear infinite; z-index: 0; }
+.ev-conf.c1 { --k: #d4a63a; left: 12%; animation-delay: -1s; } .ev-conf.c2 { --k: #e5735c; left: 28%; animation-delay: -4s; animation-duration: 8s; }
+.ev-conf.c3 { --k: #4aa3a0; left: 44%; animation-delay: -2.5s; } .ev-conf.c4 { --k: #7a6bd6; left: 62%; animation-delay: -5.5s; animation-duration: 6s; }
+.ev-conf.c5 { --k: #f08a24; left: 78%; animation-delay: -3s; animation-duration: 9s; } .ev-conf.c6 { --k: #5fb85a; left: 90%; animation-delay: -6s; }
+@keyframes ev-fall { from { transform: translateY(0) rotate(0); } to { transform: translateY(640px) rotate(540deg); } }
+
+/* lístky na vstup */
+.ev-ticket { position: absolute; z-index: 2; display: grid; gap: 2px; padding: 12px 18px 12px 22px; min-width: 168px; color: var(--ev-ink); background: #f6e7b8; border-radius: 6px; box-shadow: 0 14px 30px rgba(0, 0, 0, .28); }
+.ev-ticket b { font: 700 10px/1 var(--ev-font-display); letter-spacing: .24em; color: #8a6a12; }
+.ev-ticket span { font: 600 16px/1.2 var(--ev-font-display); letter-spacing: -.03em; }
+.ev-ticket em { font: 500 10px/1 var(--ev-font-body); font-style: normal; letter-spacing: .14em; color: #6b5a2a; }
+.ev-ticket::before { content: ""; position: absolute; left: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #121a13; }
+.ev-ticket.t1 { left: -6%; bottom: 17%; transform: rotate(-7deg); animation: ev-bob 6s ease-in-out infinite; }
+.ev-ticket.t2 { right: 1%; bottom: 7%; background: #c9ece9; transform: rotate(5deg); animation: ev-bob 7s ease-in-out -3s infinite; }
+.ev-ticket.t2 b { color: #1f6d69; } .ev-ticket.t2 em { color: #2a5f5c; }
+@keyframes ev-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+.ev-stamp { background: #d4a63a; z-index: 3; }
+
+/* běžící pás typů akcí */
+.ev-marquee { overflow: hidden; background: var(--ev-ink); color: #fff; border-block: 1px solid #000; }
+.ev-marquee-track { display: flex; width: max-content; animation: ev-marq 38s linear infinite; }
+.ev-marquee-track > span { display: flex; flex: none; }
+.ev-marquee-track > span > span { display: inline-flex; align-items: center; gap: 14px; padding: 18px 34px; font: 600 clamp(18px, 2.2vw, 26px)/1 var(--ev-font-display); letter-spacing: -.04em; white-space: nowrap; }
+.ev-marquee-track i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--c); }
+@keyframes ev-marq { to { transform: translateX(-50%); } }
+.ev-marquee:hover .ev-marquee-track { animation-play-state: paused; }
+
+/* typy akcí: každý svou barvou */
+.ev-type { position: relative; --c: #b8ddae; }
+.ev-type-idx { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--ev-ink); background: var(--c); font-weight: 700; font-size: 13px; transition: transform .25s ease; }
+.ev-type:hover { color: var(--c); }
+.ev-type:hover .ev-type-idx { transform: rotate(-12deg) scale(1.08); }
+.ev-type::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--c); transition: width .35s ease; }
+.ev-type:hover::after { width: 100%; }
+
+/* služby: barevné číslo při hoveru */
+.ev-sv-row:nth-child(5n+1) { --c: #d4a63a; } .ev-sv-row:nth-child(5n+2) { --c: #4aa3a0; } .ev-sv-row:nth-child(5n+3) { --c: #e5735c; } .ev-sv-row:nth-child(5n+4) { --c: #7a6bd6; } .ev-sv-row:nth-child(5n) { --c: #f08a24; }
+.ev-sv-num { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--ev-ink); background: color-mix(in srgb, var(--c) 28%, #fff); font-weight: 700; transition: background .2s ease, transform .25s ease; }
+.ev-sv-row:hover { background: color-mix(in srgb, var(--c) 14%, var(--ev-paper-deep)); }
+.ev-sv-row:hover .ev-sv-num { background: var(--c); transform: rotate(-10deg); }
+.ev-sv-row li svg, .ev-sv-arrow { color: color-mix(in srgb, var(--c) 70%, #000); }
+
+/* koncepty: dynamičtější karty */
+.ev-co-card { border-radius: 8px; overflow: hidden; box-shadow: 0 1px 0 var(--ev-line); transition: transform .25s ease, box-shadow .25s ease; }
+.ev-co-card:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(17, 22, 17, .14); }
+.ev-co-visual { background-image: radial-gradient(80% 70% at 80% 0%, rgba(255, 255, 255, .22), transparent 70%), repeating-linear-gradient(115deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 14px); }
+
+/* prezentace ke stažení */
+.ev-decks { background: var(--ev-paper-deep); }
+.ev-deck-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.ev-deck { --c: var(--ev-green); display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; background: var(--ev-white); box-shadow: 0 1px 0 var(--ev-line); transition: transform .25s ease, box-shadow .25s ease; }
+.ev-deck:hover, .ev-deck:focus-visible { transform: translateY(-5px) rotate(-.4deg); box-shadow: 0 20px 40px rgba(17, 22, 17, .16); }
+.ev-deck-cover { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--ev-ink); border-bottom: 4px solid var(--c); overflow: hidden; }
+.ev-deck-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.ev-deck:hover .ev-deck-cover img { transform: scale(1.05); }
+.ev-deck-body { display: grid; gap: 6px; padding: 20px 22px 22px; }
+.ev-deck-title { font: 500 23px/1.1 var(--ev-font-display); letter-spacing: -.05em; }
+.ev-deck-note { color: var(--ev-smoke); font-size: 14px; }
+.ev-deck-dl { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; color: var(--ev-ink); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
+.ev-deck-dl svg { padding: 6px; box-sizing: content-box; width: 16px; height: 16px; border-radius: 50%; color: var(--ev-ink); background: var(--c); transition: transform .25s ease; }
+.ev-deck:hover .ev-deck-dl svg { transform: translateY(3px); }
+.ev-deck-dl small { margin-left: auto; color: var(--ev-smoke); font-weight: 500; letter-spacing: 0; font-size: 12px; }
+
+@media (max-width: 1050px) {
+  .ev-deck-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .ev-ticket.t1 { left: 0; }
+}
+@media (max-width: 760px) {
+  .ev-deck-grid { grid-template-columns: 1fr; gap: 18px; }
+  .ev-ticket { min-width: 140px; padding: 9px 14px 9px 18px; }
+  .ev-ticket span { font-size: 14px; }
+  .ev-ticket.t1 { left: -14px; bottom: 14%; }
+  .ev-ticket.t2 { right: -4px; bottom: 5%; }
+  .ev-marquee-track > span > span { padding: 14px 24px; }
+  .ev-hero-word { display: none; }
+  .ev-deck-title { font-size: 21px; }
+}
+/* právní stránky a identifikace v patičce */
+.ev-form p.ev-consent { display: block !important; }
+.ev-consent a { color: var(--ev-green); text-decoration: underline; }
+.ev-ft-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; max-width: 1440px; margin: 0 auto; padding: 0 0 18px; color: #c3cac1; font-size: 12.5px; }
+.ev-ft-legal a { color: #b8ddae; text-decoration: underline; }
+.ev-ft-legal .consent-link { color: #b8ddae; text-decoration: underline; font-size: inherit; }
+.ev-legal { min-height: 100vh; }
+.ev-legal-body { max-width: 860px; padding-top: 40px; padding-bottom: 100px; }
+.ev-legal-body h1 { margin-bottom: 18px; font-family: var(--ev-font-display); font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 500; letter-spacing: -.06em; line-height: 1.02; }
+.ev-legal-lead { margin-bottom: 40px; color: var(--ev-smoke); font-size: 18px; }
+.ev-legal-body h2 { margin: 34px 0 10px; font-family: var(--ev-font-display); font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
+.ev-legal-body section p { margin: 0 0 12px; color: #2a322b; }
+.ev-legal-op { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--ev-line); color: var(--ev-smoke); font-size: 14px; }
 @media (prefers-reduced-motion: reduce) {
-  .ev-shell, .ev-shell * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  .ev-shell, .ev-shell * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
 }

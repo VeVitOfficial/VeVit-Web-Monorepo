@@ -1,0 +1,45 @@
+/* Cookie lišta celého webu (src/components/consent/site-consent.tsx). Vlastní barvy,
+   aby fungovala v každé aplikaci bez ohledu na její design tokeny. */
+.vv-consent {
+  --vc-bg: #ffffff; --vc-fg: #16181d; --vc-muted: #555b67; --vc-border: #e2e4e9;
+  --vc-accent: #2f7d32; --vc-accent-fg: #ffffff; --vc-btn: #16181d; --vc-btn-fg: #ffffff;
+  position: fixed; z-index: 2147483000; left: 1rem; right: 1rem; bottom: 1rem; margin: 0 auto; max-width: 46rem;
+  display: flex; align-items: flex-end; gap: 1.25rem; padding: 1.25rem 1.5rem 1.25rem .75rem;
+  background: var(--vc-bg); color: var(--vc-fg); border: 1px solid var(--vc-border); border-radius: 14px;
+  box-shadow: 0 14px 44px rgba(0, 0, 0, .28); font-family: var(--font-plex-sans), system-ui, sans-serif;
+  animation: vv-consent-in .35s ease-out; text-align: left;
+}
+:root[data-theme="dark"] .vv-consent {
+  --vc-bg: #17191e; --vc-fg: #f1f2f4; --vc-muted: #b4b9c3; --vc-border: #2c3038;
+  --vc-accent: #7bc67e; --vc-btn: #f1f2f4; --vc-btn-fg: #16181d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .vv-consent {
+    --vc-bg: #17191e; --vc-fg: #f1f2f4; --vc-muted: #b4b9c3; --vc-border: #2c3038;
+    --vc-accent: #7bc67e; --vc-btn: #f1f2f4; --vc-btn-fg: #16181d;
+  }
+}
+.vv-consent__art { flex: none; width: 10.5rem; height: auto; margin: -5rem 0 -1.25rem; align-self: flex-end; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .25)); }
+.vv-consent__text { min-width: 0; }
+.vv-consent h2 { margin: 0 0 .375rem; font-size: 1.125rem; font-weight: 600; line-height: 1.25; color: var(--vc-fg); }
+.vv-consent p { margin: 0 0 .5rem; font-size: .875rem; line-height: 1.5; color: var(--vc-muted); }
+.vv-consent__links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.vv-consent__links a { color: var(--vc-accent); text-decoration: underline; text-underline-offset: 2px; }
+.vv-consent__links span { color: var(--vc-muted); }
+.vv-consent__actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .75rem; }
+/* Obě volby záměrně stejně výrazné (rovnocenné odmítnutí). */
+.vv-consent__btn {
+  flex: 1 1 10rem; height: 2.625rem; padding: 0 1.125rem; border-radius: 10px; border: 1px solid var(--vc-btn);
+  background: var(--vc-btn); color: var(--vc-btn-fg); font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer;
+  transition: filter .15s;
+}
+.vv-consent__btn:hover { filter: brightness(1.15); }
+.vv-consent__btn:focus-visible, .consent-link:focus-visible { outline: 2px solid var(--vc-accent, #2f7d32); outline-offset: 2px; }
+.consent-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+@keyframes vv-consent-in { from { opacity: 0; transform: translateY(16px); } }
+@media (max-width: 560px) {
+  .vv-consent { left: .5rem; right: .5rem; bottom: .5rem; padding: 1rem; gap: .75rem; align-items: flex-start; }
+  .vv-consent__art { width: 4.5rem; margin: -2rem 0 0; align-self: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .vv-consent { animation: none; } }
+@media print { .vv-consent { display: none; } }

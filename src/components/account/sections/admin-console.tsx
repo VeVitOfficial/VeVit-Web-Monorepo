@@ -238,7 +238,7 @@ function UserDetailPanel({ id, actor, onChanged }: { id: string; actor: Actor; o
           <fieldset>
             <legend>Tarif (ručně, bez platby)</legend>
             <select className="input" value={tier} onChange={(e) => setTier(e.target.value)}>
-              {["free", "bronze", "silver", "gold"].map((key) => <option key={key} value={key}>{key}</option>)}
+              {["free", "everytool", "bronze", "silver", "gold"].map((key) => <option key={key} value={key}>{key}</option>)}
             </select>
             {tier !== "free" && (
               <input className="input" type="date" value={tierExpires} onChange={(e) => setTierExpires(e.target.value)} aria-label="Platnost do" />
@@ -467,7 +467,7 @@ function TierRow({ tier, monthly, yearly, stripe, disabled, onSave }: {
   const [discount, setDiscount] = useState(String(tier.store_discount_pct));
   const [m, setM] = useState(String(monthly));
   const [y, setY] = useState(String(yearly));
-  const priced = ["bronze", "silver", "gold"].includes(tier.key);
+  const priced = ["everytool", "bronze", "silver", "gold"].includes(tier.key);
   return (
     <tr>
       <td>{tier.key}{!tier.is_public && <span className="metric-label"> (neveřejný)</span>}</td>

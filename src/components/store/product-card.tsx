@@ -32,7 +32,7 @@ export function ProductCard({ product, priority = false }: { product: StoreProdu
       </div>
       <div className="sf-card__foot">
         <div className="sf-price">
-          {product.sale_price !== null && <s>{money.format(product.price)}</s>}
+          {product.sale_price !== null && <s title="Nejnižší cena za 30 dní před slevou"><span className="sr-only">Nejnižší cena za 30 dní před slevou: </span>{money.format(product.price)}</s>}
           <strong className={product.sale_price !== null ? "is-sale" : undefined}>{money.format(price)}</strong>
         </div>
         <AddToCart product={product} image={image ?? null} compact disabled={!stock.buyable} />

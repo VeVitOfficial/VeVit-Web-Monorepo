@@ -278,7 +278,7 @@ export default function DetailsPage() {
           <label className={`store-check ${errors.terms ? "bad" : ""}`} data-error={errors.terms ? "true" : undefined}>
             <input type="checkbox" checked={draft.consents.terms} onChange={(event) => patch({ consents: { ...draft.consents, terms: event.target.checked } })} />
             <span>
-              Souhlasím s <Link href="/store/terms" target="_blank">obchodními podmínkami</Link>, beru na vědomí <Link href="/store/privacy" target="_blank">zpracování osobních údajů</Link> a <Link href="/store/returns" target="_blank">podmínky vrácení zboží</Link>.
+              Souhlasím s <a href="/cs/pravni/obchodni-podminky-store" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="/cs/pravni/reklamacni-rad" target="_blank" rel="noopener">reklamačním řádem</a> a beru na vědomí <a href="/cs/pravni/ochrana-osobnich-udaju" target="_blank" rel="noopener">zpracování osobních údajů</a> a <Link href="/store/returns" target="_blank">poučení o odstoupení od smlouvy</Link>.
             </span>
           </label>
           {errors.terms && <p className="store-error" role="alert">{errors.terms}</p>}

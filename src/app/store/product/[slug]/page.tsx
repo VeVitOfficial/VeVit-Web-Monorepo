@@ -121,7 +121,12 @@ export default async function ProductPage({ params }: Props) {
         <aside className="sf-buybox" aria-label="Nákup">
           <div className="sf-buybox__price">
             {product.sale_price !== null && (
-              <p className="sf-buybox__was"><s>{money.format(product.price)}</s>{discount ? <span className="sf-badge sf-badge--sale">−{discount} %</span> : null}</p>
+              <>
+                {/* § 12a zákona o ochraně spotřebitele: předchozí cena = nejnižší cena za 30 dní před slevou.
+                    V administraci proto `price` během slevy ani 30 dní před ní nezvyšuj. */}
+                <p className="sf-buybox__was"><s>{money.format(product.price)}</s>{discount ? <span className="sf-badge sf-badge--sale">−{discount} %</span> : null}</p>
+                <p className="sf-buybox__vat">Předchozí cena = nejnižší cena za posledních 30 dní před slevou.</p>
+              </>
             )}
             <p className={`sf-buybox__now${product.sale_price !== null ? " is-sale" : ""}`}>{money.format(currentPrice)}</p>
             <p className="sf-buybox__vat">{money.format(priceWithoutVat(currentPrice, details.vat_rate))} bez DPH</p>

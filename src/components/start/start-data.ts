@@ -30,7 +30,7 @@ export interface StartApp {
 
 /** Webové aplikace VeVit. */
 export const START_WEB: readonly StartApp[] = [
-  { id: "tools", name: "Tools", icon: "wrench", from: "#16a34a", to: "#65d66b", href: "/tools" },
+  { id: "tools", name: "EveryTool", icon: "wrench", from: "#16a34a", to: "#65d66b", href: "/tools" },
   { id: "edu", name: "Edu", icon: "graduation", from: "#7c3aed", to: "#c084fc", href: "/edu" },
   { id: "edu-schools", name: "apps.eduSchools", icon: "school", from: "#2563eb", to: "#60a5fa", href: "/edu/skoly" },
   { id: "store", name: "Store", icon: "bag", from: "#a21caf", to: "#e879f9", href: "/store" },

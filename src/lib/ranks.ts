@@ -77,7 +77,8 @@ export function rankForLevel(level: number): RankMeta {
   return current;
 }
 
-export const PAID_TIERS = ["bronze", "silver", "gold"] as const;
+// „everytool“ = EveryTool Premium (jen nástroje EveryTool, 59 Kč / měsíc); ostatní = VeVit Premium.
+export const PAID_TIERS = ["everytool", "bronze", "silver", "gold"] as const;
 export type PaidTier = (typeof PAID_TIERS)[number];
 export type BillingCycle = "monthly" | "yearly";
 

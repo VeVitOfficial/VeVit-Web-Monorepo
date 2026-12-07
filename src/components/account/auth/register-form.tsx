@@ -491,12 +491,13 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
               <span className="button-spinner" aria-hidden="true" />
               <span className="button-label">{busy ? t("auth.register.submitting") : t("auth.register.submit")}</span>
             </button>
-            {/* Souhlas s podmínkami — odkazy na právní stránky EveryTool.cz. */}
+            {/* Souhlas s podmínkami — odkazy na společné právní stránky VeVit (/pravni). */}
             <p className="register-terms">
               {t("auth.register.termsPre")}{" "}
-              <a href={`/${locale}/tools/podminky-uziti`}>{t("auth.register.termsLink")}</a>{" "}
+              <a href={`/${locale}/pravni/podminky`} target="_blank" rel="noopener">{t("auth.register.termsLink")}</a>{" "}
               {t("auth.register.termsMid")}{" "}
-              <a href={`/${locale}/tools/ochrana-soukromi`}>{t("auth.register.privacyLink")}</a>.
+              <a href={`/${locale}/pravni/ochrana-osobnich-udaju`} target="_blank" rel="noopener">{t("auth.register.privacyLink")}</a>.{" "}
+              {t("auth.register.ageNote")}
             </p>
           </form>
 

@@ -1,11 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { HONEYPOT_STYLE, sendContact } from "@/lib/contact-client";
 
-// Port home/assets/js/support.js — initSupportForm. Formulář nemá data-ui-attr
-// (placeholder je fixní český), takže je bezpečné použít controlled React state.
-// Odesílá na formsubmit.co/ajax/info@vevit.cz se _subject složeným z aplikace
-// a typu zprávy, _template=table — 1:1 s legacy.
+// Formulář podpory: odesílá na /home/api/contact (Resend → info@vevit.cz, Reply-To
+// = e-mail odesílatele). Skryté pole „website“ a doba vyplnění chrání proti botům.
 export function SupportForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [name, setName] = useState("");
@@ -19,6 +18,7 @@ export function SupportForm() {
     show: boolean;
   }>({ msg: "", ok: false, show: false });
   const [submitting, setSubmitting] = useState(false);
+  const [started] = useState(() => Date.now());
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -35,25 +35,14 @@ export function SupportForm() {
       request_type: requestType,
       message,
     };
-    payload._subject = `VeVit podpora: ${payload.application} / ${payload.request_type}`;
-    payload._template = "table";
+    const website = (form.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
 
     setSubmitting(true);
     setStatus({ msg: "", ok: false, show: false });
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/info@vevit.cz", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok && String(data.success) !== "true") {
-        throw new Error("Request failed");
-      }
+      const result = await sendContact("podpora", { ...payload, website }, started);
+      if (!result.ok) throw new Error(result.message || "Request failed");
       setStatus({
         msg: "Zpráva byla odeslána. Děkujeme.",
         ok: true,
@@ -65,9 +54,9 @@ export function SupportForm() {
       setApplication("");
       setRequestType("");
       setMessage("");
-    } catch {
+    } catch (error) {
       setStatus({
-        msg: "Zprávu se nepodařilo odeslat. Napište na info@vevit.cz.",
+        msg: error instanceof Error && error.message !== "Request failed" ? error.message : "Zprávu se nepodařilo odeslat. Napište na info@vevit.cz.",
         ok: false,
         show: true,
       });
@@ -84,6 +73,9 @@ export function SupportForm() {
       onSubmit={onSubmit}
       noValidate
     >
+      <div aria-hidden="true" style={HONEYPOT_STYLE}>
+        <label>Web <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
+      </div>
       <div className="support-form-grid">
         <div className="field">
           <label htmlFor="support-name">Jméno</label>

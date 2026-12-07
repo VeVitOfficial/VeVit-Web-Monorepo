@@ -1,6 +1,7 @@
 import { clientIp } from "@/lib/account-auth";
 import { aiSystemPrompt, aiToolKnown } from "@/lib/tools-ai-prompts";
 import { toolsRateLimit } from "@/lib/tools-rate-limit";
+import { consumeAiQuota } from "@/lib/tools-ai-quota";
 import { bedrockConfigured, bedrockStream } from "@/lib/tools-ai-bedrock";
 
 export const runtime = "nodejs";
@@ -99,6 +100,12 @@ async function handler(request: Request, context: Context): Promise<Response> {
   const rate = await toolsRateLimit(clientIp(request), "ai-ollama", AI_RATE_WINDOW, AI_RATE_MAX);
   if (!rate.available) return fail(503, "AI služba je dočasně nedostupná.");
   if (!rate.allowed) return fail(429, "Příliš mnoho požadavků. Zkuste to za chvíli znovu.");
+  // Denní limit podle tarifu (Zdarma / EveryTool Premium / VeVit Premium), src/lib/tools-ai-quota.ts.
+  const quota = await consumeAiQuota(request);
+  if (!quota.available) return fail(503, "AI služba je dočasně nedostupná.");
+  if (!quota.allowed) {
+    return fail(429, `Dnešní limit ${quota.limit} AI dotazů je vyčerpaný. Víc dotazů nabízí EveryTool Premium (200 denně).`);
+  }
 
   const payload: Record<string, unknown> = {
     model: ollamaModel(),

@@ -7,9 +7,11 @@
 // ⚠ EN verze je neověřený překlad nového českého textu — před publikací
 //   nechat zkontrolovat. Česká verze je závazná.
 //
-// Provozovatel: VeVit Technologies, IČO 30320941.
+// Provozovatel: viz src/lib/operator.ts.
 
-const OPERATOR = "VeVit Technologies, IČO 30320941";
+import { OPERATOR_LINE } from "@/lib/operator";
+
+const OPERATOR = OPERATOR_LINE;
 
 export interface LegalShort {
   h: string;

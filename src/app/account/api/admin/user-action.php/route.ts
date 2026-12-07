@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 const GRANTABLE = new Set(["betatester", "partner", "student", "teacher", "moderator", "admin", "owner"]);
 const OWNER_ONLY = new Set(["admin", "owner"]);
-const MANUAL_TIERS = new Set(["free", "bronze", "silver", "gold"]);
+const MANUAL_TIERS = new Set(["free", "everytool", "bronze", "silver", "gold"]);
 
 export async function POST(request: Request) {
   return handleAccountRequest(async (session) => {

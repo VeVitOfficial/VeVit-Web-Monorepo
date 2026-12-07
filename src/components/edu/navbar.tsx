@@ -19,6 +19,7 @@ import { useEffect } from "react";
 import { useEduLang } from "./i18n";
 import { useEduTheme } from "./theme-provider";
 import { useEduBreadcrumbs } from "./breadcrumbs";
+import { MobileMenuButton } from "@/components/mobile-menu";
 
 function SunIcon() {
   return (
@@ -38,7 +39,7 @@ function MoonIcon() {
 }
 
 export function Navbar() {
-  const { t } = useEduLang();
+  const { t, lang } = useEduLang();
   const { theme, toggleTheme } = useEduTheme();
   const { breadcrumbs } = useEduBreadcrumbs();
   const pathname = usePathname() ?? "/edu";
@@ -83,41 +84,45 @@ export function Navbar() {
             </nav>
           ) : null}
         </div>
-        <nav className="edu-navbar__links" aria-label="Navigace VeVit Edu">
-          <Link
-            href="/edu/dashboard"
-            className={`edu-navbar__link${isDashboard ? " edu-navbar__link--active" : ""}`}
-          >
-            {t("nav.overview")}
-          </Link>
-          <Link
-            href="/edu/programovani"
-            className={`edu-navbar__link${isProgramming ? " edu-navbar__link--active" : ""}`}
-          >
-            {t("nav.programming")}
-          </Link>
-          <Link
-            href="/edu/hledat"
-            className={`edu-navbar__link${isSearch ? " edu-navbar__link--active" : ""}`}
-          >
-            {t("nav.search")}
-          </Link>
-        </nav>
-        <div className="edu-navbar__actions vv-app-actions">
-          <span data-vevit-language />
-          <button
-            id="theme-btn"
-            type="button"
-            className="edu-navbar__icon-button"
-            aria-label="Změnit motiv"
-            onClick={toggleTheme}
-          >
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
-          <span data-vevit-app-switcher data-vevit-app="Edu" />
-          <span data-vevit-session>
-            <span className="vv-session vv-session--loading">Ověřuji přihlášení…</span>
-          </span>
+        {/* Mobil (≤ 640 px): odkazy i ovládání v burger menu (sdílené mobile-menu). */}
+        <MobileMenuButton controls="edu-mm" locale={lang} />
+        <div className="vv-mm-panel" id="edu-mm">
+          <nav className="edu-navbar__links vv-mm-links" aria-label="Navigace VeVit Edu">
+            <Link
+              href="/edu/dashboard"
+              className={`edu-navbar__link${isDashboard ? " edu-navbar__link--active" : ""}`}
+            >
+              {t("nav.overview")}
+            </Link>
+            <Link
+              href="/edu/programovani"
+              className={`edu-navbar__link${isProgramming ? " edu-navbar__link--active" : ""}`}
+            >
+              {t("nav.programming")}
+            </Link>
+            <Link
+              href="/edu/hledat"
+              className={`edu-navbar__link${isSearch ? " edu-navbar__link--active" : ""}`}
+            >
+              {t("nav.search")}
+            </Link>
+          </nav>
+          <div className="edu-navbar__actions vv-app-actions vv-mm-actions">
+            <span data-vevit-language />
+            <button
+              id="theme-btn"
+              type="button"
+              className="edu-navbar__icon-button"
+              aria-label="Změnit motiv"
+              onClick={toggleTheme}
+            >
+              {theme === "dark" ? <SunIcon /> : <MoonIcon />}
+            </button>
+            <span data-vevit-app-switcher data-vevit-app="Edu" />
+            <span data-vevit-session>
+              <span className="vv-session vv-session--loading">Ověřuji přihlášení…</span>
+            </span>
+          </div>
         </div>
       </div>
     </header>

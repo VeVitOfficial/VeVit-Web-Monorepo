@@ -51,7 +51,7 @@ export default async function SoonAppPage({ params }: { params: Promise<{ locale
           </span>
           <nav aria-label="VeVit">
             <a href={`${L}/home`}>Home</a>
-            <a href={`${L}/home#board`}>{S.boardEyebrow}</a>
+            <a href={`${L}/home#apps`}>{S.appsEyebrow}</a>
           </nav>
           <div className="support-account-actions vv-app-actions">
             <ThemeToggle />

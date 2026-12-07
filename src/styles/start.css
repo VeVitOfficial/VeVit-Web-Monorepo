@@ -433,6 +433,44 @@ a.vv-start__tile:focus-visible .vv-start__name {
   to { opacity: 1; transform: none; }
 }
 
+/* ============ BURGER (jen mobil, src/components/start/StartMenu.tsx) ============ */
+
+.vv-start__burger {
+  display: none;
+  place-content: center;
+  gap: 5px;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--st-line);
+  border-radius: 0.75rem;
+  background: var(--st-pill);
+  color: var(--st-text);
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.vv-start__burger:hover { border-color: color-mix(in srgb, var(--st-text) 30%, transparent); }
+.vv-start__burger:focus-visible { outline: 2px solid var(--st-brand); outline-offset: 2px; }
+.vv-start__burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 180ms ease, width 220ms ease;
+}
+.vv-start__burger span:nth-child(2) { width: 14px; justify-self: end; }
+/* Tři čárky → křížek. */
+.vv-start__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.vv-start__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: translateX(8px); }
+.vv-start__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .vv-start__burger span,
+  .vv-start__actions,
+  .vv-start__actions > * { transition-duration: 0s !important; transition-delay: 0s !important; }
+}
+
 /* ============ RESPONZIVNÍ ============ */
 
 @media (max-width: 919px) {
@@ -446,12 +484,61 @@ a.vv-start__tile:focus-visible .vv-start__name {
 
 @media (max-width: 640px) {
   .vv-start__header { padding-block: 0.875rem; }
+  /* Panel menu nad obsahem (i nad pravidlem vrstvy sněhu níže). */
+  .vv-start .vv-start__header { z-index: 3; }
 
-  /* Bez přípony se hlavička vejde do jednoho řádku s přihlášením. */
-  .vv-start__brand-suffix { display: none; }
-
-  /* Přepínač jazyka pod ostatním ovládáním. */
-  .vv-start__lang { order: 3; flex-basis: 100%; }
+  /* Ovládání se schová do burger menu: vysouvací panel pod hlavičkou. */
+  .vv-start__burger { display: inline-grid; }
+  .vv-start__actions {
+    position: absolute;
+    top: calc(100% - 0.25rem);
+    left: 1rem;
+    right: 1rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.125rem;
+    border: 1px solid var(--st-line);
+    border-radius: 1.25rem;
+    background: var(--st-bg);
+    box-shadow: var(--st-window-shadow);
+    transform-origin: top right;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem) scale(0.96);
+    transition:
+      opacity 220ms ease,
+      transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      visibility 0s linear 320ms;
+  }
+  .vv-start__header[data-menu-open] .vv-start__actions {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 220ms ease,
+      transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      visibility 0s;
+  }
+  /* Jazyk přes celou šířku nahoře, pod ním téma a přihlášení. */
+  .vv-start__lang { grid-column: 1 / -1; order: -1; justify-content: center; }
+  .vv-start__actions > * {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 200ms ease, transform 260ms ease;
+  }
+  .vv-start__header[data-menu-open] .vv-start__actions > * {
+    opacity: 1;
+    transform: none;
+  }
+  /* Položky naskakují postupně. */
+  .vv-start__header[data-menu-open] .vv-start__actions > :nth-child(1) { transition-delay: 60ms; }
+  .vv-start__header[data-menu-open] .vv-start__actions > :nth-child(2) { transition-delay: 110ms; }
+  .vv-start__header[data-menu-open] .vv-start__actions > :nth-child(3) { transition-delay: 160ms; }
+  .vv-start__account { min-width: 0; justify-content: stretch; }
+  .vv-start__account > * { flex: 1; justify-content: center; }
+  .vv-start [data-vevit-language] { min-width: 0; }
 
   .vv-start__icon {
     width: 72px;
@@ -482,4 +569,153 @@ a.vv-start__tile:focus-visible .vv-start__name {
     align-items: center;
     text-align: center;
   }
+}
+
+/* ============ VÁNOCE (src/components/start/Christmas.tsx) ============ */
+
+/* Sníh přes celou stránku, nekliká se do něj. */
+.vv-xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.vv-xmas-snow i {
+  position: absolute;
+  top: -12px;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o);
+  animation: vv-snow var(--d) linear var(--delay) infinite;
+}
+html[data-theme="light"] .vv-xmas-snow i { background: #9fc3dc; }
+@media (prefers-color-scheme: light) {
+  html:not([data-theme]) .vv-xmas-snow i { background: #9fc3dc; }
+}
+@keyframes vv-snow {
+  to { transform: translate3d(var(--x), 105vh, 0); }
+}
+
+/* Obsah nad sněhem. */
+.vv-start__header,
+.vv-start__main { position: relative; z-index: 1; }
+
+/* Světelná girlanda pod hlavičkou. */
+/* Absolutně pod hlavičkou: objeví se až po hydrataci, obsah se tak neposune. */
+.vv-xmas-garland {
+  position: absolute;
+  z-index: 1;
+  top: 3.75rem;
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  height: 2.75rem;
+  pointer-events: none;
+}
+.vv-xmas-garland svg {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 1.5rem;
+  overflow: visible;
+}
+.vv-xmas-garland path { fill: none; stroke: var(--st-muted); stroke-width: 1.5; opacity: 0.55; }
+.vv-xmas-garland i {
+  --bulb: #ff4d5e;
+  position: absolute;
+  top: 0.68rem;
+  width: 9px;
+  height: 14px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+  background: var(--bulb);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--bulb) 70%, transparent);
+}
+.vv-xmas-garland i::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  width: 5px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--st-muted);
+}
+.vv-xmas-garland i:nth-of-type(4n + 2) { --bulb: #ffcc3d; }
+.vv-xmas-garland i:nth-of-type(4n + 3) { --bulb: #3fd496; }
+.vv-xmas-garland i:nth-of-type(4n + 4) { --bulb: #4da3ff; }
+
+/* ---------- Adventní věnec ---------- */
+.vv-advent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 30rem);
+  margin-top: 3.5rem;
+  padding: 1.75rem 1.5rem 2rem;
+  border: 1px solid var(--st-line);
+  border-radius: 1.5rem;
+  background: var(--st-pill);
+}
+.vv-advent .vv-start__label { margin-bottom: 0.5rem; }
+.vv-advent__wreath { width: min(100%, 20rem); height: auto; overflow: visible; }
+.vv-advent__green { fill: none; stroke: #1d5c37; stroke-width: 26; stroke-linecap: round; }
+.vv-advent__needles { fill: none; stroke: #2f8a52; stroke-width: 14; stroke-dasharray: 3 5; stroke-linecap: round; }
+.vv-advent__until { margin: 0.75rem 0 0.875rem; color: var(--st-muted); font-size: 0.9375rem; }
+.vv-advent__merry { margin: 1rem 0 0; font-size: 1.125rem; font-weight: 600; color: var(--st-text-hi); }
+.vv-advent__count { display: flex; gap: 0.625rem; }
+.vv-advent__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 4.25rem;
+  padding: 0.625rem 0.5rem 0.5rem;
+  border: 1px solid var(--st-line);
+  border-radius: 0.875rem;
+  background: var(--st-bg);
+}
+.vv-advent__unit b {
+  font-size: 1.625rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--st-text-hi);
+}
+.vv-advent__unit small {
+  margin-top: 0.125rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--st-label);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vv-xmas-garland i { animation: vv-twinkle 1.6s ease-in-out infinite; animation-delay: calc(var(--n) * -0.37s); }
+  .vv-advent__flame { transform-box: fill-box; transform-origin: 50% 100%; animation: vv-flame 1.3s ease-in-out infinite alternate; animation-delay: calc(var(--n) * -0.4s); }
+  .vv-advent__glow { animation: vv-glow 2.2s ease-in-out infinite alternate; }
+  /* Čerstvě zapálená svíčka se rozhoří. */
+  .vv-advent g.is-lit { animation: vv-ignite 900ms ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vv-xmas-snow { display: none; }
+}
+@keyframes vv-twinkle { 50% { opacity: 0.35; box-shadow: none; } }
+@keyframes vv-flame {
+  from { transform: scale(1, 1) rotate(-3deg); }
+  to { transform: scale(0.9, 1.08) rotate(3deg); }
+}
+@keyframes vv-glow { from { opacity: 0.7; } to { opacity: 1; } }
+@keyframes vv-ignite { from { filter: brightness(0.6); } }
+
+@media (max-width: 479px) {
+  .vv-advent { align-self: stretch; width: auto; padding-inline: 1rem; }
+  .vv-advent__count { gap: 0.375rem; }
+  .vv-advent__unit { min-width: 3.5rem; }
+  .vv-advent__unit b { font-size: 1.375rem; }
+}
+@media (max-width: 640px) {
+  /* Hlavička se zalamuje do dvou řádků a girlanda by překryla ovládání. */
+  .vv-xmas-garland { display: none; }
 }

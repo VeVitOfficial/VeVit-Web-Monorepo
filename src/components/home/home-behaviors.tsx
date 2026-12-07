@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect } from "react";
+import { sendContact } from "@/lib/contact-client";
 
 // Legacy sdílené skripty načítáme přes next/script (afterInteractive).
 // beforeInteractive je v App Routeru povoleno jen v root layoutu, který
@@ -19,7 +20,7 @@ const LEGACY_SCRIPTS = [
 // výše), proto jdou jako plain <script type="module"> (provedou se po
 // parsování, shodně s legacy chováním).
 const LEGACY_MODULE_SCRIPTS = [
-  "/assets/shared/app-switcher.js?v=20260928b",
+  "/assets/shared/app-switcher.js?v=20261206a",
   "/assets/shared/localization.js?v=20261113a",
   "/assets/shared/session.js?v=20261117a",
 ] as const;
@@ -234,7 +235,7 @@ export function HomeBehaviors() {
     const yearEl = $<HTMLElement>("[data-current-year]");
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-    /* ---------- Kontakt form (FormSubmit → info@vevit.cz) ---------- */
+    /* ---------- Kontakt form (/home/api/contact → Resend → info@vevit.cz) ---------- */
     const form = $<HTMLFormElement>("#kontaktForm");
     let formCleanup: (() => void) | null = null;
     if (form) {
@@ -246,8 +247,13 @@ export function HomeBehaviors() {
         status.classList.toggle("is-success", ok);
         status.classList.toggle("is-error", !ok);
       };
+      const started = Date.now();
       const onSubmit = async (e: Event) => {
         e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
         const btn = form.querySelector<HTMLButtonElement>(
           'button[type="submit"]',
         );
@@ -256,28 +262,18 @@ export function HomeBehaviors() {
         new FormData(form).forEach((value, key) => {
           payload[key] = String(value);
         });
-        payload._subject = payload._subject || "Zpráva z VeVit portálu";
-        payload._template = payload._template || "table";
         if (btn) {
           btn.disabled = true;
           btn.textContent = t("contact.form.sending", "Odesílám...");
         }
         try {
-          const res = await fetch("https://formsubmit.co/ajax/info@vevit.cz", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify(payload),
-          });
-          const data = await res.json().catch(() => ({}));
-          if (String(data.success) === "true" || res.ok) {
+          const result = await sendContact("kontakt", payload, started);
+          if (result.ok) {
             setStatus(t("contact.form.success", "Zpráva byla odeslána."), true);
             form.reset();
           } else {
             setStatus(
-              t("contact.form.error", "Zprávu se nepodařilo odeslat."),
+              result.message || t("contact.form.error", "Zprávu se nepodařilo odeslat."),
               false,
             );
           }

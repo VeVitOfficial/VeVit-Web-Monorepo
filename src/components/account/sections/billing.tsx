@@ -33,7 +33,25 @@ type Plan = {
 };
 
 type PlansData = { current_tier: string; plans: Plan[] };
+
+// Předsmluvní informace k předplatnému (zkráceně; úplné znění v Podmínkách VeVit, oddíl Premium).
+const PREMIUM_NOTICE: Record<string, string> = {
+  cs: "Předplatné se automaticky obnovuje na další období za uvedenou cenu (vč. DPH), dokud ho nezrušíte; zrušit lze kdykoli v Platbách s účinností ke konci zaplaceného období. Jako spotřebitel můžete do 14 dnů od uzavření odstoupit a vrátíme vám poměrnou část ceny. Platbu a fakturaci zajišťuje Stripe jako prodejce (merchant of record). O změně ceny vás informujeme alespoň 30 dní předem.",
+  sk: "Predplatné sa automaticky obnovuje na ďalšie obdobie za uvedenú cenu (vrátane DPH), kým ho nezrušíte; zrušiť ho môžete kedykoľvek v Platbách s účinnosťou ku koncu zaplateného obdobia. Ako spotrebiteľ môžete do 14 dní od uzavretia odstúpiť a vrátime vám pomernú časť ceny. Platbu a fakturáciu zabezpečuje Stripe ako predajca (merchant of record). O zmene ceny vás informujeme aspoň 30 dní vopred.",
+  en: "Your subscription renews automatically at the listed price (incl. VAT) until you cancel; you can cancel any time in Billing, effective at the end of the paid period. As a consumer you may withdraw within 14 days and we refund the pro-rata part of the price. Payment and invoicing are handled by Stripe as merchant of record. We announce price changes at least 30 days in advance.",
+  de: "Das Abo verlängert sich automatisch zum angegebenen Preis (inkl. MwSt.), bis Sie es kündigen; Kündigung jederzeit unter Zahlungen zum Ende des bezahlten Zeitraums. Als Verbraucher können Sie binnen 14 Tagen widerrufen; wir erstatten den anteiligen Preis. Zahlung und Rechnung übernimmt Stripe als Händler (Merchant of Record). Preisänderungen kündigen wir mindestens 30 Tage vorher an.",
+  es: "La suscripción se renueva automáticamente al precio indicado (IVA incl.) hasta que la canceles; puedes cancelarla en cualquier momento en Pagos, con efecto al final del periodo pagado. Como consumidor puedes desistir en 14 días y te devolvemos la parte proporcional. Stripe gestiona el pago y la factura como vendedor (merchant of record). Avisamos de cambios de precio con al menos 30 días de antelación.",
+  fr: "L’abonnement se renouvelle automatiquement au prix indiqué (TTC) jusqu’à résiliation ; vous pouvez résilier à tout moment dans Paiements, avec effet à la fin de la période payée. En tant que consommateur, vous pouvez vous rétracter sous 14 jours et nous remboursons la part au prorata. Stripe gère le paiement et la facturation en tant que vendeur (merchant of record). Tout changement de prix est annoncé au moins 30 jours à l’avance.",
+  uk: "Підписка автоматично поновлюється за вказаною ціною (з ПДВ), доки ви її не скасуєте; скасувати можна будь-коли в розділі Платежі з дією до кінця оплаченого періоду. Як споживач ви можете відмовитися протягом 14 днів, і ми повернемо пропорційну частину ціни. Оплату й рахунки забезпечує Stripe як продавець (merchant of record). Про зміну ціни повідомимо щонайменше за 30 днів.",
+};
+const PREMIUM_TERMS: Record<string, string> = {
+  cs: "Podmínky předplatného", sk: "Podmienky predplatného", en: "Subscription terms", de: "Abo-Bedingungen",
+  es: "Condiciones de la suscripción", fr: "Conditions de l’abonnement", uk: "Умови підписки",
+};
 type Cycle = "monthly" | "yearly";
+
+// EveryTool Premium nemá hodnost v RANKS; barva podle značky EveryTool.
+const PLAN_COLORS: Record<string, string> = { everytool: "#e8b400" };
 
 const PLATINUM_ENQUIRY = "mailto:info@vevit.cz?subject=VEVIT%20Platinum%20%E2%80%93%20popt%C3%A1vka";
 
@@ -50,6 +68,7 @@ export function BillingSection() {
   const [failed, setFailed] = useState(false);
   const [cycle, setCycle] = useState<Cycle>("monthly");
   const [busy, setBusy] = useState<string | null>(null);
+  const [highlight, setHighlight] = useState<string | null>(null);
   const [message, setMessage] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
 
   const refresh = useCallback(() => {
@@ -69,7 +88,15 @@ export function BillingSection() {
   useEffect(() => {
     refresh();
     // Result of the Stripe redirect (?checkout=success|cancelled), read after mount.
-    const result = new URLSearchParams(window.location.search).get("checkout");
+    const query = new URLSearchParams(window.location.search);
+    // Odkaz z EveryTool (?plan=everytool&cycle=yearly): předvybrat období a zvýraznit tarif.
+    const wantedCycle = query.get("cycle");
+    const wantedPlan = query.get("plan");
+    void Promise.resolve().then(() => {
+      if (wantedCycle === "monthly" || wantedCycle === "yearly") setCycle(wantedCycle);
+      if (wantedPlan) setHighlight(wantedPlan);
+    });
+    const result = query.get("checkout");
     if (result !== "success" && result !== "cancelled") return;
     void Promise.resolve().then(() =>
       setMessage(result === "success"
@@ -135,7 +162,7 @@ export function BillingSection() {
         )}
       </article>
 
-      <article className="card">
+      <article className="card" id="plans">
         <div className="card-heading card-heading--split">
           <div>
             <h2>{t("billing.availableTiers", locale)}</h2>
@@ -165,8 +192,12 @@ export function BillingSection() {
             return (
               <div
                 key={plan.key}
+                id={`plan-${plan.key}`}
                 className={`plan-card${isCurrent ? " plan-card--current" : ""}`}
-                style={{ "--rank-color": RANKS[plan.key]?.color ?? "#9aa4b2" } as React.CSSProperties}
+                style={{
+                  "--rank-color": PLAN_COLORS[plan.key] ?? RANKS[plan.key]?.color ?? "#9aa4b2",
+                  ...(highlight === plan.key && !isCurrent ? { outline: "2px solid var(--rank-color)", outlineOffset: 2 } : {}),
+                } as React.CSSProperties}
               >
                 <div className="plan-name">
                   {t(`tier.${plan.key}`, locale)}
@@ -177,13 +208,15 @@ export function BillingSection() {
                   <span>{t(cycle === "monthly" ? "billing.perMonth" : "billing.perYear", locale)}</span>
                 </div>
                 <ul className="plan-benefits">
-                  <li>{t("billing.xpBonus", locale, { n: plan.xp_bonus_pct })}</li>
+                  {plan.key === "everytool" && <li>{t("billing.everytoolPerk", locale)}</li>}
+                  {plan.xp_bonus_pct > 0 && <li>{t("billing.xpBonus", locale, { n: plan.xp_bonus_pct })}</li>}
                   <li>
                     {plan.ai_daily_limit === null
                       ? t("billing.aiUnlimited", locale)
                       : t("billing.aiLimit", locale, { n: plan.ai_daily_limit })}
                   </li>
-                  <li>{t("billing.storeDiscount", locale, { n: plan.store_discount_pct })}</li>
+                  {plan.store_discount_pct > 0 && <li>{t("billing.storeDiscount", locale, { n: plan.store_discount_pct })}</li>}
+                  {plan.key !== "everytool" && <li>{t("billing.vevitIncludesEverytool", locale)}</li>}
                   {plan.free_shipping && <li>{t("billing.freeShipping", locale)}</li>}
                 </ul>
                 {!subscribed && (
@@ -201,6 +234,11 @@ export function BillingSection() {
             );
           })}
         </div>
+        {/* Předsmluvní informace (§ 1820 OZ): automatické obnovení, zrušení, odstoupení, prodávající. */}
+        <p className="billing-legal" style={{ marginTop: 16, fontSize: 13, lineHeight: 1.55, opacity: 0.8 }}>
+          {PREMIUM_NOTICE[locale] ?? PREMIUM_NOTICE.en}{" "}
+          <a href={`/${locale}/pravni/podminky#premium`} target="_blank" rel="noopener">{PREMIUM_TERMS[locale] ?? PREMIUM_TERMS.en}</a>
+        </p>
       </article>
 
       <article className="card">

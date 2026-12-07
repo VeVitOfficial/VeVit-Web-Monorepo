@@ -1,0 +1,128 @@
+/* Sdílené burger menu aplikací VeVit (src/components/mobile-menu.tsx).
+   Barvy si každá aplikace nastaví proměnnými na hlavičce:
+   --vv-mm-bg (pozadí panelu), --vv-mm-line (okraje), --vv-mm-hover. */
+
+.vv-mm-btn {
+  display: none;
+  place-content: center;
+  gap: 5px;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--vv-mm-line, color-mix(in srgb, currentColor 20%, transparent));
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+.vv-mm-btn:hover { background: var(--vv-mm-hover, color-mix(in srgb, currentColor 6%, transparent)); }
+.vv-mm-btn:focus-visible { outline: 2px solid #3fd496; outline-offset: 2px; }
+.vv-mm-btn span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 180ms ease;
+}
+.vv-mm-btn span:nth-child(2) { width: 14px; justify-self: end; }
+/* Tři čárky → křížek. */
+.vv-mm-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.vv-mm-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: translateX(8px); }
+.vv-mm-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Desktop: obal neexistuje, odkazy i ovládání zůstávají v liště. */
+.vv-mm-panel { display: contents; }
+
+@media (max-width: 640px) {
+  .vv-mm-btn { display: inline-grid; margin-left: auto; }
+
+  .vv-mm-panel {
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 0.375rem);
+    left: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    border: 1px solid var(--vv-mm-line, rgb(127 127 127 / 0.25));
+    border-radius: 1.125rem;
+    background: var(--vv-mm-bg, Canvas);
+    box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.55);
+    text-align: left;
+    transform-origin: top right;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem) scale(0.96);
+    transition:
+      opacity 220ms ease,
+      transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      visibility 0s linear 320ms;
+  }
+  [data-mm-open] .vv-mm-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 220ms ease,
+      transform 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+      visibility 0s;
+  }
+
+  /* Položky naskakují postupně. */
+  .vv-mm-panel > * {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 200ms ease, transform 260ms ease;
+  }
+  [data-mm-open] .vv-mm-panel > * { opacity: 1; transform: none; }
+  [data-mm-open] .vv-mm-panel > :nth-child(1) { transition-delay: 60ms; }
+  [data-mm-open] .vv-mm-panel > :nth-child(2) { transition-delay: 110ms; }
+  [data-mm-open] .vv-mm-panel > :nth-child(3) { transition-delay: 160ms; }
+  [data-mm-open] .vv-mm-panel > :nth-child(4) { transition-delay: 210ms; }
+
+  /* Odkazy pod sebou. */
+  .vv-mm-panel .vv-mm-links {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin: 0;
+  }
+  .vv-mm-panel .vv-mm-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border-radius: 0.625rem;
+  }
+  .vv-mm-panel .vv-mm-links a:hover { background: var(--vv-mm-hover, rgb(127 127 127 / 0.12)); }
+
+  /* Ovládání (jazyk, motiv, aplikace, účet) vystředěné, oddělené čarou. */
+  .vv-mm-panel .vv-mm-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    margin: 0;
+  }
+  .vv-mm-panel > * + .vv-mm-actions {
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--vv-mm-line, rgb(127 127 127 / 0.25));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vv-mm-btn span,
+  .vv-mm-panel,
+  .vv-mm-panel > * { transition-duration: 0s !important; transition-delay: 0s !important; }
+}

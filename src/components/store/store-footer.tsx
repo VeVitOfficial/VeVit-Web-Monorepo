@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/store/icon";
+import { OPERATOR, OPERATOR_FULL } from "@/lib/operator";
+import { CookieSettingsButton } from "@/components/consent/site-consent";
 
 const SHOP_LINKS = [
   { href: "/store/catalog", label: "Všechny produkty" },
@@ -18,9 +20,12 @@ const CUSTOMER_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { href: "/cs/store/terms.php", label: "Obchodní podmínky" },
-  { href: "/cs/store/privacy.php", label: "Ochrana soukromí" },
-  { href: "/cs/store/returns.php", label: "Právo na odstoupení" },
+  { href: "/cs/pravni/obchodni-podminky-store", label: "Obchodní podmínky" },
+  { href: "/cs/pravni/reklamacni-rad", label: "Reklamační řád" },
+  { href: "/cs/store/returns.php", label: "Odstoupení od smlouvy" },
+  { href: "/cs/pravni/formular-odstoupeni", label: "Formulář pro odstoupení" },
+  { href: "/cs/pravni/ochrana-osobnich-udaju", label: "Ochrana osobních údajů" },
+  { href: "/cs/pravni/cookies", label: "Cookies" },
 ];
 
 function FooterColumn({ heading, links }: { heading: string; links: { href: string; label: string }[] }) {
@@ -52,7 +57,7 @@ export function StoreFooter() {
               <span className="font-display text-lg font-extrabold text-on-surface tracking-tight">VeVit<span className="text-primary">.</span></span>
             </Link>
             <p className="font-body-md text-sm text-on-surface-variant leading-relaxed mb-4">
-              Moderní e-shop s ověřeným sortimentem. Digitální produkty ihned po platbě, fyzické zboží s doručením do 2 dnů.
+              Moderní e-shop VeVit. Digitální produkty ihned po platbě, fyzické zboží odesíláme zpravidla do 2 pracovních dnů.
             </p>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-caption text-caption text-on-surface-variant uppercase tracking-wide">Platba:</span>
@@ -66,6 +71,7 @@ export function StoreFooter() {
 
           <div>
             <FooterColumn heading="Právní" links={LEGAL_LINKS} />
+            <CookieSettingsButton locale="cs" className="consent-link mt-3 font-body-md text-sm text-on-surface-variant hover:text-primary" />
             <div className="mt-6 flex items-center gap-2 text-on-surface-variant">
               <Icon name="lock" className="text-[18px] text-primary icon-filled" />
               <span className="font-caption text-caption">Zabezpečeno přes Stripe</span>
@@ -74,7 +80,7 @@ export function StoreFooter() {
         </div>
 
         <div className="border-t border-outline-variant pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="font-caption text-caption text-on-surface-variant">© {new Date().getFullYear()} VeVit Store. Všechna práva vyhrazena.</p>
+          <p className="font-caption text-caption text-on-surface-variant">© {new Date().getFullYear()} VeVit Store. Prodávající: {OPERATOR_FULL} Kontakt: {OPERATOR.email}.</p>
           <div className="flex items-center gap-1 text-on-surface-variant">
             <Icon name="favorite" className="text-[14px] text-primary icon-filled" />
             <span className="font-caption text-caption">Vyrobeno s péčí</span>

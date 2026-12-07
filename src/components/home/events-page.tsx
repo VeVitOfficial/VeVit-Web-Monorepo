@@ -1,12 +1,16 @@
 "use client";
 
-// VeVit Events — samostatná landing page (port z návrhu vevitevents, styl
-// „Electric stagecraft“: papírové pozadí, ink černá, zelená #3b8538, velká
-// typografie, cue labely). Obsah je česky; stránka není přeložená.
-// Fotky z návrhu nejsou k dispozici → vizuály nahrazují barevné panely se
-// značkou V. Poptávkový formulář je zatím jen front-end (nic neodesílá),
-// viz poznámku u formuláře.
+// VeVit Events — samostatná landing page (styl „Electric stagecraft“: papírové
+// pozadí, ink černá, zelená #3b8538, velká typografie, cue labely) doplněný
+// o barevné akcenty jednotlivých typů akcí (stejné jako v klientských
+// prezentacích). Obsah je česky; stránka není přeložená. Fotky nejsou →
+// vizuály jsou CSS (světelné paprsky, lístky, značka V). Prezentace ke stažení
+// generuje scripts/events-pdf/build.mjs do public/events/. Poptávkový formulář
+// je zatím jen front-end (nic neodesílá), viz poznámku u formuláře.
+import { HONEYPOT_STYLE, sendContact } from "@/lib/contact-client";
+import { CookieSettingsButton } from "@/components/consent/site-consent";
 import { useState } from "react";
+import { OPERATOR_FULL } from "@/lib/operator";
 
 // ── ikony (lucide cesty, inline — žádná nová závislost) ──────────────────
 function Ico({ d, size = 16, filled = false }: { d: React.ReactNode; size?: number; filled?: boolean }) {
@@ -52,13 +56,25 @@ const services = [
 ];
 
 const eventTypes = [
-  { index: "A", title: "Maturitní plesy", copy: "Večer, který patří celé třídě — od prvního nástupu po poslední tanec.", tone: "green" },
-  { index: "B", title: "Firemní akce", copy: "Setkání, které není jen položka v kalendáři, ale důvod být spolu.", tone: "ink" },
-  { index: "C", title: "Soukromé oslavy", copy: "Osobní momenty s prostorem pro emoci, detail i překvapení.", tone: "paper" },
-  { index: "D", title: "Komunitní akce", copy: "Formáty, které přirozeně propojí lidi kolem společného tématu.", tone: "green" },
-  { index: "E", title: "Festivaly a veřejné akce", copy: "Od prvního návštěvníka po poslední světlo — s jasným provozem v pozadí.", tone: "ink" },
-  { index: "F", title: "Afterparty", copy: "Pokračování večera, které drží energii až do rána — hudba, světla i bezpečný provoz.", tone: "green" },
+  { index: "A", title: "Maturitní plesy", copy: "Večer, který patří celé třídě — od prvního nástupu po poslední tanec.", color: "#d4a63a" },
+  { index: "B", title: "Firemní akce", copy: "Setkání, které není jen položka v kalendáři, ale důvod být spolu.", color: "#4aa3a0" },
+  { index: "C", title: "Soukromé oslavy", copy: "Osobní momenty s prostorem pro emoci, detail i překvapení.", color: "#e5735c" },
+  { index: "D", title: "Komunitní akce", copy: "Formáty, které přirozeně propojí lidi kolem společného tématu.", color: "#7a6bd6" },
+  { index: "E", title: "Festivaly a veřejné akce", copy: "Od prvního návštěvníka po poslední světlo — s jasným provozem v pozadí.", color: "#f08a24" },
+  { index: "F", title: "Afterparty", copy: "Pokračování večera, které drží energii až do rána — hudba, světla i bezpečný provoz.", color: "#5fb85a" },
 ];
+
+// Klientské prezentace (PDF, 8 slidů) — soubory v public/events/.
+const decks = [
+  { slug: "01-obecny-prehled-sluzeb", title: "Obecný přehled služeb", note: "Co zajišťujeme a jak spolupracujeme", color: "#3b8538" },
+  { slug: "02-maturitni-a-spolecenske-plesy", title: "Maturitní a společenské plesy", note: "Pro výbory, školy a spolky", color: "#d4a63a" },
+  { slug: "03-firemni-akce-a-vecirky", title: "Firemní akce a večírky", note: "Konference, teambuildingy, setkání", color: "#4aa3a0" },
+  { slug: "04-soukrome-oslavy-a-rodinne-akce", title: "Soukromé oslavy a rodinné akce", note: "Narozeniny, výročí, tematické oslavy", color: "#e5735c" },
+  { slug: "05-festivaly-a-verejne-akce", title: "Festivaly a veřejné akce", note: "Pro obce, instituce a spolky", color: "#f08a24" },
+  { slug: "06-komunitni-a-networkingove-akce", title: "Komunitní a networkingové akce", note: "Meetupy, workshopy, menší konference", color: "#7a6bd6" },
+];
+
+const IcoDownload = ({ size = 16 }: { size?: number }) => <Ico size={size} d={<><path d="M12 15V3" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></>} />;
 
 const concepts = [
   { id: "ples", title: "Noc, co má svůj moment", type: "Maturitní ples", capacity: "cca 250 hostů", audience: "Střední škola / maturitní ročník", visual: "Tmavý sál, hluboká zelená, teplé slonovinové světlo a geometrická světelná brána.", accent: "#28632b", summary: "Elegantní ples s moderní scénografií, který dá třídě společný obraz a večeru přirozený rytmus.", programme: "Slavnostní nástup, šerpování, krátký třídní film, taneční bloky a večerní DJ set.", organisation: "Příprava scénáře, návrh prostoru, technický rider, koordinace školy, moderátora a dodavatelů.", budget: "Rozpočtová kategorie: střední až vyšší podle prostoru a technického rozsahu." },
@@ -82,7 +98,22 @@ export function EventsPage() {
   const [activeConcept, setActiveConcept] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const closeMenu = () => setMenuOpen(false);
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => { e.preventDefault(); setSubmitted(true); };
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [started] = useState(() => Date.now());
+  // Poptávka → /home/api/contact (Resend → info@vevit.cz, Reply-To = e-mail zájemce).
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const fields: Record<string, string> = {};
+    new FormData(form).forEach((value, key) => { fields[key] = String(value); });
+    setSending(true);
+    setError("");
+    const result = await sendContact("events", fields, started);
+    setSending(false);
+    if (result.ok) { form.reset(); setSubmitted(true); }
+    else setError(result.message || "Poptávku se nepodařilo odeslat. Zkuste to prosím znovu, nebo napište na info@vevit.cz.");
+  };
 
   return (
     <main id="ev-top" className="ev-shell">
@@ -96,6 +127,7 @@ export function EventsPage() {
           <a href="#ev-sluzby" onClick={closeMenu}>Služby</a>
           <a href="#ev-akce" onClick={closeMenu}>Typy akcí</a>
           <a href="#ev-koncepty" onClick={closeMenu}>Naše koncepty</a>
+          <a href="#ev-prezentace" onClick={closeMenu}>Prezentace</a>
           <a href="#ev-o-nas" onClick={closeMenu}>O nás</a>
           <a href="#ev-kontakt" onClick={closeMenu}>Kontakt</a>
         </nav>
@@ -118,17 +150,32 @@ export function EventsPage() {
           <div className="ev-footnote"><span className="ev-dot" />Nová eventová agentura pod značkou VeVit</div>
         </div>
         <div className="ev-hero-visual">
-          <div className="ev-hero-panel">
-            <VMARK className="ev-hero-mark" size={170} />
+          <div className="ev-hero-panel" aria-hidden="true">
+            <i className="ev-beam b1" /><i className="ev-beam b2" /><i className="ev-beam b3" /><i className="ev-beam b4" />
+            <i className="ev-ring r1" /><i className="ev-ring r2" /><i className="ev-ring r3" />
+            <VMARK className="ev-hero-mark" size={150} />
             <span className="ev-hero-word">EVENTS</span>
+            <i className="ev-conf c1" /><i className="ev-conf c2" /><i className="ev-conf c3" /><i className="ev-conf c4" /><i className="ev-conf c5" /><i className="ev-conf c6" />
           </div>
+          <div className="ev-ticket t1" aria-hidden="true"><b>ADMIT ONE</b><span>Maturitní ples</span><em>Nº 001</em></div>
+          <div className="ev-ticket t2" aria-hidden="true"><b>VIP</b><span>After hours</span><em>Nº 042</em></div>
           <div className="ev-stamp">V<br /><span>Events</span></div>
           <div className="ev-caption"><span>01 / Visual direction</span><span>Look closer <IcoArrowDownRight size={15} /></span></div>
         </div>
       </section>
 
+      <div className="ev-marquee" aria-hidden="true">
+        <div className="ev-marquee-track">
+          {[0, 1].map((k) => (
+            <span key={k}>
+              {eventTypes.map((t) => <span key={t.title} style={{ "--c": t.color } as React.CSSProperties}><i />{t.title}</span>)}
+            </span>
+          ))}
+        </div>
+      </div>
+
       <section className="ev-pad ev-intro" id="ev-o-nas" aria-labelledby="ev-intro-title">
-        <div className="ev-intro-aside"><SectionLabel number="01 / 06">Kdo jsme</SectionLabel><span className="ev-vertical">VeVit Events / 2026</span></div>
+        <div className="ev-intro-aside"><SectionLabel number="01 / 07">Kdo jsme</SectionLabel><span className="ev-vertical">VeVit Events / 2026</span></div>
         <div className="ev-intro-main">
           <p className="ev-kicker">Není to jen datum v kalendáři.</p>
           <h2 id="ev-intro-title">Je to způsob, jak se lidé <span>potkají.</span></h2>
@@ -141,7 +188,7 @@ export function EventsPage() {
       </section>
 
       <section className="ev-pad ev-services" id="ev-sluzby" aria-labelledby="ev-services-title">
-        <div className="ev-headrow"><SectionLabel number="02 / 06">Co děláme</SectionLabel><span className="ev-sidenote">Od prvního briefu po poslední světlo</span></div>
+        <div className="ev-headrow"><SectionLabel number="02 / 07">Co děláme</SectionLabel><span className="ev-sidenote">Od prvního briefu po poslední světlo</span></div>
         <div className="ev-sv-head"><h2 id="ev-services-title">Jeden tým pro celý <span>obraz.</span></h2><p>Vyberte si, s čím potřebujete pohnout. Nebo nám nechte poskládat celou produkci.</p></div>
         <div className="ev-sv-list">
           {services.map((s) => (
@@ -158,13 +205,13 @@ export function EventsPage() {
 
       <section className="ev-pad ev-types" id="ev-akce" aria-labelledby="ev-types-title">
         <div className="ev-types-intro">
-          <SectionLabel number="03 / 06" light>Pro koho</SectionLabel>
+          <SectionLabel number="03 / 07" light>Pro koho</SectionLabel>
           <h2 id="ev-types-title">Každá akce má<br /><span>svůj rytmus.</span></h2>
           <p>Od studentského večera po festival pro celé okolí. Rozsah se mění, pozornost k detailu ne.</p>
         </div>
         <div className="ev-types-list">
           {eventTypes.map((t) => (
-            <a className={`ev-type ev-tone-${t.tone}`} href="#ev-kontakt" key={t.title}>
+            <a className="ev-type" style={{ "--c": t.color } as React.CSSProperties} href="#ev-kontakt" key={t.title}>
               <span className="ev-type-idx">{t.index}</span>
               <h3>{t.title}</h3>
               <p>{t.copy}</p>
@@ -175,7 +222,7 @@ export function EventsPage() {
       </section>
 
       <section className="ev-pad ev-concepts" id="ev-koncepty" aria-labelledby="ev-concepts-title">
-        <div className="ev-headrow"><SectionLabel number="04 / 06">Naše koncepty</SectionLabel><span className="ev-sidenote">Podívejte se, jak přemýšlíme o eventech</span></div>
+        <div className="ev-headrow"><SectionLabel number="04 / 07">Naše koncepty</SectionLabel><span className="ev-sidenote">Podívejte se, jak přemýšlíme o eventech</span></div>
         <div className="ev-co-head"><div><h2 id="ev-concepts-title">Nápad je začátek.<br /><span>Koncept je směr.</span></h2></div><p>Podívejte se, jak přemýšlíme o eventech a jaké zážitky dokážeme navrhnout. Nejde o realizované akce.</p></div>
         <div className="ev-co-grid">
           {concepts.map((c) => (
@@ -207,9 +254,29 @@ export function EventsPage() {
         <p className="ev-honesty"><IcoSparkles size={18} /> Všechny koncepty na této stránce jsou záměrně označené jako nerealizované. Jakmile přibydou skutečné akce, oddělíme je od návrhové práce stejnou transparentností.</p>
       </section>
 
+      <section className="ev-pad ev-decks" id="ev-prezentace" aria-labelledby="ev-decks-title">
+        <div className="ev-headrow"><SectionLabel number="05 / 07">Prezentace ke stažení</SectionLabel><span className="ev-sidenote">PDF · 8 slidů · česky</span></div>
+        <div className="ev-co-head"><div><h2 id="ev-decks-title">Pro každý typ akce<br /><span>vlastní prezentace.</span></h2></div><p>Služby, průběh spolupráce, na co se zaměřujeme a jak vypadají podmínky. Stáhněte si tu, která sedí vaší akci, nebo ji pošlete výboru či kolegům.</p></div>
+        <div className="ev-deck-grid">
+          {decks.map((d) => (
+            <a className="ev-deck" key={d.slug} href={`/events/${d.slug}.pdf`} target="_blank" rel="noopener" download style={{ "--c": d.color } as React.CSSProperties}>
+              <span className="ev-deck-cover">
+                {/* eslint-disable-next-line @next/next/no-img-element -- statický náhled 720 px, bez optimalizátoru (Vercel image limit) */}
+                <img src={`/events/${d.slug}.webp`} alt="" width={720} height={405} loading="lazy" decoding="async" />
+              </span>
+              <span className="ev-deck-body">
+                <span className="ev-deck-title">{d.title}</span>
+                <span className="ev-deck-note">{d.note}</span>
+                <span className="ev-deck-dl"><IcoDownload size={16} /> Stáhnout PDF <small>8 slidů</small></span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <section className="ev-pad ev-process" aria-labelledby="ev-process-title">
         <div className="ev-pr-copy">
-          <SectionLabel number="05 / 06">Jak spolupracujeme</SectionLabel>
+          <SectionLabel number="06 / 07">Jak spolupracujeme</SectionLabel>
           <h2 id="ev-process-title">Méně chaosu.<br /><span>Více prostoru.</span></h2>
           <p>Dobrá produkce není vidět. Je cítit v tom, že věci navazují, lidé vědí, co mají dělat, a vy se můžete soustředit na své hosty.</p>
           <a className="ev-btn ev-btn-dark" href="#ev-kontakt">Pojďme to poskládat <IcoArrowUpRight size={17} /></a>
@@ -223,7 +290,7 @@ export function EventsPage() {
 
       <section className="ev-pad ev-contact" id="ev-kontakt" aria-labelledby="ev-contact-title">
         <div className="ev-co-intro">
-          <SectionLabel number="06 / 06" light>Kontakt</SectionLabel>
+          <SectionLabel number="07 / 07" light>Kontakt</SectionLabel>
           <h2 id="ev-contact-title">Řekněte nám,<br /><span>co chystáte.</span></h2>
           <p>Nemusíte mít hotový brief. Stačí představa, termín nebo otázka. Ozveme se s prvním směrem, jak se na to můžeme podívat.</p>
           <div className="ev-co-details">
@@ -236,13 +303,14 @@ export function EventsPage() {
           {submitted ? (
             <div className="ev-ok">
               <div className="ev-ok-ico"><IcoCheck size={23} /></div>
-              <h3>Poptávka je připravená.</h3>
-              <p>Formulář zatím není napojený na e-mail ani backend, takže se nic neodeslalo. Ozvěte se nám prosím přímo na info@vevit.cz.</p>
-              <button className="ev-textlink" onClick={() => setSubmitted(false)}>Upravit zadání <IcoMoveRight size={17} /></button>
+              <h3>Poptávka dorazila.</h3>
+              <p>Děkujeme. Projdeme zadání a ozveme se obvykle do dvou pracovních dnů na e-mail, který jste uvedli.</p>
+              <button className="ev-textlink" onClick={() => setSubmitted(false)}>Poslat další poptávku <IcoMoveRight size={17} /></button>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
               <div className="ev-f-head"><span>Poptávkový brief</span><span>01 / 01</span></div>
+              <div aria-hidden="true" style={HONEYPOT_STYLE}><label>Web <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label></div>
               <div className="ev-f-grid">
                 <label>Jméno a příjmení<input required name="name" placeholder="Jak vám říkáme?" /></label>
                 <label>E-mail<input required type="email" name="email" placeholder="kam@mamepsat.cz" /></label>
@@ -274,12 +342,11 @@ export function EventsPage() {
                 </label>
               </div>
               <label className="ev-f-full">Představa o akci<textarea required name="message" rows={4} placeholder="Co má být na akci nejdůležitější?" /></label>
-              <label className="ev-consent">
-                <input required type="checkbox" name="consent" />
-                <span>Souhlasím se zpracováním údajů pro účely odpovědi na tuto poptávku. <small>Zpracovává je VeVit Technologies, IČO 30320941, jen k vyřízení poptávky. Detaily najdete v zásadách ochrany soukromí.</small></span>
-              </label>
-              <button className="ev-btn ev-btn-green" type="submit">Odeslat poptávku <IcoArrowUpRight size={17} /></button>
-              <p className="ev-f-note">Formulář je zatím jen náhled — nic neodesílá ani neukládá. Napište nám přímo na info@vevit.cz.</p>
+              <p className="ev-consent">
+                Odesláním poptávky bereme vaše údaje na vědomí pouze k vyřízení poptávky a jednání o spolupráci. Správce, účel, dobu uložení a vaše práva najdete v <a href="/events/ochrana-osobnich-udaju">zásadách ochrany osobních údajů</a>.
+              </p>
+              <button className="ev-btn ev-btn-green" type="submit" disabled={sending}>{sending ? "Odesílám…" : "Odeslat poptávku"} <IcoArrowUpRight size={17} /></button>
+              {error ? <p className="ev-f-note ev-f-error" role="alert">{error}</p> : <p className="ev-f-note">Poptávka je nezávazná. Odpovíme obvykle do dvou pracovních dnů.</p>}
             </form>
           )}
         </div>
@@ -293,6 +360,10 @@ export function EventsPage() {
           </a>
           <p>Akce s jasným plánem<br />a vlastním rukopisem.</p>
           <a className="ev-ft-up" href="#ev-top">Zpět nahoru <IcoArrowUpRight size={17} /></a>
+        </div>
+        <div className="ev-ft-legal">
+          <span>{OPERATOR_FULL}</span>
+          <span><a href="/events/podminky">Obchodní podmínky</a> · <a href="/events/ochrana-osobnich-udaju">Ochrana osobních údajů</a> · <a href="/pravni">Právní informace</a> · <a href="/pravni/cookies">Cookies</a> · <CookieSettingsButton locale="cs" /></span>
         </div>
         <div className="ev-ft-bottom">
           <span>© 2026 VeVit Events / VeVit</span>

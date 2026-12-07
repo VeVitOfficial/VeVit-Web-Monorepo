@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AnalyticsGate } from "@/components/analytics-gate";
+import { SiteConsent } from "@/components/consent/site-consent";
 import "./globals.css";
 import "@/styles/tw-colors.css";
 import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body suppressHydrationWarning>
         {children}
         <AnalyticsGate />
+        <SiteConsent />
       </body>
     </html>
   );
