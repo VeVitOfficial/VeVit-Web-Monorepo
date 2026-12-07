@@ -6,7 +6,7 @@ import { useEduLang } from "../i18n";
 import { levelPath } from "@/lib/edu/aifb/routes";
 import type { CategoryId } from "@/lib/edu/aifb/types";
 import type { EduLocale } from "@/lib/edu/i18n-data";
-import type { LevelProgress } from "./adventure-map";
+import type { LevelProgress } from "./quest-map";
 import { LevelCard, type LevelSummary } from "./level-card";
 import { LockBadge } from "./access-ui";
 import { CertBadge, ProgressBadge } from "./shared";

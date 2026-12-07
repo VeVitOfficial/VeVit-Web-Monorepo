@@ -11,9 +11,12 @@ import type { EduLocale } from "@/lib/edu/i18n-data";
 import { Blocks } from "./blocks";
 import { Crumbs } from "./crumbs";
 import type { RichTextContext } from "./rich-text";
+import { MaterialsIndex } from "./materials-view";
 import { SectionActions } from "./section-actions";
 
-export function GuideView({ locale, content, downloads }: { locale: EduLocale; content: AifbContent; downloads: DownloadFile[] }) {
+export function GuideView({
+  locale, content, downloads, materials,
+}: { locale: EduLocale; content: AifbContent; downloads: DownloadFile[]; materials: Set<string> }) {
   const t = aifbT(locale);
   const { category } = content;
   const ctx: RichTextContext = { locale, categoryId: category.id };
@@ -50,6 +53,7 @@ export function GuideView({ locale, content, downloads }: { locale: EduLocale; c
               </li>
             ))}
           </ol>
+          <p className="aifb-toc__title"><a href="#materialy">{t("aifb.materials.indexTitle")}</a></p>
           <p className="aifb-toc__title">{t("aifb.guide.downloads")}</p>
           {downloads.length > 0 ? (
             <ul>
@@ -79,6 +83,7 @@ export function GuideView({ locale, content, downloads }: { locale: EduLocale; c
               ))}
             </section>
           ))}
+          <MaterialsIndex locale={locale} content={content} ids={materials} />
         </div>
       </div>
     </>

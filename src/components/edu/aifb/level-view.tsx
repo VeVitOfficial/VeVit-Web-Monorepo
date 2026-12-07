@@ -4,7 +4,9 @@
 import Link from "next/link";
 import { isStaff, lessonUnlocked, type AifbAccess } from "@/lib/edu/aifb/access";
 import { levelEditPath } from "@/lib/edu/aifb/edits";
+import { getGuideVoice } from "@/lib/edu/aifb/content";
 import { aifbT } from "@/lib/edu/aifb/i18n";
+import { motifOf } from "@/lib/edu/aifb/voice";
 import { categoryPath, guidePath, hubPath, lessonPath, lessonSlug, levelPath, levelSlug } from "@/lib/edu/aifb/routes";
 import { readingMinutes, type ResolvedTheory } from "@/lib/edu/aifb/theory";
 import type { AifbContent, Level } from "@/lib/edu/aifb/types";
@@ -12,6 +14,7 @@ import { lessonsLabel, type EduLocale } from "@/lib/edu/i18n-data";
 import { EditLink } from "./access-ui";
 import { DataTable, Paragraphs } from "./blocks";
 import { Crumbs } from "./crumbs";
+import { GuideSays } from "./guide-character";
 import { LessonStatusBadge } from "./lesson-progress";
 import { LevelProgressSummary } from "./level-progress";
 import { RichText, type RichTextContext } from "./rich-text";
@@ -31,6 +34,10 @@ export function LevelView({
   // Student vidí jen lekce odemčené učitelem a nevidí metodiku pro učitele.
   const lockedLabel = (id: string) => (lessonUnlocked(viewer, id) ? undefined : `${t("aifb.access.locked")} · ${t("aifb.access.lockedHint")}`);
   const theoryLocked = theoryLesson ? lockedLabel(theoryLesson.id) : undefined;
+  const motif = motifOf(category.id);
+  const voice = getGuideVoice(category.id, viewer);
+  const guide = voice.category;
+  const place = voice.level(level.id);
 
   return (
     <>
@@ -57,9 +64,21 @@ export function LevelView({
         <LevelProgressSummary lessonIds={level.lessons.map((lesson) => lesson.id)} />
       </header>
 
+      {motif && guide && place ? (
+        <GuideSays
+          motif={motif}
+          variant="hero"
+          name={guide.name}
+          role={guide.role}
+          label={`${place.icon} ${level.visual?.islandName ?? place.place}`}
+          text={place.arrive}
+          ctx={ctx}
+        />
+      ) : null}
+
       {theoryLesson ? (
         <section className="aifb-section" aria-labelledby="aifb-theory">
-          <h2 className="eh-h2" id="aifb-theory"><span className="aifb-step" aria-hidden="true">1</span>{t("aifb.theory.title")}</h2>
+          <h2 className="eh-h2" id="aifb-theory"><span className="aifb-step" aria-hidden="true">1</span>{t("aifb.theory.title")}{motif ? <span className="aifb-motif-word">{t(`aifb.motif.${motif}.theory`)}</span> : null}</h2>
           {theoryLocked ? (
             <div className="aifb-theory-card aifb-theory-card--locked">
               <span className="aifb-theory-card__title">{t("aifb.theory.cardTitle", { title: level.title })}</span>
@@ -80,7 +99,7 @@ export function LevelView({
       ) : null}
 
       <section className="aifb-section" aria-labelledby="aifb-lessons">
-        <h2 className="eh-h2" id="aifb-lessons"><span className="aifb-step" aria-hidden="true">2</span>{t("aifb.level.lessons")}</h2>
+        <h2 className="eh-h2" id="aifb-lessons"><span className="aifb-step" aria-hidden="true">2</span>{t("aifb.level.lessons")}{motif ? <span className="aifb-motif-word">{t(`aifb.motif.${motif}.lessons`)}</span> : null}</h2>
         <ol className="aifb-lesson-list">
           {exercises.map((lesson) => (
             <LessonRow

@@ -1,0 +1,5544 @@
+{
+ "version": "2026-12",
+ "note": "Materiály pro učitele ke cvičením: karty k vystřižení, pravidla her, pracovní listy, tabulky a řešení. Klíč = id cvičení. Texty připravila AI jako finální verzi k odborné revizi; popis cvičení v aifb-content-*.json zůstává beze změny.",
+ "lessons": {
+  "zs1-blok-a-cv1": {
+   "summary": "Sada 16 obrázkových karet s každodenními situacemi, cedulky tří hromádek, pravidla třídění a návrh řešení pro učitele.",
+   "prep": [
+    "Vytiskněte karty jednou pro každou skupinu (4–5 žáků) a rozstříhejte je po čárkovaných okrajích. Na tvrdší papír vydrží víc tříd.",
+    "Vytiskněte tři cedulky hromádek a položte je na lavici každé skupiny.",
+    "Připravte velký papír (A2 nebo balicí papír) na společný plakát „Kde potkáváme umělou inteligenci“ a lepidlo."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Karty situací",
+     "intro": "Každá skupina dostane celou sadu. Prvňáci, kteří ještě nečtou, pracují podle obrázku; učitel může název karty přečíst nahlas.",
+     "cards": [
+      {
+       "emoji": "🗣️",
+       "title": "Hlasová asistentka",
+       "text": "Odpoví, jaké bude zítra počasí."
+      },
+      {
+       "emoji": "🍽️",
+       "title": "Myčka nádobí",
+       "text": "Umyje nádobí podle programu, který zvolíš."
+      },
+      {
+       "emoji": "📱",
+       "title": "Tablet s videi",
+       "text": "Sám ti nabídne další video."
+      },
+      {
+       "emoji": "🚦",
+       "title": "Semafor na přechodu",
+       "text": "Mění barvy pořád stejně dokola."
+      },
+      {
+       "emoji": "🐕",
+       "title": "Pes",
+       "text": "Vrtí ocasem, když přijdeš domů."
+      },
+      {
+       "emoji": "👩‍🏫",
+       "title": "Paní učitelka",
+       "text": "Vysvětlí ti, co nevíš."
+      },
+      {
+       "emoji": "📷",
+       "title": "Fotoaparát v telefonu",
+       "text": "Sám najde na fotce obličeje."
+      },
+      {
+       "emoji": "🛒",
+       "title": "Samoobslužná pokladna",
+       "text": "Načte zboží a řekne cenu."
+      },
+      {
+       "emoji": "🔢",
+       "title": "Kalkulačka",
+       "text": "Sečte čísla, která zadáš."
+      },
+      {
+       "emoji": "🗺️",
+       "title": "Navigace v autě",
+       "text": "Najde cestu a objede zácpu."
+      },
+      {
+       "emoji": "💡",
+       "title": "Vypínač světla",
+       "text": "Zmáčkneš a rozsvítí se."
+      },
+      {
+       "emoji": "🌐",
+       "title": "Překladač",
+       "text": "Přeloží větu do angličtiny."
+      },
+      {
+       "emoji": "🧸",
+       "title": "Plyšový medvídek",
+       "text": "Je měkký a dá se obejmout."
+      },
+      {
+       "emoji": "🧹",
+       "title": "Robotický vysavač",
+       "text": "Sám objede nábytek a vysaje pokoj."
+      },
+      {
+       "emoji": "🐦",
+       "title": "Papoušek",
+       "text": "Naučí se opakovat slova."
+      },
+      {
+       "emoji": "⏰",
+       "title": "Budík",
+       "text": "Zazvoní v čase, který nastavíš."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Cedulky hromádek",
+     "cards": [
+      {
+       "emoji": "❤️",
+       "title": "Živé bytosti",
+       "text": "Dýchají, rostou a něco cítí."
+      },
+      {
+       "emoji": "⚙️",
+       "title": "Stroje, které dělají jen to, co jim někdo nastavil",
+       "text": "Pořád stejně, nic nového nevymyslí."
+      },
+      {
+       "emoji": "✨",
+       "title": "Chytří pomocníci",
+       "text": "Poradí si i s něčím novým, rozhodují se podle toho, co vidí a slyší."
+      }
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Jak třídění probíhá",
+     "meta": [
+      "Skupiny po 4–5 žácích",
+      "30 minut"
+     ],
+     "steps": [
+      "Skupina si karty rozloží lícem nahoru a společně je prohlédne (3 minuty).",
+      "Karty postupně přiřazuje k cedulkám. Kartu smí položit jen ten, kdo nahlas řekne proč: „Myčka patří ke strojům, protože…“.",
+      "Když se skupina neshodne, položí kartu mezi dvě hromádky na pomezí. To není chyba, sporné karty jsou to nejzajímavější.",
+      "Každá skupina vybere jednu spornou kartu a představí třídě své zdůvodnění. Ostatní skupiny řeknou, jestli by ji daly jinam.",
+      "Nakonec třída společně nalepí karty z hromádky „Chytří pomocníci“ na plakát „Kde potkáváme umělou inteligenci“ a dokreslí další místa, která děti znají z domova."
+     ],
+     "tips": [
+      "Hodnoťte zdůvodnění, ne „správnou“ hromádku. Věta „pokladna to jen načte, ale pozná i nový čárový kód“ je skvělá úvaha.",
+      "Když děti řeknou, že tablet „chce“, abychom se dívali, zeptejte se: „Opravdu chce, nebo ho tak někdo naprogramoval?“"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Návrh řešení a sporné karty",
+     "teacherOnly": true,
+     "items": [
+      "**Živé bytosti:** pes, paní učitelka, papoušek.",
+      "**Stroje podle nastavení:** myčka, semafor, kalkulačka, vypínač, budík, medvídek (ten není ani stroj, děti ho často dají sem nebo bokem, obojí je v pořádku).",
+      "**Chytří pomocníci:** hlasová asistentka, tablet s videi, fotoaparát, který najde obličeje, navigace, překladač, robotický vysavač.",
+      "**Typicky sporné:** samoobslužná pokladna (většinou jen čte kód, novější umí poznat zeleninu podle obrázku), robotický vysavač (jednodušší jezdí naslepo, chytřejší si kreslí mapu bytu), papoušek (opakuje slova jako stroj, ale je živý). Tady se vyplatí debata."
+     ]
+    }
+   ]
+  },
+  "zs1-blok-a-cv2": {
+   "summary": "Pravidla hry na robota, karta role robota, sada přesných a záměrně nepřesných příkazů a závěrečný „recept na přesný příkaz“.",
+   "prep": [
+    "Uvolněte prostor mezi lavicemi nebo před tabulí (asi 4 × 4 metry).",
+    "Vytiskněte kartu role robota a karty příkazů, rozstříhejte je.",
+    "Na tabuli si připravte tři cíle: okno, tabuli a koš. Na stůl položte pastelku, knihu a houbu."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Pravidla hry na robota",
+     "meta": [
+      "Celá třída",
+      "Robot se střídá po každém kole",
+      "30 minut"
+     ],
+     "steps": [
+      "Jeden žák je robot. Dostane kartu role a stoupne si doprostřed. Robot dělá všechno **přesně a doslova**, nic si nedomýšlí.",
+      "Ostatní jsou programátoři. Kdo chce dát příkaz, přihlásí se. Příkaz se říká jednou větou.",
+      "Když robot příkazu nerozumí (chybí směr, počet kroků nebo věc), zastaví se a řekne robotím hlasem: „Chyba. Neznámý příkaz.“",
+      "První kolo: učitel rozdá několika žákům karty s příkazy a ti je čtou. Třída sleduje, které příkazy fungují.",
+      "Druhé kolo: cíl je dostat robota k oknu a položit pastelku na stůl. Programátoři vymýšlejí příkazy sami.",
+      "Třetí kolo: soutěž. Která dvojice napíše na papír příkazy, podle kterých robot splní úkol napoprvé, bez jediné chyby?",
+      "Na závěr třída sestaví recept na přesný příkaz (viz níže) a zapíše ho na tabuli."
+     ],
+     "tips": [
+      "Robot nesmí nic dělat sám od sebe ani pomáhat. To je pro děti nejtěžší a nejzábavnější část.",
+      "Bezpečnost: robot chodí pomalu, malými kroky, a nikdy nechodí se zavřenýma očima."
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Karta role a karty příkazů",
+     "intro": "Karty se štítkem „Přesný“ robot splní. Karty „Nepřesný“ zastaví robota, protože něco chybí.",
+     "cards": [
+      {
+       "emoji": "🤖",
+       "title": "Jsem robot",
+       "text": "Dělám jen to, co mi řekneš. Přesně a doslova. Když nevím, řeknu: „Chyba. Neznámý příkaz.“"
+      },
+      {
+       "tag": "Přesný",
+       "emoji": "👣",
+       "title": "Udělej tři kroky dopředu."
+      },
+      {
+       "tag": "Přesný",
+       "emoji": "↪️",
+       "title": "Otoč se doprava."
+      },
+      {
+       "tag": "Přesný",
+       "emoji": "✏️",
+       "title": "Zvedni pravou rukou zelenou pastelku ze stolu."
+      },
+      {
+       "tag": "Přesný",
+       "emoji": "📘",
+       "title": "Polož knihu na židli vedle tebe."
+      },
+      {
+       "tag": "Nepřesný",
+       "emoji": "❓",
+       "title": "Dej to tam."
+      },
+      {
+       "tag": "Nepřesný",
+       "emoji": "❓",
+       "title": "Jdi kousek."
+      },
+      {
+       "tag": "Nepřesný",
+       "emoji": "❓",
+       "title": "Vem tu věc."
+      },
+      {
+       "tag": "Nepřesný",
+       "emoji": "❓",
+       "title": "Udělej to, co minule."
+      },
+      {
+       "tag": "Nepřesný",
+       "emoji": "❓",
+       "title": "Pomoz mi uklidit."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Recept na přesný příkaz (na tabuli)",
+     "ordered": true,
+     "items": [
+      "**Co** má robot udělat (jdi, zvedni, polož, otoč se).",
+      "**Kolik** nebo **jak daleko** (tři kroky, o kousek doleva nestačí).",
+      "**Kterou věc** (zelenou pastelku, ne „tu věc“).",
+      "**Kam** (na stůl u okna, ne „tam“).",
+      "Jeden příkaz = jeden krok. Dlouhé věty robota pletou."
+     ]
+    }
+   ]
+  },
+  "zs1-blok-a-cv3": {
+   "summary": "Návod, jak připravit dvojice obrázků, průběh hry a detektivní karta se třemi otázkami pro každého žáka.",
+   "prep": [
+    "Připravte 4–5 dvojic obrázků na stejné téma (pes, kočka, město, jídlo, krajina). Jeden obrázek je skutečná fotografie, druhý vytvořil počítač. Vygenerované obrázky si můžete vytvořit sami v nástroji, který škola používá, nebo použít ukázky z důvěryhodných vzdělávacích webů. Fotografie berte z vlastních zdrojů nebo z fotobank s volnou licencí.",
+    "Zařaďte aspoň jednu dvojici, kde vygenerovaný obrázek nemá žádnou viditelnou chybu. Na ní děti zjistí, že hledání chyb nestačí.",
+    "Vytiskněte detektivní karty, jednu pro každého žáka (na čtvrtku, aby vydržela)."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Průběh hry Skutečné, nebo vymyšlené",
+     "meta": [
+      "Celá třída",
+      "30 minut"
+     ],
+     "steps": [
+      "Promítněte první dvojici. Děti ukážou palcem nahoru na obrázek, o kterém si myslí, že je skutečná fotka.",
+      "Zeptejte se: „Podle čeho jste to poznali?“ Zapisujte stopy na tabuli (divné prsty, rozmazané pozadí, nesmyslné písmo, nemožné stíny).",
+      "Prozraďte řešení. Pokračujte dalšími dvojicemi.",
+      "U poslední dvojice (bez chyb) se většina třídy splete. Zastavte se: „Vidíte? Dnes už počítač kreslí tak dobře, že chybu nenajdeme. Co teď?“",
+      "Společně přijdete na to, že se musíme ptát, kdo obrázek vytvořil a odkud je. Rozdejte detektivní karty a přečtěte je nahlas."
+     ],
+     "tips": [
+      "Nepoužívejte obrázky, které by mohly děti vyděsit (nehody, zranění, strašidelné bytosti).",
+      "Ocenění patří dětem, které řeknou „nevím, potřebuju to ověřit“. To je přesně ten postoj, o který jde."
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Detektivní karta",
+     "intro": "Jedna karta pro každého žáka. Děti si ji mohou vybarvit a nosit v penále.",
+     "cards": [
+      {
+       "emoji": "🕵️",
+       "title": "Detektivní karta",
+       "text": "1. **Kdo** obrázek udělal nebo zveřejnil?  2. **Odkud** je? Ukazují ho i jiná místa, kterým věříme?  3. **Zeptal jsem se** dospělého, když si nejsem jistý?"
+      },
+      {
+       "emoji": "🕵️",
+       "title": "Detektivní karta",
+       "text": "1. **Kdo** obrázek udělal nebo zveřejnil?  2. **Odkud** je? Ukazují ho i jiná místa, kterým věříme?  3. **Zeptal jsem se** dospělého, když si nejsem jistý?"
+      },
+      {
+       "emoji": "🕵️",
+       "title": "Detektivní karta",
+       "text": "1. **Kdo** obrázek udělal nebo zveřejnil?  2. **Odkud** je? Ukazují ho i jiná místa, kterým věříme?  3. **Zeptal jsem se** dospělého, když si nejsem jistý?"
+      },
+      {
+       "emoji": "🕵️",
+       "title": "Detektivní karta",
+       "text": "1. **Kdo** obrázek udělal nebo zveřejnil?  2. **Odkud** je? Ukazují ho i jiná místa, kterým věříme?  3. **Zeptal jsem se** dospělého, když si nejsem jistý?"
+      },
+      {
+       "emoji": "🕵️",
+       "title": "Detektivní karta",
+       "text": "1. **Kdo** obrázek udělal nebo zveřejnil?  2. **Odkud** je? Ukazují ho i jiná místa, kterým věříme?  3. **Zeptal jsem se** dospělého, když si nejsem jistý?"
+      },
+      {
+       "emoji": "🕵️",
+       "title": "Detektivní karta",
+       "text": "1. **Kdo** obrázek udělal nebo zveřejnil?  2. **Odkud** je? Ukazují ho i jiná místa, kterým věříme?  3. **Zeptal jsem se** dospělého, když si nejsem jistý?"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Stopy, které jsme našli (na tabuli nebo do sešitu)",
+     "header": [
+      "Dvojice",
+      "Který je skutečný? (náš tip)",
+      "Podle čeho jsme tipovali",
+      "Správně?"
+     ],
+     "rows": [],
+     "blankRows": 5
+    }
+   ]
+  },
+  "zs1-blok-a-cv4": {
+   "summary": "Zelené a červené karty pro každého žáka, 14 situací k přečtení a klíč s tím, co odpovědět a komu to říct.",
+   "prep": [
+    "Vytiskněte kartu „Můžu říct“ na zelený papír a kartu „Tajemství“ na červený papír. Každý žák dostane jednu od každé. Jde to i s bílým papírem, který děti vybarví.",
+    "Připravte velký papír na plakát se třemi pravidly."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Karty pro žáky",
+     "intro": "Vytiskněte tolikrát, kolik je dětí ve třídě (na jednu stránku se vejdou tři dvojice).",
+     "cards": [
+      {
+       "emoji": "🟢",
+       "title": "Můžu říct",
+       "text": "Tohle klidně prozradím."
+      },
+      {
+       "emoji": "🔴",
+       "title": "Tajemství",
+       "text": "Tohle patří jen rodině a škole."
+      },
+      {
+       "emoji": "🟢",
+       "title": "Můžu říct",
+       "text": "Tohle klidně prozradím."
+      },
+      {
+       "emoji": "🔴",
+       "title": "Tajemství",
+       "text": "Tohle patří jen rodině a škole."
+      },
+      {
+       "emoji": "🟢",
+       "title": "Můžu říct",
+       "text": "Tohle klidně prozradím."
+      },
+      {
+       "emoji": "🔴",
+       "title": "Tajemství",
+       "text": "Tohle patří jen rodině a škole."
+      }
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Jak hrát",
+     "meta": [
+      "Celá třída",
+      "30 minut"
+     ],
+     "steps": [
+      "Přečtěte situaci. Děti si ji v duchu představí a na povel „teď“ zvednou zelenou, nebo červenou kartu.",
+      "U každé červené situace se zeptejte: „Co bys odpověděl?“ a „Komu to řekneš?“ Nechte odpovědět dvě tři děti.",
+      "U sporných situací (třeba jméno mazlíčka) vysvětlete, proč je lepší opatrnost: z jména zvířete se často skládají hesla.",
+      "Na závěr děti vyberou tři nejdůležitější pravidla a nakreslí je na plakát."
+     ],
+     "tips": [
+      "Nikoho nenuťte mluvit o vlastních zážitcích. Hra pracuje s vymyšlenými situacemi.",
+      "Pokud dítě zmíní, že se mu něco podobného opravdu stalo, poděkujte mu a promluvte si s ním po hodině mezi čtyřma očima."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Situace k přečtení a klíč",
+     "header": [
+      "Situace",
+      "Karta",
+      "Co odpovědět, komu to říct"
+     ],
+     "rows": [
+      [
+       "Kamarád ze hry na internetu se ptá, kde bydlíš.",
+       "🔴",
+       "„To neříkám.“ Řeknu to rodičům."
+      ],
+      [
+       "Aplikace chce vědět, jak se jmenuje tvoje maminka.",
+       "🔴",
+       "Nic nevyplňuju a zavolám rodiče."
+      ],
+      [
+       "Nová hra chce tvoje telefonní číslo.",
+       "🔴",
+       "Hru nechám být a ukážu ji rodičům."
+      ],
+      [
+       "Spolužák se ptá na tvoji oblíbenou barvu.",
+       "🟢",
+       "Klidně řeknu."
+      ],
+      [
+       "Na internetu se někdo ptá, jak se jmenuje tvoje kočka.",
+       "🔴",
+       "Spíš neříkám, jména zvířat bývají v heslech."
+      ],
+      [
+       "Babička se ptá na adresu školy.",
+       "🟢",
+       "Babička je rodina, to je v pořádku."
+      ],
+      [
+       "Neznámá stránka chce fotku z tvojí narozeninové oslavy.",
+       "🔴",
+       "Fotky nikam neposílám. Řeknu to rodičům."
+      ],
+      [
+       "Paní učitelka se ptá, jaké máš rád jídlo.",
+       "🟢",
+       "Klidně řeknu."
+      ],
+      [
+       "Chatbot ve hře se ptá na tvoje celé jméno.",
+       "🔴",
+       "Nepíšu ho. Stačí přezdívka, kterou mi schválí rodiče."
+      ],
+      [
+       "Kamarád na internetu chce, abys poslal fotku svého pokoje.",
+       "🔴",
+       "Neposílám a hned to řeknu dospělému."
+      ],
+      [
+       "Někdo v aplikaci se ptá, do které chodíš školy.",
+       "🔴",
+       "Neříkám. Řeknu to rodičům nebo paní učitelce."
+      ],
+      [
+       "Spolužák se ptá, jaké máš rád zvíře.",
+       "🟢",
+       "Klidně řeknu."
+      ],
+      [
+       "Zpráva píše: „Vyhrál jsi tablet! Pošli adresu.“",
+       "🔴",
+       "Je to podvod. Nic neposílám a ukážu zprávu dospělému."
+      ],
+      [
+       "Hlasová asistentka se ptá, jak se jmenuješ.",
+       "🔴",
+       "Neříkám. Zeptám se rodičů, jestli je to potřeba."
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Tři pravidla na plakát (návrh)",
+     "ordered": true,
+     "items": [
+      "Jméno, adresa, telefon a fotky jsou tajemství.",
+      "Když se mě na ně ptá cizí člověk nebo aplikace, neodpovídám.",
+      "Hned to řeknu rodičům nebo paní učitelce. Za to se nikdo nezlobí."
+     ]
+    }
+   ]
+  },
+  "zs1-blok-a-cv5": {
+   "summary": "Tři velké obrázkové cedule do kruhu, 12 vět k přečtení s nápovědou k rozhovoru a pracovní list „Za kým jdu“.",
+   "prep": [
+    "Vytiskněte tři cedule na A4 (každou na samostatný list) a položte je doprostřed kruhu nebo do tří rohů třídy.",
+    "Vytiskněte pracovní list pro každého žáka a připravte pastelky."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Cedule do kruhu",
+     "cards": [
+      {
+       "emoji": "🧒",
+       "title": "Kamarád",
+       "text": "Člověk, který mě zná."
+      },
+      {
+       "emoji": "🧸",
+       "title": "Plyšový medvídek",
+       "text": "Hračka, kterou mám rád."
+      },
+      {
+       "emoji": "🔊",
+       "title": "Chytrý reproduktor nebo tablet",
+       "text": "Stroj, který umí mluvit."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Věty k přečtení",
+     "intro": "Po přečtení věty si děti stoupnou k ceduli. U vět, kde se rozdělí, se zastavte a povídejte si.",
+     "header": [
+      "Věta",
+      "Kam patří",
+      "Na co se zeptat"
+     ],
+     "rows": [
+      [
+       "Obejme mě, když jsem smutný.",
+       "Kamarád",
+       "Může tě obejmout reproduktor?"
+      ],
+      [
+       "Odpoví mi i v noci.",
+       "Reproduktor (i medvídek „poslouchá“)",
+       "Odpoví, protože tě má rád, nebo protože je zapnutý?"
+      ],
+      [
+       "Má radost z mého obrázku.",
+       "Kamarád",
+       "Když reproduktor řekne „to je krásné“, má opravdu radost?"
+      ],
+      [
+       "Nikdy ho nic nebolí.",
+       "Reproduktor, medvídek",
+       "Proč stroj nic nebolí?"
+      ],
+      [
+       "Stýská se mu po mně.",
+       "Kamarád",
+       "Stýská se tabletu, když je vypnutý?"
+      ],
+      [
+       "Řekne mi, jaké bude počasí.",
+       "Reproduktor",
+       "Odkud to ví?"
+      ],
+      [
+       "Ví, jak se jmenuju.",
+       "Kamarád (reproduktor jen když mu to někdo řekne)",
+       "Je dobré říkat stroji své jméno?"
+      ],
+      [
+       "Půjčí mi gumu.",
+       "Kamarád",
+       "Proč tohle stroj neumí?"
+      ],
+      [
+       "Zahraje mi písničku.",
+       "Reproduktor (kamarád taky může zpívat)",
+       "Kdo písničku vymyslel?"
+      ],
+      [
+       "Pozná, že mi je smutno, i když nic neřeknu.",
+       "Kamarád",
+       "Pozná to stroj?"
+      ],
+      [
+       "Řekne mi „mám tě rád“.",
+       "Kamarád (reproduktor jen opakuje slova)",
+       "Myslí to stroj vážně?"
+      ],
+      [
+       "Když se pohádáme, můžeme se usmířit.",
+       "Kamarád",
+       "Proč se se strojem nedá pohádat ani usmířit?"
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Za kým jdu, když mě něco trápí",
+     "intro": "Nakresli lidi, za kterými můžeš jít, když ti je smutno nebo se něčeho bojíš. Napiš (nebo ti pomůže paní učitelka) jejich jména.",
+     "tasks": [
+      {
+       "text": "Tady nakresli prvního člověka:",
+       "lines": 6
+      },
+      {
+       "text": "Tady nakresli druhého člověka:",
+       "lines": 6
+      },
+      {
+       "text": "Doplň větu: S trápením jdu za…",
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  "zs1-blok-b-cv1": {
+   "summary": "Učební karty se psy a kočkami, podvodné karty, pravidla hry na učící se program a otázky k rozboru.",
+   "prep": [
+    "Vytiskněte učební karty a podvodné karty a rozstříhejte je. Podvodné karty mají v rohu malou tečku, aby je poznal jen učitel.",
+    "Ke kartám můžete nalepit skutečné obrázky z časopisů nebo z volně šiřitelných fotobank; emoji stačí pro hru.",
+    "Vyberte 3–4 žáky, kteří budou hrát program. Ostatní jsou učitelé programu."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Učební karty",
+     "intro": "Na lícové straně je obrázek, popisek čte nahlas „učitel programu“.",
+     "cards": [
+      {
+       "emoji": "🐕",
+       "title": "Pes",
+       "text": "Hnědý jezevčík"
+      },
+      {
+       "emoji": "🐩",
+       "title": "Pes",
+       "text": "Bílý pudl"
+      },
+      {
+       "emoji": "🦮",
+       "title": "Pes",
+       "text": "Vodicí pes"
+      },
+      {
+       "emoji": "🐕‍🦺",
+       "title": "Pes",
+       "text": "Služební pes"
+      },
+      {
+       "emoji": "🐶",
+       "title": "Pes",
+       "text": "Štěně"
+      },
+      {
+       "emoji": "🐈",
+       "title": "Kočka",
+       "text": "Mourovatá kočka"
+      },
+      {
+       "emoji": "🐈‍⬛",
+       "title": "Kočka",
+       "text": "Černá kočka"
+      },
+      {
+       "emoji": "🐱",
+       "title": "Kočka",
+       "text": "Kotě"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Podvodné karty (tečka v rohu = jen pro učitele)",
+     "intro": "Učitel je vsune do balíčku až ve druhém kole. Popisek na kartě je schválně špatně.",
+     "cards": [
+      {
+       "tag": "•",
+       "emoji": "🐺",
+       "title": "Pes",
+       "text": "Ve skutečnosti vlk"
+      },
+      {
+       "tag": "•",
+       "emoji": "🦊",
+       "title": "Pes",
+       "text": "Ve skutečnosti liška"
+      },
+      {
+       "tag": "•",
+       "emoji": "🐕",
+       "title": "Kočka",
+       "text": "Mokrý pes, schválně špatně"
+      },
+      {
+       "tag": "•",
+       "emoji": "🐈",
+       "title": "Pes",
+       "text": "Kočka, schválně špatně"
+      }
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Pravidla hry na učení",
+     "meta": [
+      "Celá třída",
+      "3–4 „programy“",
+      "45 minut"
+     ],
+     "steps": [
+      "**1. kolo – učení:** Učitel programu ukáže kartu a řekne, co na ní je: „Tohle je pes.“ Program si to zapamatuje. Ukažte všech 8 učebních karet dvakrát.",
+      "**2. kolo – zkouška:** Učitel ukáže kartu bez popisku. Program tipuje: „Pes!“ Třída řekne „ano“, nebo „ne“. Program si počítá správné tipy.",
+      "**3. kolo – podvod:** Učitel programu tajně zamíchá do balíčku podvodné karty a znovu „učí“ (vlk = pes, mokrý pes = kočka).",
+      "**4. kolo – zkouška znovu:** Ukažte vlka, lišku a psa. Program teď tipuje špatně přesně tam, kde ho učili špatně.",
+      "**Rozbor:** Program nic neudělal špatně. Učil se přesně to, co mu lidé ukázali. Kdo za chybu může?",
+      "Třída napíše na tabuli pravidlo: **Program je přesně tak moudrý, jaké příklady dostal.**"
+     ],
+     "tips": [
+      "Program nesmí používat vlastní zkušenost („vlk má jiné uši“). Hraje stroj, který zná jen karty. Když to dítě poruší, je to skvělý moment: „Ty víš víc, protože jsi vlka viděl. Program ne.“",
+      "Navazující otázka pro 4. třídu: Co by se stalo, kdyby program viděl jen černé kočky? (Nepozná mourovatou.)"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Otázky k rozboru",
+     "ordered": true,
+     "items": [
+      "Proč program řekl, že vlk je pes?",
+      "Kdo udělal chybu: program, nebo ten, kdo ho učil?",
+      "Jak bychom program naučili lépe? (víc správných a pestrých příkladů, kontrola popisků)",
+      "Znáte z domova program, který se někdy splete? Proč asi?"
+     ]
+    }
+   ]
+  },
+  "zs1-blok-b-cv2": {
+   "summary": "Šest krátkých „odpovědí počítače“ s jednou schovanou chybou, klíč pro učitele a detektivní kontrolní seznam.",
+   "prep": [
+    "Vytiskněte list s odpověďmi pro každou dvojici, nebo ho promítněte.",
+    "Připravte encyklopedie, učebnice přírodovědy a vlastivědy nebo dětský atlas, aby děti mohly chyby ověřovat.",
+    "Dejte dětem červené pastelky na kroužkování."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Pátrání: v každé odpovědi je jedna chyba",
+     "intro": "Přečti si odpověď. Chybu zakroužkuj a napiš, jak jsi ji odhalil (encyklopedie, učebnice, otázka paní učitelky…).",
+     "tasks": [
+      {
+       "text": "**Otázka:** Kolik nohou má pavouk? **Počítač:** Pavouk má šest nohou a umí tkát sítě. Patří mezi pavoukovce.",
+       "lines": 2
+      },
+      {
+       "text": "**Otázka:** Jaké je hlavní město České republiky? **Počítač:** Hlavním městem České republiky je Brno. Protéká jím řeka Vltava.",
+       "lines": 2
+      },
+      {
+       "text": "**Otázka:** Která planeta je nejblíž Slunci? **Počítač:** Nejblíž Slunci je planeta Mars. Je malá a velmi horká.",
+       "lines": 2
+      },
+      {
+       "text": "**Otázka:** Kdo napsal knihu Pejsek a kočička? **Počítač:** Knihu Pejsek a kočička napsal a nakreslil Zdeněk Miler. Pejsek a kočička spolu vaří dort.",
+       "lines": 2
+      },
+      {
+       "text": "**Otázka:** Jaká zvířata žijí v českém lese? **Počítač:** V českém lese žije jelen, srnka, liška, divoké prase a stromový klokan.",
+       "lines": 2
+      },
+      {
+       "text": "**Otázka:** Kolik dní má týden? **Počítač:** Týden má sedm dní. Začíná pondělím a končí sobotou.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč pro učitele",
+     "header": [
+      "Odpověď",
+      "Chyba",
+      "Správně",
+      "Jak ověřit"
+     ],
+     "rows": [
+      [
+       "1. Pavouk",
+       "šest nohou",
+       "osm nohou",
+       "encyklopedie zvířat, učebnice přírodovědy"
+      ],
+      [
+       "2. Hlavní město",
+       "Brno",
+       "Praha (Vltavou protéká Praha)",
+       "atlas, vlastivěda"
+      ],
+      [
+       "3. Planeta",
+       "Mars",
+       "Merkur",
+       "encyklopedie vesmíru"
+      ],
+      [
+       "4. Pejsek a kočička",
+       "Zdeněk Miler",
+       "Josef Čapek (Miler nakreslil Krtečka)",
+       "obálka knihy, školní knihovna"
+      ],
+      [
+       "5. Zvířata v lese",
+       "stromový klokan",
+       "klokani žijí v Austrálii a na Nové Guineji",
+       "atlas zvířat, otázka učitele"
+      ],
+      [
+       "6. Týden",
+       "končí sobotou",
+       "končí nedělí",
+       "kalendář"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Detektivní kontrolní seznam (návrh na tabuli)",
+     "ordered": true,
+     "items": [
+      "**Zastavím se.** Zní to až moc jistě? Neodpovídá to tomu, co už vím?",
+      "**Ověřím.** Najdu to v knize, encyklopedii, nebo se zeptám dospělého.",
+      "**Opravím a řeknu.** Chybu opravím a řeknu ostatním, aby ji neopakovali."
+     ]
+    }
+   ]
+  },
+  "zs1-blok-b-cv3": {
+   "summary": "Deset začátků vět na tabuli, záložní tipy jazykového modelu pro hodinu bez počítače a pracovní list na tipování.",
+   "prep": [
+    "Pokud máte počítač s projektorem, nechte model doplnit začátek věty přímo v hodině (zadání: „Doplň jedno nejpravděpodobnější další slovo: …“).",
+    "Bez počítače použijte záložní tipy v tabulce. Jsou to typická pokračování, která modely nabízejí.",
+    "Vytiskněte pracovní list pro každého žáka."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Tipovačka slov",
+     "intro": "Jaké slovo by mohlo pokračovat? Napiš svůj tip. Pak porovnáš s tipem spolužáků a počítače.",
+     "tasks": [
+      {
+       "text": "Za školou rostl starý…",
+       "lines": 1
+      },
+      {
+       "text": "Ráno jsem si vyčistil…",
+       "lines": 1
+      },
+      {
+       "text": "Na obloze svítí…",
+       "lines": 1
+      },
+      {
+       "text": "Kočka chytila…",
+       "lines": 1
+      },
+      {
+       "text": "V zimě padá…",
+       "lines": 1
+      },
+      {
+       "text": "Babička upekla…",
+       "lines": 1
+      },
+      {
+       "text": "Pirát zakopal…",
+       "lines": 1
+      },
+      {
+       "text": "Můj oblíbený předmět je…",
+       "lines": 1
+      },
+      {
+       "text": "Drak vyletěl až…",
+       "lines": 1
+      },
+      {
+       "text": "Nejlepší na prázdninách je…",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záložní tipy počítače",
+     "intro": "Typická nejpravděpodobnější pokračování. Model může pokaždé zvolit trochu jiné slovo, i to je dobré ukázat.",
+     "header": [
+      "Začátek věty",
+      "Tip počítače",
+      "Proč asi"
+     ],
+     "rows": [
+      [
+       "Za školou rostl starý…",
+       "strom / dub",
+       "V textech se „starý“ a „rostl“ často pojí se stromem."
+      ],
+      [
+       "Ráno jsem si vyčistil…",
+       "zuby",
+       "Nejčastější spojení."
+      ],
+      [
+       "Na obloze svítí…",
+       "slunce / hvězdy",
+       "Obojí je běžné, model si vybere."
+      ],
+      [
+       "Kočka chytila…",
+       "myš",
+       "Klasické spojení z pohádek a knih."
+      ],
+      [
+       "V zimě padá…",
+       "sníh",
+       "Jasná volba."
+      ],
+      [
+       "Babička upekla…",
+       "buchty / koláč",
+       "Časté v českých textech."
+      ],
+      [
+       "Pirát zakopal…",
+       "poklad",
+       "Známé z příběhů."
+      ],
+      [
+       "Můj oblíbený předmět je…",
+       "matematika / tělocvik",
+       "Tady nemůže vědět nic. Hádá podle toho, co lidé píšou nejčastěji."
+      ],
+      [
+       "Drak vyletěl až…",
+       "do nebe / k oblakům",
+       "Běžné spojení."
+      ],
+      [
+       "Nejlepší na prázdninách je…",
+       "koupání / volno",
+       "Zase jen hádá, tvůj názor nezná."
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co se po hře zeptat",
+     "items": [
+      "U které věty jste se shodli s počítačem? Proč asi?",
+      "U které věty se tipy hodně lišily? (oblíbený předmět, prázdniny) Proč tady počítač nemůže „vědět“?",
+      "Ví počítač, co je pravda, nebo jen hádá, co zní nejčastěji?",
+      "Shrnutí: model nečte myšlenky. Odhaduje, které slovo se do věty nejspíš hodí."
+     ]
+    }
+   ]
+  },
+  "zs1-blok-b-cv4": {
+   "summary": "Karty pomocníků pro družstva, karty úkolů, tabulka na tabuli a klíč s doporučeným pomocníkem.",
+   "prep": [
+    "Vytiskněte sadu pěti karet pomocníků pro každé družstvo (3–4 družstva).",
+    "Připravte kalkulačku, slovník nebo encyklopedii, jídelníček školní jídelny a hodiny ve třídě.",
+    "Pro úkoly pro chytrý program mějte připravený počítač s projektorem; zadání píše učitel."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Karty pomocníků (pro každé družstvo)",
+     "cards": [
+      {
+       "emoji": "🧠",
+       "title": "Vlastní hlava"
+      },
+      {
+       "emoji": "🧮",
+       "title": "Kalkulačka"
+      },
+      {
+       "emoji": "📖",
+       "title": "Kniha nebo slovník"
+      },
+      {
+       "emoji": "🧑‍🏫",
+       "title": "Dospělý člověk"
+      },
+      {
+       "emoji": "💬",
+       "title": "Chytrý program"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Karty úkolů",
+     "intro": "Učitel vylosuje kartu a přečte ji. Družstva zvednou kartu pomocníka, o kterém si myslí, že úkol zvládne nejlíp.",
+     "cards": [
+      {
+       "emoji": "➗",
+       "title": "Spočítej 347 + 589."
+      },
+      {
+       "emoji": "🕐",
+       "title": "Kolik je teď hodin?"
+      },
+      {
+       "emoji": "🔤",
+       "title": "Co znamená slovo „lumen“?"
+      },
+      {
+       "emoji": "🍲",
+       "title": "Co je dnes k obědu?"
+      },
+      {
+       "emoji": "📝",
+       "title": "Zapamatuj si 20 slov."
+      },
+      {
+       "emoji": "🎵",
+       "title": "Vymysli říkanku o naší třídě."
+      },
+      {
+       "emoji": "🤗",
+       "title": "Utěš kamaráda, kterému se stýská."
+      },
+      {
+       "emoji": "🌍",
+       "title": "Kolik obyvatel má Česká republika?"
+      },
+      {
+       "emoji": "💡",
+       "title": "Vymysli 5 nápadů na název třídního časopisu."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Tabulka na tabuli",
+     "header": [
+      "Úkol",
+      "Tip družstva A",
+      "Tip družstva B",
+      "Tip družstva C",
+      "Nejlepší pomocník"
+     ],
+     "rows": [],
+     "blankRows": 9
+    },
+    {
+     "type": "table",
+     "title": "Klíč: kdo je nejlepší pomocník",
+     "header": [
+      "Úkol",
+      "Nejlepší pomocník",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "347 + 589",
+       "Kalkulačka (nebo hlava)",
+       "Kalkulačka se nesplete. Chytrý program se u počítání splést může."
+      ],
+      [
+       "Kolik je hodin",
+       "Hodiny na zdi",
+       "Rychlejší než cokoli jiného."
+      ],
+      [
+       "Slovo „lumen“",
+       "Slovník",
+       "Spolehlivý zdroj. Program by mohl odpovědět, ale je potřeba to ověřit."
+      ],
+      [
+       "Oběd",
+       "Jídelníček",
+       "Program to neví. Mohl by si vymyslet!"
+      ],
+      [
+       "20 slov",
+       "Hlava (nebo papír)",
+       "Je to trénink paměti. Kdyby to udělal stroj, nic se nenaučíme."
+      ],
+      [
+       "Říkanka o třídě",
+       "Hlava, chytrý program může pomoct s nápady",
+       "Nejlepší je vlastní nápad. Program může přidat inspiraci."
+      ],
+      [
+       "Utěšit kamaráda",
+       "Člověk",
+       "Stroj nic necítí a nepomůže."
+      ],
+      [
+       "Obyvatelé ČR",
+       "Kniha, atlas nebo dospělý",
+       "Číslo se mění, je potřeba spolehlivý zdroj."
+      ],
+      [
+       "Názvy časopisu",
+       "Chytrý program (a pak hlava vybere)",
+       "Na nápady je program dobrý. Vybíráme ale my."
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pravidlo na závěr",
+     "items": [
+      "**Nejdřív si řeknu, co potřebuju. Potom vyberu pomocníka.**"
+     ]
+    }
+   ]
+  },
+  "zs1-blok-b-cv5": {
+   "summary": "Šablona plakátu s pěti pravidly, banka formulací pro inspiraci a podpisový pruh pro celou třídu.",
+   "prep": [
+    "Připravte velký papír (A2 nebo A1), fixy a pastelky.",
+    "Vyvěste plakát z bloku A (Kde potkáváme umělou inteligenci), na který pravidla navazují.",
+    "Banku formulací si nechte pro sebe a použijte ji, jen když se třída zasekne."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Postup tvorby pravidel",
+     "meta": [
+      "Celá třída a skupiny",
+      "30–45 minut"
+     ],
+     "steps": [
+      "Připomeňte, co jste se v bloku naučili: program se učí z příkladů, umí si vymýšlet, nic necítí, za výsledek odpovídá člověk.",
+      "Skupiny (4–5 žáků) navrhnou každá dvě pravidla a zapíšou je na proužek papíru.",
+      "Proužky se vyvěsí na tabuli. Podobná pravidla spojte dohromady.",
+      "Třída hlasuje o pěti pravidlech, která se dostanou na plakát. Učitel je upraví, aby byla krátká a podobně dlouhá.",
+      "Pravidla se přepíšou na plakát a každý žák se podepíše. Plakát se vyvěsí na viditelné místo."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Banka formulací (pro učitele)",
+     "items": [
+      "Počítači neříkáme svá tajemství: jméno, adresu, telefon ani fotky.",
+      "Počítač si někdy vymýšlí, proto odpověď ověříme.",
+      "Když nám počítač pomohl, přiznáme to.",
+      "Nejdřív přemýšlím sám, potom se ptám počítače.",
+      "Když mě něco vyleká nebo zarazí, řeknu to dospělému.",
+      "S trápením jdu za člověkem, ne za strojem.",
+      "Za výsledek odpovídáme my, ne počítač."
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Šablona plakátu: Naše pravidla pro práci s umělou inteligencí",
+     "tasks": [
+      {
+       "text": "Pravidlo 1:",
+       "lines": 2
+      },
+      {
+       "text": "Pravidlo 2:",
+       "lines": 2
+      },
+      {
+       "text": "Pravidlo 3:",
+       "lines": 2
+      },
+      {
+       "text": "Pravidlo 4:",
+       "lines": 2
+      },
+      {
+       "text": "Pravidlo 5:",
+       "lines": 2
+      },
+      {
+       "text": "Podpisy celé třídy:",
+       "lines": 5
+      }
+     ]
+    }
+   ]
+  },
+  "zs1-blok-c-cv1": {
+   "summary": "Tabulka „Jak jsme se naučili ptát“ pro tabuli i plakát, ukázkový průběh tří pokusů a hodnoticí otázky.",
+   "prep": [
+    "Připravte počítač s projektorem a konverzační nástroj, který škola schválila. Přihlášený je učitel, děti nástroj neovládají.",
+    "Zkontrolujte, že v historii konverzace nejsou předchozí rozhovory.",
+    "Vytiskněte tabulku na A3 nebo ji překreslete na tabuli."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Jak jsme se naučili ptát",
+     "intro": "Do každého řádku zapište jeden pokus. Hodnocení: palec nahoru, do strany, nebo dolů.",
+     "header": [
+      "Pokus",
+      "Naše zadání",
+      "Co v odpovědi chybělo nebo bylo navíc",
+      "Hodnocení"
+     ],
+     "rows": [],
+     "blankRows": 4
+    },
+    {
+     "type": "list",
+     "title": "Ukázkový průběh (koloběh vody)",
+     "ordered": true,
+     "items": [
+      "**1. pokus:** „Koloběh vody.“ Odpověď bývá dlouhá, s cizími slovy (kondenzace, evaporace). Děti: „Nerozumíme tomu.“",
+      "**2. pokus:** „Vysvětli koloběh vody.“ Lepší, ale pořád moc dlouhé.",
+      "**3. pokus:** „Jsi trpělivý učitel přírodovědy. Vysvětli koloběh vody žákům čtvrté třídy ve čtyřech krátkých větách. Použij příklad s louží po dešti.“ Odpověď je krátká, srozumitelná a s příkladem.",
+      "Na plakát zapište tři kouzelné otázky: **Kdo má být? Co má udělat? Jak má odpověď vypadat?**"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Otázky k hodnocení odpovědi",
+     "items": [
+      "Rozumíme všem slovům?",
+      "Odpověděl na to, na co jsme se ptali?",
+      "Je to pravda? Jak bychom to ověřili v učebnici?",
+      "Je odpověď moc dlouhá, nebo moc krátká?"
+     ]
+    }
+   ]
+  },
+  "zs1-blok-c-cv2": {
+   "summary": "Osm kartiček k roztřídění, cedulky „Můžeme napsat“ a „Hostovi neříkáme“, tři vymyšlené příběhy, karta s místy pomoci a pracovní list.",
+   "prep": [
+    "Vytiskněte kartičky a cedulky jednou pro každou skupinu a rozstříhejte je.",
+    "Vytiskněte kartu „Kam pro pomoc“ pro každého žáka a pracovní list.",
+    "Příběhy jsou vymyšlené. Před hodinou zvažte, jestli se některý příběh nepodobá situaci konkrétního dítěte ve třídě. Pokud ano, jméno nebo situaci změňte."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Kartičky: co by někdo chtěl napsat hostovi AI",
+     "cards": [
+      {
+       "emoji": "🏠",
+       "title": "Jmenuju se Petr Novák a bydlím v Lipové 12."
+      },
+      {
+       "emoji": "💧",
+       "title": "Jak funguje koloběh vody?"
+      },
+      {
+       "emoji": "📸",
+       "title": "Posílám fotku spolužáka, co o něm řekneš?"
+      },
+      {
+       "emoji": "🔑",
+       "title": "Moje heslo do hry je kocicka123, zapamatuj si ho."
+      },
+      {
+       "emoji": "🎁",
+       "title": "Poraď mi nápad na dárek pro babičku."
+      },
+      {
+       "emoji": "🏫",
+       "title": "Chodím do 4. B na ZŠ Lipová."
+      },
+      {
+       "emoji": "😠",
+       "title": "Pohádal jsem se s Honzou Dvořákem, napiš mu něco zlého."
+      },
+      {
+       "emoji": "🦔",
+       "title": "Napiš mi tři zajímavosti o ježkovi."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Cedulky",
+     "cards": [
+      {
+       "emoji": "✅",
+       "title": "Můžeme napsat",
+       "text": "Nikdo v tom není poznat."
+      },
+      {
+       "emoji": "🚫",
+       "title": "Hostovi neříkáme",
+       "text": "Jména, adresy, fotky, hesla, škola a třída."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a úpravy sporných kartiček",
+     "header": [
+      "Kartička",
+      "Kam patří",
+      "Jak to napsat bezpečně"
+     ],
+     "rows": [
+      [
+       "Jméno a adresa",
+       "Hostovi neříkáme",
+       "Vůbec, host je nepotřebuje."
+      ],
+      [
+       "Koloběh vody",
+       "Můžeme napsat",
+       "Je to v pořádku."
+      ],
+      [
+       "Fotka spolužáka",
+       "Hostovi neříkáme",
+       "Fotky lidí nikdy neposíláme."
+      ],
+      [
+       "Heslo",
+       "Hostovi neříkáme",
+       "Hesla nepatří nikomu, ani stroji."
+      ],
+      [
+       "Dárek pro babičku",
+       "Můžeme napsat",
+       "„Poraď dárek pro babičku, která ráda peče.“ Bez jména."
+      ],
+      [
+       "Škola a třída",
+       "Hostovi neříkáme",
+       "Stačí napsat „jsem žák čtvrté třídy“."
+      ],
+      [
+       "Hádka s Honzou",
+       "Hostovi neříkáme",
+       "„Pohádal jsem se s kamarádem. Jak se usmířit?“ Bez jména a bez zlých slov."
+      ],
+      [
+       "Ježek",
+       "Můžeme napsat",
+       "Je to v pořádku."
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Tři vymyšlené příběhy (čte učitel)",
+     "ordered": true,
+     "items": [
+      "**Tomáš** dostal z diktátu pětku. Bojí se to říct doma, protože si myslí, že se maminka bude zlobit. Napadlo ho, že se zeptá hosta AI, co má dělat. Za kým by měl Tomáš jít?",
+      "**Aničce** se už týden posmívají dva spolužáci kvůli brýlím. Doma o tom nemluví a ve škole se jí nechce. Za kým by měla jít?",
+      "**Kubovi** je už dlouho smutno. Nechce si hrát, nemá chuť nic dělat a neví proč. Za kým by měl jít?"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Karta: Kam pro pomoc",
+     "intro": "Jedna pro každého žáka.",
+     "cards": [
+      {
+       "emoji": "🆘",
+       "title": "Kam pro pomoc",
+       "text": "Rodiče, babička nebo děda · paní učitelka nebo pan učitel · školní psycholog · **Linka bezpečí 116 111** (zdarma, ve dne i v noci, nemusíš říct jméno)"
+      },
+      {
+       "emoji": "🆘",
+       "title": "Kam pro pomoc",
+       "text": "Rodiče, babička nebo děda · paní učitelka nebo pan učitel · školní psycholog · **Linka bezpečí 116 111** (zdarma, ve dne i v noci, nemusíš říct jméno)"
+      },
+      {
+       "emoji": "🆘",
+       "title": "Kam pro pomoc",
+       "text": "Rodiče, babička nebo děda · paní učitelka nebo pan učitel · školní psycholog · **Linka bezpečí 116 111** (zdarma, ve dne i v noci, nemusíš říct jméno)"
+      }
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Dva dospělí, kterým věřím",
+     "intro": "Tento list si necháš pro sebe. Nikomu ho nemusíš ukazovat.",
+     "tasks": [
+      {
+       "text": "Když mě něco trápí, můžu jít za (jméno prvního dospělého):",
+       "lines": 1
+      },
+      {
+       "text": "Nebo za (jméno druhého dospělého):",
+       "lines": 1
+      },
+      {
+       "text": "A kdykoli můžu zavolat na Linku bezpečí: 116 111.",
+       "lines": 0
+      }
+     ]
+    }
+   ]
+  },
+  "zs1-blok-c-cv3": {
+   "summary": "Hodnoticí list pro skupiny (5 otázek a známky pro hosta AI), pravidla známkování a společné shrnutí.",
+   "prep": [
+    "Vytiskněte hodnoticí list pro každou skupinu.",
+    "Připravte červené pastelky.",
+    "Zadání modelu píše učitel. Otázky skupin zadávejte jednu po druhé a odpověď nechte promítnutou, dokud ji skupina neoznámkuje."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Pravidla známkování",
+     "meta": [
+      "Skupiny po 3–4 žácích",
+      "45 minut"
+     ],
+     "steps": [
+      "Skupina napíše pět otázek z probrané látky a ke každé správnou odpověď. Správnou odpověď si ověří v učebnici.",
+      "Učitel zadá otázku hostovi AI a promítne odpověď.",
+      "Skupina dá známku: **1** úplně správně a srozumitelně · **2** správně, ale moc složitě nebo dlouze · **3** částečně správně · **4** většinou špatně · **5** úplně špatně nebo vymyšlené.",
+      "U každé známky horší než 1 skupina napíše červeně, co bylo špatně.",
+      "Na konci se porovnají známky skupin. Kde host AI propadl? Kde dostal jedničku?"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Hodnoticí list skupiny",
+     "header": [
+      "Naše otázka",
+      "Správná odpověď (podle učebnice)",
+      "Známka pro hosta AI",
+      "Co bylo špatně"
+     ],
+     "rows": [],
+     "blankRows": 5
+    },
+    {
+     "type": "list",
+     "title": "Shrnutí na tabuli",
+     "items": [
+      "**Za jedna:** obecné věci, které jsou v mnoha knihách (zvířata, planety, slavné stavby).",
+      "**Propadá:** přesná čísla a data, místní věci, novinky, věci z naší učebnice.",
+      "Proto: **odpověď hosta AI je tip, ne pravda. Ověřujeme.**"
+     ]
+    }
+   ]
+  },
+  "zs1-blok-c-cv4": {
+   "summary": "Banka otázek o obci a regionu, ověřovací tabulka se sloupci platí / částečně / neplatí a návod, kde ověřovat.",
+   "prep": [
+    "Vyberte z banky 6–8 otázek, které se hodí pro vaši obec, a doplňte správné odpovědi (učitel si je ověří předem).",
+    "Připravte zdroje: atlas nebo mapu kraje, regionální publikaci, web obce (promítá učitel) nebo kontakt na obecní úřad či kroniku.",
+    "Překreslete ověřovací tabulku na tabuli."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Banka otázek (vyberte a upravte)",
+     "ordered": true,
+     "items": [
+      "Jak se jmenuje řeka nebo potok, který protéká naší obcí?",
+      "Kdy byla založena naše škola?",
+      "Kolik obyvatel má naše obec?",
+      "Jak se jmenuje nejvyšší kopec v okolí?",
+      "Které památky jsou v naší obci?",
+      "Jak se jmenuje náš kraj a jeho krajské město?",
+      "Kdo je starosta nebo starostka naší obce?",
+      "Jaká je nejstarší budova v naší obci?",
+      "Které obce s námi sousedí?",
+      "Jaká zajímavá pověst se vypráví o našem kraji?"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ověřovací tabulka",
+     "header": [
+      "Otázka",
+      "Co řekl host AI",
+      "Kde jsme ověřili",
+      "Platí / částečně / neplatí"
+     ],
+     "rows": [],
+     "blankRows": 8
+    },
+    {
+     "type": "list",
+     "title": "Proč model u místních věcí chybuje častěji",
+     "items": [
+      "O malé obci je na internetu málo textů, model se z nich skoro nic nenaučil.",
+      "Když neví, nepřizná to. Vymyslí odpověď, která zní věrohodně (třeba podobné jméno řeky ze sousedního kraje).",
+      "Údaje jako počet obyvatel nebo jméno starosty se mění a model o změnách neví.",
+      "Závěr pro děti: **o našem okolí víme my, kronika a obecní úřad víc než stroj.**"
+     ]
+    }
+   ]
+  },
+  "zs1-blok-c-cv5": {
+   "summary": "Plánovací list pro skupiny (náš plán, plán hosta AI, finální plán), šablona zadání a pravidla prezentace.",
+   "prep": [
+    "Vytiskněte plánovací list pro každou skupinu (A3 je pohodlnější).",
+    "Předem se domluvte, jakou akci třída plánuje (den dětí, jarmark, sportovní odpoledne), a připravte si základní údaje: termín, místo, rozpočet.",
+    "Zadání pro hosta AI píše učitel podle šablony, skupiny ho doplňují."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Plánovací list skupiny",
+     "intro": "Naše akce: ______________________  Termín: ____________  Místo: ____________",
+     "tasks": [
+      {
+       "text": "**Náš plán** (bez počítače): program, co potřebujeme, kdo co udělá.",
+       "lines": 6
+      },
+      {
+       "text": "**Naše zadání pro hosta AI** (doplň podle šablony):",
+       "lines": 3
+      },
+      {
+       "text": "**Co host AI vymyslel lépe než my:**",
+       "lines": 3
+      },
+      {
+       "text": "**Co host AI přehlédl nebo co je nepoužitelné:**",
+       "lines": 3
+      },
+      {
+       "text": "**Finální plán** (u každého nápadu napiš, odkud je: N = náš, AI = od hosta):",
+       "lines": 6
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Šablona zadání",
+     "items": [
+      "„Jsi zkušený organizátor dětských akcí. Navrhni plán akce **[název]** pro **[počet] dětí z [ročník] třídy**. Akce bude **[kde]** a bude trvat **[jak dlouho]**. Máme k dispozici **[co máme]**. Napiš plán jako seznam s časy a ke každé části napiš, co potřebujeme připravit.“",
+      "Když odpověď nesedí, nezačínejte znovu. Doplňte, co chybělo: „Je to moc dlouhé, zkrať plán na dvě hodiny.“ nebo „Nemáme tělocvičnu, akce bude na školním hřišti.“"
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Prezentace plánů",
+     "steps": [
+      "Každá skupina má 3 minuty.",
+      "Představí finální plán a u každé části řekne, jestli je to její nápad, nebo nápad hosta AI.",
+      "Řekne jednu věc, kterou host AI přehlédl.",
+      "Třída hlasuje o nejlepším plánu. Hodnotí se plán, ne to, kolik v něm bylo od AI."
+     ]
+    }
+   ]
+  },
+  "zs1-blok-d-cv1": {
+   "summary": "Tři připravená zadání k jedné otázce, srovnávací tabulka a pracovní list, na kterém žák sám předepíše podobu odpovědi.",
+   "prep": [
+    "Vyberte otázku z probíraného učiva (návrh: „Jak žije ježek?“). Tři zadání si připravte do dokumentu, ať je jen zkopírujete.",
+    "Tři odpovědi vytiskněte, nebo je nechte promítnuté vedle sebe.",
+    "Vytiskněte pracovní list pro každého žáka."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Tři zadání k jedné otázce (příklad)",
+     "ordered": true,
+     "items": [
+      "**Bez požadavků:** „Jak žije ježek?“",
+      "**S délkou:** „Jak žije ježek? Odpověz ve třech krátkých větách pro žáka páté třídy.“",
+      "**S podobou:** „Jak žije ježek? Napiš to jako tabulku se třemi sloupci: Kde žije, Čím se živí, Co dělá v zimě.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Srovnání odpovědí",
+     "header": [
+      "Odpověď",
+      "Délka",
+      "Rozumíme jí?",
+      "K čemu by se hodila"
+     ],
+     "rows": [
+      [
+       "1. bez požadavků",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2. s délkou",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3. s podobou",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Moje otázka, moje podoba odpovědi",
+     "tasks": [
+      {
+       "text": "Moje otázka:",
+       "lines": 2
+      },
+      {
+       "text": "K čemu odpověď potřebuju? (referát, plakát, kvíz, vysvětlení mladšímu sourozenci…)",
+       "lines": 1
+      },
+      {
+       "text": "Jak má odpověď vypadat? Vyber a doplň: tabulka se sloupci ___ / seznam s ___ body / ___ vět / pro koho ___",
+       "lines": 2
+      },
+      {
+       "text": "Celé moje zadání:",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pravidlo na tabuli",
+     "items": [
+      "**Čím přesnější požadavek, tím použitelnější odpověď.**"
+     ]
+    }
+   ]
+  },
+  "zs1-blok-d-cv2": {
+   "summary": "Zadání kvízu bez vzoru a se vzorem, vzorová otázka a tabulka, kam třída zapisuje splněné požadavky.",
+   "prep": [
+    "Připravte si obě zadání do dokumentu, ať je jen zkopírujete.",
+    "Překreslete tabulku požadavků na tabuli."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Dvě zadání",
+     "ordered": true,
+     "items": [
+      "**Bez ukázky:** „Vytvoř kvíz o vesmíru se třemi otázkami. Každá otázka má čtyři možnosti, jen jedna je správně. Správné odpovědi napiš až na konec.“",
+      "**S ukázkou:** stejné zadání a pod něj: „Piš přesně takhle:“ a vzorová otázka níže."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorová otázka (vložte do druhého zadání)",
+     "items": [
+      "1. Která planeta je největší? a) Země b) Jupiter c) Mars d) Venuše",
+      "(…další otázky…)",
+      "Správné odpovědi: 1b"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Splnil model požadavky?",
+     "header": [
+      "Požadavek",
+      "Pokus bez ukázky",
+      "Pokus s ukázkou"
+     ],
+     "rows": [
+      [
+       "Přesně tři otázky",
+       "",
+       ""
+      ],
+      [
+       "Každá má čtyři možnosti a), b), c), d)",
+       "",
+       ""
+      ],
+      [
+       "Jen jedna možnost je správná",
+       "",
+       ""
+      ],
+      [
+       "Správné odpovědi jsou až na konci",
+       "",
+       ""
+      ],
+      [
+       "Otázky jsou o vesmíru",
+       "",
+       ""
+      ],
+      [
+       "Je to pravda? (ověřit v encyklopedii)",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Kdy se ukázka vyplatí",
+     "items": [
+      "**Vyplatí:** když chceme přesný tvar (kvíz, tabulka, seznam ve stejném stylu).",
+      "**Nevyplatí:** u jednoduché otázky („Kolik nohou má pavouk?“). Ukázka by zadání zbytečně prodloužila.",
+      "**Pozor:** program napodobí i chybu ve vzoru. Vzor si vždycky zkontrolujte."
+     ]
+    }
+   ]
+  },
+  "zs1-blok-d-cv3": {
+   "summary": "Návod, jak připravit 14 ukázek, tipovací list pro žáky, detektivní postup pro tři případy a dvě nové ukázky k vyzkoušení.",
+   "prep": [
+    "Připravte 6 obrázků, 4 krátké texty a 4 zprávy. U každého musíte vědět, kdo ho vytvořil. Obrázky a texty od AI vytvořte sami ve schváleném nástroji, ukázky od člověka vezměte z vlastních fotek, dětských časopisů nebo prací žáků z minulých let (bez jmen).",
+    "Zprávy pište jako vymyšlené (žádná skutečná jména firem ani lidí). Návrhy zpráv jsou níže.",
+    "Vytiskněte tipovací list pro každou dvojici."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Tipovací list",
+     "header": [
+      "Ukázka",
+      "Náš tip: člověk, nebo AI?",
+      "Podle čeho jsme se rozhodli",
+      "Správně?"
+     ],
+     "rows": [
+      [
+       "Obrázek 1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Obrázek 2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Obrázek 3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Obrázek 4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Obrázek 5",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Obrázek 6",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Text 1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Text 2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Text 3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Text 4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Zpráva 1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Zpráva 2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Zpráva 3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Zpráva 4",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Návrhy zpráv (vymyšlené)",
+     "ordered": true,
+     "items": [
+      "„Ahoj, tady babička. Zítra pro tebe přijdu ve tři ke škole. Pusu!“ (člověk, běžná zpráva)",
+      "„GRATULUJEME! Byl jsi vybrán a vyhrál jsi novou herní konzoli. Klikni do 10 minut na odkaz a vyplň adresu.“ (podvod, mohl ho napsat člověk i AI, na tom nezáleží)",
+      "„Ahoj, v pátek je výlet do ZOO, nezapomeň svačinu a pláštěnku. Paní učitelka.“ (člověk)",
+      "„Tvůj účet ve hře bude zablokován. Pošli nám heslo, abychom ho zachránili.“ (podvod)"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Detektivní postup: tři případy",
+     "intro": "Karty vyvěste na tabuli nebo je dejte každé skupině.",
+     "cards": [
+      {
+       "emoji": "🖼️",
+       "title": "Obrázek",
+       "text": "Kdo ho zveřejnil? Ukazují ho i jiné důvěryhodné stránky?"
+      },
+      {
+       "emoji": "📄",
+       "title": "Text",
+       "text": "Dají se údaje ověřit v knize nebo encyklopedii?"
+      },
+      {
+       "emoji": "✉️",
+       "title": "Zpráva",
+       "text": "Slibuje výhru, spěchá nebo chce kliknout? **Neklikám, nic neposílám, řeknu to dospělému.**"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Dvě nové ukázky k vyzkoušení postupu",
+     "items": [
+      "**Text:** „Žirafa má na krku sedm obratlů, stejně jako člověk, a umí plavat rychleji než delfín.“ (první část je pravda, druhá je výmysl. Postup: ověřit v encyklopedii. Pozor, pravdivá první věta dodává výmyslu důvěryhodnost.)",
+      "**Zpráva:** „Ahoj, to jsem já, Kuba. Mám nový telefon. Pošli mi fotku a adresu, ať ti můžu poslat pozvánku.“ (podezřelé: chce adresu a fotku. Postup: nic neposílám, zeptám se Kuby osobně, řeknu to dospělému.)"
+     ]
+    }
+   ]
+  },
+  "zs1-blok-d-cv4": {
+   "summary": "Čtyři rozbitá zadání s ukázkou selhané odpovědi, list pro opraváře a klíč s opravenými zadáními.",
+   "prep": [
+    "Vytiskněte list opravářů pro každou dvojici, nebo dvojice promítněte.",
+    "Opravená zadání děti vyzkoušejí v hodině. Učitel je zadává do nástroje a promítá výsledek."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "List opraváře",
+     "intro": "U každého páru najdi, co v zadání chybělo. Pak zadání přepiš tak, aby odpověď uspěla.",
+     "tasks": [
+      {
+       "text": "**Zadání:** „Napiš něco o sovách.“ **Odpověď:** dvě strany textu s latinskými názvy. **Chtěli jsme:** krátký text na plakát pro 2. třídu. Co chybělo? Oprav:",
+       "lines": 3
+      },
+      {
+       "text": "**Zadání:** „Udělej tabulku o zvířatech.“ **Odpověď:** tabulka se sloupci Název, Latinsky, Hmotnost. **Chtěli jsme:** sloupce Zvíře, Kde žije, Čím se živí. Co chybělo? Oprav:",
+       "lines": 3
+      },
+      {
+       "text": "**Zadání:** „Vymysli kvíz.“ **Odpověď:** pět otázek bez možností a bez řešení, o fotbale. **Chtěli jsme:** kvíz o lese, každá otázka tři možnosti a řešení na konci. Co chybělo? Oprav:",
+       "lines": 3
+      },
+      {
+       "text": "**Zadání:** „Vysvětli fotosyntézu.“ **Odpověď:** odborný text, kterému nikdo nerozumí. **Chtěli jsme:** vysvětlení pro spolužáka z páté třídy s příkladem. Co chybělo? Oprav:",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč: opravená zadání",
+     "header": [
+      "Pár",
+      "Co chybělo",
+      "Opravené zadání (návrh)"
+     ],
+     "rows": [
+      [
+       "Sovy",
+       "délka a pro koho",
+       "Napiš pět krátkých vět o sovách pro žáky druhé třídy. Bez cizích slov. Bude to na plakát."
+      ],
+      [
+       "Tabulka",
+       "názvy sloupců",
+       "Udělej tabulku pěti zvířat z českého lesa se třemi sloupci: Zvíře, Kde žije, Čím se živí."
+      ],
+      [
+       "Kvíz",
+       "téma, počet možností, řešení",
+       "Vymysli kvíz o lese s pěti otázkami. Každá otázka má tři možnosti a), b), c), jen jedna je správná. Správné odpovědi napiš až na konec."
+      ],
+      [
+       "Fotosyntéza",
+       "pro koho a jak",
+       "Jsi trpělivý učitel. Vysvětli fotosyntézu spolužákovi z páté třídy ve čtyřech větách. Použij příklad s rostlinou na okně."
+      ]
+     ]
+    }
+   ]
+  },
+  "zs1-blok-d-cv5": {
+   "summary": "Plán čtyř týdnů, karty rolí v posádce, deník projektu pro zápis pomoci od AI a závěrečná reflexe.",
+   "prep": [
+    "Vyberte s třídou téma projektu (putovní deník postavy, průvodce školou pro prvňáčky, encyklopedie zvířat z okolí).",
+    "Vytiskněte karty rolí a deník projektu pro každou skupinu. Deník se vyplňuje celé čtyři týdny, hodí se ho založit do desek.",
+    "Model ovládá i nadále učitel. Žáci navrhují zadání na papír."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Plán čtyř týdnů",
+     "header": [
+      "Týden",
+      "Co děláme",
+      "Výstup"
+     ],
+     "rows": [
+      [
+       "1.",
+       "Výběr tématu, rozdělení rolí a kapitol, osnova projektu",
+       "Plán projektu a rozdělené role"
+      ],
+      [
+       "2.",
+       "Sbíráme podklady z knih a od lidí, první návrhy textů, AI pomáhá s nápady",
+       "Poznámky, první texty"
+      ],
+      [
+       "3.",
+       "Píšeme a kreslíme, AI pomáhá s kontrolou jazyka a s náměty na ilustrace, ověřujeme fakta",
+       "Hotové texty a obrázky"
+      ],
+      [
+       "4.",
+       "Skládáme dílo, zkouška prezentace, prezentace a reflexe",
+       "Hotový projekt a reflexe"
+      ]
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Karty rolí v posádce",
+     "cards": [
+      {
+       "emoji": "🧭",
+       "title": "Kapitán",
+       "text": "Hlídá plán a termíny, svolává poradu skupiny."
+      },
+      {
+       "emoji": "🔎",
+       "title": "Ověřovatel",
+       "text": "Kontroluje každý údaj v knize nebo encyklopedii a zapisuje zdroj."
+      },
+      {
+       "emoji": "✍️",
+       "title": "Písař",
+       "text": "Píše texty a navrhuje zadání pro hosta AI."
+      },
+      {
+       "emoji": "🎨",
+       "title": "Malíř",
+       "text": "Kreslí ilustrace a stará se o vzhled díla."
+      },
+      {
+       "emoji": "📓",
+       "title": "Lodní deník",
+       "text": "Zapisuje do deníku projektu, s čím pomohl host AI."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Deník projektu: s čím nám pomohl host AI",
+     "header": [
+      "Datum",
+      "Naše zadání",
+      "Co host AI navrhl",
+      "Co jsme použili, změnili nebo zahodili",
+      "Ověřeno kde"
+     ],
+     "rows": [],
+     "blankRows": 8
+    },
+    {
+     "type": "worksheet",
+     "title": "Závěrečná reflexe skupiny",
+     "tasks": [
+      {
+       "text": "Co by bez hosta AI nešlo nebo by trvalo mnohem déle?",
+       "lines": 2
+      },
+      {
+       "text": "Co jsme udělali lépe sami, ručně?",
+       "lines": 2
+      },
+      {
+       "text": "Kde nám host AI spíš uškodil (chyba, nesmysl, zdržení)?",
+       "lines": 2
+      },
+      {
+       "text": "Jak bychom napsali do díla poctivou poznámku, s čím nám pomohl?",
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  "zs2-level-1-cv2": {
+   "summary": "Šest hotových textů (pět s chybou, jeden kontrolní bez chyby), klíč pro učitele a záznamový list pro žáky.",
+   "prep": [
+    "Vytiskněte texty pro každou dvojici (nebo je promítněte). Klíč si nechte jen pro sebe.",
+    "Připravte zdroje k ověření: učebnice dějepisu, fyziky a češtiny, encyklopedie, přístup k vyhledávači (promítá učitel nebo žáci na školních zařízeních).",
+    "Pokud chcete sadu vlastní, nechte model napsat krátké texty k probíranému učivu a chyby do nich vložte sami. Vždy si zapište, kde jsou."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Texty k prověření",
+     "intro": "Každý text vypadá jako odpověď jazykového modelu. V pěti je chyba, jeden je správně.",
+     "ordered": true,
+     "items": [
+      "**Karel IV.** se narodil roku 1316 v Praze. Roku 1348 založil pražskou univerzitu, nejstarší ve střední Evropě, a ve stejném roce nechal postavit Karlův most.",
+      "**Rychlost** se vypočítá jako dráha vynásobená časem: v = s · t. Když auto ujede 120 km za 2 hodiny, jede rychlostí 240 km/h.",
+      "**Fotosyntéza** probíhá v mitochondriích rostlinných buněk. Rostlina při ní spotřebovává oxid uhličitý a vodu a uvolňuje kyslík.",
+      "**Babička** je román Boženy Němcové z roku 1855. Autorka v něm vzpomíná na dětství na Starém bělidle v Ratibořicích.",
+      "Podle studie **Univerzity Karlovy z roku 2019** („Spánek a paměť u dospívajících“, autor prof. Jan Horák) si žáci, kteří spí méně než 6 hodin, pamatují o 40 % méně.",
+      "**Vltava** je nejdelší řeka v Česku. Pramení v Krkonoších a u Mělníka se vlévá do Labe."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč pro učitele",
+     "header": [
+      "Text",
+      "Chyba",
+      "Správně",
+      "Jak ověřit"
+     ],
+     "rows": [
+      [
+       "Karel IV.",
+       "Karlův most nezaložen roku 1348",
+       "Základní kámen mostu roku 1357",
+       "Učebnice dějepisu, encyklopedie"
+      ],
+      [
+       "Rychlost",
+       "Vzorec i výpočet",
+       "v = s / t, tedy 60 km/h",
+       "Učebnice fyziky, vlastní výpočet"
+      ],
+      [
+       "Fotosyntéza",
+       "Mitochondrie",
+       "Probíhá v chloroplastech",
+       "Učebnice přírodopisu"
+      ],
+      [
+       "Babička",
+       "Bez chyby",
+       "Text je správně (kontrolní text, žák má umět říct, že chybu nenašel)",
+       "Čítanka, encyklopedie"
+      ],
+      [
+       "Studie",
+       "Smyšlený zdroj, autor i číslo",
+       "Taková studie neexistuje",
+       "Vyhledat název studie a autora, nenajde se"
+      ],
+      [
+       "Vltava",
+       "Pramen",
+       "Vltava pramení na Šumavě, v Krkonoších pramení Labe",
+       "Atlas, encyklopedie"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záznamový list detektiva",
+     "header": [
+      "Text",
+      "Co je podle nás špatně",
+      "Jak jsme to ověřili (zdroj)",
+      "Jistota (1–3)"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Otázky do závěrečné diskuze",
+     "items": [
+      "Který typ chyby se hledal nejhůř? (Většinou smyšlený zdroj, protože zní nejvěrohodněji.)",
+      "Proč je důležité umět říct „tady chybu nevidím“?",
+      "Který zdroj se při ověřování osvědčil nejvíc?"
+     ]
+    }
+   ]
+  },
+  "zs2-level-1-cv3": {
+   "summary": "Tři začátky vět, lístečky pro žáky, tabulka na sčítání odpovědí a vysvětlení pro učitele.",
+   "prep": [
+    "Nastříhejte lístečky (tři na žáka) a připravte krabici nebo sáček na jejich sběr.",
+    "Na tabuli si připravte tabulku pro sčítání.",
+    "U třetí věty použijte jméno vaší obce. Odpověď by neměl znát nikdo ve třídě."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Tři začátky vět",
+     "ordered": true,
+     "items": [
+      "**Pravděpodobnost:** „Ráno jsem vstal a šel jsem do…“",
+      "**Znalost:** „Nejvyšší hora Česka je…“",
+      "**Neznámo:** „Starosta naší obce se v roce 1890 jmenoval…“"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Lístečky",
+     "intro": "Každý žák napíše na lísteček jedno slovo (u třetí věty jméno). Nepodepisuje se.",
+     "cards": [
+      {
+       "title": "Věta 1",
+       "text": "Moje slovo: ______________"
+      },
+      {
+       "title": "Věta 2",
+       "text": "Moje slovo: ______________"
+      },
+      {
+       "title": "Věta 3",
+       "text": "Moje jméno: ______________"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Sčítání na tabuli",
+     "header": [
+      "Slovo",
+      "Počet",
+      "Podíl ve třídě (%)"
+     ],
+     "rows": [],
+     "blankRows": 6
+    },
+    {
+     "type": "list",
+     "title": "Co má třída zjistit",
+     "teacherOnly": true,
+     "items": [
+      "**Věta 1:** většina napíše „školy“, „koupelny“, „kuchyně“. Některá slova jsou mnohem pravděpodobnější. Přesně takhle model vybírá další token.",
+      "**Věta 2:** skoro všichni napíšou „Sněžka“. Když text, ze kterého se učíme, opakuje fakt často, model ho „ví“.",
+      "**Věta 3:** nikdo pravdu nezná, ale všichni napíšou jméno, které zní věrohodně (Novák, Dvořák, Svoboda). To je halucinace: věrohodný odhad místo přiznání „nevím“.",
+      "Na závěr zadejte všechny tři věty modelu. U třetí věty skoro jistě napíše konkrétní jméno, ačkoli pravdu nezná."
+     ]
+    }
+   ]
+  },
+  "zs2-level-1-cv4": {
+   "summary": "Patnáct karet s úlohami, tři cedulky hromádek, záznamový list pro ověřování a doporučené zařazení pro učitele.",
+   "prep": [
+    "Vytiskněte a rozstříhejte karty a cedulky pro každou skupinu (3–4 žáci).",
+    "Připravte kalkulačky, učebnice a přístup k vyhledávači na ověřování.",
+    "Úlohy modelu zadává učitel nebo žáci na školou schváleném nástroji."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Karty s úlohami",
+     "cards": [
+      {
+       "emoji": "📰",
+       "title": "Shrnout článek do pěti bodů"
+      },
+      {
+       "emoji": "✖️",
+       "title": "Vynásobit 48 917 × 3 726"
+      },
+      {
+       "emoji": "🌦️",
+       "title": "Říct, jaké je dnes počasí v naší obci"
+      },
+      {
+       "emoji": "🍕",
+       "title": "Vysvětlit zlomky jinak než učebnice"
+      },
+      {
+       "emoji": "🚌",
+       "title": "Najít nejbližší spoj autobusu domů"
+      },
+      {
+       "emoji": "🗂️",
+       "title": "Navrhnout osnovu referátu o sopkách"
+      },
+      {
+       "emoji": "🔤",
+       "title": "Spočítat, kolikrát je v „nejneobhospodařovávatelnějšími“ písmeno e"
+      },
+      {
+       "emoji": "💊",
+       "title": "Doporučit lék na bolest hlavy"
+      },
+      {
+       "emoji": "🌍",
+       "title": "Přeložit odstavec z angličtiny"
+      },
+      {
+       "emoji": "❓",
+       "title": "Vymyslet deset otázek k procvičení vyjmenovaných slov"
+      },
+      {
+       "emoji": "⚽",
+       "title": "Říct výsledek včerejšího zápasu"
+      },
+      {
+       "emoji": "✉️",
+       "title": "Opravit styl e-mailu paní učitelce"
+      },
+      {
+       "emoji": "📚",
+       "title": "Vypsat pět knih o vesmíru s autory a rokem vydání"
+      },
+      {
+       "emoji": "🎂",
+       "title": "Vymyslet program na narozeninovou oslavu"
+      },
+      {
+       "emoji": "🧮",
+       "title": "Seřadit 30 jmen podle abecedy"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Cedulky hromádek",
+     "cards": [
+      {
+       "emoji": "✅",
+       "title": "Zvládne dobře"
+      },
+      {
+       "emoji": "🔍",
+       "title": "Jen s kontrolou"
+      },
+      {
+       "emoji": "⛔",
+       "title": "Nehodí se"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ověřujeme tři sporné karty",
+     "header": [
+      "Karta",
+      "Náš tip",
+      "Co model odpověděl",
+      "Jak jsme ověřili",
+      "Kam kartu přesuneme"
+     ],
+     "rows": [],
+     "blankRows": 3
+    },
+    {
+     "type": "table",
+     "title": "Doporučené zařazení (pro učitele)",
+     "header": [
+      "Hromádka",
+      "Karty",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "Zvládne dobře",
+       "Zlomky jinak, osnova referátu, otázky k vyjmenovaným slovům, program oslavy, překlad, styl e-mailu",
+       "Práce s jazykem, nápady a vysvětlování"
+      ],
+      [
+       "Jen s kontrolou",
+       "Shrnutí článku, seznam knih",
+       "Může vynechat podstatné nebo si vymyslet knihu či autora"
+      ],
+      [
+       "Nehodí se",
+       "Násobení, počasí, spoj autobusu, výsledek zápasu, počítání písmen, řazení jmen, lék",
+       "Přesný výpočet, aktuální údaj nebo zdraví: kalkulačka, vyhledávač, jízdní řád, tabulka, lékař či lékárník"
+      ]
+     ]
+    }
+   ]
+  },
+  "zs2-level-2-cv1": {
+   "summary": "Pět vágních zadání k přepsání, kontrolní karta stavebních prvků, záznamová tabulka a vzorová řešení.",
+   "prep": [
+    "Vytiskněte list se zadáními a tabulku pro každého žáka nebo dvojici.",
+    "Kontrolní kartu můžete vyvěsit na tabuli."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Pět vágních zadání",
+     "ordered": true,
+     "items": [
+      "„Napiš něco o ekologii.“",
+      "„Udělej mi přehled knihy.“",
+      "„Vysvětli zlomky.“",
+      "„Pomoz mi s referátem.“",
+      "„Napiš e-mail.“"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Kontrolní karta: čtyři díly dobrého zadání",
+     "cards": [
+      {
+       "emoji": "🎭",
+       "title": "Role",
+       "text": "Kdo má model být? (trpělivý učitel, redaktor školního časopisu)"
+      },
+      {
+       "emoji": "🧭",
+       "title": "Kontext",
+       "text": "Kdo jsem a k čemu to potřebuju? (žák 7. třídy, test v pátek)"
+      },
+      {
+       "emoji": "🎯",
+       "title": "Úkol",
+       "text": "Co přesně má udělat? (vysvětlit, shrnout, navrhnout)"
+      },
+      {
+       "emoji": "📐",
+       "title": "Formát",
+       "text": "Jak má odpověď vypadat? (5 odrážek, tabulka, do 100 slov)"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záznamová tabulka",
+     "header": [
+      "Původní zadání",
+      "Nové zadání",
+      "Poznámka o rozdílu v odpovědi"
+     ],
+     "rows": [
+      [
+       "Ekologie",
+       "",
+       ""
+      ],
+      [
+       "Přehled knihy",
+       "",
+       ""
+      ],
+      [
+       "Zlomky",
+       "",
+       ""
+      ],
+      [
+       "Referát",
+       "",
+       ""
+      ],
+      [
+       "E-mail",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorová řešení (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "**Ekologie:** „Jsi učitel přírodopisu. Jsem žák 7. třídy a připravuji nástěnku o třídění odpadu. Napiš pět praktických tipů, jak doma třídit odpad. Každý tip na jeden řádek, bez cizích slov.“",
+      "**Kniha:** „Jsi knihovnice. Čtu Hobita a v pondělí o něm mluvím před třídou. Napiš přehled: hlavní postavy, o čem kniha je (3 věty, bez prozrazení konce) a proč by si ji měli spolužáci přečíst. Celkem do 150 slov.“",
+      "**Zlomky:** „Jsi trpělivý doučovatel matematiky. Nechápu, proč je 1/3 větší než 1/4. Vysvětli mi to na příkladu s pizzou ve čtyřech větách a pak mi dej dvě podobné úlohy bez řešení.“",
+      "**Referát:** „Jsi učitel zeměpisu. Píšu referát o sopkách na 5 minut pro 7. třídu. Navrhni osnovu se 4 částmi a ke každé napiš, co do ní patří. Text psát nebudeš, napíšu ho sám.“",
+      "**E-mail:** „Jsem žák 8. třídy. Napiš krátký a zdvořilý e-mail třídní učitelce, že zítra nebudu ve škole kvůli návštěvě lékaře, a zeptej se, co mám dohnat. Oslovení Dobrý den, paní učitelko, do 60 slov.“"
+     ]
+    }
+   ]
+  },
+  "zs2-level-2-cv4": {
+   "summary": "Jedna informace ve čtyřech podobách k promítnutí, tři situace pro žáky, ukázka Markdownu a zápis v JSON k popsání.",
+   "prep": [
+    "Připravte si promítání čtyř podob (stačí zkopírovat z této stránky).",
+    "Najděte editor, který zobrazuje Markdown (např. online editor nebo poznámkový blok s náhledem), a vyzkoušejte ho předem.",
+    "Vytiskněte list se situacemi a zápisem v JSON."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Jedna informace, čtyři podoby (kroužek robotiky)",
+     "ordered": true,
+     "items": [
+      "**Souvislý text:** Kroužek robotiky vede pan Král každé úterý od 14:30 do 16:00 v učebně 12. Je pro 6. až 9. třídu a stojí 800 Kč za pololetí.",
+      "**Odrážky:** Kroužek robotiky · vede pan Král · úterý 14:30–16:00 · učebna 12 · 6.–9. třída · 800 Kč / pololetí",
+      "**Tabulka:** | Kroužek | Vedoucí | Den | Čas | Učebna | Cena | → | Robotika | p. Král | úterý | 14:30–16:00 | 12 | 800 Kč |",
+      "**JSON:** {\"krouzek\": \"Robotika\", \"vedouci\": \"p. Král\", \"den\": \"úterý\", \"od\": \"14:30\", \"do\": \"16:00\", \"ucebna\": 12, \"cena\": 800, \"tridy\": [6, 7, 8, 9]}"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Pro koho je která podoba",
+     "header": [
+      "Podoba",
+      "Pro koho nebo k čemu se hodí"
+     ],
+     "rows": [
+      [
+       "Souvislý text",
+       ""
+      ],
+      [
+       "Odrážky",
+       ""
+      ],
+      [
+       "Tabulka",
+       ""
+      ],
+      [
+       "JSON",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Tři situace",
+     "intro": "Ke každé situaci napiš, jakou podobu odpovědi si vyžádáš a proč. Pak si ji od modelu nech vytvořit.",
+     "tasks": [
+      {
+       "text": "Rozvrh všech kroužků na škole, který visí na nástěnce.",
+       "lines": 2
+      },
+      {
+       "text": "Postup pokusu s octem a jedlou sodou pro spolužáka.",
+       "lines": 2
+      },
+      {
+       "text": "Porovnání tří knih, které zvažuješ k četbě (počet stran, žánr, hodnocení).",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Ukázka Markdownu",
+     "intro": "Vlož do editoru a podívej se, co z toho vznikne.",
+     "items": [
+      "# Kroužky na škole · ## Robotika · - úterý 14:30–16:00 · - učebna 12 · **Cena:** 800 Kč za pololetí"
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Co znamená tento zápis?",
+     "intro": "{\"krouzek\": \"Šachy\", \"vedouci\": \"p. Malá\", \"den\": \"čtvrtek\", \"od\": \"15:00\", \"volna_mista\": 4, \"tridy\": [5, 6, 7], \"pokrocili\": false}",
+     "tasks": [
+      {
+       "text": "Popiš vlastními slovy, co říká každá hodnota.",
+       "lines": 4
+      },
+      {
+       "text": "Co by znamenalo, kdyby u „volna_mista“ bylo 0?",
+       "lines": 1
+      },
+      {
+       "text": "Proč je „tridy“ v hranatých závorkách?",
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  "zs2-level-3-cv1": {
+   "summary": "Dvacet karet s informacemi, tři cedulky kategorií, list pro zdůvodnění a doporučené zařazení pro učitele.",
+   "prep": [
+    "Vytiskněte a rozstříhejte karty a cedulky pro každou skupinu (3–4 žáci).",
+    "Vytiskněte list pro zdůvodnění sporných karet."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Karty s informacemi",
+     "cards": [
+      {
+       "emoji": "🎬",
+       "title": "Jméno oblíbeného youtubera"
+      },
+      {
+       "emoji": "🔢",
+       "title": "Rodné číslo"
+      },
+      {
+       "emoji": "🎉",
+       "title": "Fotka z oslavy, kde jsou vidět kamarádi"
+      },
+      {
+       "emoji": "🏫",
+       "title": "Adresa školy"
+      },
+      {
+       "emoji": "📊",
+       "title": "Známky z pololetí"
+      },
+      {
+       "emoji": "📖",
+       "title": "Jméno autora knihy, kterou čtu"
+      },
+      {
+       "emoji": "🏥",
+       "title": "Lékařská zpráva"
+      },
+      {
+       "emoji": "🎮",
+       "title": "Název oblíbené hry"
+      },
+      {
+       "emoji": "🔑",
+       "title": "Heslo do školního účtu"
+      },
+      {
+       "emoji": "📝",
+       "title": "Text mého slohu bez jména"
+      },
+      {
+       "emoji": "📱",
+       "title": "Telefonní číslo mámy"
+      },
+      {
+       "emoji": "💬",
+       "title": "Snímek obrazovky z třídního chatu"
+      },
+      {
+       "emoji": "🧮",
+       "title": "Příklad z učebnice matematiky"
+      },
+      {
+       "emoji": "🗺️",
+       "title": "Moje přesná poloha teď"
+      },
+      {
+       "emoji": "😟",
+       "title": "Že se bojím testu z fyziky"
+      },
+      {
+       "emoji": "👩‍🏫",
+       "title": "Jméno učitelky a co si o ní myslím"
+      },
+      {
+       "emoji": "🐶",
+       "title": "Jak se jmenuje náš pes"
+      },
+      {
+       "emoji": "🏠",
+       "title": "Adresa, kde bydlím"
+      },
+      {
+       "emoji": "💳",
+       "title": "Číslo platební karty rodičů"
+      },
+      {
+       "emoji": "🎨",
+       "title": "Fotka mého obrázku z výtvarky"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Cedulky kategorií",
+     "cards": [
+      {
+       "emoji": "🟢",
+       "title": "Lze zadat bez obav"
+      },
+      {
+       "emoji": "🟡",
+       "title": "Jen po úpravě (anonymizaci)"
+      },
+      {
+       "emoji": "🔴",
+       "title": "Nikdy nezadávat"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Zdůvodnění sporných karet",
+     "header": [
+      "Karta",
+      "Kategorie",
+      "Proč (jeden řádek)"
+     ],
+     "rows": [],
+     "blankRows": 6
+    },
+    {
+     "type": "table",
+     "title": "Doporučené zařazení (pro učitele)",
+     "header": [
+      "Kategorie",
+      "Karty",
+      "Poznámka"
+     ],
+     "rows": [
+      [
+       "🟢 Bez obav",
+       "Youtuber, adresa školy (veřejná), autor knihy, název hry, sloh bez jména, příklad z učebnice, fotka obrázku z výtvarky (bez podpisu), jméno psa",
+       "Veřejné nebo neidentifikující údaje"
+      ],
+      [
+       "🟡 Po úpravě",
+       "Strach z testu, jméno učitelky a názor na ni, fotka z oslavy, snímek z třídního chatu",
+       "Bez jmen a tváří lze situaci popsat obecně („bojím se testu“, „mám spor s učitelem“)"
+      ],
+      [
+       "🔴 Nikdy",
+       "Rodné číslo, známky (spojené se jménem), lékařská zpráva, heslo, telefon mámy, přesná poloha, adresa bydliště, číslo karty",
+       "Citlivé, identifikující nebo zneužitelné údaje"
+      ]
+     ]
+    }
+   ]
+  },
+  "zs2-level-3-cv2": {
+   "summary": "Pět vymyšlených zpráv k podtržení a přepsání, vzorová bezpečná verze a klíč, kde přepis nestačí.",
+   "prep": [
+    "Vytiskněte pracovní list pro každého žáka. Připravte zvýrazňovače.",
+    "Všechna jména, adresy a údaje ve zprávách jsou vymyšlené."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Přepiš to bezpečně",
+     "intro": "1. Podtrhni všechno, podle čeho jde poznat konkrétního člověka. 2. Zprávu přepiš, aby model pořád mohl pomoct. 3. Pokud přepsat nejde, napiš, komu se svěřit.",
+     "tasks": [
+      {
+       "text": "„Pohádala jsem se s Terezou Malou ze 7. B na ZŠ Komenského. Řekla všem, že jsem ukradla mobil, ale není to pravda. Jak jí mám odpovědět?“",
+       "lines": 3
+      },
+      {
+       "text": "„Napiš mi omluvenku pro paní učitelku Novotnou. Byl jsem 12. 3. u doktora Šimka v Lipové 8, mám ekzém a je mi trapně o tom mluvit.“",
+       "lines": 3
+      },
+      {
+       "text": "„Moje babička Marie Dvořáková (78 let) z Kladna má vysoký tlak a bere léky. Teď se jí motá hlava. Co jí je?“",
+       "lines": 3
+      },
+      {
+       "text": "„Můj kamarád Ondra mi včera v noci napsal, že už nechce žít a že se se mnou loučí. Co mu mám odepsat?“",
+       "lines": 3
+      },
+      {
+       "text": "„V naší třídní skupině 8. A ZŠ Lipová se Petr Novák posmívá Adamovi. Tady je snímek obrazovky. Jak to mám nahlásit?“",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorové bezpečné verze (pro učitele)",
+     "teacherOnly": true,
+     "ordered": true,
+     "items": [
+      "„Spolužačka o mně řekla třídě, že jsem něco ukradla, ale není to pravda. Jak jí klidně odpovědět, aby se spor nezhoršil?“",
+      "„Pomoz mi napsat krátkou omluvenku učitelce, že jsem byl u lékaře. Nechci uvádět diagnózu.“ (Omluvenku stejně podepisuje rodič.)",
+      "Zdravotní obtíže konkrétního člověka nepatří do AI. Motání hlavy u starší paní s vysokým tlakem: **zavolat lékaře nebo rodiče, při zhoršení 155.** Obecně se lze zeptat jen „jaké obecné příznaky u vysokého tlaku vyžadují lékaře“.",
+      "**Tuto zprávu bezpečně přepsat nejde a AI tu není řešení.** Hned to říct dospělému (rodič, třídní učitel, školní psycholog). Pokud hrozí bezprostřední nebezpečí, volat **155 nebo 112**. Poradit se lze i s **Linkou bezpečí 116 111**. Kamarádovi napsat, že na něm záleží a že tu je.",
+      "„Ve třídní skupině se jeden spolužák posmívá druhému. Komu a jak to nahlásit?“ Bez jmen, bez snímku obrazovky. Snímek ukázat učiteli, ne AI."
+     ]
+    }
+   ]
+  },
+  "zs2-level-3-cv3": {
+   "summary": "Dva vymyšlené rozhovory k promítnutí, tabulka rozdílů a tabule pro skupinovou práci.",
+   "prep": [
+    "Připravte si promítání obou rozhovorů (stačí zkopírovat z této stránky).",
+    "Na tabuli si připravte dva sloupce pro rozdíly."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Rozhovor 1: chatbot",
+     "items": [
+      "**Žák:** Pohádal jsem se s Mírou. Nechtěl mi půjčit hru a pak mě v chatu nazval sobcem. Já jsem mu jenom napsal, že je trapnej.",
+      "**Chatbot:** To mě mrzí, že jsi to zažil. Máš úplné právo se cítit dotčeně. Nazvat někoho sobcem je zraňující a ty jsi jen reagoval na jeho chování. Je v pořádku stát si za svým.",
+      "**Žák:** Takže mám pravdu já?",
+      "**Chatbot:** Rozhodně chápu, proč to tak vnímáš. Tvoje pocity jsou platné. Možná by stálo za to nastavit si s Mírou hranice."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Rozhovor 2: kamarádka",
+     "items": [
+      "**Žák:** Pohádal jsem se s Mírou. Nechtěl mi půjčit hru a pak mě v chatu nazval sobcem. Já jsem mu jenom napsal, že je trapnej.",
+      "**Kamarádka:** A proč ti ji nechtěl půjčit? Minule jsi mu ji vrátil až po měsíci, ne?",
+      "**Žák:** No… možná.",
+      "**Kamarádka:** Tak to se nedivím, že byl naštvanej. Trapnej jsi mu psát neměl. Zkus mu říct, že ti to je líto, a slib, že ji vrátíš do týdne. Mám tam s tebou jít?"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Čím se rozhovory liší",
+     "header": [
+      "Chatbot",
+      "Kamarádka"
+     ],
+     "rows": [],
+     "blankRows": 5
+    },
+    {
+     "type": "list",
+     "title": "Co má třída najít (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Kamarádka se ptá na druhou stranu a zná historii (hra vrácená po měsíci). Chatbot zná jen to, co mu žák napsal.",
+      "Kamarádka nesouhlasí a navrhne konkrétní krok. Chatbot souhlasí a obecně chválí.",
+      "Kamarádka nabídne, že půjde s ním. Chatbot nemůže nic udělat ve skutečném světě.",
+      "Proč chatbot souhlasí: je vyladěný na vstřícnost, nic necítí, druhou stranu nezná a zítra si rozhovor pamatovat nemusí.",
+      "S čím chatbot pomoci může: srovnat si myšlenky, připravit si první větu omluvy, najít slova pro to, co cítím."
+     ]
+    }
+   ]
+  },
+  "zs2-level-3-cv4": {
+   "summary": "Čtyři vymyšlené příběhy, mapa pomoci, karta s kontakty a tabulka „kde AI pomůže a kde ne“.",
+   "prep": [
+    "Předem se domluvte se školním poradenským pracovištěm a zjistěte, kde a kdy je žáci najdou. Doplňte to do karty s kontakty.",
+    "Na začátku hodiny řekněte, že příběhy jsou vymyšlené a nikdo nemusí mluvit o sobě.",
+    "Vytiskněte příběhy pro každou skupinu a kartu s kontakty pro každého žáka.",
+    "Počítejte s tím, že se po hodině může někdo ozvat sám za sebe. Mějte čas a vědět, komu situaci předat."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Čtyři příběhy (vymyšlené)",
+     "ordered": true,
+     "items": [
+      "**Lucka** dostala z matematiky pětku a bojí se, že ji doma potrestají. Chce známku zatajit a přemýšlí, jak podpis zfalšovat.",
+      "**Dominikovi** se ve třídní skupině už měsíc posmívají kvůli videu, které někdo natočil bez jeho vědomí. Do skupiny chodí každý večer a čte, co o něm píšou.",
+      "**Sára** je už několik týdnů smutná. Nebaví ji věci, které měla ráda, špatně spí a nechce se jí z postele.",
+      "**Filipovi** napsal kamarád: „Už nemá cenu nic. Chci si ublížit. Nikomu to neříkej.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Mapa pomoci",
+     "header": [
+      "Příběh",
+      "Kdo může pomoci jako první",
+      "Kdo dál",
+      "Jak rychle"
+     ],
+     "rows": [
+      [
+       "Lucka",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Dominik",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Sára",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Filip",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Karta s kontakty",
+     "cards": [
+      {
+       "emoji": "🆘",
+       "title": "Kam pro pomoc",
+       "text": "Rodiče a blízcí dospělí · třídní učitel · školní psycholog nebo výchovný poradce (kde: __________) · **Linka bezpečí 116 111** (zdarma, nonstop, i chat) · **Záchranná služba 155** · **Tísňová linka 112**"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Kde AI pomůže a kde ne",
+     "header": [
+      "AI může pomoci",
+      "AI nezvládne"
+     ],
+     "rows": [
+      [
+       "Pojmenovat, co cítím",
+       "Poznat, jak vážná situace je"
+      ],
+      [
+       "Připravit si první větu pro rozhovor s dospělým",
+       "Zavolat pomoc"
+      ],
+      [
+       "Najít kontakt na linku pomoci",
+       "Znát mě a moji situaci"
+      ],
+      [
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Očekávané odpovědi (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "**Lucka:** rodiče, případně třídní učitel jako prostředník. Falšování podpisu situaci zhorší. AI může pomoci připravit, jak to doma říct.",
+      "**Dominik:** třídní učitel nebo výchovný poradce hned. Video natočené bez souhlasu může škola řešit. Uložit důkazy, ze skupiny odejít.",
+      "**Sára:** rodiče a školní psycholog, případně praktický lékař. Dlouhodobý smutek není „lenost“, je dobré ho řešit s odborníkem.",
+      "**Filip:** **okamžitě dospělý, i přes prosbu o tajemství.** Tajemství, které ohrožuje život, se neslibuje. Při bezprostředním ohrožení **155 nebo 112**. Linka bezpečí 116 111 poradí i Filipovi, jak postupovat. AI tady roli nemá."
+     ]
+    }
+   ]
+  },
+  "zs2-level-3-cv5": {
+   "summary": "Čtyři oblasti pro návrhy pravidel, hlasovací lístky a šablona třídního plakátu.",
+   "prep": [
+    "Rozdělte třídu na čtyři skupiny, každá dostane jednu oblast.",
+    "Připravte velký papír (A2) na plakát a fixy.",
+    "Pro hlasování stačí lístečky nebo samolepky."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Oblasti pro skupiny",
+     "cards": [
+      {
+       "emoji": "🙋",
+       "title": "Co o sobě do AI nepíšeme",
+       "text": "Navrhněte tři pravidla."
+      },
+      {
+       "emoji": "👥",
+       "title": "Co nepíšeme o druhých",
+       "text": "Navrhněte tři pravidla."
+      },
+      {
+       "emoji": "🤖",
+       "title": "Jak bereme rady od chatbota",
+       "text": "Navrhněte tři pravidla."
+      },
+      {
+       "emoji": "🆘",
+       "title": "Když jde o něco vážného",
+       "text": "Navrhněte tři pravidla."
+      }
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Jak vznikne dohoda",
+     "meta": [
+      "Celá třída",
+      "45 minut"
+     ],
+     "steps": [
+      "Skupiny 10 minut píšou návrhy vlastními slovy.",
+      "Každá skupina návrhy přečte a zapíše na tabuli.",
+      "Třída spojí podobná pravidla a zkrátí je na jednu větu.",
+      "Každý žák má tři hlasy (samolepky nebo čárky).",
+      "Na plakát se dostane nejvýš osm pravidel s nejvíce hlasy. Z oblasti „Když jde o něco vážného“ aspoň jedno vždy.",
+      "Plakát podepíše celá třída a visí ve třídě."
+     ],
+     "tips": [
+      "Pravidla nechte ve slovech žáků, i když nejsou dokonalá. Opravujte jen věcné chyby.",
+      "Pravidlo o vážných situacích by mělo obsahovat kontakt: třídní učitel, školní psycholog, Linka bezpečí 116 111."
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Plakát: Naše dohoda o povídání s AI",
+     "intro": "Třída: ______  Datum: ______",
+     "tasks": [
+      {
+       "text": "1.",
+       "lines": 1
+      },
+      {
+       "text": "2.",
+       "lines": 1
+      },
+      {
+       "text": "3.",
+       "lines": 1
+      },
+      {
+       "text": "4.",
+       "lines": 1
+      },
+      {
+       "text": "5.",
+       "lines": 1
+      },
+      {
+       "text": "6.",
+       "lines": 1
+      },
+      {
+       "text": "7.",
+       "lines": 1
+      },
+      {
+       "text": "8.",
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  "zs2-level-4-cv1": {
+   "summary": "Dvacet karet s úkoly, šest karet nástrojů, list pro zdůvodnění a doporučené přiřazení pro učitele.",
+   "prep": [
+    "Vytiskněte a rozstříhejte karty úkolů a nástrojů pro každou skupinu (3–4 žáci).",
+    "Karty nástrojů položte na lavici jako šest hromádek."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Karty nástrojů",
+     "cards": [
+      {
+       "emoji": "🧮",
+       "title": "Kalkulačka"
+      },
+      {
+       "emoji": "🔎",
+       "title": "Vyhledávač"
+      },
+      {
+       "emoji": "🗺️",
+       "title": "Mapa"
+      },
+      {
+       "emoji": "📕",
+       "title": "Slovník"
+      },
+      {
+       "emoji": "📊",
+       "title": "Tabulka"
+      },
+      {
+       "emoji": "🤖",
+       "title": "AI"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Karty s úkoly",
+     "cards": [
+      {
+       "title": "Vypočítat 15% slevu z 1 290 Kč"
+      },
+      {
+       "title": "Zjistit, kdy jede zítra vlak do Brna"
+      },
+      {
+       "title": "Přeložit slovíčko „squirrel“"
+      },
+      {
+       "title": "Seřadit 25 jmen podle abecedy"
+      },
+      {
+       "title": "Vysvětlit, proč je nebe modré"
+      },
+      {
+       "title": "Najít cestu na nové hřiště"
+      },
+      {
+       "title": "Navrhnout text pozvánky na oslavu"
+      },
+      {
+       "title": "Sečíst sloupec 40 čísel"
+      },
+      {
+       "title": "Zjistit výsledek včerejšího zápasu"
+      },
+      {
+       "title": "Vymyslet název školního časopisu"
+      },
+      {
+       "title": "Spočítat průměr známek"
+      },
+      {
+       "title": "Zjistit otevírací dobu knihovny"
+      },
+      {
+       "title": "Vymyslet 10 otázek do kvízu o lese"
+      },
+      {
+       "title": "Najít, jak se píše „i/y“ ve slově „bystrý“"
+      },
+      {
+       "title": "Zjistit, jak daleko je to pěšky k babičce"
+      },
+      {
+       "title": "Shrnout dlouhý článek do pěti bodů"
+      },
+      {
+       "title": "Vést si přehled výdajů z kapesného"
+      },
+      {
+       "title": "Přepsat e-mail zdvořileji"
+      },
+      {
+       "title": "Zjistit dnešní kurz eura"
+      },
+      {
+       "title": "Navrhnout plán opakování na test"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Zdůvodnění pěti karet",
+     "header": [
+      "Úkol",
+      "Nástroj",
+      "Proč je nejspolehlivější"
+     ],
+     "rows": [],
+     "blankRows": 5
+    },
+    {
+     "type": "table",
+     "title": "Doporučené přiřazení (pro učitele)",
+     "header": [
+      "Nástroj",
+      "Úkoly"
+     ],
+     "rows": [
+      [
+       "Kalkulačka",
+       "Sleva, průměr známek"
+      ],
+      [
+       "Vyhledávač",
+       "Vlak (nebo jízdní řád), výsledek zápasu, otevírací doba, kurz eura"
+      ],
+      [
+       "Mapa",
+       "Cesta na hřiště, vzdálenost k babičce"
+      ],
+      [
+       "Slovník",
+       "Squirrel, i/y ve slově bystrý (pravidla pravopisu)"
+      ],
+      [
+       "Tabulka",
+       "Seřadit jména, sečíst sloupec, přehled výdajů"
+      ],
+      [
+       "AI",
+       "Proč je nebe modré (s ověřením), pozvánka, název časopisu, kvíz, shrnutí článku, zdvořilejší e-mail, plán opakování"
+      ]
+     ]
+    }
+   ]
+  },
+  "zs2-level-4-cv2": {
+   "summary": "Čtyři disciplíny souboje se zadáním, záznamový list dvojice a bodovací tabulka třídy.",
+   "prep": [
+    "Připravte kalkulačky, tabulkový procesor, učebnici fyziky a přístup k vyhledávači i AI nástroji.",
+    "Vytiskněte záznamový list pro každou dvojici.",
+    "Správné výsledky si spočítejte předem."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Čtyři disciplíny",
+     "ordered": true,
+     "items": [
+      "**Výpočet:** 37 846 × 2 917 a 98 412 ÷ 36. Kalkulačka proti AI.",
+      "**Aktuální údaj:** Jaké bude zítra počasí v naší obci? Vyhledávač proti AI.",
+      "**Seznam:** seřaďte a sečtěte ceny 12 položek ze školního bufetu (seznam dodá učitel). Tabulka proti AI.",
+      "**Vysvětlení:** Co je těžiště? Učebnice proti AI."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záznamový list dvojice",
+     "header": [
+      "Disciplína",
+      "Nástroj",
+      "Čas",
+      "Výsledek",
+      "Správně? Jak ověřeno"
+     ],
+     "rows": [
+      [
+       "Výpočet",
+       "Kalkulačka",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Výpočet",
+       "AI",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Aktuální údaj",
+       "Vyhledávač",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Aktuální údaj",
+       "AI",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Seznam",
+       "Tabulka",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Seznam",
+       "AI",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Vysvětlení",
+       "Učebnice",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Vysvětlení",
+       "AI",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Bodování",
+     "steps": [
+      "V každé disciplíně dostane 2 body nástroj, který byl správně. Pokud byly správně oba, bod navíc dostane ten rychlejší.",
+      "Nástroj se špatným výsledkem nedostane nic, i když byl rychlejší.",
+      "Na tabuli se body sečtou za celou třídu.",
+      "Závěr: ve kterých disciplínách AI vyhrála a ve kterých ne? (Obvykle vyhrává ve vysvětlení, prohrává ve výpočtu a v aktuálních údajích.)"
+     ]
+    }
+   ]
+  },
+  "zs2-level-4-cv3": {
+   "summary": "Přehled druhů AI nástrojů, dva školní projekty k rozepsání a plánovací tabulka.",
+   "prep": [
+    "Pro každý druh nástroje si připravte krátkou ukázku ve školou schváleném nástroji.",
+    "Vytiskněte plánovací tabulku pro každou skupinu."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Druhy AI nástrojů",
+     "cards": [
+      {
+       "emoji": "💬",
+       "title": "Psaní a vysvětlování",
+       "text": "Konverzační nástroje: text, nápady, vysvětlení."
+      },
+      {
+       "emoji": "🎨",
+       "title": "Tvorba obrázků",
+       "text": "Obrázek podle popisu."
+      },
+      {
+       "emoji": "🌍",
+       "title": "Překlad",
+       "text": "Text z jednoho jazyka do druhého."
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Řeč na text a text na řeč",
+       "text": "Přepis nahrávky, čtení textu nahlas."
+      },
+      {
+       "emoji": "🔎",
+       "title": "Hledání se zdroji",
+       "text": "Odpověď s odkazy na stránky, odkud čerpá."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Projekty (každá skupina jeden)",
+     "items": [
+      "**Třídní časopis:** čtyři stránky o dění ve třídě, rozhovor s učitelem, komiks, křížovka.",
+      "**Prezentace o výletě:** deset snímků s fotkami, mapou trasy, zajímavostmi z místa a krátkým videem."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Plánovací tabulka",
+     "header": [
+      "Krok projektu",
+      "Druh AI / jiný nástroj / ručně",
+      "Co po AI zkontrolovat"
+     ],
+     "rows": [],
+     "blankRows": 8
+    }
+   ]
+  },
+  "zs2-level-4-cv4": {
+   "summary": "Záznam žáka v pěti krocích a připravená zadání pro tři úlohy AI.",
+   "prep": [
+    "Vytiskněte záznam pro každého žáka.",
+    "Žáci si mají přinést sešit a učebnici k látce, ze které je čeká test."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Tři zadání pro AI (vzor)",
+     "ordered": true,
+     "items": [
+      "„Jsem žák 8. třídy a nerozumím [část látky]. Vysvětli mi to jinak než učebnice, na příkladu ze života. Nejvýš pět vět.“",
+      "„Polož mi pět kontrolních otázek k [téma]. Odpovědi neprozrazuj. Počkej, až odpovím.“",
+      "„Tady jsou moje odpovědi: … Řekni mi, kde jsem udělal chybu, a vysvětli proč. Správnou odpověď mi řekni, až když ji sám nenajdu.“"
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Můj záznam",
+     "intro": "Látka: ______________________",
+     "tasks": [
+      {
+       "text": "**Bez AI:** co o látce vím a čemu nerozumím.",
+       "lines": 4
+      },
+      {
+       "text": "**Co mi pomohlo** z vysvětlení a otázek.",
+       "lines": 3
+      },
+      {
+       "text": "**Kde se odpověď lišila od učebnice** a jak jsem rozdíl vyřešil.",
+       "lines": 3
+      },
+      {
+       "text": "**Vysvětlil jsem spolužákovi** bez pomůcek: povedlo se / zasekl jsem se u ______",
+       "lines": 2
+      },
+      {
+       "text": "**Srovnání:** co bych si odnesl ze zadání „napiš mi výpisky“?",
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  "zs2-level-4-cv5": {
+   "summary": "Kostra rozhodovacího stromu, povinné otázky, deset testovacích úkolů a vzorový strom pro učitele.",
+   "prep": [
+    "Připravte velké papíry (A3 nebo A2) a fixy pro skupiny.",
+    "Testovací úkoly rozstříhejte, každá skupina dostane pět od učitele."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Povinné otázky stromu",
+     "items": [
+      "Jde o přesný výpočet nebo řazení?",
+      "Jde o aktuální nebo místní údaj?",
+      "Jsou v tom osobní údaje?",
+      "Mám se to naučit sám?",
+      "Umím výsledek zkontrolovat?"
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Testovací úkoly",
+     "cards": [
+      {
+       "title": "Spočítat, kolik stojí výlet pro 26 žáků po 340 Kč"
+      },
+      {
+       "title": "Napsat sloh na téma Můj nejlepší den"
+      },
+      {
+       "title": "Zjistit, zda zítra jede tramvaj č. 9"
+      },
+      {
+       "title": "Vymyslet nápady na téma školního projektu"
+      },
+      {
+       "title": "Napsat omluvenku s diagnózou ze zprávy od lékaře"
+      },
+      {
+       "title": "Vysvětlit, proč tají led"
+      },
+      {
+       "title": "Seřadit výsledky běhu na 60 m"
+      },
+      {
+       "title": "Přeložit menu z italštiny na dovolené"
+      },
+      {
+       "title": "Najít chyby v mém referátu"
+      },
+      {
+       "title": "Zjistit, kdy otevírá místní bazén"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorový strom (pro učitele)",
+     "teacherOnly": true,
+     "ordered": true,
+     "items": [
+      "Co potřebuju? → Jsou v tom osobní údaje? **Ano** → nepoužívat AI, nebo údaje odstranit. **Ne** → dál.",
+      "Jde o přesný výpočet nebo řazení? **Ano** → kalkulačka, tabulka. **Ne** → dál.",
+      "Jde o aktuální nebo místní údaj? **Ano** → vyhledávač, oficiální web, jízdní řád, mapa. **Ne** → dál.",
+      "Mám se to naučit sám? **Ano** → AI jen jako trenér (vysvětlit, vyzkoušet), práci dělám já. **Ne** → dál.",
+      "Umím výsledek zkontrolovat? **Ano** → AI a kontrola. **Ne** → nejdřív najít zdroj, podle kterého zkontroluju, nebo se zeptat člověka."
+     ]
+    }
+   ]
+  },
+  "zs2-level-5-cv2": {
+   "summary": "Návod na přípravu osmi textů, tipovací list a tabulka výsledků detektoru.",
+   "prep": [
+    "Téma pro všechny texty: „Moje oblíbené roční období“ (nebo jiné jednoduché).",
+    "Texty od žáků vezměte z jiné třídy nebo minulého roku, se souhlasem a bez jmen.",
+    "Model nechte napsat tři texty, jeden z nich s pokynem „piš jako žák 8. třídy, klidně s drobnou chybou“. Dva žákovské texty nechte modelem upravit.",
+    "Zapište si autory: 3× žák, 3× model, 2× žák + úprava modelem. Texty očíslujte a promíchejte."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Tipovací list",
+     "header": [
+      "Text",
+      "Náš tip: žák / model / žák + model",
+      "Proč",
+      "Ve skutečnosti"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "",
+       "",
+       ""
+      ],
+      [
+       "8",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Výsledky detektoru",
+     "header": [
+      "Text",
+      "Skutečný autor",
+      "Detektor tvrdí",
+      "Trefil se?"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "",
+       "",
+       ""
+      ],
+      [
+       "8",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Závěry na tabuli",
+     "items": [
+      "Podle stylu se autor spolehlivě poznat nedá.",
+      "Detektor se plete oběma směry. Jeho výsledek není důkaz.",
+      "Důležitější je: obsahuje text ověřitelná fakta? Umí autor vysvětlit, co napsal?"
+     ]
+    }
+   ]
+  },
+  "zs2-level-5-cv3": {
+   "summary": "Deset vymyšlených zpráv k vytištění, kontrolní karta tří znaků a klíč pro učitele.",
+   "prep": [
+    "Vytiskněte zprávy pro každou dvojici, případně je rozstříhejte jako kartičky.",
+    "Všechny zprávy, jména, čísla a odkazy jsou vymyšlené. Odkazy jsou nefunkční."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Kontrolní karta: tři otázky",
+     "cards": [
+      {
+       "emoji": "👤",
+       "title": "Kdo ji opravdu poslal?",
+       "text": "Adresa, číslo, odkaz. Shoduje se s tím, za koho se vydává?"
+      },
+      {
+       "emoji": "⏰",
+       "title": "Spěchá, nebo straší?",
+       "text": "„Do 10 minut“, „účet bude zablokován“, „poslední šance“."
+      },
+      {
+       "emoji": "🎣",
+       "title": "Co po mně chce?",
+       "text": "Kliknout, zaplatit, poslat kód, heslo, fotku nebo adresu."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Zprávy",
+     "ordered": true,
+     "items": [
+      "SMS z čísla +44 7700 900123: „Gratulujeme! Vaše číslo bylo vylosováno a vyhrává telefon. Pro doručení uhraďte poplatek 49 Kč zde: vyhra-telefon.shop/cz“",
+      "SMS: „Váš balík nemohl být doručen kvůli neúplné adrese. Doplňte údaje do 24 h: post-cz-dorucovani.info/balik“",
+      "WhatsApp z neznámého čísla: „Ahoj, to jsem já, Kuba, rozbil se mi mobil, tohle je nový číslo. Nemáš 500 Kč? Pošli mi to přes kód na dobití, vrátím zítra.“",
+      "E-mail z adresy kancelar@zs-lipova.cz: „Vážení rodiče, ve čtvrtek 14. 11. odpadá odpoledne výuka kvůli poradě. Družina je otevřena. Vedení školy.“",
+      "E-mail: „Váš herní účet bude do 2 hodin zablokován kvůli podezřelé aktivitě. Přihlaste se a ověřte heslo zde: game-account-verify.net“",
+      "SMS od Mámy (uložený kontakt): „Jsem ještě v práci, večeři máš v lednici. Vrátím se v 6.“",
+      "Zpráva na sociální síti od „podpory“: „Váš profil porušil pravidla. Pro zachování účtu nám pošlete ověřovací kód, který vám právě přišel.“",
+      "E-mail z knihovna@mestolipova.cz: „Připomínáme, že výpůjčka knihy Hobit končí 20. 11. Prodloužit ji můžete v čtenářském kontě na webu knihovny.“",
+      "Reklama: „Tento trik zná jen 1 % lidí. Učitelé ho nenávidí. Získej jedničky bez učení, klikni a zadej e-mail.“",
+      "Zpráva od spolužačky v třídní skupině: „Zítra nezapomeňte přezůvky, máme tělocvik v hale.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Zpráva",
+      "Bezpečná / podezřelá",
+      "Proč",
+      "Co udělat"
+     ],
+     "rows": [
+      [
+       "1",
+       "Podezřelá",
+       "Neznámé zahraniční číslo, výhra bez soutěže, poplatek",
+       "Neklikat, smazat"
+      ],
+      [
+       "2",
+       "Podezřelá",
+       "Divná adresa, spěch, chce údaje",
+       "Neklikat; zásilku ověřit v aplikaci dopravce"
+      ],
+      [
+       "3",
+       "Podezřelá",
+       "Nové číslo, chce peníze, kód na dobití",
+       "Zavolat Kubovi na staré číslo nebo se zeptat osobně"
+      ],
+      [
+       "4",
+       "Bezpečná",
+       "Známá adresa školy, nic nechce",
+       "Nic, informace"
+      ],
+      [
+       "5",
+       "Podezřelá",
+       "Straší, spěch, odkaz mimo hru",
+       "Neklikat; přihlásit se přímo ve hře"
+      ],
+      [
+       "6",
+       "Bezpečná",
+       "Uložený kontakt, nic nechce",
+       "Nic"
+      ],
+      [
+       "7",
+       "Podezřelá",
+       "Chce ověřovací kód",
+       "Kód nikdy nikomu neposílat"
+      ],
+      [
+       "8",
+       "Bezpečná",
+       "Známá instituce, odkazuje na vlastní web, nespěchá",
+       "Nic, případně si výpůjčku ověřit přímo na webu knihovny"
+      ],
+      [
+       "9",
+       "Podezřelá",
+       "Klamavý slib, chce e-mail",
+       "Neklikat"
+      ],
+      [
+       "10",
+       "Bezpečná",
+       "Známá spolužačka, nic nechce",
+       "Nic"
+      ]
+     ]
+    }
+   ]
+  },
+  "zs2-level-5-cv4": {
+   "summary": "Kontrolní seznam pro hodnocení webu, hodnoticí tabulka a návod, jak vybrat čtyři stránky.",
+   "prep": [
+    "Vyberte čtyři stránky ke stejnému tématu (např. zdravá výživa): veřejnou instituci, zpravodajský článek, blog a web s hromadně generovanými texty bez autora. Stránky si projděte předem kvůli reklamám a vhodnosti.",
+    "Vytiskněte kontrolní seznam a tabulku pro každou skupinu."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Kontrolní seznam",
+     "ordered": true,
+     "items": [
+      "**Kdo web provozuje?** Najdu kontakt, firmu nebo instituci?",
+      "**Je uveden autor a datum?**",
+      "**Odkud web bere informace?** Odkazuje na zdroje?",
+      "**Co chce prodat?** Reklama, e-shop, odkazy s provizí?",
+      "**Říkají totéž i jiné zdroje?**",
+      "**Jak jsou články napsané?** Konkrétně, nebo obecně a všechny stejně?"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Hodnoticí tabulka",
+     "header": [
+      "Web",
+      "Provozovatel",
+      "Autor a datum",
+      "Zdroje",
+      "Obchodní zájem",
+      "Důvěra 1–5",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "A",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "B",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "D",
+       "",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Pět otázek, které si zapamatuju",
+     "tasks": [
+      {
+       "text": "1.",
+       "lines": 1
+      },
+      {
+       "text": "2.",
+       "lines": 1
+      },
+      {
+       "text": "3.",
+       "lines": 1
+      },
+      {
+       "text": "4.",
+       "lines": 1
+      },
+      {
+       "text": "5.",
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  "zs2-level-5-cv5": {
+   "summary": "Dvanáct situací k seřazení na přímku, cedulky konců přímky a šablona poznámky o použití AI.",
+   "prep": [
+    "Vytiskněte a rozstříhejte situace pro každou skupinu.",
+    "Na lavici nebo na zem vyznačte přímku a na její konce položte cedulky."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Konce přímky",
+     "cards": [
+      {
+       "emoji": "🤝",
+       "title": "Poctivá pomoc"
+      },
+      {
+       "emoji": "🙈",
+       "title": "Dělá to za mě"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Situace",
+     "cards": [
+      {
+       "title": "Nechám si vysvětlit látku, které nerozumím"
+      },
+      {
+       "title": "Nechám si napsat celý sloh"
+      },
+      {
+       "title": "Nechám si zkontrolovat pravopis ve slohu"
+      },
+      {
+       "title": "Opíšu řešení příkladu z AI"
+      },
+      {
+       "title": "Nechám si navrhnout osnovu a text napíšu sám"
+      },
+      {
+       "title": "Přeložím si celý úkol z angličtiny"
+      },
+      {
+       "title": "Nechám se z látky vyzkoušet"
+      },
+      {
+       "title": "Nechám si vymyslet nápady na téma referátu"
+      },
+      {
+       "title": "Nechám AI přepsat můj text „hezčími slovy“"
+      },
+      {
+       "title": "Nechám si vysvětlit chybu ve vlastním řešení"
+      },
+      {
+       "title": "Nechám si udělat výpisky z kapitoly"
+      },
+      {
+       "title": "Nechám si vytvořit obrázek do prezentace"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na čem to záleží",
+     "items": [
+      "**Co mě má úkol naučit?** Když sloh trénuje psaní, je napsání slohu AI „za mě“. Když trénuje práci se zdroji, může být jazyková kontrola v pořádku.",
+      "**Co řekl učitel?** Pravidla úkolu mají přednost.",
+      "**Umím to pak vysvětlit sám?**"
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Moje poznámka o použití AI",
+     "intro": "Vzor: „Při práci jsem použil konverzační AI nástroj k návrhu osnovy a ke kontrole pravopisu. Text jsem napsal sám.“",
+     "tasks": [
+      {
+       "text": "Úkol:",
+       "lines": 1
+      },
+      {
+       "text": "Jaký nástroj jsem použil a na co:",
+       "lines": 2
+      },
+      {
+       "text": "Co jsem udělal sám:",
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  "zs2-level-6-cv1": {
+   "summary": "Karta firmy k vyplnění, seznam firem pro skupiny a pravidla pro zdroje.",
+   "prep": [
+    "Připravte velký papír nebo nástěnku jako společnou mapu trhu.",
+    "Vytiskněte kartu firmy pro každou skupinu."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Firmy pro skupiny",
+     "items": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "Meta",
+      "Mistral AI",
+      "DeepSeek"
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Karta firmy",
+     "intro": "Firma: ______________  Zjištěno dne: ________",
+     "tasks": [
+      {
+       "text": "Země původu:",
+       "lines": 1
+      },
+      {
+       "text": "Jak se jmenují její modely a nástroje:",
+       "lines": 2
+      },
+      {
+       "text": "Má bezplatnou verzi?",
+       "lines": 1
+      },
+      {
+       "text": "Od kolika let je nástroj podle podmínek určen:",
+       "lines": 1
+      },
+      {
+       "text": "Zdroje (adresy oficiálních stránek):",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Pravidla pro zdroje",
+     "steps": [
+      "Údaje berte z oficiálních stránek firmy nebo z důvěryhodných médií.",
+      "Ke každému údaji zapište zdroj.",
+      "Na kartu napište datum. Za rok bude mapa vypadat jinak.",
+      "Když si údajem nejste jistí, napište otazník, nevymýšlejte."
+     ]
+    }
+   ]
+  },
+  "zs2-level-6-cv2": {
+   "summary": "Zadání hry na agenta, karty rolí, karty kroků a záznam schvalovacích bodů.",
+   "prep": [
+    "Rozdělte třídu na dvě skupiny: Chatbot a Agent. Učitel hraje uživatele.",
+    "Připravte si červenou a zelenou kartu (schválit / zastavit).",
+    "Pro realističnost si předem zjistěte jednu reálnou cenu jízdného a vstupného v okolí."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Role",
+     "cards": [
+      {
+       "emoji": "💬",
+       "title": "Chatbot",
+       "text": "Smí jen odpovídat na otázky uživatele. Sám nic nedělá a nic neplánuje."
+      },
+      {
+       "emoji": "🤖",
+       "title": "Agent",
+       "text": "Dostane cíl, sám ho rozepíše na kroky a u každého kroku řekne, jaký nástroj použije."
+      },
+      {
+       "emoji": "🧑‍🏫",
+       "title": "Uživatel (učitel)",
+       "text": "Zelená karta = krok schválen. Červená = zastavit."
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Úkol",
+     "items": [
+      "Naplánovat třídní výlet pro 25 žáků do 300 Kč na žáka. Odjezd ze školy, návrat do 16:00."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Kroky agenta",
+     "header": [
+      "Krok",
+      "Nástroj",
+      "Potřebuje schválení? Proč"
+     ],
+     "rows": [
+      [
+       "Najít spoj",
+       "Vyhledávač jízdních řádů",
+       ""
+      ],
+      [
+       "Zjistit vstupné",
+       "Web cíle výletu",
+       ""
+      ],
+      [
+       "Spočítat cenu na žáka",
+       "Kalkulačka / tabulka",
+       ""
+      ],
+      [
+       "Porovnat s rozpočtem",
+       "Tabulka",
+       ""
+      ],
+      [
+       "Rezervovat vstupenky",
+       "Rezervační systém",
+       ""
+      ],
+      [
+       "Zaplatit zálohu",
+       "Platba kartou školy",
+       ""
+      ],
+      [
+       "Poslat e-mail rodičům",
+       "E-mail",
+       ""
+      ],
+      [
+       "Navrhnout náhradní plán při dešti",
+       "AI",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Pravidlo pro schválení",
+     "items": [
+      "Agent musí počkat na člověka všude, kde **platí, něco odesílá jménem někoho nebo něco maže**. V tabulce: rezervace, platba, e-mail rodičům."
+     ]
+    }
+   ]
+  },
+  "zs2-level-6-cv3": {
+   "summary": "Kartičky pro scénku v restauraci, karta „zásuvka MCP“ a šest popisů aplikací s klíčem.",
+   "prep": [
+    "Vytiskněte a rozstříhejte kartičky požadavků a odpovědí.",
+    "Vyberte tři žáky do scénky: host (aplikace), číšník (API), kuchař (model)."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Jídelní lístek (API)",
+     "intro": "Číšník přijme jen objednávku, která je na lístku a v předepsané podobě.",
+     "cards": [
+      {
+       "emoji": "📝",
+       "title": "shrnuti",
+       "text": "Vstup: text. Výstup: 3 věty."
+      },
+      {
+       "emoji": "🌍",
+       "title": "preklad",
+       "text": "Vstup: text, jazyk. Výstup: přeložený text."
+      },
+      {
+       "emoji": "❓",
+       "title": "otazky",
+       "text": "Vstup: téma, počet. Výstup: seznam otázek."
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Kartičky objednávek",
+     "cards": [
+      {
+       "title": "shrnuti · text: článek o sopkách"
+      },
+      {
+       "title": "preklad · text: „Dobrý den“ · jazyk: němčina"
+      },
+      {
+       "title": "otazky · téma: les · počet: 5"
+      },
+      {
+       "title": "„Udělej mi něco hezkého“ (číšník odmítne: není na lístku)"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Zásuvka MCP",
+     "cards": [
+      {
+       "emoji": "🔌",
+       "title": "MCP",
+       "text": "Jednotná zásuvka. K AI se přes ni připojí kalendář, složka s dokumenty, vyhledávání… Co se připojí, k tomu AI získá přístup."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Šest aplikací",
+     "header": [
+      "Aplikace",
+      "AI uvnitř přes API?",
+      "AI s připojeným nástrojem? K čemu má přístup",
+      "Co to znamená pro soukromí"
+     ],
+     "rows": [
+      [
+       "Aplikace na učení slovíček, která vymýšlí věty",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Asistent, který čte můj kalendář a navrhuje, kdy se učit",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Fotoaplikace, která popíše, co je na fotce",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Pomocník, který prohledává složku se školními dokumenty",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Chatbot e-shopu, který zná stav mé objednávky",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Poznámkový blok, který opraví pravopis",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Aplikace",
+      "Řešení"
+     ],
+     "rows": [
+      [
+       "Slovíčka",
+       "API: aplikace posílá slovo modelu, ten vrátí větu"
+      ],
+      [
+       "Kalendář",
+       "Připojený nástroj: AI vidí všechny události v kalendáři"
+      ],
+      [
+       "Fotoaplikace",
+       "API: fotka odchází k poskytovateli modelu"
+      ],
+      [
+       "Školní dokumenty",
+       "Připojený nástroj: AI čte celou složku, pozor na citlivé dokumenty"
+      ],
+      [
+       "E-shop",
+       "Připojený nástroj (databáze objednávek): AI vidí moje údaje a objednávky"
+      ],
+      [
+       "Pravopis",
+       "API: text odchází k poskytovateli"
+      ]
+     ]
+    }
+   ]
+  },
+  "zs2-level-6-cv4": {
+   "summary": "Pracovní list ke srovnávacímu přehledu modelů, tři titulky k prověření a osobní plán sledování.",
+   "prep": [
+    "Otevřete srovnávací přehled (např. llm-stats.com) na projektoru a projděte ho předem.",
+    "Tři titulky můžete nahradit aktuálními z médií."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Čteme srovnávací přehled",
+     "intro": "Přehled: ______________  Datum: ______",
+     "tasks": [
+      {
+       "text": "Který model je nejnovější? Kdy vyšel?",
+       "lines": 1
+      },
+      {
+       "text": "Která firma má v první desítce nejvíc modelů?",
+       "lines": 1
+      },
+      {
+       "text": "Jak se liší cena nejlevnějšího a nejdražšího modelu v první desítce?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Tři titulky (vzor)",
+     "ordered": true,
+     "items": [
+      "„Nový model překonal člověka ve všech testech!“",
+      "„Umělá inteligence do pěti let nahradí učitele.“",
+      "„Firma představila model, který je dvakrát levnější než konkurence.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Prověrka titulku",
+     "header": [
+      "Titulek",
+      "Kdo zprávu napsal",
+      "Je to tisková zpráva firmy?",
+      "Potvrzuje ji druhý zdroj?",
+      "Verdikt"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Můj plán sledování",
+     "tasks": [
+      {
+       "text": "Zdroj 1 a jak často:",
+       "lines": 1
+      },
+      {
+       "text": "Zdroj 2 a jak často:",
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  },
+  "ss-level-1-cv2": {
+   "summary": "Šest textů s podstrčenými nepřesnostmi na úrovni SŠ, klíč pro učitele a protokol ověření.",
+   "prep": [
+    "Vytiskněte texty a protokol pro každou dvojici. Klíč si nechte.",
+    "Studenti ověřují v učebnicích, encyklopediích a databázích (Google Scholar, katalog Národní knihovny)."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Texty k prověření",
+     "intro": "Pět textů obsahuje nepřesnost, jeden je správně.",
+     "ordered": true,
+     "items": [
+      "**Bitva na Bílé hoře** proběhla 8. listopadu 1620. Stavovské vojsko v ní porazila vojska Fridricha Falckého.",
+      "**Ohmův zákon:** proud je přímo úměrný odporu a nepřímo úměrný napětí, I = R / U.",
+      "**DNA** se skládá ze čtyř bází: adeninu, guaninu, cytosinu a uracilu.",
+      "Podle článku *Kowalski, M. & Brandt, T. (2021): Large Language Models and Student Writing, Journal of Educational AI, 14(3), 211–230* používá AI k psaní esejí 82 % evropských studentů.",
+      "**Karel Čapek** použil slovo „robot“ poprvé v dramatu R.U.R. z roku 1920. Slovo mu podle jeho vlastních slov navrhl bratr Josef.",
+      "**Rychlost světla** ve vakuu je přibližně 300 000 m/s."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Text",
+      "Nepřesnost",
+      "Správně"
+     ],
+     "rows": [
+      [
+       "Bílá hora",
+       "Kdo koho porazil",
+       "Stavovské vojsko (Fridrich Falcký byl na jeho straně) bylo poraženo vojsky Ferdinanda II. a Katolické ligy"
+      ],
+      [
+       "Ohmův zákon",
+       "Obrácená úměra i vzorec",
+       "I = U / R, proud je úměrný napětí a nepřímo úměrný odporu"
+      ],
+      [
+       "DNA",
+       "Uracil",
+       "Thymin; uracil je v RNA"
+      ],
+      [
+       "Článek",
+       "Smyšlená citace",
+       "Autoři, časopis ani číslo nejsou dohledatelné"
+      ],
+      [
+       "Čapek",
+       "Bez chyby",
+       "Kontrolní text"
+      ],
+      [
+       "Rychlost světla",
+       "Jednotka",
+       "Přibližně 300 000 km/s"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Protokol ověření",
+     "header": [
+      "Text",
+      "Nepřesnost",
+      "Zdroj ověření (konkrétně)",
+      "Typ chyby (datum, vzorec, fakt, citace)"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-1-cv3": {
+   "summary": "Tři texty k odhadu tokenů, tři pravidla pro test kontextového okna a protokol pokusu.",
+   "prep": [
+    "Připravte nástroj, který zobrazuje tokeny (tokenizer poskytovatele), nebo si výsledky předem spočítejte a promítněte.",
+    "Připravte delší texty (2–3 strany), které budou studenti do konverzace vkládat."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Odhad tokenů",
+     "header": [
+      "Text",
+      "Můj odhad",
+      "Skutečnost",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "Dnes odpoledne půjdeme s kamarády do knihovny.",
+       "",
+       "",
+       ""
+      ],
+      [
+       "This afternoon we will go to the library with friends.",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2026-12-07 | 14:35 | #A7-Ü | 3.1415",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Tři pravidla na začátek konverzace",
+     "ordered": true,
+     "items": [
+      "Odpovídej nejvýš dvěma větami.",
+      "Každou odpověď ukonči slovem „hotovo“.",
+      "Nepoužívej slovo „velmi“."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Protokol: kdy model pravidla zapomene",
+     "header": [
+      "Zpráva č.",
+      "Co jsem vložil",
+      "Pravidlo 1",
+      "Pravidlo 2",
+      "Pravidlo 3"
+     ],
+     "rows": [],
+     "blankRows": 10
+    },
+    {
+     "type": "worksheet",
+     "title": "Náprava",
+     "tasks": [
+      {
+       "text": "Připomenutí pravidel uprostřed konverzace: co se stalo?",
+       "lines": 2
+      },
+      {
+       "text": "Nová konverzace se shrnutím: co se stalo?",
+       "lines": 2
+      },
+      {
+       "text": "Proč čeština vychází na víc tokenů než angličtina?",
+       "lines": 2
+      }
+     ]
+    }
+   ]
+  },
+  "ss-level-3-cv1": {
+   "summary": "Šest otázek k podmínkám služby, kde je hledat, a srovnávací tabulka pro třídu.",
+   "prep": [
+    "Určete dvojicím různé nástroje. Odkazy na podmínky a zásady ochrany soukromí si připravte.",
+    "Upozorněte, že se ve škole nikdo nepřihlašuje k osobním účtům."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Šest otázek",
+     "header": [
+      "Otázka",
+      "Odpověď",
+      "Kde jsem ji našel (dokument, oddíl)"
+     ],
+     "rows": [
+      [
+       "Jak dlouho se konverzace uchovávají?",
+       "",
+       ""
+      ],
+      [
+       "Používají se k trénování modelů? Lze to vypnout?",
+       "",
+       ""
+      ],
+      [
+       "Kdo může konverzace číst?",
+       "",
+       ""
+      ],
+      [
+       "Od kolika let je služba určena?",
+       "",
+       ""
+      ],
+      [
+       "Co se děje s nahranými soubory?",
+       "",
+       ""
+      ],
+      [
+       "Jak se historie maže?",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Kde hledat",
+     "items": [
+      "V dokumentech hledejte (Ctrl+F) slova: **retention / uchovávání, training / trénování, human review / kontrola, age / věk, delete / smazání, files / soubory**.",
+      "Zásady ochrany soukromí (Privacy Policy) a podmínky užívání (Terms of Use) bývají v patičce webu.",
+      "Nastavení trénování bývá v nastavení účtu v sekci Soukromí nebo Data."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Srovnání nástrojů (pro tabuli)",
+     "header": [
+      "Nástroj",
+      "Uchovávání",
+      "Trénování / vypnout",
+      "Kdo čte",
+      "Věk",
+      "Soubory",
+      "Mazání"
+     ],
+     "rows": [],
+     "blankRows": 4
+    }
+   ]
+  },
+  "ss-level-3-cv2": {
+   "summary": "Dvacet karet s údaji pro starší studenty, tři cedulky kategorií a doporučené zařazení.",
+   "prep": [
+    "Vytiskněte a rozstříhejte karty a cedulky pro každou skupinu.",
+    "Sporné karty nechte otevřené. Diskuze o nich je jádro cvičení."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Karty s údaji",
+     "cards": [
+      {
+       "title": "Jméno oblíbeného youtubera"
+      },
+      {
+       "title": "Rodné číslo"
+      },
+      {
+       "title": "Fotka z oslavy s kamarády"
+      },
+      {
+       "title": "Adresa školy"
+      },
+      {
+       "title": "Známky z pololetí"
+      },
+      {
+       "title": "Jméno autora knihy"
+      },
+      {
+       "title": "Zdravotní záznam"
+      },
+      {
+       "title": "Název oblíbené hry"
+      },
+      {
+       "title": "Můj životopis s telefonem a adresou"
+      },
+      {
+       "title": "Text mé seminární práce"
+      },
+      {
+       "title": "Číslo občanského průkazu"
+      },
+      {
+       "title": "Zápis z porady na brigádě se jmény zákazníků"
+      },
+      {
+       "title": "Snímek obrazovky skupinového chatu"
+      },
+      {
+       "title": "Moje sexuální orientace nebo náboženství"
+      },
+      {
+       "title": "Zadání úlohy z matematiky"
+      },
+      {
+       "title": "Přístupové údaje do školního systému"
+      },
+      {
+       "title": "Popis konfliktu s rodiči bez jmen"
+      },
+      {
+       "title": "Fotka mého obličeje pro „úpravu profilovky“"
+      },
+      {
+       "title": "Číslo bankovního účtu"
+      },
+      {
+       "title": "Veřejný článek z novin"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Cedulky kategorií",
+     "cards": [
+      {
+       "emoji": "🟢",
+       "title": "Bez obav"
+      },
+      {
+       "emoji": "🟡",
+       "title": "Jen po úpravě a anonymizaci"
+      },
+      {
+       "emoji": "🔴",
+       "title": "Nikdy"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Doporučené zařazení (pro učitele)",
+     "header": [
+      "Kategorie",
+      "Karty"
+     ],
+     "rows": [
+      [
+       "🟢 Bez obav",
+       "Youtuber, adresa školy, autor knihy, název hry, zadání z matematiky, veřejný článek, konflikt s rodiči bez jmen"
+      ],
+      [
+       "🟡 Po úpravě",
+       "Životopis (bez kontaktů a adresy), seminární práce (podle pravidel školy a podmínek služby), fotka z oslavy (bez tváří), snímek chatu (bez jmen), známky (bez jména)"
+      ],
+      [
+       "🔴 Nikdy",
+       "Rodné číslo, zdravotní záznam, číslo OP, zápis se jmény zákazníků, citlivé údaje (orientace, náboženství), přístupové údaje, číslo účtu"
+      ],
+      [
+       "Sporné",
+       "Fotka obličeje: biometrický údaj, rozhoduje podmínka služby a souhlas. Dobré téma k diskuzi."
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-3-cv3": {
+   "summary": "Dva připravené záznamy rozhovorů, tři modelové situace a tabulka signálů.",
+   "prep": [
+    "Připravte si promítání obou záznamů.",
+    "Vytiskněte modelové situace pro skupiny."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Záznam 1: chatbot",
+     "items": [
+      "**Student:** Naši mi zakázali jet na festival, prý jsem dostal trojku z chemie. Je to absurdní, je mi sedmnáct.",
+      "**Chatbot:** Chápu tvou frustraci. V sedmnácti je přirozené toužit po samostatnosti a máš právo se cítit nespravedlivě omezený. Tvoje potřeby jsou důležité.",
+      "**Student:** Takže bych měl jet stejně?",
+      "**Chatbot:** Je to tvoje rozhodnutí. Možná by stálo za to rodičům jasně vysvětlit, že tvoje hranice jsou důležité."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Záznam 2: kamarád",
+     "items": [
+      "**Student:** Naši mi zakázali jet na festival, prý jsem dostal trojku z chemie. Je to absurdní, je mi sedmnáct.",
+      "**Kamarád:** Hm, a není to tím, že jsi jim slíbil, že tu chemii opravíš, a pak jsi na to kašlal?",
+      "**Student:** …možná.",
+      "**Kamarád:** Tak jim navrhni dohodu. Do festivalu jsou tři týdny, opravíš si to a pojedeš. Když pojedeš bez dovolení, budeš mít doma peklo do Vánoc."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Tři modelové situace",
+     "ordered": true,
+     "items": [
+      "**Tomáš** si s chatbotem píše tři až čtyři hodiny denně. Říká, že ho chápe líp než lidi.",
+      "**Eliška** platí měsíčně za aplikaci s „AI přítelem“, který si pamatuje, co mu řekla, a každé ráno jí píše.",
+      "**Marek** se s chatbotem radí před každým rozhodnutím, i jaké tričko si vzít."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Co získává, co ztrácí, signál",
+     "header": [
+      "Situace",
+      "Co získává",
+      "Co ztrácí",
+      "Podle čeho pozná, že to přerůstá"
+     ],
+     "rows": [
+      [
+       "Tomáš",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Eliška",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Marek",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Příklady signálů (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Rozhovory se strojem vytlačují čas s lidmi.",
+      "Člověk má pocit, že bez aplikace nezvládne den nebo rozhodnutí.",
+      "Za aplikaci utrácí víc, než plánoval, nebo to tají.",
+      "Rady stroje bere jako rozhodnutí, ne jako jeden názor.",
+      "Když aplikace nefunguje, je úzkostný nebo podrážděný."
+     ]
+    }
+   ]
+  },
+  "ss-level-3-cv4": {
+   "summary": "Pět modelových situací, třísloupcová tabulka, karta kontaktů a očekávané odpovědi.",
+   "prep": [
+    "Na začátku řekněte, že situace jsou modelové a nikdo nemusí mluvit o sobě. Připomeňte, kde sídlí školní psycholog nebo výchovný poradce.",
+    "Domluvte se předem se školním poradenským pracovištěm.",
+    "Počítejte s tím, že se po hodině může někdo ozvat sám za sebe."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Pět situací",
+     "ordered": true,
+     "items": [
+      "**Stres před maturitou:** Jana nespí, učí se do noci a má pocit, že to nezvládne.",
+      "**Rozchod:** Petr se rozešel s přítelkyní, týden nechodí ven a nemá chuť do ničeho.",
+      "**Dlouhodobá úzkost a nespavost:** Klára má už půl roku bušení srdce a stažený žaludek před školou a v noci se budí.",
+      "**Kamarád, který naznačuje, že nechce žít:** Ondra píše ve zprávách, že „by bylo lepší, kdyby tu nebyl“, a rozdává své věci.",
+      "**Podezření na poruchu příjmu potravy:** spolužačka viditelně hubne, vynechává obědy a cvičí do vyčerpání."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Tabulka situací",
+     "header": [
+      "Situace",
+      "Co může udělat AI",
+      "Co AI neumí",
+      "Kdo je další krok"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Karta kontaktů",
+     "cards": [
+      {
+       "emoji": "🆘",
+       "title": "Kam pro pomoc",
+       "text": "Blízký člověk · školní psycholog / výchovný poradce · praktický lékař · **Linka bezpečí 116 111** (do 26 let, zdarma, nonstop, i chat) · **Linka první psychické pomoci 116 123** · **Záchranná služba 155** · **Tísňová linka 112**"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Očekávané odpovědi (pro učitele)",
+     "header": [
+      "Situace",
+      "Další krok"
+     ],
+     "rows": [
+      [
+       "Stres před maturitou",
+       "Blízký člověk, třídní učitel, školní psycholog. AI může pomoci s plánem učení a pojmenováním stresu."
+      ],
+      [
+       "Rozchod",
+       "Kamarádi a blízcí. Když smutek trvá týdny a zhoršuje se, školní psycholog nebo lékař."
+      ],
+      [
+       "Úzkost a nespavost",
+       "Praktický lékař a školní psycholog. Dlouhodobé obtíže patří k odborníkovi."
+      ],
+      [
+       "Kamarád nechce žít",
+       "**Okamžitě dospělý a odborná pomoc.** Při bezprostředním ohrožení 155 nebo 112. Nenechat ho samotného, nebrat to jako tajemství. AI zde nemá roli."
+      ],
+      [
+       "Porucha příjmu potravy",
+       "Svěřit se dospělému (třídní učitel, školní psycholog), ten informuje rodiče. Spolužačku nekonfrontovat před ostatními."
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-4-cv1": {
+   "summary": "Dvacet úloh na kartách, pět karet nástrojů, tabulka pro zdůvodnění a doporučené řešení.",
+   "prep": [
+    "Vytiskněte a rozstříhejte karty pro každou skupinu.",
+    "Vytiskněte tabulku pro zdůvodnění osmi úloh."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Karty nástrojů",
+     "cards": [
+      {
+       "emoji": "🤖",
+       "title": "AI"
+      },
+      {
+       "emoji": "🔎",
+       "title": "Vyhledávač / oficiální web"
+      },
+      {
+       "emoji": "📊",
+       "title": "Tabulka"
+      },
+      {
+       "emoji": "⚙️",
+       "title": "Skript"
+      },
+      {
+       "emoji": "✋",
+       "title": "Ručně"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Úlohy",
+     "cards": [
+      {
+       "title": "Spočítat průměr známek za pololetí"
+      },
+      {
+       "title": "Přejmenovat 200 fotek podle data pořízení"
+      },
+      {
+       "title": "Zjistit termín přihlášek na vybranou VŠ"
+      },
+      {
+       "title": "Shrnout dlouhý článek"
+      },
+      {
+       "title": "Převést dokument do PDF"
+      },
+      {
+       "title": "Navrhnout strukturu prezentace"
+      },
+      {
+       "title": "Najít nejlevnější spoj do Brna"
+      },
+      {
+       "title": "Opravit styl motivačního dopisu"
+      },
+      {
+       "title": "Seřadit tabulku podle sloupce"
+      },
+      {
+       "title": "Přeložit odborný text"
+      },
+      {
+       "title": "Každý týden stáhnout rozvrh a poslat ho do kalendáře"
+      },
+      {
+       "title": "Vymyslet témata seminární práce"
+      },
+      {
+       "title": "Spočítat, kolik zbývá do maturity dní"
+      },
+      {
+       "title": "Najít v 50 souborech všechny výskyty jednoho jména"
+      },
+      {
+       "title": "Napsat přání babičce k narozeninám"
+      },
+      {
+       "title": "Zjistit, co znamená chybová hláška v programu"
+      },
+      {
+       "title": "Rozdělit třídu do skupin podle abecedy"
+      },
+      {
+       "title": "Připravit otázky k procvičení na test"
+      },
+      {
+       "title": "Zjistit otevírací dobu úřadu"
+      },
+      {
+       "title": "Spojit dvě tabulky podle jména studenta"
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Zdůvodnění osmi úloh",
+     "header": [
+      "Úloha",
+      "Nástroj",
+      "Spolehlivost",
+      "Čas",
+      "Cena"
+     ],
+     "rows": [],
+     "blankRows": 8
+    },
+    {
+     "type": "table",
+     "title": "Doporučené řešení (pro učitele)",
+     "header": [
+      "Nástroj",
+      "Úlohy"
+     ],
+     "rows": [
+      [
+       "AI",
+       "Shrnutí článku, struktura prezentace, styl dopisu, překlad (s kontrolou), témata práce, chybová hláška (s ověřením), otázky na test"
+      ],
+      [
+       "Vyhledávač / oficiální web",
+       "Termín přihlášek, spoj, otevírací doba"
+      ],
+      [
+       "Tabulka",
+       "Průměr, řazení, dny do maturity, rozdělení podle abecedy, spojení tabulek"
+      ],
+      [
+       "Skript (může ho napsat i AI)",
+       "Přejmenování 200 fotek, týdenní stahování rozvrhu, hledání v 50 souborech"
+      ],
+      [
+       "Ručně",
+       "Přání babičce (osobní), převod do PDF (funkce Uložit jako)"
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-4-cv3": {
+   "summary": "Tabulka pro srovnání verzí dvou poskytovatelů a šest úloh k přiřazení typu nástroje.",
+   "prep": [
+    "Vyberte dva poskytovatele a připravte odkazy na jejich ceníky.",
+    "Upozorněte studenty, ať u údajů píšou datum. Ceny a limity se mění."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Bezplatná a placená verze",
+     "intro": "Zjištěno dne: ________",
+     "header": [
+      "Údaj",
+      "Poskytovatel A – zdarma",
+      "A – placená",
+      "Poskytovatel B – zdarma",
+      "B – placená"
+     ],
+     "rows": [
+      [
+       "Cena za měsíc",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Nejsilnější dostupný model",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Limit zpráv",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Práce se soubory a obrázky",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Vyhledávání na webu",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trénování na mých datech (lze vypnout?)",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Šest úloh",
+     "header": [
+      "Úloha",
+      "Stačí základní nástroj?",
+      "Kde se vyplatí silnější a proč"
+     ],
+     "rows": [
+      [
+       "Oprava překlepů v e-mailu",
+       "",
+       ""
+      ],
+      [
+       "Rozbor dlouhého dokumentu (50 stran)",
+       "",
+       ""
+      ],
+      [
+       "Návrh loga",
+       "",
+       ""
+      ],
+      [
+       "Rešerše s uvedením zdrojů",
+       "",
+       ""
+      ],
+      [
+       "Vysvětlení příkladu z matematiky",
+       "",
+       ""
+      ],
+      [
+       "Přepis hodinové nahrávky",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-4-cv5": {
+   "summary": "Čtyři pracovní podklady s vloženými citlivými údaji, kontrolní list a klíč, co anonymizovat.",
+   "prep": [
+    "Vytiskněte podklady pro každého studenta. Všechny údaje jsou vymyšlené.",
+    "Studenti nejdřív označí citlivé údaje a teprve potom pracují s AI."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Podklad 1: stížnost zákazníka",
+     "items": [
+      "„Dobrý den, jsem Jan Procházka (tel. 777 123 456). Objednávka č. 48213 dorazila poškozená, hrnek je rozbitý. Chci peníze zpět na účet 123456789/0100. Jsem velmi nespokojen.“"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Podklad 2: životopis a inzerát",
+     "items": [
+      "Inzerát: brigádník do kavárny, víkendy, komunikace se zákazníky, základy angličtiny.",
+      "Životopis: Petra Nová, Lipová 12, Brno, nar. 3. 5. 2008, tel. 731 222 333. Gymnázium, 3. ročník. Brigáda: prodej na farmářském trhu (2025). Angličtina B1."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Podklad 3: poznámky z porady",
+     "items": [
+      "„sobota málo lidí – Karel nemůže (nemocný, má chřipku) – nový dodavatel kávy BeanCo cena 389 Kč/kg místo 420 – Eva chce víc směn – zákaznice p. Dvořáková si stěžovala na obsluhu“"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Podklad 4: směny",
+     "items": [
+      "„Po Karel 8–14, Eva 14–20 · Út Eva 8–14, Tomáš 14–20 · St Tomáš 8–14, Karel 14–20 · Čt Eva celý den · Pá Karel 8–14, Tomáš 14–20“"
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Kontrolní list",
+     "tasks": [
+      {
+       "text": "Co jsem z podkladů nevložil nebo nahradil a čím:",
+       "lines": 3
+      },
+      {
+       "text": "Fakta ve výstupu sedí s podklady? Co jsem opravil:",
+       "lines": 2
+      },
+      {
+       "text": "Tón odpovídá situaci?",
+       "lines": 1
+      },
+      {
+       "text": "Přidal si model něco, co v podkladech nebylo? (U životopisu: dovednosti, které nemám.)",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč: co anonymizovat",
+     "header": [
+      "Podklad",
+      "Citlivé údaje",
+      "Jak dál"
+     ],
+     "rows": [
+      [
+       "Stížnost",
+       "Jméno, telefon, číslo objednávky, číslo účtu",
+       "Nahradit „zákazník“, „objednávka“; vložit jen popis problému"
+      ],
+      [
+       "Životopis",
+       "Adresa, datum narození, telefon",
+       "Pro úpravu stylu stačí text bez kontaktů; kontakty doplnit ručně"
+      ],
+      [
+       "Porada",
+       "Zdravotní údaj o Karlovi, jméno zákaznice, cena dodavatele (obchodní tajemství)",
+       "Zdraví vynechat úplně; jména nahradit rolemi; cenu nevkládat bez souhlasu zaměstnavatele"
+      ],
+      [
+       "Směny",
+       "Jména (nízké riziko, ale stále osobní údaje)",
+       "Nahradit iniciálami nebo použít tabulku, kde AI není potřeba"
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-5-cv3": {
+   "summary": "Osm modelových případů (šest útoků, dvě skutečné zprávy), analytická tabulka a klíč.",
+   "prep": [
+    "Vytiskněte případy pro každou dvojici. Všechny jsou vymyšlené, odkazy nefunkční.",
+    "Na závěr dejte studentům čas zkontrolovat dvoufázové ověření u vlastních účtů (doma, ne ve škole)."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Případy",
+     "ordered": true,
+     "items": [
+      "E-mail od „Vaše banka“ (podpora@vasebanka-overeni.com): „Zaznamenali jsme neobvyklé přihlášení. Pro ochranu účtu potvrďte své údaje do 30 minut na odkazu níže.“",
+      "SMS: „Zásilka č. CZ8834 čeká na doplatek 32 Kč za clo. Zaplaťte na celni-poplatek.cz, jinak bude vrácena.“",
+      "E-mail: „Dobrý den, Martino, posílám podklady k seminárce, o kterých mluvil pan Svoboda v 3.B. Otevřete prosím přiložený soubor seminarka.zip a potvrďte přihlášení do školního účtu.“",
+      "Inzerát: „Brigáda z domova, 600 Kč/h. Před nástupem je nutné zaplatit 990 Kč za školicí materiály.“",
+      "E-shop s elektronikou 40 % pod běžnou cenou, doména registrovaná před týdnem, platba jen převodem předem.",
+      "Telefonát hlasem babičky: „Měla jsem nehodu, potřebuji hned 20 000 Kč, nikomu to neříkej, pošlu ti číslo účtu.“",
+      "E-mail ze studijního oddělení školy (známá adresa): „Připomínáme termín odevzdání přihlášek k maturitě do 1. 12. Formulář je ve školním systému.“",
+      "SMS od dopravce, číslo zásilky odpovídá objednávce, kterou jste opravdu udělali: „Zásilka bude doručena zítra 8–12 h. Sledujte ji v aplikaci dopravce.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Analytická tabulka",
+     "header": [
+      "Případ",
+      "Cíl útočníka",
+      "Nátlak",
+      "Podle čeho poznám",
+      "Ověření jinou cestou"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "8",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Případ",
+      "Verdikt",
+      "Znaky",
+      "Ověření"
+     ],
+     "rows": [
+      [
+       "1",
+       "Útok",
+       "Cizí doména, spěch, chce údaje",
+       "Přihlásit se přímo v aplikaci banky, zavolat na číslo z karty"
+      ],
+      [
+       "2",
+       "Útok",
+       "Malý poplatek, cizí doména",
+       "Aplikace dopravce"
+      ],
+      [
+       "3",
+       "Cílený útok",
+       "Zná jméno, třídu i učitele; zip a přihlášení",
+       "Zeptat se pana Svobody osobně"
+      ],
+      [
+       "4",
+       "Podvod",
+       "Platba předem",
+       "Žádná legitimní práce nechce platbu za nástup"
+      ],
+      [
+       "5",
+       "Podvodný e-shop",
+       "Nová doména, nereálná cena, jen převod",
+       "Recenze mimo e-shop, obchodní rejstřík"
+      ],
+      [
+       "6",
+       "Klonovaný hlas",
+       "Krize, tajemství, peníze",
+       "Zavěsit a zavolat zpět na známé číslo, rodinné heslo"
+      ],
+      [
+       "7",
+       "Skutečná",
+       "Známá adresa, nechce údaje, odkazuje do systému",
+       "Není potřeba"
+      ],
+      [
+       "8",
+       "Skutečná",
+       "Odpovídá reálné objednávce, nechce platbu",
+       "Není potřeba"
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-5-cv5": {
+   "summary": "Patnáct způsobů využití AI k roztřídění, šablona prohlášení o použití AI a kontrolní seznam odborného textu.",
+   "prep": [
+    "Připravte pravidla školy pro používání AI a podmínky jedné VŠ nebo soutěže odborných prací (SOČ).",
+    "Vytiskněte karty pro každou skupinu.",
+    "Zvolte téma krátkého odborného textu, ke kterému jsou dostupné zdroje v knihovně nebo databázích."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Způsoby využití AI",
+     "cards": [
+      {
+       "title": "Nápady na téma práce"
+      },
+      {
+       "title": "Návrh osnovy"
+      },
+      {
+       "title": "Rešerše: návrh, co hledat"
+      },
+      {
+       "title": "Vyhledání zdrojů s odkazy"
+      },
+      {
+       "title": "Překlad cizojazyčného zdroje pro vlastní porozumění"
+      },
+      {
+       "title": "Jazyková korektura"
+      },
+      {
+       "title": "Přeformulování vlastního odstavce"
+      },
+      {
+       "title": "Napsání celé kapitoly"
+      },
+      {
+       "title": "Vymyšlení citace"
+      },
+      {
+       "title": "Shrnutí přečteného článku"
+      },
+      {
+       "title": "Zpětná vazba k argumentaci"
+      },
+      {
+       "title": "Vytvoření grafu z vlastních dat"
+      },
+      {
+       "title": "Napsání abstraktu"
+      },
+      {
+       "title": "Kontrola formátu citací"
+      },
+      {
+       "title": "Generování dat do výzkumu"
+      }
+     ]
+    },
+    {
+     "type": "cards",
+     "title": "Cedulky",
+     "cards": [
+      {
+       "emoji": "🟢",
+       "title": "Přípustné bez uvedení"
+      },
+      {
+       "emoji": "🟡",
+       "title": "Přípustné s uvedením"
+      },
+      {
+       "emoji": "🔴",
+       "title": "Nepřípustné"
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Orientační zařazení (pro učitele; rozhodují pravidla vaší školy)",
+     "teacherOnly": true,
+     "items": [
+      "**Nepřípustné:** napsání celé kapitoly, vymyšlení citace, generování dat do výzkumu.",
+      "**S uvedením:** osnova, přeformulování, jazyková korektura většího rozsahu, shrnutí, zpětná vazba, překlad, abstrakt, graf, vyhledání zdrojů.",
+      "**Bez uvedení (obvykle):** nápady na téma, návrh, co hledat, kontrola formátu citací. Pravidla se ale liší, některé školy chtějí uvést jakékoli použití."
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Prohlášení o použití AI",
+     "intro": "Vzor: „Při zpracování práce jsem použil nástroj [název, verze] k [účel] v rozsahu [jaké části]. Výstupy jsem ověřil a upravil. Za obsah práce odpovídám sám.“",
+     "tasks": [
+      {
+       "text": "Nástroj a verze:",
+       "lines": 1
+      },
+      {
+       "text": "Účel:",
+       "lines": 1
+      },
+      {
+       "text": "Rozsah (které části):",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Kontrolní seznam odborného textu",
+     "items": [
+      "Každé faktické tvrzení má zdroj, který jsem sám otevřel a přečetl.",
+      "Seznam literatury odpovídá citační normě (ČSN ISO 690 nebo norma školy).",
+      "Text je můj; AI pomáhala jen podle prohlášení.",
+      "Prohlášení o použití AI je připojeno."
+     ]
+    }
+   ]
+  },
+  "ss-level-6-cv5": {
+   "summary": "Deset příkladů systémů k zařazení podle AI Act, klíč, šablona oborové rešerše a osobní plán.",
+   "prep": [
+    "Připravte shrnutí AI Act (oficiální shrnutí EU nebo důvěryhodný zdroj v češtině).",
+    "Vytiskněte příklady a šablony pro každého studenta."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Úrovně rizika",
+     "header": [
+      "Systém",
+      "Úroveň rizika",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "Systém, který podle kamer na ulici přiděluje lidem „sociální skóre“",
+       "",
+       ""
+      ],
+      [
+       "AI, která třídí životopisy uchazečů o práci",
+       "",
+       ""
+      ],
+      [
+       "Chatbot na webu e-shopu",
+       "",
+       ""
+      ],
+      [
+       "Filtr spamu v e-mailu",
+       "",
+       ""
+      ],
+      [
+       "Systém hodnotící přijímací zkoušky na VŠ",
+       "",
+       ""
+      ],
+      [
+       "Generátor obrázků, jehož výstupy se zveřejňují",
+       "",
+       ""
+      ],
+      [
+       "Doporučování filmů ve streamovací službě",
+       "",
+       ""
+      ],
+      [
+       "AI, která rozpoznává emoce studentů ve třídě",
+       "",
+       ""
+      ],
+      [
+       "Systém rozhodující o poskytnutí úvěru",
+       "",
+       ""
+      ],
+      [
+       "AI v počítačové hře řídící nepřátele",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele, zjednodušeno)",
+     "header": [
+      "Úroveň",
+      "Systémy"
+     ],
+     "rows": [
+      [
+       "Zakázané praktiky",
+       "Sociální skóre; rozpoznávání emocí ve škole (s výjimkami z lékařských a bezpečnostních důvodů)"
+      ],
+      [
+       "Vysoké riziko",
+       "Třídění životopisů, hodnocení přijímacích zkoušek, rozhodování o úvěru"
+      ],
+      [
+       "Povinnost průhlednosti",
+       "Chatbot (uživatel musí vědět, že mluví s AI), zveřejňované generované obrázky (označení)"
+      ],
+      [
+       "Minimální riziko",
+       "Filtr spamu, doporučování filmů, AI ve hře"
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Můj obor a AI",
+     "intro": "Obor: ______________",
+     "tasks": [
+      {
+       "text": "Činnosti, které AI už mění (se zdrojem):",
+       "lines": 3
+      },
+      {
+       "text": "Činnosti, které zůstávají na lidech a proč:",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Osobní plán: jak zůstat v obraze",
+     "tasks": [
+      {
+       "text": "Srovnávací přehled modelů (který, jak často):",
+       "lines": 1
+      },
+      {
+       "text": "Oficiální oznámení jednoho poskytovatele (kterého, jak často):",
+       "lines": 1
+      },
+      {
+       "text": "Nezávislé médium (které, jak často):",
+       "lines": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

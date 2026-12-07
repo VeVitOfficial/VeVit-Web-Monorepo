@@ -4,10 +4,11 @@
 
 import Link from "next/link";
 import { isStaff, lessonUnlocked, type AifbAccess } from "@/lib/edu/aifb/access";
-import { getPupilLayer } from "@/lib/edu/aifb/content";
+import { getGuideVoice, getMaterials, getPupilLayer } from "@/lib/edu/aifb/content";
 import { lessonEditPath } from "@/lib/edu/aifb/edits";
 import { DATA_PROTECTION_ANCHOR, showsDataProtection } from "@/lib/edu/aifb/guide";
 import { aifbT } from "@/lib/edu/aifb/i18n";
+import { motifOf } from "@/lib/edu/aifb/voice";
 import { publicLayer, pupilVisible } from "@/lib/edu/aifb/pupil";
 import { categoryPath, guidePath, hubPath, lessonPath, lessonSlug, levelPath, levelSlug } from "@/lib/edu/aifb/routes";
 import type { AifbContent, ExerciseLesson, Level } from "@/lib/edu/aifb/types";
@@ -15,6 +16,7 @@ import type { EduLocale } from "@/lib/edu/i18n-data";
 import { EditLink } from "./access-ui";
 import { Paragraphs } from "./blocks";
 import { Crumbs } from "./crumbs";
+import { GuideSays } from "./guide-character";
 import { PupilLayerView } from "./interactive/pupil-layer";
 import { ExerciseBody } from "./lesson-body";
 import { LessonProgressControls } from "./lesson-progress";
@@ -44,6 +46,11 @@ export function LessonView({
   // R1: žáci 1. stupně AI nikdy nepíšou; R7: návrhy (draft) se na produkci nezobrazují.
   const layerAllowed = layer !== undefined && !(catId === "zs1" && (layer.component === "AiSandbox" || layer.component === "PromptLab"));
   const showLayer = layerAllowed && (layer.status !== "draft" || preview);
+  const motif = motifOf(catId);
+  const voice = getGuideVoice(catId, viewer);
+  const guide = voice.category;
+  const line = voice.lesson(lesson.id);
+  const materials = isStaff(viewer) ? getMaterials(lesson.id) : undefined;
 
   return (
     <>
@@ -67,8 +74,16 @@ export function LessonView({
           <p className="aifb-chips">
             <span className="aifb-badge">{t("aifb.lesson.time")}: {lesson.teacher.time}</span>
             <PrintButton label={t("aifb.print.lesson")} />
+            {materials ? (
+              <Link className="aifb-badge aifb-badge--materials aifb-noprint" href={`${lessonPath(locale, catId, lvl, lessonSlug(level.id, lesson.id))}/materialy`}>
+                {t("aifb.materials.open")}
+              </Link>
+            ) : null}
           </p>
         </header>
+        {motif && guide && line ? (
+          <GuideSays motif={motif} name={guide.name} role={guide.role} label={t(`aifb.motif.${motif}.lesson`)} text={line.say} ctx={ctx} />
+        ) : null}
         <LessonProgressControls lessonId={lesson.id} autoStart />
         {showsDataProtection(catId, level.id, lesson.type) ? (
           <SectionCallout title={t("aifb.dataProtection.title")}>

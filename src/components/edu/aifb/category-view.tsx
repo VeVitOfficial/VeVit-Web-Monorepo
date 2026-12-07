@@ -1,13 +1,17 @@
-// Přehled kategorie: výběr levelu. Téma (pirate-map / trail / clean) určuje vzhled přehledu.
+// Přehled kategorie: výběr levelu. Motiv kurzu (piráti / vesmír / agentura) určuje mapu
+// a průvodce, který kurz uvádí.
 
 import Link from "next/link";
 import { isStaff, unlockedCount, type AifbAccess } from "@/lib/edu/aifb/access";
+import { getGuideVoice } from "@/lib/edu/aifb/content";
 import { aifbT } from "@/lib/edu/aifb/i18n";
+import { motifOf } from "@/lib/edu/aifb/voice";
 import { categoryPath, guidePath, hubPath } from "@/lib/edu/aifb/routes";
 import type { AifbContent } from "@/lib/edu/aifb/types";
 import type { EduLocale } from "@/lib/edu/i18n-data";
 import { EditLink } from "./access-ui";
 import { Crumbs } from "./crumbs";
+import { GuideSays } from "./guide-character";
 import { levelUnitCount, toLevelSummary } from "./level-card";
 import { LevelsOverview } from "./levels-overview";
 
@@ -15,9 +19,12 @@ export function CategoryView({ locale, content, viewer }: { locale: EduLocale; c
   const t = aifbT(locale);
   const { category } = content;
   const staff = isStaff(viewer);
+  const motif = motifOf(category.id) ?? "pirate";
+  const voice = getGuideVoice(category.id, viewer);
+  const guide = voice.category;
   // Student: u každého levelu, kolik lekcí mu učitel odemkl.
   const levels = content.levels.map((level) => {
-    const summary = toLevelSummary(category.id, level);
+    const summary = toLevelSummary(category.id, level, voice.level(level.id));
     return staff ? summary : { ...summary, unlocked: unlockedCount(viewer, summary.lessonIds) };
   });
   const nothingUnlocked = !staff && levels.every((level) => level.unlocked === 0);
@@ -43,10 +50,13 @@ export function CategoryView({ locale, content, viewer }: { locale: EduLocale; c
         {staff ? <p><Link href={guidePath(locale, category.id)} className="aifb-textlink">{t("aifb.category.guideLink")}</Link></p> : null}
         {nothingUnlocked ? <p className="aifb-muted" role="status">{t("aifb.access.lockedBody")}</p> : null}
       </header>
+      {guide ? (
+        <GuideSays motif={motif} variant="hero" name={guide.name} role={guide.role} text={guide.welcome} ctx={{ locale, categoryId: category.id }} />
+      ) : null}
       <section className="aifb-section" aria-labelledby="aifb-levels-title">
         <h2 className="eh-h2" id="aifb-levels-title"><span className="eh-bullet" aria-hidden="true" />{t("aifb.category.levels")}</h2>
         <p className="aifb-muted">{t("aifb.category.order", { unit: category.unit.toLowerCase() === "blok" ? "blok" : "level" })}</p>
-        <LevelsOverview categoryId={category.id} theme={category.theme} levels={levels} />
+        <LevelsOverview categoryId={category.id} motif={motif} levels={levels} guide={guide ? { name: guide.name, finale: guide.finale } : undefined} />
       </section>
     </>
   );

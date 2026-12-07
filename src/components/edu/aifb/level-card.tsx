@@ -32,6 +32,10 @@ export type LevelSummary = {
   lessonIds: string[];
   /** Jen student: počet lekcí, které mu učitel odemkl (ostatní role vidí vše). */
   unlocked?: number;
+  /** Motiv kurzu: název místa na mapě (ostrov, planeta, operace), ikona a replika po dokončení. */
+  place?: string;
+  placeIcon?: string;
+  doneLine?: string;
 };
 
 /** Levely 1–6 (2. stupeň, SŠ) jsou praktické jádro pro všechny; levely 7–10 rozšíření pro zájemce (kroužky, semináře). */
@@ -39,7 +43,9 @@ export function isAdvanced(level: Pick<Level, "order">, categoryId: string): boo
   return categoryId !== "zs1" && level.order >= 7;
 }
 
-export function toLevelSummary(categoryId: CategoryId, level: Level): LevelSummary {
+export function toLevelSummary(
+  categoryId: CategoryId, level: Level, voice?: { place: string; icon: string; done: string },
+): LevelSummary {
   return {
     id: level.id,
     slug: levelSlug(categoryId, level.id),
@@ -55,6 +61,9 @@ export function toLevelSummary(categoryId: CategoryId, level: Level): LevelSumma
     visual: level.visual,
     advanced: isAdvanced(level, categoryId),
     lessonIds: level.lessons.map((lesson) => lesson.id),
+    place: level.visual?.islandName ?? voice?.place,
+    placeIcon: level.visual?.icon ?? voice?.icon,
+    doneLine: voice?.done,
   };
 }
 
