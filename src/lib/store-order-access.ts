@@ -1,6 +1,8 @@
 import "server-only";
 
 import { timingSafeEqual } from "node:crypto";
+import { appSecret } from "@/lib/app-secret";
+import { ORDER_LINK_GRANT_PREFIX, verifyOrderLinkToken } from "@/lib/checkout/order-link";
 import { sha256Hex } from "@/lib/store-order-core";
 import { getStoreUser, storeRestSelect } from "@/lib/store-config";
 import { readOrderGrant } from "@/lib/store-guest-grants";
@@ -82,6 +84,10 @@ export function orderCanAccess(order: AccessOrder, user: { id: string } | null, 
   // PHP wraps the expiry in try/catch — an unparsable timestamp denies access.
   const expiresAt = Date.parse(order.guest_grant_expires_at ?? "");
   if (!Number.isFinite(expiresAt) || expiresAt <= Date.now()) return false;
+  // Opened from the confirmation e-mail: the cookie holds the signed link token, valid as long as the grant.
+  if (guestGrant.startsWith(ORDER_LINK_GRANT_PREFIX)) {
+    return verifyOrderLinkToken(appSecret("store-order-link"), order.public_id, order.guest_grant_hash ?? "", guestGrant.slice(ORDER_LINK_GRANT_PREFIX.length));
+  }
   return timingSafeStringEqual(order.guest_grant_hash ?? "", sha256Hex(guestGrant));
 }
 

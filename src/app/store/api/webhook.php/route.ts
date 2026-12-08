@@ -66,8 +66,9 @@ export async function POST(request: Request): Promise<Response> {
 
     await forwardToEdgeFunction(request, body);
 
-    // A freshly paid order has jobs waiting (Packeta packet): run them now, after the response, so Stripe is not kept waiting.
-    if (localResult.result === "paid") {
+    // A freshly paid order has jobs waiting (confirmation e-mail, Packeta packet): run them now, after the response,
+    // so Stripe is not kept waiting.
+    if (localResult.result === "paid" || localResult.result === "paid_manual_review") {
       after(async () => {
         try {
           await runDueJobs(5);

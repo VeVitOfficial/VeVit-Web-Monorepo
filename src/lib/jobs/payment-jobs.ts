@@ -1,4 +1,7 @@
 import { randomBytes } from "node:crypto";
+import { appSecret } from "@/lib/app-secret";
+import { buildOrderConfirmationEmail } from "@/lib/checkout/order-email";
+import { orderLinkToken } from "@/lib/checkout/order-link";
 import { formatWeightKg, minorToCzk, splitRecipientName } from "@/lib/checkout/packeta-xml";
 import { createPacket } from "@/lib/packeta";
 import { nextRunDelaySeconds } from "@/lib/jobs/backoff";
@@ -12,7 +15,7 @@ import "server-only";
  * reason in last_error. Jobs run right after the payment webhook (after()) and from Vercel Cron.
  */
 
-export type JobKind = "packeta_create_packet";
+export type JobKind = "packeta_create_packet" | "order_confirmation_email";
 
 /** Not worth retrying: the job is marked failed at once and an operator has to look at it. */
 export class JobPermanentError extends Error {}
@@ -46,6 +49,112 @@ export async function enqueueShipmentForOrder(orderId: number): Promise<void> {
   });
   const order = json[0];
   if (order?.delivery_method === "packeta_pickup") await enqueueJob("packeta_create_packet", order.public_id);
+}
+
+/** Queues the confirmation e-mail for a paid order (one per order: the unique (kind, ref) pair). */
+export async function enqueueConfirmationEmailForOrder(orderId: number): Promise<void> {
+  const { json } = await storeRest<Array<{ public_id: string }>>("GET", "store_orders", {
+    query: `select=public_id&id=eq.${orderId}&limit=1`,
+  });
+  if (json[0]) await enqueueJob("order_confirmation_email", json[0].public_id);
+}
+
+// ── order_confirmation_email ─────────────────────────────────────────────────
+
+interface EmailOrder {
+  id: number;
+  public_id: string;
+  order_number: string;
+  user_id: string | null;
+  customer_name: string;
+  customer_email: string;
+  guest_grant_hash: string | null;
+  subtotal_minor: number;
+  shipping_minor: number;
+  total_minor: number;
+  delivery_method: string | null;
+  packeta_point: { name?: string; street?: string; city?: string; zip?: string } | null;
+  payment_method: string | null;
+  payment_status: string;
+  status: string;
+  fulfillment_status: string;
+}
+
+interface EmailItem {
+  product_name: string | null;
+  quantity: number;
+  line_total_minor: number | null;
+  unit_price_minor: number | null;
+  stock_context: { snapshot_status?: string } | null;
+}
+
+/** Public storefront origin + /store, e.g. https://www.vevit.cz/store. */
+function storeBaseUrl(): string {
+  return (process.env.STORE_APP_URL?.trim() || process.env.APP_URL?.trim() || "https://www.vevit.cz/store").replace(/\/+$/, "");
+}
+
+async function handleOrderConfirmationEmail(job: JobRow): Promise<void> {
+  const apiKey = process.env.RESEND_API_KEY?.trim() ?? "";
+  if (apiKey === "") throw new Error("mail_not_configured");
+  const { json: orders } = await storeRest<EmailOrder[]>("GET", "store_orders", {
+    query: `select=id,public_id,order_number,user_id,customer_name,customer_email,guest_grant_hash,subtotal_minor,shipping_minor,total_minor,delivery_method,packeta_point,payment_method,payment_status,status,fulfillment_status&public_id=eq.${encodeURIComponent(job.ref)}&limit=1`,
+  });
+  const order = orders[0];
+  if (!order) throw new JobPermanentError("order_not_found");
+  if (order.payment_status !== "paid") throw new Error("order_not_paid_yet");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(order.customer_email)) throw new JobPermanentError("order_has_no_email");
+
+  const { json: items } = await storeRest<EmailItem[]>("GET", "store_order_items", {
+    query: `select=product_name,quantity,line_total_minor,unit_price_minor,stock_context&order_id=eq.${order.id}&order=id.asc`,
+  });
+
+  const base = storeBaseUrl();
+  const guest = (order.user_id ?? "") === "";
+  let orderUrl = `${base.replace(/\/store$/, "")}/cs/store/order?id=${order.public_id}`;
+  if (guest) {
+    if (!order.guest_grant_hash) throw new JobPermanentError("guest_order_has_no_grant");
+    const token = orderLinkToken(appSecret("store-order-link"), order.public_id, order.guest_grant_hash);
+    orderUrl = `${base}/api/order-link.php?id=${order.public_id}&t=${token}`;
+  }
+
+  const email = buildOrderConfirmationEmail({
+    orderNumber: order.order_number,
+    customerName: order.customer_name,
+    items: items.map((item) => ({
+      name: item.product_name ?? "Položka",
+      quantity: item.quantity,
+      lineTotalMinor: Number(item.line_total_minor ?? (item.unit_price_minor ?? 0) * item.quantity),
+      backorder: item.stock_context?.snapshot_status === "backorder",
+    })),
+    subtotalMinor: Number(order.subtotal_minor),
+    shippingMinor: Number(order.shipping_minor),
+    totalMinor: Number(order.total_minor),
+    deliveryMethod: order.delivery_method,
+    point: order.packeta_point,
+    paymentMethod: order.payment_method,
+    orderUrl,
+    guest,
+    manualReview: order.status === "manual_review" || order.fulfillment_status === "manual_review",
+  });
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+      // A retry after a crash between sending and marking the job done must not send a second e-mail.
+      "Idempotency-Key": `store-order-confirmation/${order.public_id}`,
+    },
+    body: JSON.stringify({
+      from: process.env.MAIL_FROM?.trim() || "VeVit Store <noreply@vevit.cz>",
+      to: [order.customer_email],
+      subject: email.subject,
+      text: email.text,
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (response.status === 422) throw new JobPermanentError(`resend_rejected_422`);
+  if (!response.ok) throw new Error(`resend_${response.status}`);
 }
 
 // ── packeta_create_packet ────────────────────────────────────────────────────
@@ -170,13 +279,15 @@ async function insertDelivery(order: PacketOrder, packet: { id: string; barcode:
 
 const HANDLERS: Record<JobKind, (job: JobRow) => Promise<void>> = {
   packeta_create_packet: handlePacketaCreatePacket,
+  order_confirmation_email: handleOrderConfirmationEmail,
 };
 
 /** Stored errors are for operators: short, and never carrying the Packeta API password. */
 function describeError(error: unknown): string {
   let message = error instanceof Error ? error.message : "unknown_error";
-  const password = process.env.PACKETA_API_PASSWORD?.trim();
-  if (password) message = message.split(password).join("[redacted]");
+  for (const secret of [process.env.PACKETA_API_PASSWORD?.trim(), process.env.RESEND_API_KEY?.trim()]) {
+    if (secret) message = message.split(secret).join("[redacted]");
+  }
   return message.slice(0, 500);
 }
 
