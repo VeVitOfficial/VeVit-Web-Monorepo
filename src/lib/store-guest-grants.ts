@@ -119,7 +119,8 @@ export async function saveOrderGrant(orderPublicId: string, grant: string): Prom
 }
 
 export async function readOrderGrant(orderPublicId: string): Promise<string | null> {
-  const entry = (await readStoreGrants()).find((e) => e.kind === "order" && e.public_id === orderPublicId);
+  // Newest entry wins: a link from the confirmation e-mail is appended only when the older grant no longer works.
+  const entry = [...(await readStoreGrants())].reverse().find((e) => e.kind === "order" && e.public_id === orderPublicId);
   return entry && entry.kind === "order" ? entry.grant : null;
 }
 

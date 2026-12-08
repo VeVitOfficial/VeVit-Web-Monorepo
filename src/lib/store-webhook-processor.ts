@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { enqueueShipmentForOrder } from "@/lib/jobs/payment-jobs";
+import { enqueueConfirmationEmailForOrder, enqueueShipmentForOrder } from "@/lib/jobs/payment-jobs";
 import { publicDeclineCode } from "@/lib/payments/decline-messages";
 import { intentMismatch, paymentMethodFromCharge } from "@/lib/payments/intent-checks";
 import { storeRest, storeStripeConfig } from "@/lib/store-config";
@@ -335,6 +335,8 @@ async function fulfillPaidOrder(ledgerId: number, order: OrderRow, intent: strin
   const conflict = fulfillmentConflict(items);
   const now = new Date();
   if (conflict !== null) {
+    // Paid but held for review: the customer still gets the confirmation (it says the order is being checked).
+    await enqueueConfirmationEmailForOrder(order.id);
     await payOrder(order, intent, conflict, now, paymentMethod);
     await markEvent(ledgerId, "processed", conflict, order.id);
     return { result: "paid_manual_review", http_status: 200 };
@@ -349,6 +351,7 @@ async function fulfillPaidOrder(ledgerId: number, order: OrderRow, intent: strin
   // Queued before the order is marked paid: if this throws the webhook is retried, and the job itself
   // waits for the paid state, so a crash in between can neither lose the packet nor ship unpaid goods.
   await enqueueShipmentForOrder(order.id);
+  await enqueueConfirmationEmailForOrder(order.id);
   await payOrder(order, intent, null, now, paymentMethod);
   await markEvent(ledgerId, "processed", "paid", order.id);
   return { result: "paid", http_status: 200 };
