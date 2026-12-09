@@ -2,6 +2,81 @@
  "version": "2026-12",
  "note": "Materiály pro učitele ke cvičením: karty k vystřižení, pravidla her, pracovní listy, tabulky a řešení. Klíč = id cvičení. Texty připravila AI jako finální verzi k odborné revizi; popis cvičení v aifb-content-*.json zůstává beze změny.",
  "lessons": {
+  "zs1-blok-a-teorie": {
+   "summary": "Pracovní list k teorii bloku A (šest úloh) s klíčem pro učitele.",
+   "prep": [
+    "Vytiskněte pracovní list pro každého žáka. Klíč netiskněte (je na konci).",
+    "List je na 15 až 20 minut. Zadání čtěte nahlas, mladší žáci odpovídají kreslením, zakroužkováním nebo jedním slovem.",
+    "List neslouží ke známkování: ukazuje, co je potřeba zopakovat. Hvězdičky si žáci vybarví sami."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Zátoka Objevitelů: AI kolem nás",
+     "intro": "Za každou splněnou úlohu si vybarvi hvězdičku ☆.",
+     "tasks": [
+      {
+       "text": "1. Zakroužkuj, co v sobě má umělou inteligenci: vypínač světla · hlasová asistentka v telefonu · kalkulačka · tablet, který nabízí další video · fotoaparát, který najde obličej",
+       "lines": 1
+      },
+      {
+       "text": "2. Spoj slovo s tím, co znamená: POČÍTAČ – ROBOT – UMĚLÁ INTELIGENCE ↔ stroj, který se umí pohybovat · chytrý program, který se rozhoduje podle toho, co vidí a slyší · stroj, který dělá, co mu lidé naprogramují",
+       "lines": 2
+      },
+      {
+       "text": "3. Je hlasová asistentka živá? Zakroužkuj: ANO · NE. Napiš nebo nakresli proč.",
+       "lines": 2
+      },
+      {
+       "text": "4. Nakresli jednu věc, kterou umí jen člověk, a jednu, kterou umí dobře počítač.",
+       "lines": 4
+      },
+      {
+       "text": "5. Škrtni, co neříkáme cizím lidem ani počítači: moje jméno a příjmení · moje oblíbená barva · moje adresa · fotka kamaráda · název oblíbené pohádky · telefonní číslo",
+       "lines": 1
+      },
+      {
+       "text": "6. Dokonči větu: Když si nevím rady, …",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správně / co uznat"
+     ],
+     "rows": [
+      [
+       "1",
+       "Hlasová asistentka, tablet s videi, fotoaparát s obličeji."
+      ],
+      [
+       "2",
+       "Počítač – stroj, který dělá, co mu naprogramují; robot – stroj, který se pohybuje; umělá inteligence – chytrý program, který se rozhoduje."
+      ],
+      [
+       "3",
+       "NE: nic necítí, nemá hlad, nemá nikoho rád; mile mluví, protože se to naučil."
+      ],
+      [
+       "4",
+       "Člověk: mít rád, utěšit, vymyslet hru, poznat, co je správné. Počítač: rychle počítat, hledat, třídit, pamatovat si čísla."
+      ],
+      [
+       "5",
+       "Škrtnout: jméno a příjmení, adresa, fotka kamaráda, telefonní číslo."
+      ],
+      [
+       "6",
+       "… zeptám se dospělého."
+      ]
+     ]
+    }
+   ]
+  },
   "zs1-blok-a-cv1": {
    "summary": "Sada 16 obrázkových karet s každodenními situacemi, cedulky tří hromádek, pravidla třídění a návrh řešení pro učitele.",
    "prep": [
@@ -605,6 +680,81 @@
     }
    ]
   },
+  "zs1-blok-b-teorie": {
+   "summary": "Pracovní list k teorii bloku B (šest úloh) s klíčem pro učitele.",
+   "prep": [
+    "Vytiskněte pracovní list pro každého žáka. Klíč netiskněte (je na konci).",
+    "List je na 15 až 20 minut. Zadání čtěte nahlas, mladší žáci odpovídají kreslením, zakroužkováním nebo jedním slovem.",
+    "List neslouží ke známkování: ukazuje, co je potřeba zopakovat. Hvězdičky si žáci vybarví sami."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Ostrov Robotů: jak přemýšlí počítač",
+     "intro": "Za každou splněnou úlohu si vybarvi hvězdičku ☆.",
+     "tasks": [
+      {
+       "text": "1. Program se učí poznat kočku. Co mu musíme ukázat? Zakroužkuj: jednu fotku kočky · tisíce fotek koček a psů s popisem · nic, ví to sám",
+       "lines": 1
+      },
+      {
+       "text": "2. Program viděl jen červená jablka. Pozná zelené jablko? ANO · NE. Proč?",
+       "lines": 2
+      },
+      {
+       "text": "3. Program napsal: „Pavouk má šest nohou.“ Je to pravda? Kde to ověříš?",
+       "lines": 2
+      },
+      {
+       "text": "4. Spoj úkol s pomocníkem: spočítat 345 + 278 · zjistit, jak se píše slovo · zjistit, kolik je hodin ↔ hodiny · kalkulačka · slovník",
+       "lines": 2
+      },
+      {
+       "text": "5. Program se splete a my jeho chybu použijeme. Kdo za to může? Zakroužkuj: program · člověk, který mu uvěřil",
+       "lines": 1
+      },
+      {
+       "text": "6. Přepiš slabou otázku „Řekni mi něco o zvířatech.“ na lepší.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správně / co uznat"
+     ],
+     "rows": [
+      [
+       "1",
+       "Tisíce fotek koček a psů s popisem."
+      ],
+      [
+       "2",
+       "NE: nikdy takové neviděl; příklady musí být pestré."
+      ],
+      [
+       "3",
+       "Ne, pavouk má osm nohou. Ověřím v encyklopedii, knize, u učitele."
+      ],
+      [
+       "4",
+       "Kalkulačka – počítání; slovník – jak se píše slovo; hodiny – kolik je hodin."
+      ],
+      [
+       "5",
+       "Člověk, který mu uvěřil. Program za nic odpovídat nemůže."
+      ],
+      [
+       "6",
+       "Např. „Napiš tři zajímavosti o ježkovi pro žáka třetí třídy.“ Uznat, když je jasné co, o čem a pro koho."
+      ]
+     ]
+    }
+   ]
+  },
   "zs1-blok-b-cv1": {
    "summary": "Učební karty se psy a kočkami, podvodné karty, pravidla hry na učící se program a otázky k rozboru.",
    "prep": [
@@ -1176,6 +1326,81 @@
     }
    ]
   },
+  "zs1-blok-c-teorie": {
+   "summary": "Pracovní list k teorii bloku C (šest úloh) s klíčem pro učitele.",
+   "prep": [
+    "Vytiskněte pracovní list pro každého žáka. Klíč netiskněte (je na konci).",
+    "List je na 15 až 20 minut. Zadání čtěte nahlas, mladší žáci odpovídají kreslením, zakroužkováním nebo jedním slovem.",
+    "List neslouží ke známkování: ukazuje, co je potřeba zopakovat. Hvězdičky si žáci vybarví sami."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Přístav Hostů: host AI ve třídě",
+     "intro": "Za každou splněnou úlohu si vybarvi hvězdičku ☆.",
+     "tasks": [
+      {
+       "text": "1. Jak program skládá odpověď? Zakroužkuj: najde ji v jedné velké knize · skládá ji slovo po slově podle toho, co se tam nejspíš hodí",
+       "lines": 1
+      },
+      {
+       "text": "2. Doplň tři části dobrého zadání: KDO má program být · CO má udělat · JAK má …",
+       "lines": 1
+      },
+      {
+       "text": "3. Napiš zadání pro hosta AI: chceš, aby ti jako vypravěč pohádek krátce vysvětlil, proč padá listí.",
+       "lines": 3
+      },
+      {
+       "text": "4. Host napsal důležitý údaj. Jakou otázku si položíš? „Odkud víme, že …?“",
+       "lines": 1
+      },
+      {
+       "text": "5. Vidíš „fotku“ draka na náměstí. Mohl ji vyrobit počítač? ANO · NE. Co uděláš, než ji ukážeš kamarádům?",
+       "lines": 2
+      },
+      {
+       "text": "6. Je ti dlouho smutno. Napiš dva lidi, za kterými můžeš jít, a číslo Linky bezpečí.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správně / co uznat"
+     ],
+     "rows": [
+      [
+       "1",
+       "Skládá ji slovo po slově."
+      ],
+      [
+       "2",
+       "… odpověď znít (vesele, krátce, jednoduše)."
+      ],
+      [
+       "3",
+       "Např. „Jsi vypravěč pohádek. Vysvětli, proč na podzim padá listí. Napiš to krátce, třemi větami, pro děti.“ Uznat, když má kdo, co a jak."
+      ],
+      [
+       "4",
+       "… je to pravda? Ověříme v učebnici, encyklopedii, u učitele."
+      ],
+      [
+       "5",
+       "ANO. Zeptám se dospělého, podívám se, kdo ji zveřejnil, nesdílím hned."
+      ],
+      [
+       "6",
+       "Rodiče, babička, paní učitelka, kamarád; Linka bezpečí 116 111."
+      ]
+     ]
+    }
+   ]
+  },
   "zs1-blok-c-cv1": {
    "summary": "Tabulka „Jak jsme se naučili ptát“ pro tabuli i plakát, ukázkový průběh tří pokusů a hodnoticí otázky.",
    "prep": [
@@ -1532,6 +1757,89 @@
       "Představí finální plán a u každé části řekne, jestli je to její nápad, nebo nápad hosta AI.",
       "Řekne jednu věc, kterou host AI přehlédl.",
       "Třída hlasuje o nejlepším plánu. Hodnotí se plán, ne to, kolik v něm bylo od AI."
+     ]
+    }
+   ]
+  },
+  "zs1-blok-d-teorie": {
+   "summary": "Pracovní list k teorii bloku D (sedm úloh) s klíčem pro učitele.",
+   "prep": [
+    "Vytiskněte pracovní list pro každého žáka. Klíč netiskněte (je na konci).",
+    "List je na 15 až 20 minut. Zadání čtěte nahlas, mladší žáci odpovídají kreslením, zakroužkováním nebo jedním slovem.",
+    "List neslouží ke známkování: ukazuje, co je potřeba zopakovat. Hvězdičky si žáci vybarví sami."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Ostrov Pokladu: přesná zadání a projekt",
+     "intro": "Za každou splněnou úlohu si vybarvi hvězdičku ☆.",
+     "tasks": [
+      {
+       "text": "1. Vyjmenuj čtyři části dobrého zadání.",
+       "lines": 1
+      },
+      {
+       "text": "2. Pro koho je odpověď? Napiš, jak se změní vysvětlení „proč prší“ pro prvňáčka a pro babičku.",
+       "lines": 2
+      },
+      {
+       "text": "3. Vzor: „Pes – štěká – má rád kosti.“ Napiš stejně pro kočku.",
+       "lines": 1
+      },
+      {
+       "text": "4. Ve vzoru je chyba: „Kráva – mňouká – má ráda trávu.“ Co se stane, když ho dáš programu?",
+       "lines": 2
+      },
+      {
+       "text": "5. Zakroužkuj otázky, které si položíš, než odpověď použiješ: Odpovídá na moji otázku? · Je hezky barevná? · Je to pravda, ověřil jsem to? · Rozumím tomu?",
+       "lines": 1
+      },
+      {
+       "text": "6. Napiš poctivou větu do projektu: program ti navrhl názvy kapitol, texty jsi psal sám.",
+       "lines": 2
+      },
+      {
+       "text": "7. Proč program není zdroj informací? Co napíšeš jako zdroj?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správně / co uznat"
+     ],
+     "rows": [
+      [
+       "1",
+       "Role, úkol, tón, podoba výstupu (u bloku D se počítá i „pro koho“)."
+      ],
+      [
+       "2",
+       "Prvňáček: krátké věty, jednoduchá slova, příklad. Babička: může být podrobnější. Uznat rozumné rozlišení."
+      ],
+      [
+       "3",
+       "Kočka – mňouká – má ráda mléko / myši."
+      ],
+      [
+       "4",
+       "Program chybu napodobí (zvířata budou dělat nesprávné zvuky). Vzor je potřeba zkontrolovat."
+      ],
+      [
+       "5",
+       "Odpovídá na moji otázku; je to pravda, ověřil jsem to; rozumím tomu."
+      ],
+      [
+       "6",
+       "Např. „Názvy kapitol mi navrhl počítačový pomocník. Texty jsem napsal sám.“"
+      ],
+      [
+       "7",
+       "Může si vymýšlet. Zdroj je kniha, encyklopedie, časopis nebo stránka, které věříme."
+      ]
      ]
     }
    ]
