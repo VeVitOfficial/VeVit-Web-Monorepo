@@ -6293,6 +6293,747 @@
     }
    ]
   },
+  "zs2-level-7-cv1": {
+   "summary": "Čtyři popisy školních procesů pro skupiny, návod na kreslení schématu, tabulka rozdělení kroků, obhajoba návrhu a vzorové řešení.",
+   "prep": [
+    "Vytiskněte karty procesů a rozstříhejte je; každá skupina dostane jeden proces.",
+    "Připravte papíry A3, fixy a tři barvy na označení kroků: AI, automatická služba bez AI, člověk.",
+    "Na tabuli ukažte značky schématu: ovál = začátek a konec, obdélník = krok, kosočtverec = rozhodnutí."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Procesy pro skupiny",
+     "cards": [
+      {
+       "emoji": "📰",
+       "title": "Školní zpravodaj",
+       "text": "Každý týden redakce sbírá příspěvky od tříd, kontroluje pravopis a délku, vybírá fotografie (jen se souhlasem), sází do šablony a rozesílá rodičům. Když příspěvek chybí, šéfredaktor třídě připomene termín.",
+       "tag": "proces A"
+      },
+      {
+       "emoji": "🎭",
+       "title": "Přihlášky na kroužky",
+       "text": "Rodiče vyplní formulář. Někdo údaje přepíše do tabulky, zkontroluje volná místa, pošle potvrzení nebo zapíše na čekací listinu a dá vědět vedoucímu kroužku. Pak se hlídá, jestli dorazila platba.",
+       "tag": "proces B"
+      },
+      {
+       "emoji": "🧤",
+       "title": "Ztráty a nálezy",
+       "text": "Školník najde věc, vyfotí ji a zapíše do seznamu. Seznam jednou týdně dostanou třídní učitelé. Kdo věc pozná, ozve se; po předání se záznam smaže. Nevyzvednuté věci se po měsíci darují.",
+       "tag": "proces C"
+      },
+      {
+       "emoji": "📅",
+       "title": "Konzultace s rodiči",
+       "text": "Učitel nabídne termíny, rodiče se zapisují, hlídá se, aby se dva zápisy nepřekrývaly, den předem přijde připomínka. Po konzultaci učitel zapíše krátkou poznámku o dohodě.",
+       "tag": "proces D"
+      }
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Jak nakreslit schéma",
+     "steps": [
+      "Napište spouštěč: co celý proces spustí (událost nebo čas).",
+      "Rozepište kroky. Každý začněte slovesem: zkontroluj, zapiš, pošli, vyber.",
+      "Rozhodnutí nakreslete jako kosočtverec a doplňte obě cesty (ano / ne).",
+      "U každého kroku připište, co do něj vstupuje a co z něj vychází.",
+      "Obarvěte kroky: modře AI (jazykový model), zeleně automatická služba bez AI, červeně člověk.",
+      "Najděte jedno místo, kde musí být kontrolní bod: člověk výsledek schválí, než postup pokračuje."
+     ],
+     "tips": [
+      "Na mnoho kroků stačí tabulka, formulář nebo jednoduché pravidlo. Je to levnější a spolehlivější než AI.",
+      "Rozhodnutí o lidech, fotky dětí a citlivé údaje patří člověku."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Rozdělení kroků",
+     "header": [
+      "Krok",
+      "Vstup → výstup",
+      "Kdo ho udělá (AI / služba / člověk)",
+      "Proč"
+     ],
+     "rows": [],
+     "blankRows": 7
+    },
+    {
+     "type": "worksheet",
+     "title": "Obhajoba návrhu",
+     "intro": "Odpovězte jako skupina, budete to prezentovat.",
+     "tasks": [
+      {
+       "text": "1. Který krok ušetří nejvíc času, když ho automatizujete?",
+       "lines": 2
+      },
+      {
+       "text": "2. Který krok jste nechali člověku a proč?",
+       "lines": 2
+      },
+      {
+       "text": "3. Co se stane, když jeden krok selže? Kdo se to dozví?",
+       "lines": 2
+      },
+      {
+       "text": "4. Kde je kontrolní bod a co v něm člověk kontroluje?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Vzorové řešení: školní zpravodaj (pro učitele)",
+     "header": [
+      "Krok",
+      "Kdo",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "Spouštěč: každé pondělí v 8:00",
+       "služba",
+       "Časový spouštěč, nic se nerozhoduje"
+      ],
+      [
+       "Příspěvky z formuláře do tabulky",
+       "služba",
+       "Přepis údajů s jasným pravidlem"
+      ],
+      [
+       "Připomínka třídám, které nic neposlaly",
+       "služba",
+       "Podmínka: chybí příspěvek → pošli připomínku"
+      ],
+      [
+       "Kontrola pravopisu a délky",
+       "AI + člověk",
+       "Model navrhne opravy, redaktor je schválí"
+      ],
+      [
+       "Výběr fotografií",
+       "člověk",
+       "Souhlas se zveřejněním, ochrana dětí"
+      ],
+      [
+       "Sazba do šablony",
+       "služba",
+       "Hotová šablona, AI není potřeba"
+      ],
+      [
+       "Kontrola před odesláním",
+       "člověk",
+       "Kontrolní bod: text jde ven k rodičům"
+      ],
+      [
+       "Rozeslání rodičům",
+       "služba",
+       "Stejný e-mail všem"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co se při rozboru ptát (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Ne každý krok potřebuje AI. Zelené kroky zvládne obyčejná automatizace nebo tabulka; AI se hodí na práci s textem (shrnutí, návrh opravy, třídění dotazů).",
+      "Kde se rozhoduje o lidech nebo jde o fotky dětí a známky, musí být člověk.",
+      "Proces D má citlivé místo: poznámka z konzultace je osobní údaj, do veřejného AI nástroje nepatří.",
+      "Chyba v návrhu se v automatizaci opakuje u všech záznamů. Proto nejdřív papír, pak nástroj."
+     ]
+    }
+   ]
+  },
+  "zs2-level-7-cv2": {
+   "summary": "Scénář společné stavby postupu na projektoru, karta návrhu pro žáky, záznam chyb, šablona dokumentace a řešení častých potíží.",
+   "prep": [
+    "Den předem založte na školní e-mail účet v n8n (zkušební verze v cloudu nebo lokální instalace) nebo v Make. Žáci účty nezakládají.",
+    "Připravte přístup k jazykovému modelu: školní API klíč s nastaveným limitem útraty, nebo vestavěný AI blok nástroje.",
+    "Vyberte veřejný zdroj s RSS (zprávy obce, školní web, populárně-naučný web) a ověřte, že adresa funguje.",
+    "Založte tabulku se sloupci datum, titulek, odkaz, shrnutí (Google Tabulky nebo Excel online).",
+    "Rozdejte žákům kartu návrhu; vyplňují ji během stavby."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Scénář stavby na projektoru",
+     "meta": [
+      "Nástroj: n8n nebo Make",
+      "Čas: 90 minut",
+      "Výsledek: tabulka nebo e-mail se shrnutím článků"
+     ],
+     "steps": [
+      "Spouštěč: plán (Schedule) jednou denně. Při testování spouštějte ručně.",
+      "Načtení zdroje: blok RSS s adresou zdroje.",
+      "Omezení: nechte projít jen tři nejnovější články (Limit), ať se nespotřebuje mnoho tokenů.",
+      "Shrnutí: blok jazykového modelu. Prompt: „Shrň článek do tří vět pro žáky 8. třídy. Piš česky. Nic nevymýšlej, drž se textu. Text: {{obsah článku}}“.",
+      "Výstup: přidejte řádek do tabulky (datum, titulek, odkaz, shrnutí) nebo pošlete e-mail na školní adresu.",
+      "Test: spusťte postup ručně. Odpovídají řádky článkům? Sedí shrnutí s textem?",
+      "Chyby naschvál: změňte adresu zdroje na neexistující, pak dočasně vložte špatný klíč. Co nástroj ukáže?",
+      "Ošetření: nastavte u kroků opakování (Retry) a chybovou větev, která pošle upozornění učiteli."
+     ],
+     "tips": [
+      "Názvy bloků se mezi verzemi nástrojů mění. Hledejte podle významu: RSS, Schedule, Sheets, Email, AI.",
+      "Každé spuštění s modelem stojí tokeny. Testujte na jednom až třech článcích.",
+      "Žáci diktují kroky, vy klikáte. Když se postup zasekne, nechte třídu hádat, který blok je na vině."
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Karta návrhu (pro žáky)",
+     "intro": "Vyplň během stavby postupu.",
+     "tasks": [
+      {
+       "text": "1. Co postup spouští?",
+       "lines": 1
+      },
+      {
+       "text": "2. Odkud bere data?",
+       "lines": 1
+      },
+      {
+       "text": "3. Co přesně má udělat model? Opiš nebo vylepši prompt.",
+       "lines": 3
+      },
+      {
+       "text": "4. Kam se uloží výsledek?",
+       "lines": 1
+      },
+      {
+       "text": "5. Kde může postup selhat? Napiš dvě místa.",
+       "lines": 2
+      },
+      {
+       "text": "6. Kdo by měl shrnutí zkontrolovat, než se pošlou dál?",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záznam chyb a jejich ošetření",
+     "header": [
+      "Co jsme zkusili",
+      "Co se stalo (hláška, kód)",
+      "Jak jsme to ošetřili"
+     ],
+     "rows": [
+      [
+       "Špatná adresa zdroje",
+       "",
+       ""
+      ],
+      [
+       "Neplatný klíč k modelu",
+       "",
+       ""
+      ],
+      [
+       "Článek bez textu (jen obrázek)",
+       "",
+       ""
+      ]
+     ],
+     "blankRows": 2
+    },
+    {
+     "type": "list",
+     "title": "Šablona dokumentace postupu",
+     "ordered": true,
+     "items": [
+      "Název a účel: co postup dělá a pro koho.",
+      "Spouštěč a jak často běží.",
+      "Kroky a služby, které používá (bez hodnot klíčů).",
+      "Prompt pro model.",
+      "Ošetřené chyby (z tabulky).",
+      "Kdo postup hlídá a komu přijde upozornění.",
+      "Odhad nákladů: počet článků × tokeny na článek × cena."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Časté potíže (pro učitele)",
+     "header": [
+      "Příznak",
+      "Pravděpodobná příčina",
+      "Řešení"
+     ],
+     "rows": [
+      [
+       "Blok RSS nic nevrátí",
+       "Zdroj nemá RSS nebo je adresa špatně",
+       "Otevřete adresu v prohlížeči, případně zvolte jiný zdroj"
+      ],
+      [
+       "Model vrací chybu 401",
+       "Chybí nebo nesedí klíč",
+       "Zkontrolujte přihlašovací údaje (credentials) v nástroji"
+      ],
+      [
+       "Chyba 429",
+       "Příliš mnoho požadavků nebo vyčerpaný limit",
+       "Omezte počet článků, přidejte čekání, zkontrolujte limit účtu"
+      ],
+      [
+       "Shrnutí je anglicky nebo dlouhé",
+       "Nepřesný prompt",
+       "Doplňte „česky“, „tři věty“, případně ukázku"
+      ],
+      [
+       "Články se zapisují opakovaně",
+       "Postup zpracovává stále stejné články",
+       "Ukládejte odkaz a podmínkou přeskočte už zapsané"
+      ],
+      [
+       "Shrnutí obsahuje údaj, který v článku není",
+       "Model si doplňuje (halucinace)",
+       "Kontrolní bod: člověk shrnutí projde, než jdou dál"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Bezpečnost a náklady (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Klíč nikdy nepromítejte. V nástroji ho uložte do přihlašovacích údajů, ne do textu bloku.",
+      "U poskytovatele modelu nastavte měsíční limit útraty; po skončení výuky klíč zrušte nebo omezte.",
+      "Zdroj volte veřejný a bez osobních údajů. Postup nesmí zpracovávat data žáků."
+     ]
+    }
+   ]
+  },
+  "zs2-level-7-cv3": {
+   "summary": "Příprava API a klíčů pro učitele, pravidla pro práci s klíčem, záznamový list požadavku, přehled stavových kódů a modelové řešení.",
+   "prep": [
+    "Vyberte veřejné API s dokumentací a bezplatným tarifem. Na práci s klíčem se hodí služba počasí (např. OpenWeatherMap); na úvodní ukázku bez klíče Open-Meteo nebo shrnutí článku z Wikipedie.",
+    "Na školní účet vytvořte klíč s nejnižším tarifem a zjistěte, jak se ruší a kde je vidět spotřeba.",
+    "Zpřístupněte nástroj na testování API (Hoppscotch v prohlížeči, Postman, Bruno). Pro požadavky GET stačí i adresa v prohlížeči.",
+    "Klíč vydejte na lístečku nebo přes školní systém, ne do společného chatu. Po hodině ho zrušte."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Pravidla pro práci s klíčem",
+     "steps": [
+      "Klíč dostáváš jen na tuto hodinu a patří škole.",
+      "Neposílej ho do chatu, e-mailu ani do konverzace s AI.",
+      "Nevkládej ho do sdíleného dokumentu ani do kódu, který nahraješ na internet.",
+      "Když ho omylem zveřejníš, hned to řekni učiteli. Klíč se zruší a nic se nestane.",
+      "Na konci hodiny lísteček s klíčem vrať."
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Záznam požadavku",
+     "intro": "Hodnotu klíče nikam nepiš.",
+     "tasks": [
+      {
+       "text": "1. Název služby a adresa koncového bodu (endpoint):",
+       "lines": 1
+      },
+      {
+       "text": "2. Metoda (GET / POST) a parametry, které posíláš (např. město, jednotky, jazyk):",
+       "lines": 2
+      },
+      {
+       "text": "3. Kam se klíč vkládá: do adresy, nebo do hlavičky? Jak se ten parametr nebo hlavička jmenuje?",
+       "lines": 1
+      },
+      {
+       "text": "4. Stavový kód odpovědi a co znamená:",
+       "lines": 1
+      },
+      {
+       "text": "5. Opiš z odpovědi dva údaje i s jejich klíči v JSON:",
+       "lines": 2
+      },
+      {
+       "text": "6. Najdi v odpovědi hlavičku Content-Type. Co říká?",
+       "lines": 1
+      },
+      {
+       "text": "7. Kolik požadavků za den nebo za minutu máš k dispozici a co se stane po vyčerpání?",
+       "lines": 2
+      },
+      {
+       "text": "8. Pošli požadavek s chybou naschvál (bez klíče nebo s překlepem v adrese). Jaký kód dostaneš?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Stavové kódy",
+     "header": [
+      "Kód",
+      "Význam",
+      "Co udělat"
+     ],
+     "rows": [
+      [
+       "200",
+       "V pořádku, odpověď obsahuje data",
+       "Zpracovat data"
+      ],
+      [
+       "400",
+       "Chybný požadavek, chybí nebo nesedí parametr",
+       "Zkontrolovat parametry podle dokumentace"
+      ],
+      [
+       "401",
+       "Neověřený přístup, chybí nebo nesedí klíč",
+       "Zkontrolovat klíč a kam se vkládá"
+      ],
+      [
+       "404",
+       "Nenalezeno, adresa nebo záznam neexistuje",
+       "Zkontrolovat adresu a hodnotu (např. název města)"
+      ],
+      [
+       "429",
+       "Příliš mnoho požadavků",
+       "Počkat a zkusit znovu, hlídat limit"
+      ],
+      [
+       "500",
+       "Chyba na straně služby",
+       "Zkusit později; není to tvoje chyba"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Modelové řešení: služba počasí (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Požadavek GET na koncový bod aktuálního počasí s parametry město (q), jednotky (units=metric), jazyk (lang=cz) a klíč (appid). Přesný tvar ověřte v aktuální dokumentaci služby.",
+      "Odpověď 200: teplota je v main.temp, popis ve weather[0].description, město v name.",
+      "Bez klíče nebo se špatným klíčem: 401. Neexistující město: 404.",
+      "Hlavička Content-Type: application/json říká, že tělo odpovědi je JSON.",
+      "Limit bezplatného tarifu je v ceníku služby. Po jeho vyčerpání služba požadavky odmítá (429), nebo je začne účtovat. Proto limit útraty a klíč jen na hodinu."
+     ]
+    }
+   ]
+  },
+  "zs2-level-7-cv4": {
+   "summary": "Tři připravené odpovědi API (počasí, kurzy měn, knihovna) s vymyšlenými údaji, pracovní list, přehledová tabulka, návrh zjednodušeného výstupu a klíč.",
+   "prep": [
+    "Vytiskněte karty odpovědí. Každá dvojice dostane dvě různé odpovědi, aby mohla porovnávat různé struktury.",
+    "Kdo si uložil odpověď ze cvičení 3, může pracovat s ní.",
+    "Připomeňte zápis cesty k údaji: predpoved[1].popis = druhá položka pole predpoved, klíč popis (pole se čísluje od nuly)."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Odpovědi API k rozboru (vymyšlená data)",
+     "cards": [
+      {
+       "emoji": "🌦️",
+       "title": "A: Počasí",
+       "text": "{\"mesto\": \"Olomouc\", \"aktualne\": {\"teplota\": 3.5, \"vitr_kmh\": 18, \"popis\": \"zataženo\"}, \"predpoved\": [{\"den\": \"pátek\", \"max\": 6, \"min\": -1, \"popis\": \"sněžení\"}, {\"den\": \"sobota\", \"max\": 8, \"min\": 1, \"popis\": \"oblačno\"}]}",
+       "tag": "odpověď A"
+      },
+      {
+       "emoji": "💱",
+       "title": "B: Kurzy měn",
+       "text": "{\"datum\": \"2026-12-08\", \"zakladni_mena\": \"CZK\", \"kurzy\": [{\"mena\": \"EUR\", \"mnozstvi\": 1, \"kurz\": 24.35}, {\"mena\": \"JPY\", \"mnozstvi\": 100, \"kurz\": 15.12}, {\"mena\": \"USD\", \"mnozstvi\": 1, \"kurz\": 22.8}]}",
+       "tag": "odpověď B"
+      },
+      {
+       "emoji": "📚",
+       "title": "C: Školní knihovna",
+       "text": "{\"vysledky\": 2, \"knihy\": [{\"nazev\": \"Babička\", \"autor\": {\"jmeno\": \"Božena\", \"prijmeni\": \"Němcová\"}, \"rok\": 1855, \"dostupne\": true}, {\"nazev\": \"R.U.R.\", \"autor\": {\"jmeno\": \"Karel\", \"prijmeni\": \"Čapek\"}, \"rok\": 1920, \"dostupne\": false}]}",
+       "tag": "odpověď C"
+      }
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Vytáhni údaje",
+     "tasks": [
+      {
+       "text": "1. Moje odpověď (A / B / C). Které klíče jsou na nejvyšší úrovni?",
+       "lines": 1
+      },
+      {
+       "text": "2. Najdi vnořený objekt (objekt uvnitř objektu). Jak se jmenuje a co obsahuje?",
+       "lines": 2
+      },
+      {
+       "text": "3. Najdi pole (seznam v hranatých závorkách). Kolik má položek?",
+       "lines": 1
+      },
+      {
+       "text": "4. Zapiš cestu ke třem konkrétním údajům (např. predpoved[0].max) a jejich hodnoty.",
+       "lines": 3
+      },
+      {
+       "text": "5. Který údaj by se hodil jako vstup do dalšího kroku postupu (např. upozornění, když bude sněžit)?",
+       "lines": 2
+      },
+      {
+       "text": "6. Porovnej odpověď se spolužákem: čím se liší a co mají společné?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Přehledová tabulka",
+     "header": [
+      "Údaj",
+      "Cesta v JSON",
+      "Hodnota",
+      "Jednotka nebo poznámka"
+     ],
+     "rows": [],
+     "blankRows": 5
+    },
+    {
+     "type": "worksheet",
+     "title": "Zjednodušený výstup pro další krok",
+     "tasks": [
+      {
+       "text": "1. Navrhni menší JSON jen s údaji, které další krok potřebuje. Zapiš ho celý.",
+       "lines": 4
+      },
+      {
+       "text": "2. Proč je lepší poslat dál menší výstup?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Odpověď",
+      "Příklad cesty",
+      "Hodnota",
+      "Možný zjednodušený výstup"
+     ],
+     "rows": [
+      [
+       "A",
+       "aktualne.teplota; predpoved[0].popis",
+       "3.5; sněžení",
+       "{\"den\": \"pátek\", \"snezeni\": true, \"min\": -1}"
+      ],
+      [
+       "B",
+       "kurzy[0].kurz; kurzy[1].mnozstvi",
+       "24.35; 100",
+       "{\"EUR\": 24.35, \"USD\": 22.8}"
+      ],
+      [
+       "C",
+       "knihy[1].autor.prijmeni; knihy[0].dostupne",
+       "Čapek; true",
+       "[{\"nazev\": \"Babička\", \"dostupne\": true}, {\"nazev\": \"R.U.R.\", \"dostupne\": false}]"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co upozornit (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Pole se čísluje od nuly: první položka je [0].",
+      "Kurz JPY je za 100 jenů (mnozstvi). Kdo to přehlédne, spočítá cenu stokrát špatně.",
+      "Desetinná čísla mají v JSON tečku (3.5), v české větě píšeme čárku. Program počítá s tečkou.",
+      "true a false nejsou text v uvozovkách, ale logická hodnota ano / ne.",
+      "Menší výstup znamená méně tokenů, méně příležitostí k chybě a přehlednější další krok."
+     ]
+    }
+   ]
+  },
+  "zs2-level-7-cv5": {
+   "summary": "Karty tří variant úlohy, tabulka „smí do modelu?“, záznamový list s hodnocením spolehlivosti, rubrika a přehled typických chyb modelů.",
+   "prep": [
+    "Připravte vstupy bez lidí a bez osobních údajů: fotky z exkurze (budovy, exponáty, příroda), krátkou nahrávku výkladu (se souhlasem mluvčího) nebo vlastní text žáka k ilustraci.",
+    "Ověřte, který nástroj škola používá pro obrázky a zvuk a jaké má podmínky pro věk uživatelů. Kde žáci účet mít nesmí, pracuje s nástrojem učitel na projektoru.",
+    "Vytiskněte záznamový list a tabulku „smí do modelu?“ pro každého žáka."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Tři varianty",
+     "cards": [
+      {
+       "emoji": "🖼️",
+       "title": "Obrázek z exkurze",
+       "text": "Nech model popsat fotku a vysvětlit, co na ní je. Porovnej s tím, co víš z výkladu nebo z ověřeného zdroje."
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Přepis nahrávky",
+       "text": "Nech přepsat 1–2 minuty výkladu a udělat z nich poznámky. Porovnej přepis s nahrávkou."
+      },
+      {
+       "emoji": "🎨",
+       "title": "Ilustrace k textu",
+       "text": "Napiš zadání obrázku ke svému krátkému textu. Posuď, co obrázek vystihl a co ne."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Smí do modelu?",
+     "header": [
+      "Vstup",
+      "Ano / ne",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "Fotka katedrály z exkurze",
+       "",
+       ""
+      ],
+      [
+       "Fotka spolužáků u autobusu",
+       "",
+       ""
+      ],
+      [
+       "Nahrávka výkladu průvodce, který souhlasil",
+       "",
+       ""
+      ],
+      [
+       "Nahrávka hádky ve třídě",
+       "",
+       ""
+      ],
+      [
+       "Sken vysvědčení",
+       "",
+       ""
+      ],
+      [
+       "Vlastní povídka bez jmen spolužáků",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Záznamový list",
+     "tasks": [
+      {
+       "text": "1. Varianta a vstup (co přesně jsi modelu dal):",
+       "lines": 1
+      },
+      {
+       "text": "2. Moje zadání (prompt):",
+       "lines": 3
+      },
+      {
+       "text": "3. Co model zachytil přesně:",
+       "lines": 2
+      },
+      {
+       "text": "4. Co popsal nebo přepsal špatně, co si domyslel:",
+       "lines": 2
+      },
+      {
+       "text": "5. Kde je nutný lidský dohled a proč:",
+       "lines": 2
+      },
+      {
+       "text": "6. Jak je výsledek spolehlivý? Zakroužkuj: 1 nedá se použít / 2 jen po velké opravě / 3 po kontrole ano / 4 skoro bez úprav",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč k tabulce „Smí do modelu?“ (pro učitele)",
+     "header": [
+      "Vstup",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "Katedrála",
+       "Ano: veřejné místo, bez lidí"
+      ],
+      [
+       "Spolužáci u autobusu",
+       "Ne: fotky lidí (dětí) bez souhlasu nepatří do veřejných nástrojů"
+      ],
+      [
+       "Výklad průvodce",
+       "Ano, když souhlasil a nahrávka neobsahuje osobní údaje"
+      ],
+      [
+       "Hádka ve třídě",
+       "Ne: nahrávka bez souhlasu, citlivá situace"
+      ],
+      [
+       "Vysvědčení",
+       "Ne: osobní údaje a známky"
+      ],
+      [
+       "Vlastní povídka",
+       "Ano: vlastní text bez osobních údajů"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Rubrika",
+     "header": [
+      "Kritérium",
+      "2 body",
+      "1 bod",
+      "0 bodů"
+     ],
+     "rows": [
+      [
+       "Zadání",
+       "Jasný cíl a podoba výstupu",
+       "Cíl je jen naznačený",
+       "Chybí"
+      ],
+      [
+       "Porovnání s realitou",
+       "Konkrétní příklady přesností i chyb",
+       "Obecné hodnocení",
+       "Chybí"
+      ],
+      [
+       "Lidský dohled",
+       "Zdůvodněno, kde a proč",
+       "Jen zmíněno",
+       "Chybí"
+      ],
+      [
+       "Bezpečnost dat",
+       "Vhodný vstup a zdůvodnění",
+       "Vhodný vstup bez zdůvodnění",
+       "Nevhodný vstup"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Typické chyby modelů (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Obraz: špatně přečtené nápisy, záměna podobných památek, sebejistý popis něčeho, co na fotce není.",
+      "Zvuk: jména, odborné termíny, šum v pozadí, více mluvčích najednou.",
+      "Generovaný obrázek: text v obrázku, počty (prsty, okna, sloupy), historické nepřesnosti.",
+      "Model popisuje sebejistě, i když hádá. Proto vždy porovnání s ověřeným zdrojem."
+     ]
+    }
+   ]
+  },
   "zs2-level-8-teorie": {
    "summary": "Opakovací test k teorii (8 úloh, 16 bodů) s klíčem a orientačním hodnocením.",
    "prep": [
@@ -11157,6 +11898,746 @@
        "pod 60 %",
        "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
       ]
+     ]
+    }
+   ]
+  },
+  "ss-level-7-cv1": {
+   "summary": "Čtyři popisy školních procesů pro skupiny, návod na kreslení schématu, tabulka rozdělení kroků, obhajoba návrhu a vzorové řešení.",
+   "prep": [
+    "Vytiskněte karty procesů a rozstříhejte je; každá skupina dostane jeden proces.",
+    "Připravte papíry A3, fixy a tři barvy na označení kroků: AI, automatická služba bez AI, člověk.",
+    "Na tabuli ukažte značky schématu: ovál = začátek a konec, obdélník = krok, kosočtverec = rozhodnutí."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Procesy pro skupiny",
+     "cards": [
+      {
+       "emoji": "📰",
+       "title": "Školní zpravodaj",
+       "text": "Každý týden redakce sbírá příspěvky od tříd, kontroluje pravopis a délku, vybírá fotografie (jen se souhlasem), sází do šablony a rozesílá rodičům. Když příspěvek chybí, šéfredaktor třídě připomene termín.",
+       "tag": "proces A"
+      },
+      {
+       "emoji": "🎭",
+       "title": "Přihlášky na kroužky",
+       "text": "Rodiče vyplní formulář. Někdo údaje přepíše do tabulky, zkontroluje volná místa, pošle potvrzení nebo zapíše na čekací listinu a dá vědět vedoucímu kroužku. Pak se hlídá, jestli dorazila platba.",
+       "tag": "proces B"
+      },
+      {
+       "emoji": "🧤",
+       "title": "Ztráty a nálezy",
+       "text": "Školník najde věc, vyfotí ji a zapíše do seznamu. Seznam jednou týdně dostanou třídní učitelé. Kdo věc pozná, ozve se; po předání se záznam smaže. Nevyzvednuté věci se po měsíci darují.",
+       "tag": "proces C"
+      },
+      {
+       "emoji": "📅",
+       "title": "Konzultace s rodiči",
+       "text": "Učitel nabídne termíny, rodiče se zapisují, hlídá se, aby se dva zápisy nepřekrývaly, den předem přijde připomínka. Po konzultaci učitel zapíše krátkou poznámku o dohodě.",
+       "tag": "proces D"
+      }
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Jak nakreslit schéma",
+     "steps": [
+      "Napište spouštěč: co celý proces spustí (událost nebo čas).",
+      "Rozepište kroky. Každý začněte slovesem: zkontroluj, zapiš, pošli, vyber.",
+      "Rozhodnutí nakreslete jako kosočtverec a doplňte obě cesty (ano / ne).",
+      "U každého kroku připište, co do něj vstupuje a co z něj vychází.",
+      "Obarvěte kroky: modře AI (jazykový model), zeleně automatická služba bez AI, červeně člověk.",
+      "Najděte jedno místo, kde musí být kontrolní bod: člověk výsledek schválí, než postup pokračuje."
+     ],
+     "tips": [
+      "Na mnoho kroků stačí tabulka, formulář nebo jednoduché pravidlo. Je to levnější a spolehlivější než AI.",
+      "Rozhodnutí o lidech, fotky dětí a citlivé údaje patří člověku."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Rozdělení kroků",
+     "header": [
+      "Krok",
+      "Vstup → výstup",
+      "Kdo ho udělá (AI / služba / člověk)",
+      "Proč"
+     ],
+     "rows": [],
+     "blankRows": 7
+    },
+    {
+     "type": "worksheet",
+     "title": "Obhajoba návrhu",
+     "intro": "Odpovězte jako skupina, budete to prezentovat.",
+     "tasks": [
+      {
+       "text": "1. Který krok ušetří nejvíc času, když ho automatizujete?",
+       "lines": 2
+      },
+      {
+       "text": "2. Který krok jste nechali člověku a proč?",
+       "lines": 2
+      },
+      {
+       "text": "3. Co se stane, když jeden krok selže? Kdo se to dozví?",
+       "lines": 2
+      },
+      {
+       "text": "4. Kde je kontrolní bod a co v něm člověk kontroluje?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Vzorové řešení: školní zpravodaj (pro učitele)",
+     "header": [
+      "Krok",
+      "Kdo",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "Spouštěč: každé pondělí v 8:00",
+       "služba",
+       "Časový spouštěč, nic se nerozhoduje"
+      ],
+      [
+       "Příspěvky z formuláře do tabulky",
+       "služba",
+       "Přepis údajů s jasným pravidlem"
+      ],
+      [
+       "Připomínka třídám, které nic neposlaly",
+       "služba",
+       "Podmínka: chybí příspěvek → pošli připomínku"
+      ],
+      [
+       "Kontrola pravopisu a délky",
+       "AI + člověk",
+       "Model navrhne opravy, redaktor je schválí"
+      ],
+      [
+       "Výběr fotografií",
+       "člověk",
+       "Souhlas se zveřejněním, ochrana dětí"
+      ],
+      [
+       "Sazba do šablony",
+       "služba",
+       "Hotová šablona, AI není potřeba"
+      ],
+      [
+       "Kontrola před odesláním",
+       "člověk",
+       "Kontrolní bod: text jde ven k rodičům"
+      ],
+      [
+       "Rozeslání rodičům",
+       "služba",
+       "Stejný e-mail všem"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co se při rozboru ptát (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Ne každý krok potřebuje AI. Zelené kroky zvládne obyčejná automatizace nebo tabulka; AI se hodí na práci s textem (shrnutí, návrh opravy, třídění dotazů).",
+      "Kde se rozhoduje o lidech nebo jde o fotky dětí a známky, musí být člověk.",
+      "Proces D má citlivé místo: poznámka z konzultace je osobní údaj, do veřejného AI nástroje nepatří.",
+      "Chyba v návrhu se v automatizaci opakuje u všech záznamů. Proto nejdřív papír, pak nástroj."
+     ]
+    }
+   ]
+  },
+  "ss-level-7-cv2": {
+   "summary": "Návod krok za krokem pro n8n i Make, karta návrhu, záznam chyb, šablona dokumentace a řešení častých potíží.",
+   "prep": [
+    "Rozhodněte, zda studenti pracují ve vlastních účtech (zkušební verze n8n nebo Make; ověřte věkové podmínky služby), nebo ve sdíleném školním prostoru.",
+    "Přístup k jazykovému modelu: školní API klíč s limitem útraty vydaný jen na hodinu, nebo vestavěný AI blok nástroje. Po hodině klíč zrušte.",
+    "Připravte seznam ověřených zdrojů s RSS, ze kterých si studenti vyberou.",
+    "Kdo nemá účet, pracuje ve dvojici se spolužákem."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Návod krok za krokem",
+     "meta": [
+      "Nástroj: n8n nebo Make",
+      "Čas: 90 minut",
+      "Forma: samostatně nebo ve dvojici"
+     ],
+     "steps": [
+      "Spouštěč: plán (Schedule) jednou denně. Při testování spouštějte ručně.",
+      "Načtení zdroje: blok RSS s adresou zdroje.",
+      "Omezení: nechte projít jen tři nejnovější články (Limit), ať se nespotřebuje mnoho tokenů.",
+      "Shrnutí: blok jazykového modelu. Prompt: „Shrň článek do tří vět. Piš česky. Nic nevymýšlej, drž se textu. Text: {{obsah článku}}“.",
+      "Výstup: přidejte řádek do tabulky (datum, titulek, odkaz, shrnutí) nebo pošlete e-mail na školní adresu.",
+      "Test: spusťte postup ručně. Odpovídají řádky článkům? Sedí shrnutí s textem?",
+      "Chyby naschvál: změňte adresu zdroje na neexistující, pak dočasně vložte špatný klíč. Co nástroj ukáže?",
+      "Ošetření: nastavte u kroků opakování (Retry) a chybovou větev, která pošle upozornění učiteli."
+     ],
+     "tips": [
+      "Názvy bloků se mezi verzemi nástrojů mění. Hledejte podle významu: RSS, Schedule, Sheets, Email, AI.",
+      "Každé spuštění s modelem stojí tokeny. Testujte na jednom až třech článcích.",
+      "Když se postup zasekne, podívejte se na výstup každého bloku zvlášť. Chyba bývá v prvním bloku, který nevrátil, co čekáte."
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Karta návrhu",
+     "intro": "Vyplň před stavbou postupu a doplň po testu.",
+     "tasks": [
+      {
+       "text": "1. Co postup spouští?",
+       "lines": 1
+      },
+      {
+       "text": "2. Odkud bere data?",
+       "lines": 1
+      },
+      {
+       "text": "3. Co přesně má udělat model? Opiš nebo vylepši prompt.",
+       "lines": 3
+      },
+      {
+       "text": "4. Kam se uloží výsledek?",
+       "lines": 1
+      },
+      {
+       "text": "5. Kde může postup selhat? Napiš dvě místa.",
+       "lines": 2
+      },
+      {
+       "text": "6. Kdo by měl shrnutí zkontrolovat, než se pošlou dál?",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záznam chyb a jejich ošetření",
+     "header": [
+      "Co jsme zkusili",
+      "Co se stalo (hláška, kód)",
+      "Jak jsme to ošetřili"
+     ],
+     "rows": [
+      [
+       "Špatná adresa zdroje",
+       "",
+       ""
+      ],
+      [
+       "Neplatný klíč k modelu",
+       "",
+       ""
+      ],
+      [
+       "Článek bez textu (jen obrázek)",
+       "",
+       ""
+      ]
+     ],
+     "blankRows": 2
+    },
+    {
+     "type": "list",
+     "title": "Šablona dokumentace postupu",
+     "ordered": true,
+     "items": [
+      "Název a účel: co postup dělá a pro koho.",
+      "Spouštěč a jak často běží.",
+      "Kroky a služby, které používá (bez hodnot klíčů).",
+      "Prompt pro model.",
+      "Ošetřené chyby (z tabulky).",
+      "Kdo postup hlídá a komu přijde upozornění.",
+      "Odhad nákladů: počet článků × tokeny na článek × cena."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Časté potíže (pro učitele)",
+     "header": [
+      "Příznak",
+      "Pravděpodobná příčina",
+      "Řešení"
+     ],
+     "rows": [
+      [
+       "Blok RSS nic nevrátí",
+       "Zdroj nemá RSS nebo je adresa špatně",
+       "Otevřete adresu v prohlížeči, případně zvolte jiný zdroj"
+      ],
+      [
+       "Model vrací chybu 401",
+       "Chybí nebo nesedí klíč",
+       "Zkontrolujte přihlašovací údaje (credentials) v nástroji"
+      ],
+      [
+       "Chyba 429",
+       "Příliš mnoho požadavků nebo vyčerpaný limit",
+       "Omezte počet článků, přidejte čekání, zkontrolujte limit účtu"
+      ],
+      [
+       "Shrnutí je anglicky nebo dlouhé",
+       "Nepřesný prompt",
+       "Doplňte „česky“, „tři věty“, případně ukázku"
+      ],
+      [
+       "Články se zapisují opakovaně",
+       "Postup zpracovává stále stejné články",
+       "Ukládejte odkaz a podmínkou přeskočte už zapsané"
+      ],
+      [
+       "Shrnutí obsahuje údaj, který v článku není",
+       "Model si doplňuje (halucinace)",
+       "Kontrolní bod: člověk shrnutí projde, než jdou dál"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Bezpečnost a náklady (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Klíč nikdy nepromítejte. V nástroji ho uložte do přihlašovacích údajů, ne do textu bloku.",
+      "U poskytovatele modelu nastavte měsíční limit útraty; po skončení výuky klíč zrušte nebo omezte.",
+      "Zdroj volte veřejný a bez osobních údajů. Postup nesmí zpracovávat data studentů."
+     ]
+    }
+   ]
+  },
+  "ss-level-7-cv3": {
+   "summary": "Příprava API a klíčů pro učitele, pravidla pro práci s klíčem, záznamový list požadavku, přehled stavových kódů a modelové řešení.",
+   "prep": [
+    "Vyberte veřejné API s dokumentací a bezplatným tarifem. Na práci s klíčem se hodí služba počasí (např. OpenWeatherMap); na úvodní ukázku bez klíče Open-Meteo nebo shrnutí článku z Wikipedie.",
+    "Na školní účet vytvořte klíč s nejnižším tarifem a zjistěte, jak se ruší a kde je vidět spotřeba.",
+    "Zpřístupněte nástroj na testování API (Hoppscotch v prohlížeči, Postman, Bruno). Pro požadavky GET stačí i adresa v prohlížeči.",
+    "Klíč vydejte na lístečku nebo přes školní systém, ne do společného chatu. Po hodině ho zrušte."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Pravidla pro práci s klíčem",
+     "steps": [
+      "Klíč dostáváš jen na tuto hodinu a patří škole.",
+      "Neposílej ho do chatu, e-mailu ani do konverzace s AI.",
+      "Nevkládej ho do sdíleného dokumentu ani do kódu, který nahraješ na internet.",
+      "Když ho omylem zveřejníš, hned to řekni učiteli. Klíč se zruší a nic se nestane.",
+      "Na konci hodiny lísteček s klíčem vrať."
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Záznam požadavku",
+     "intro": "Hodnotu klíče nikam nepiš.",
+     "tasks": [
+      {
+       "text": "1. Název služby a adresa koncového bodu (endpoint):",
+       "lines": 1
+      },
+      {
+       "text": "2. Metoda (GET / POST) a parametry, které posíláš (např. město, jednotky, jazyk):",
+       "lines": 2
+      },
+      {
+       "text": "3. Kam se klíč vkládá: do adresy, nebo do hlavičky? Jak se ten parametr nebo hlavička jmenuje?",
+       "lines": 1
+      },
+      {
+       "text": "4. Stavový kód odpovědi a co znamená:",
+       "lines": 1
+      },
+      {
+       "text": "5. Opiš z odpovědi dva údaje i s jejich klíči v JSON:",
+       "lines": 2
+      },
+      {
+       "text": "6. Najdi v odpovědi hlavičku Content-Type. Co říká?",
+       "lines": 1
+      },
+      {
+       "text": "7. Kolik požadavků za den nebo za minutu máš k dispozici a co se stane po vyčerpání?",
+       "lines": 2
+      },
+      {
+       "text": "8. Pošli požadavek s chybou naschvál (bez klíče nebo s překlepem v adrese). Jaký kód dostaneš?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Stavové kódy",
+     "header": [
+      "Kód",
+      "Význam",
+      "Co udělat"
+     ],
+     "rows": [
+      [
+       "200",
+       "V pořádku, odpověď obsahuje data",
+       "Zpracovat data"
+      ],
+      [
+       "400",
+       "Chybný požadavek, chybí nebo nesedí parametr",
+       "Zkontrolovat parametry podle dokumentace"
+      ],
+      [
+       "401",
+       "Neověřený přístup, chybí nebo nesedí klíč",
+       "Zkontrolovat klíč a kam se vkládá"
+      ],
+      [
+       "404",
+       "Nenalezeno, adresa nebo záznam neexistuje",
+       "Zkontrolovat adresu a hodnotu (např. název města)"
+      ],
+      [
+       "429",
+       "Příliš mnoho požadavků",
+       "Počkat a zkusit znovu, hlídat limit"
+      ],
+      [
+       "500",
+       "Chyba na straně služby",
+       "Zkusit později; není to tvoje chyba"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Modelové řešení: služba počasí (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Požadavek GET na koncový bod aktuálního počasí s parametry město (q), jednotky (units=metric), jazyk (lang=cz) a klíč (appid). Přesný tvar ověřte v aktuální dokumentaci služby.",
+      "Odpověď 200: teplota je v main.temp, popis ve weather[0].description, město v name.",
+      "Bez klíče nebo se špatným klíčem: 401. Neexistující město: 404.",
+      "Hlavička Content-Type: application/json říká, že tělo odpovědi je JSON.",
+      "Limit bezplatného tarifu je v ceníku služby. Po jeho vyčerpání služba požadavky odmítá (429), nebo je začne účtovat. Proto limit útraty a klíč jen na hodinu."
+     ]
+    }
+   ]
+  },
+  "ss-level-7-cv4": {
+   "summary": "Tři připravené odpovědi API (počasí, kurzy měn, knihovna) s vymyšlenými údaji, pracovní list, přehledová tabulka, návrh zjednodušeného výstupu a klíč.",
+   "prep": [
+    "Vytiskněte karty odpovědí. Každá dvojice dostane dvě různé odpovědi, aby mohla porovnávat různé struktury.",
+    "Kdo si uložil odpověď ze cvičení 3, může pracovat s ní.",
+    "Připomeňte zápis cesty k údaji: predpoved[1].popis = druhá položka pole predpoved, klíč popis (pole se čísluje od nuly)."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Odpovědi API k rozboru (vymyšlená data)",
+     "cards": [
+      {
+       "emoji": "🌦️",
+       "title": "A: Počasí",
+       "text": "{\"mesto\": \"Olomouc\", \"aktualne\": {\"teplota\": 3.5, \"vitr_kmh\": 18, \"popis\": \"zataženo\"}, \"predpoved\": [{\"den\": \"pátek\", \"max\": 6, \"min\": -1, \"popis\": \"sněžení\"}, {\"den\": \"sobota\", \"max\": 8, \"min\": 1, \"popis\": \"oblačno\"}]}",
+       "tag": "odpověď A"
+      },
+      {
+       "emoji": "💱",
+       "title": "B: Kurzy měn",
+       "text": "{\"datum\": \"2026-12-08\", \"zakladni_mena\": \"CZK\", \"kurzy\": [{\"mena\": \"EUR\", \"mnozstvi\": 1, \"kurz\": 24.35}, {\"mena\": \"JPY\", \"mnozstvi\": 100, \"kurz\": 15.12}, {\"mena\": \"USD\", \"mnozstvi\": 1, \"kurz\": 22.8}]}",
+       "tag": "odpověď B"
+      },
+      {
+       "emoji": "📚",
+       "title": "C: Školní knihovna",
+       "text": "{\"vysledky\": 2, \"knihy\": [{\"nazev\": \"Babička\", \"autor\": {\"jmeno\": \"Božena\", \"prijmeni\": \"Němcová\"}, \"rok\": 1855, \"dostupne\": true}, {\"nazev\": \"R.U.R.\", \"autor\": {\"jmeno\": \"Karel\", \"prijmeni\": \"Čapek\"}, \"rok\": 1920, \"dostupne\": false}]}",
+       "tag": "odpověď C"
+      }
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Vytáhni údaje",
+     "tasks": [
+      {
+       "text": "1. Moje odpověď (A / B / C). Které klíče jsou na nejvyšší úrovni?",
+       "lines": 1
+      },
+      {
+       "text": "2. Najdi vnořený objekt (objekt uvnitř objektu). Jak se jmenuje a co obsahuje?",
+       "lines": 2
+      },
+      {
+       "text": "3. Najdi pole (seznam v hranatých závorkách). Kolik má položek?",
+       "lines": 1
+      },
+      {
+       "text": "4. Zapiš cestu ke třem konkrétním údajům (např. predpoved[0].max) a jejich hodnoty.",
+       "lines": 3
+      },
+      {
+       "text": "5. Který údaj by se hodil jako vstup do dalšího kroku postupu (např. upozornění, když bude sněžit)?",
+       "lines": 2
+      },
+      {
+       "text": "6. Porovnej odpověď se spolužákem: čím se liší a co mají společné?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Přehledová tabulka",
+     "header": [
+      "Údaj",
+      "Cesta v JSON",
+      "Hodnota",
+      "Jednotka nebo poznámka"
+     ],
+     "rows": [],
+     "blankRows": 5
+    },
+    {
+     "type": "worksheet",
+     "title": "Zjednodušený výstup pro další krok",
+     "tasks": [
+      {
+       "text": "1. Navrhni menší JSON jen s údaji, které další krok potřebuje. Zapiš ho celý.",
+       "lines": 4
+      },
+      {
+       "text": "2. Proč je lepší poslat dál menší výstup?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Odpověď",
+      "Příklad cesty",
+      "Hodnota",
+      "Možný zjednodušený výstup"
+     ],
+     "rows": [
+      [
+       "A",
+       "aktualne.teplota; predpoved[0].popis",
+       "3.5; sněžení",
+       "{\"den\": \"pátek\", \"snezeni\": true, \"min\": -1}"
+      ],
+      [
+       "B",
+       "kurzy[0].kurz; kurzy[1].mnozstvi",
+       "24.35; 100",
+       "{\"EUR\": 24.35, \"USD\": 22.8}"
+      ],
+      [
+       "C",
+       "knihy[1].autor.prijmeni; knihy[0].dostupne",
+       "Čapek; true",
+       "[{\"nazev\": \"Babička\", \"dostupne\": true}, {\"nazev\": \"R.U.R.\", \"dostupne\": false}]"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co upozornit (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Pole se čísluje od nuly: první položka je [0].",
+      "Kurz JPY je za 100 jenů (mnozstvi). Kdo to přehlédne, spočítá cenu stokrát špatně.",
+      "Desetinná čísla mají v JSON tečku (3.5), v české větě píšeme čárku. Program počítá s tečkou.",
+      "true a false nejsou text v uvozovkách, ale logická hodnota ano / ne.",
+      "Menší výstup znamená méně tokenů, méně příležitostí k chybě a přehlednější další krok."
+     ]
+    }
+   ]
+  },
+  "ss-level-7-cv5": {
+   "summary": "Karty tří variant úlohy, tabulka „smí do modelu?“, záznamový list s hodnocením spolehlivosti, rubrika a přehled typických chyb modelů.",
+   "prep": [
+    "Připravte vstupy bez lidí a bez osobních údajů: fotky z exkurze (budovy, exponáty, příroda), krátkou nahrávku výkladu (se souhlasem mluvčího) nebo vlastní text studenta k ilustraci.",
+    "Ověřte, který nástroj škola používá pro obrázky a zvuk a jaké má podmínky pro věk uživatelů. Kde studenti účet mít nesmí, pracuje s nástrojem učitel na projektoru.",
+    "Vytiskněte záznamový list a tabulku „smí do modelu?“ pro každého studenta."
+   ],
+   "items": [
+    {
+     "type": "cards",
+     "title": "Tři varianty",
+     "cards": [
+      {
+       "emoji": "🖼️",
+       "title": "Obrázek z exkurze",
+       "text": "Nech model popsat fotku a vysvětlit, co na ní je. Porovnej s tím, co víš z výkladu nebo z ověřeného zdroje."
+      },
+      {
+       "emoji": "🎙️",
+       "title": "Přepis nahrávky",
+       "text": "Nech přepsat 1–2 minuty výkladu a udělat z nich poznámky. Porovnej přepis s nahrávkou."
+      },
+      {
+       "emoji": "🎨",
+       "title": "Ilustrace k textu",
+       "text": "Napiš zadání obrázku ke svému krátkému textu. Posuď, co obrázek vystihl a co ne."
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Smí do modelu?",
+     "header": [
+      "Vstup",
+      "Ano / ne",
+      "Proč"
+     ],
+     "rows": [
+      [
+       "Fotka katedrály z exkurze",
+       "",
+       ""
+      ],
+      [
+       "Fotka spolužáků u autobusu",
+       "",
+       ""
+      ],
+      [
+       "Nahrávka výkladu průvodce, který souhlasil",
+       "",
+       ""
+      ],
+      [
+       "Nahrávka hádky ve třídě",
+       "",
+       ""
+      ],
+      [
+       "Sken vysvědčení",
+       "",
+       ""
+      ],
+      [
+       "Vlastní povídka bez jmen spolužáků",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Záznamový list",
+     "tasks": [
+      {
+       "text": "1. Varianta a vstup (co přesně jsi modelu dal):",
+       "lines": 1
+      },
+      {
+       "text": "2. Moje zadání (prompt):",
+       "lines": 3
+      },
+      {
+       "text": "3. Co model zachytil přesně:",
+       "lines": 2
+      },
+      {
+       "text": "4. Co popsal nebo přepsal špatně, co si domyslel:",
+       "lines": 2
+      },
+      {
+       "text": "5. Kde je nutný lidský dohled a proč:",
+       "lines": 2
+      },
+      {
+       "text": "6. Jak je výsledek spolehlivý? Zakroužkuj: 1 nedá se použít / 2 jen po velké opravě / 3 po kontrole ano / 4 skoro bez úprav",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč k tabulce „Smí do modelu?“ (pro učitele)",
+     "header": [
+      "Vstup",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "Katedrála",
+       "Ano: veřejné místo, bez lidí"
+      ],
+      [
+       "Spolužáci u autobusu",
+       "Ne: fotky lidí (dětí) bez souhlasu nepatří do veřejných nástrojů"
+      ],
+      [
+       "Výklad průvodce",
+       "Ano, když souhlasil a nahrávka neobsahuje osobní údaje"
+      ],
+      [
+       "Hádka ve třídě",
+       "Ne: nahrávka bez souhlasu, citlivá situace"
+      ],
+      [
+       "Vysvědčení",
+       "Ne: osobní údaje a známky"
+      ],
+      [
+       "Vlastní povídka",
+       "Ano: vlastní text bez osobních údajů"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Rubrika",
+     "header": [
+      "Kritérium",
+      "2 body",
+      "1 bod",
+      "0 bodů"
+     ],
+     "rows": [
+      [
+       "Zadání",
+       "Jasný cíl a podoba výstupu",
+       "Cíl je jen naznačený",
+       "Chybí"
+      ],
+      [
+       "Porovnání s realitou",
+       "Konkrétní příklady přesností i chyb",
+       "Obecné hodnocení",
+       "Chybí"
+      ],
+      [
+       "Lidský dohled",
+       "Zdůvodněno, kde a proč",
+       "Jen zmíněno",
+       "Chybí"
+      ],
+      [
+       "Bezpečnost dat",
+       "Vhodný vstup a zdůvodnění",
+       "Vhodný vstup bez zdůvodnění",
+       "Nevhodný vstup"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Typické chyby modelů (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Obraz: špatně přečtené nápisy, záměna podobných památek, sebejistý popis něčeho, co na fotce není.",
+      "Zvuk: jména, odborné termíny, šum v pozadí, více mluvčích najednou.",
+      "Generovaný obrázek: text v obrázku, počty (prsty, okna, sloupy), historické nepřesnosti.",
+      "Model popisuje sebejistě, i když hádá. Proto vždy porovnání s ověřeným zdrojem."
      ]
     }
    ]
