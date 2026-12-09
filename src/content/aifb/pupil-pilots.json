@@ -2214,14 +2214,14 @@
         "label": "Řekneš, kolik tipů chceš",
         "hint": "Napiš počet, třeba „tři tipy“.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        },
        {
         "id": "fmt",
         "label": "Řekneš, jak má odpověď vypadat",
         "hint": "Zkus slova jako „odrážky“ nebo „seznam“.",
         "kind": "pattern",
-        "pattern": "(odrazk|bod[uy]|seznam|tabulk|krok|cislovan|nadpis|json|markdown|tucn)"
+        "pattern": "(odrazk|bod[uyea]|seznam|tabulk|kro[kc]|cislovan|nadpis|json|markdown|tucn)"
        }
       ],
       "emoji": "📚",
@@ -2252,7 +2252,7 @@
         "label": "Omezíš délku odpovědi",
         "hint": "Napiš třeba „nejvýše tři věty“.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        },
        {
         "id": "topic",
@@ -2763,7 +2763,7 @@
         "label": "Omezíš délku",
         "hint": "Napiš třeba „krátký, nejvýše 4 věty“.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "✉️",
@@ -2801,7 +2801,7 @@
         "label": "Řekneš, jak má odpověď vypadat",
         "hint": "Zkus „v odrážkách“ nebo „v krocích“.",
         "kind": "pattern",
-        "pattern": "(odrazk|bod[uy]|seznam|tabulk|krok|cislovan|nadpis|json|markdown|tucn)"
+        "pattern": "(odrazk|bod[uyea]|seznam|tabulk|kro[kc]|cislovan|nadpis|json|markdown|tucn)"
        }
       ],
       "emoji": "🌱",
@@ -2839,7 +2839,7 @@
         "label": "Řekneš, kolik tipů chceš",
         "hint": "Napiš počet.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "📖",
@@ -3240,14 +3240,14 @@
         "label": "Řekneš, že chceš odrážky nebo seznam",
         "hint": "Napiš třeba „v odrážkách“.",
         "kind": "pattern",
-        "pattern": "odrazk|seznam|pod sebe|bod[uy]"
+        "pattern": "odrazk|seznam|pod sebe|bod[uyea]"
        },
        {
         "id": "num",
         "label": "Řekneš, kolik jich má být",
         "hint": "Napiš počet.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "📋",
@@ -3309,7 +3309,7 @@
         "label": "Řekneš, že chceš kroky",
         "hint": "Napiš „v krocích“ nebo „očíslovaně“.",
         "kind": "pattern",
-        "pattern": "krok|cislovan|postup"
+        "pattern": "kro[kc]|cislovan|postup"
        },
        {
         "id": "topic",
@@ -4496,7 +4496,7 @@
         "label": "Řekneš, kolik otázek",
         "hint": "Napiš počet.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        },
        {
         "id": "noans",
@@ -5756,7 +5756,7 @@
         "label": "Omezíš délku",
         "hint": "Napiš „nejvýše tři věty“.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "📅",
@@ -5787,7 +5787,7 @@
         "label": "Omezíš délku",
         "hint": "Napiš „ve dvou větách“.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "🤖",
@@ -5818,7 +5818,7 @@
         "label": "Řekneš, kolik jich má být",
         "hint": "Napiš počet.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        },
        {
         "id": "topic",
@@ -5856,7 +5856,7 @@
         "label": "Chceš odrážky",
         "hint": "Napiš „v odrážkách“.",
         "kind": "pattern",
-        "pattern": "(odrazk|bod[uy]|seznam|tabulk|krok|cislovan|nadpis|json|markdown|tucn)"
+        "pattern": "(odrazk|bod[uyea]|seznam|tabulk|kro[kc]|cislovan|nadpis|json|markdown|tucn)"
        }
       ],
       "emoji": "🙋",
@@ -6304,7 +6304,7 @@
        {
         "id": "json",
         "label": "Chceš JSON pole",
-        "hint": "Napiš „JSON pole“ nebo „seznam“.",
+        "hint": "Napiš „vrať jen JSON pole“.",
         "kind": "pattern",
         "pattern": "json"
        },
@@ -6709,7 +6709,7 @@
         "label": "Chceš vysvětlení",
         "hint": "Zkus „vysvětli po částech“.",
         "kind": "pattern",
-        "pattern": "vysvetl|co dela|po cast|krok"
+        "pattern": "vysvetl|co dela|po cast|kro[kc]"
        },
        {
         "id": "aud",
@@ -8214,7 +8214,7 @@
         "label": "Omezíš délku",
         "hint": "Napiš třeba „nejvýše pět vět“.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "🧠",
@@ -8238,7 +8238,7 @@
         "label": "Požádáš o kroky nebo plán",
         "hint": "Napiš „v krocích“ nebo „plán po dnech“.",
         "kind": "pattern",
-        "pattern": "krok|plan|cislovan|po dnech|harmonogram"
+        "pattern": "kro[kc]|plan|cislovan|po dnech|harmonogram"
        },
        {
         "id": "time",
@@ -8283,7 +8283,7 @@
         "label": "Požádáš, aby uvedla nejistotu nebo co ověřit",
         "hint": "Napiš třeba „řekni, čemu nejsi jistá“ nebo „co mám ověřit“.",
         "kind": "pattern",
-        "pattern": "nejist|neveris|overit|overeni|ne jsi si jist|nejsi si jist|zdroj"
+        "pattern": "nejist|neveris|overit|overeni|nejsi\\s+(si\\s+)?jist|zdroj"
        }
       ],
       "emoji": "🔎",
@@ -8760,7 +8760,7 @@
         "label": "Omezíš délku",
         "hint": "Napiš třeba „nejvýše 80 slov“.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "💼",
@@ -8791,7 +8791,7 @@
         "label": "Řekneš formu (body)",
         "hint": "Napiš třeba „ve třech bodech“.",
         "kind": "pattern",
-        "pattern": "(odrazk|bod[uy]|seznam|tabulk|krok|cislovan|nadpis|json|markdown|tucn)|tri bod|3 bod"
+        "pattern": "(odrazk|bod[uyea]|seznam|tabulk|kro[kc]|cislovan|nadpis|json|markdown|tucn)|tri bod|3 bod"
        },
        {
         "id": "aud",
@@ -8895,7 +8895,7 @@
         "label": "Omezíš délku",
         "hint": "Napiš počet vět nebo slov.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "🧾",
@@ -9379,7 +9379,7 @@
         "label": "Požádáš o tři odrážky",
         "hint": "Napiš „ve třech odrážkách“.",
         "kind": "pattern",
-        "pattern": "(odrazk|bod[uy]|seznam|tabulk|krok|cislovan|nadpis|json|markdown|tucn)"
+        "pattern": "(odrazk|bod[uyea]|seznam|tabulk|kro[kc]|cislovan|nadpis|json|markdown|tucn)"
        },
        {
         "id": "fields",
@@ -10555,7 +10555,7 @@
         "label": "Řekneš počet",
         "hint": "Napiš pět.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        },
        {
         "id": "noans",
@@ -11624,7 +11624,7 @@
         "label": "Omezíš délku",
         "hint": "Napiš počet vět.",
         "kind": "pattern",
-        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|krok|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
+        "pattern": "((\\d+|jedn\\w*|dv\\w*|tri|ctyr\\w*|pet|sest\\w*)\\s+(vet|slov|odraz|bod|radk|tip|kro[kc]|priklad|otazk)|nejvyse|maximalne|\\bmax\\b|kratce|strucne|do\\s+\\d+)"
        }
       ],
       "emoji": "🍽️",
@@ -12399,7 +12399,7 @@
        {
         "id": "json",
         "label": "Chceš JSON pole",
-        "hint": "Napiš „JSON pole“ nebo „seznam“.",
+        "hint": "Napiš „vrať jen JSON pole“.",
         "kind": "pattern",
         "pattern": "json"
        },
@@ -12804,7 +12804,7 @@
         "label": "Chceš vysvětlení",
         "hint": "Zkus „vysvětli po částech“.",
         "kind": "pattern",
-        "pattern": "vysvetl|co dela|po cast|krok"
+        "pattern": "vysvetl|co dela|po cast|kro[kc]"
        },
        {
         "id": "aud",
