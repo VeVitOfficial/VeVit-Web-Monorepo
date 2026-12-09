@@ -318,6 +318,98 @@
        "text": "Zavedení všech úrovní do výuky je běh na dlouhou trať, který nevyžaduje, aby škola začala hned od všeho. Smysluplný první krok tvoří úrovně 1 a 2, které nepotřebují nic jiného než běžný počítač a bezplatný nástroj, a přitom studentům dají největší porci praktických dovedností pro každodenní práci s umělou inteligencí. Další úrovně lze přidávat postupně podle zájmu studentů a možností školy, a každý mezikrok je přínosem sám o sobě."
       }
      ]
+    },
+    {
+     "number": "9.4",
+     "id": "g9-4",
+     "title": "Spolupráce se zákonnými zástupci",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Na střední škole je část studentů plnoletá, většina ale ne. U nezletilých studentů ověřte věkové podmínky používaných služeb a s pověřencem pro ochranu osobních údajů rozhodněte, zda je potřeba souhlas zákonných zástupců. Informační dopis je vhodné poslat všem, protože vysvětluje, proč škola AI učí a jaká pravidla platí."
+      },
+      {
+       "type": "callout",
+       "title": "Vzorový dopis (upravte a doplňte údaje školy)",
+       "paras": [
+        "Vážení rodiče,",
+        "v [třída] na naší škole začínáme s výukou AI gramotnosti. Nejde o programování ani o to, aby děti dělaly úkoly za pomoci počítače. Učíme je, jak umělá inteligence funguje, proč se plete, jak jí srozumitelně zadat úkol, co jí nesvěřovat, kdy stačí jednodušší nástroj a jak poznat podvodnou zprávu nebo vyrobený obrázek.",
+        "Při práci s AI nástroji používáme jen nástroje schválené školou a dodržujeme pravidlo, že do nich nikdo nezadává jména, adresy, fotografie ani jiné údaje o sobě nebo o druhých. Osobní a citlivá témata probíráme jen na vymyšlených příbězích.",
+        "Studenti mohou pracovat i na vlastních účtech, pokud to dovolují podmínky služby. U nezletilých k tomu škola potřebuje váš souhlas, který vám zašleme zvlášť.",
+        "Doma vám doporučujeme vyzkoušet AI nástroj spolu s dítětem a zeptat se ho, co se ve škole naučilo: jak by poznalo, že si AI vymýšlí, a co by do ní nikdy nenapsalo. S dotazy se obracejte na [jméno vyučujícího, e-mail].",
+        "Děkujeme za spolupráci."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "Při třídních schůzkách se osvědčí krátká ukázka: učitel promítne odpověď s halucinací nebo podvodnou zprávu z levelu 5 a ukáže, jak ji studenti odhalují. Rodiče tak vidí, že výuka vede k opatrnosti, ne ke slepé důvěře."
+      }
+     ]
+    },
+    {
+     "number": "9.5",
+     "id": "g9-5",
+     "title": "Časté otázky vyučujících",
+     "blocks": [
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Jak nastavit pravidla AI u seminárních a maturitních prací?** Stanovte předem, co je povolené (osnova, zpětná vazba, kontrola jazyka), co ne (psaní textu, vymýšlení zdrojů) a jak se pomoc přiznává. Doložení autorství stavte na verzích dokumentu, poznámkách a obhajobě, ne na detektoru (level 5).",
+        "**Student chce použít placený nástroj.** Škola nemůže placený nástroj vyžadovat. Cvičení jsou navržená tak, aby šla splnit v bezplatných verzích nebo na školním účtu.",
+        "**Jak pracovat s rychle zastarávajícími údaji (modely, ceny, žebříčky)?** Učte postup, ne čísla. U cvičení levelu 6 vyžadujte zdroj a datum u každého údaje; klíče v materiálech uvádějí stav ke dni vydání.",
+        "**Student se svěří s vážným problémem.** Postupujte podle krizového plánu školy. Kontakty pro studenty: Linka bezpečí 116 111, Linka první psychické pomoci 116 123, při ohrožení 155 nebo 112.",
+        "**Mohu cvičení s AI použít v hodině odborného předmětu?** Ano, úlohy levelů 2 a 4 se dobře přenáší na vlastní látku. Zachovejte pravidlo ověřování a ochrany údajů."
+       ]
+      }
+     ]
+    },
+    {
+     "number": "9.6",
+     "id": "g9-6",
+     "title": "Zařazení do ŠVP",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Na gymnáziu zapadá AI gramotnost do vzdělávací oblasti Informatika a do rozvoje digitální kompetence, na odborných školách do vzdělávání v informačních a komunikačních technologiích. Levely 3 a 5 se hodí i do společenských věd a českého jazyka, level 4 do odborných předmětů, kde studenti řeší praktické úlohy. Úpravu ŠVP vždy opřete o aktuální RVP oboru."
+      },
+      {
+       "type": "table",
+       "caption": "Návaznost levelů na předměty",
+       "header": [
+        "Level",
+        "Hlavní místo",
+        "Další možnosti"
+       ],
+       "rows": [
+        [
+         "1 a 2",
+         "Informatika / ICT",
+         "Český jazyk, cizí jazyky (práce se zadáním a textem)"
+        ],
+        [
+         "3",
+         "Základy společenských věd, výchova ke zdraví",
+         "Třídnická hodina, prevence rizikového chování"
+        ],
+        [
+         "4",
+         "Informatika / ICT",
+         "Odborné předměty, ekonomika (AI na brigádě a v práci)"
+        ],
+        [
+         "5",
+         "Český jazyk, základy společenských věd (mediální výchova)",
+         "Seminář k odborné práci (citace, autorství)"
+        ],
+        [
+         "6",
+         "Informatika / ICT, základy společenských věd",
+         "Ekonomika (trh a pracovní trh), právo (AI Act)"
+        ]
+       ]
+      }
+     ]
     }
    ]
   }

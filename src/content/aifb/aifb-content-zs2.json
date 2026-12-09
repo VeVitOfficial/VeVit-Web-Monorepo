@@ -343,6 +343,114 @@
        "text": "Zavedení úrovní do výuky na druhém stupni nevyžaduje, aby škola začala hned od všeho. Smysluplný první krok tvoří úrovně 1 a 2, které nepotřebují nic jiného než běžný počítač, sjednocený nástroj a pravidla, která si třída sama stanoví, a přitom žákům dají největší porci praktických dovedností pro každodenní práci s umělou inteligencí. Rozšiřující úroveň 7 lze přidat, jakmile má škola učitele, který si osvojí práci s jedním automatizačním nástrojem, a úrovně 8 až 10 pak představují nabídku pro žáky, kteří chtějí jít dál. Každý mezikrok je přínosem sám o sobě."
       }
      ]
+    },
+    {
+     "number": "9.5",
+     "id": "g9-5",
+     "title": "Spolupráce s rodiči a vzorový dopis",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Rodiče žáků druhého stupně mají k umělé inteligenci často vyhraněný postoj: jedni se obávají, že se děti přestanou učit, druzí očekávají, že škola naučí ovládat konkrétní aplikaci. Krátký dopis před zahájením levelu 1 oba postoje vyrovná, protože vysvětlí, že cílem je úsudek, ne obsluha nástroje. Dopis odešlete i tehdy, když škola nevyžaduje souhlas, protože rodiče pak doma navazují na stejná pravidla."
+      },
+      {
+       "type": "p",
+       "text": "Pokud žáci pracují s AI nástrojem na vlastních účtech, ověřte nejdřív věkové podmínky služby (oddíl 1.3). Řada služeb vyžaduje věk alespoň 13 let a souhlas zákonného zástupce, některé 18 let. Souhlas, který škola potřebuje, připraví vedení s pověřencem pro ochranu osobních údajů; dopis níže ho nenahrazuje."
+      },
+      {
+       "type": "callout",
+       "title": "Vzorový dopis (upravte a doplňte údaje školy)",
+       "paras": [
+        "Vážení rodiče,",
+        "v [třída] na naší škole začínáme s výukou AI gramotnosti. Nejde o programování ani o to, aby děti dělaly úkoly za pomoci počítače. Učíme je, jak umělá inteligence funguje, proč se plete, jak jí srozumitelně zadat úkol, co jí nesvěřovat, kdy stačí jednodušší nástroj a jak poznat podvodnou zprávu nebo vyrobený obrázek.",
+        "Při práci s AI nástroji používáme jen nástroje schválené školou a dodržujeme pravidlo, že do nich nikdo nezadává jména, adresy, fotografie ani jiné údaje o sobě nebo o druhých. Osobní a citlivá témata probíráme jen na vymyšlených příbězích.",
+        "Pokud budou žáci pracovat na vlastních účtech, pošleme vám zvlášť žádost o souhlas. Do té doby pracují jen na školním účtu pod vedením učitele.",
+        "Doma vám doporučujeme vyzkoušet AI nástroj spolu s dítětem a zeptat se ho, co se ve škole naučilo: jak by poznalo, že si AI vymýšlí, a co by do ní nikdy nenapsalo. S dotazy se obracejte na [jméno vyučujícího, e-mail].",
+        "Děkujeme za spolupráci."
+       ]
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "title": "Co rodiče nejčastěji zajímá",
+       "items": [
+        "**Nebude dítě s AI podvádět?** Level 5 se poctivému používání věnuje celý. Žáci se učí přiznat pomoc AI a odlišit pomoc od práce za ně.",
+        "**Proč to učit, když se nástroje mění?** Názvy se mění, princip ne. Učíme ověřovat, chránit údaje a vybírat nástroj podle úkolu.",
+        "**Co když dítě s chatbotem mluví o osobních věcech?** Level 3 vede k tomu, kdy jít za člověkem. Kontakty (Linka bezpečí 116 111) žáci dostanou i domů."
+       ]
+      }
+     ]
+    },
+    {
+     "number": "9.6",
+     "id": "g9-6",
+     "title": "Časté otázky učitelů",
+     "blocks": [
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Škola nemá schválený AI nástroj. Dá se plán učit?** Ano. Teorie a většina cvičení levelů 3 až 6 se obejde bez nástroje; u levelů 1 a 2 promítá učitel práci se svým školním účtem a žáci navrhují zadání. Interaktivní cvičení v aplikaci fungují bez AI.",
+        "**Žák odevzdal úkol napsaný AI. Jak postupovat?** Detektor AI textu není důkaz (level 5). Požádejte žáka, aby postup vysvětlil, ukázal poznámky nebo starší verzi. Pomůže předem říct, kde je AI u úkolu povolená a jak se pomoc přiznává.",
+        "**Co když se žák při cvičení o těžkých tématech svěří?** Vyslechněte ho mimo třídu, nic neslibujte o mlčenlivosti a postupujte podle krizového plánu školy (metodik prevence, školní psycholog). Ve třídě se pracuje jen s vymyšlenými příběhy a nikdo nemusí mluvit o sobě.",
+        "**Žáci o AI vědí víc než já.** To je v pořádku. Plán nestojí na znalosti nejnovějších nástrojů, ale na úsudku. Zkušené žáky zapojte jako pomocníky a ptejte se jich na zdůvodnění, ne na triky.",
+        "**Mám na level jen dvě hodiny.** Vyberte teorii a dvě cvičení, která mají v aplikaci interaktivní podobu, a zbytek zadejte jako úkol. Rozpis hodin u každého levelu pomůže rozhodnout, co zkrátit.",
+        "**Kde najdu podklady k tisku?** U každého cvičení je odkaz Materiály: karty, pracovní listy, tabulky a řešení pro učitele."
+       ]
+      }
+     ]
+    },
+    {
+     "number": "9.7",
+     "id": "g9-7",
+     "title": "Zařazení do ŠVP",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "AI gramotnost nemá v rámcovém vzdělávacím programu samostatný předmět. Nejlépe zapadá do vzdělávací oblasti Informatika a do rozvoje digitální kompetence, kterou RVP ZV uvádí mezi klíčovými kompetencemi. Části levelů se dají vést i v dalších předmětech; tabulka ukazuje, kde se to nabízí. Při úpravě ŠVP vycházejte z aktuálního znění RVP a z pokynů vedení školy."
+      },
+      {
+       "type": "table",
+       "caption": "Návaznost levelů na oblasti a průřezová témata",
+       "header": [
+        "Level",
+        "Hlavní místo v ŠVP",
+        "Další možnosti"
+       ],
+       "rows": [
+        [
+         "1 Co je AI a jak funguje",
+         "Informatika (data, informace, modelování)",
+         "Digitální kompetence napříč předměty"
+        ],
+        [
+         "2 Jak s AI mluvit",
+         "Informatika",
+         "Český jazyk (formulace, práce s textem), cizí jazyk"
+        ],
+        [
+         "3 O čem s AI mluvit",
+         "Výchova ke zdraví, výchova k občanství",
+         "Osobnostní a sociální výchova (průřezové téma)"
+        ],
+        [
+         "4 Jaký nástroj na co",
+         "Informatika (digitální technologie)",
+         "Matematika (tabulka místo AI), projektová výuka"
+        ],
+        [
+         "5 Poznej AI",
+         "Mediální výchova (průřezové téma)",
+         "Český jazyk (kritické čtení), výchova k občanství"
+        ],
+        [
+         "6 Svět AI",
+         "Informatika, výchova k občanství",
+         "Projektová výuka (závěrečný průvodce)"
+        ]
+       ]
+      }
+     ]
     }
    ]
   }
