@@ -17,6 +17,7 @@ const CUSTOMER_LINKS = [
   { href: "/cs/store/returns.php", label: "Vrácení a reklamace" },
   { href: "/cs/store/contact.php", label: "Kontakt a podpora" },
   { href: "/cs/store/about.php", label: "O nás" },
+  { href: "/cs/store/prodejci", label: "Prodávejte u nás" },
 ];
 
 const LEGAL_LINKS = [

@@ -22,6 +22,16 @@ export default async function StorePage() {
 
   return (
     <main className="sf-main" id="main-content">
+      <section className="sf-sellers" aria-labelledby="sellers-title">
+        <div className="sf-sellers__icon"><Icon name="storefront" /></div>
+        <div className="sf-sellers__copy">
+          <p className="sf-eyebrow">Malí prodejci a výrobci</p>
+          <h2 id="sellers-title">Vyrábíte? Prodáme to za vás.</h2>
+          <p>Svíčky, mýdla, marmelády nebo řemesla. Postaráme se o platby, dopravu a faktury, vy se věnujete výrobě.</p>
+        </div>
+        <Link className="sf-btn sf-btn--buy sf-btn--lg" href="/store/prodejci">Registrovat produkt</Link>
+      </section>
+
       <div className="sf-home-top">
         <nav className="sf-catmenu" aria-label="Kategorie">
           <p className="sf-catmenu__title">Kategorie</p>
