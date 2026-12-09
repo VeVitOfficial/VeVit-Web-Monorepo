@@ -114,7 +114,7 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-1` · rozsah 7 až 8 hodin · teorie: 
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | První konverzace s AI | 45 minut | Krátký přehled tří zjištění: která zadání fungovala dobře, kde odpověď selhala a jeden konkrétní tip pro lepší zadání. | PromptLab (draft) |
 | Lekce 2 | Detektiv halucinací | 45 minut | Označený dokument se seznamem nalezených nepřesností a postupem ověření u každé z nich. | AiSandbox (draft) |
 | Lekce 3 | Hra na jazykový model | 45 minut | Tabulka se třemi větami, nejčastějšími odpověďmi třídy a odpovědí modelu; jedna věta vlastními slovy, proč model umí napsat i to, co neví. | NextWord (reviewed) |
@@ -135,7 +135,7 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-2` · rozsah 7 až 8 hodin · teorie: 
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Záchranář promptů | 45 minut | Tabulka s pěti páry zadání (původní a vylepšené) a poznámkou o rozdílu ve výstupu. | PromptLab (draft) |
 | Lekce 2 | Ukázkové příklady v praxi | 45 minut | Oba výstupy, srovnávací statistika a závěrečné hodnocení přínosu ukázkových příkladů v zadání. | PromptLab (draft) |
 | Lekce 3 | Ladění na třikrát | 45 minut | Deník ladění se třemi koly úprav a závěr: která jedna změna zlepšila odpověď nejvíc. | ChatSim (reviewed) |
@@ -157,7 +157,7 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-3` · rozsah 7 až 8 hodin · teorie: 
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Patří to do AI? | 45 minut | Roztříděné karty se zdůvodněními a společný seznam pravidel bezpečného zadávání dat. | ScaleLine (reviewed) |
 | Lekce 2 | Přepiš to bezpečně | 45 minut | Pět zpráv s podtrženými údaji a jejich bezpečné verze; u jedné zprávy doporučení, za kým jít. | PromptLab (draft) |
 | Lekce 3 | AI není kamarád | 45 minut | Dvousloupcové porovnání chatbota a kamaráda a tři věty: s čím mi AI pomoci může a s čím ne. | ChatSim (reviewed) |
@@ -178,7 +178,7 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-4` · rozsah 7 až 8 hodin · teorie: 
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | AI, nebo něco jednoduššího? | 45 minut | Přiřazené karty s pěti zdůvodněními a společně sepsané tři otázky, podle kterých se nástroj vybírá. | PairMatch (reviewed) |
 | Lekce 2 | Souboj nástrojů | 45 minut | Tabulka čtyř úkolů s časem, správností a vítězem; jedna věta závěru ke každému úkolu. | ScaleLine (reviewed) |
 | Lekce 3 | Jeden úkol, různé druhy AI | 45 minut | Plán projektu rozepsaný na kroky s přiřazeným nástrojem a poznámkou, co zkontrolovat. | PairMatch (reviewed) |
@@ -199,7 +199,7 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-5` · rozsah 7 až 8 hodin · teorie: 
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Fotka, nebo výtvor AI? | 45 minut | Tabulka tipů se zdůvodněním, seznam signálů a postup ověření původu u tří obrázků. | ChatSim (reviewed) |
 | Lekce 2 | Kdo to psal? | 45 minut | Tabulka tipů a výsledků třídy, výsledky detektoru a tři závěry vlastními slovy. | ScaleLine (reviewed) |
 | Lekce 3 | Podezřelá zpráva | 45 minut | Roztříděné zprávy s označenými znaky a třídní postup „tři kroky, když si nejsem jistý“. | TextDetective (reviewed) |
@@ -220,7 +220,7 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-6` · rozsah 7 až 8 hodin · teorie: 
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Kdo AI vyrábí | 45 minut | Společná mapa firem a modelů s kartami, které mají datum a zdroj. | PairMatch (reviewed) |
 | Lekce 2 | Chatbot, nebo agent? | 45 minut | Rozepsaný plán agenta s vyznačenými kroky, které musí schválit člověk, a definice agenta vlastními slovy. | ChatSim (reviewed) |
 | Lekce 3 | Jak se programy domlouvají | 45 minut | Nákres scénky s popisem rolí, vlastní vysvětlení API a MCP jednou větou a rozbor šesti aplikací. | PairMatch (reviewed) |
@@ -236,13 +236,13 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-6` · rozsah 7 až 8 hodin · teorie: 
 - Žák rozliší zprávu o AI od reklamy a ověří ji ve druhém zdroji.
 - Žák shrne zásady používání AI pro někoho, kdo se s ní teprve seznamuje.
 
-### Level 7: AIFB Advanced · Automatizace a práce s API
+### Level 7: Automatizace a API · Pracovní postupy, no-code nástroje, API a JSON
 
 Adresa `/edu/ai-gramotnost/aifb/zs2/level-7` · rozsah 8 až 10 hodin · teorie: téma `automation` · certifikace: Certified AI Automation Practitioner (planned, v aplikaci „Připravuje se“)
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Návrh pracovního postupu na papíře | 45 minut | Nakreslené schéma procesu s označením automatizovatelných kroků a krátkou obhajobou návrhu. | PairMatch (reviewed) |
 | Lekce 2 | Společná první automatizace | 90 minut | Spuštěný a doložený postup včetně stručné dokumentace ošetřených chyb. | ScaleLine (reviewed) |
 | Lekce 3 | Práce s API klíči a požadavky | 45 až 90 minut | Funkční požadavek s odpovědí a krátký záznam o podmínkách využití vybraného API. | TextDetective (reviewed) |
@@ -258,13 +258,13 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-7` · rozsah 8 až 10 hodin · teorie:
 - Žák využije obrazový nebo zvukový model v rámci konkrétní úlohy.
 - Žák posoudí rizika a náklady navržené automatizace a navrhne její zjednodušení.
 
-### Level 8: Advanced API Integration and Scripting
+### Level 8: Model ve vlastním skriptu · Zprávy, tokeny, function calling a spolehlivost
 
 Adresa `/edu/ai-gramotnost/aifb/zs2/level-8` · rozsah 10 až 11 hodin · teorie: téma `scripting` · certifikace: bez názvu (planned, v aplikaci „Připravuje se“)
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | První skript volající model | 90 minut | Funkční skript s parametry a ukázka tří výstupů pro různá nastavení. | PromptLab (draft) |
 | Lekce 2 | Správa konverzačního kontextu | 90 minut | Skript s pamětí konverzace, dvě ukázky chování a komentář srovnávající strategie zkracování. | TextDetective (reviewed) |
 | Lekce 3 | Function calling v praxi | 90 minut | Skript s definicemi funkcí a ukázky tří scénářů: volání funkce, opravené volání a odpověď bez funkce. | ChatSim (reviewed) |
@@ -280,13 +280,13 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-8` · rozsah 10 až 11 hodin · teorie
 - Žák ošetří běžné chyby integrace: překročení limitu, vypršení časového limitu a vadnou odpověď.
 - Žák porovná robustní a křehký skript a vysvětlí, kde se každý hodí.
 
-### Level 9: Custom AI Developer
+### Level 9: Vlastní aplikace s AI · Návrh, testování kvality, lokální modely a doladění
 
 Adresa `/edu/ai-gramotnost/aifb/zs2/level-9` · rozsah 9 až 13 hodin · teorie: téma `developer` · certifikace: bez názvu (planned, v aplikaci „Připravuje se“)
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Návrh vlastní aplikace | 45 minut | Jednostránkový návrh aplikace s vyznačenou rolí modelu a hranicemi použití. | PromptLab (draft) |
 | Lekce 2 | Jednoduchá aplikace s modelem | 90 až 180 minut | Spustitelná aplikace s návodem a záznamem jedné opravy po testování spolužákem. | TextDetective (reviewed) |
 | Lekce 3 | Vyhodnocování kvality modelu | 90 minut | Testovací sada, dvě měření a krátká zpráva o dopadu provedené změny. | ScaleLine (reviewed) |
@@ -302,13 +302,13 @@ Adresa `/edu/ai-gramotnost/aifb/zs2/level-9` · rozsah 9 až 13 hodin · teorie:
 - Žák vysvětlí, co dolaďování modelu přináší a kdy je lepší zůstat u promptů a vyhledávání.
 - Žák dokumentuje svou práci tak, aby ji spolužák dokázal spustit a použít.
 
-### Level 10: AI Systems Architect
+### Level 10: Architektura AI systémů · Agenti, RAG, vyhledávání a bezpečnost
 
 Adresa `/edu/ai-gramotnost/aifb/zs2/level-10` · rozsah 11 až 14 hodin · teorie: téma `architect` · certifikace: bez názvu (planned, v aplikaci „Připravuje se“)
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Architektura multiagentního systému | 90 minut | Diagram architektury, tabulka rolí a popis jednoho řešeného konfliktu mezi agenty. | PairMatch (reviewed) |
 | Lekce 2 | Základní RAG pipeline | 90 až 180 minut | Funkční postup, ukázky tří dotazů a zápisy o dvou selháních vyhledávání s vysvětlením. | PairMatch (reviewed) |
 | Lekce 3 | Sémantické vyhledávání | 90 minut | Porovnávací tabulka dvou přístupů na dvaceti dotazech a návrh jejich kombinace. | PairMatch (reviewed) |
@@ -336,7 +336,7 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-1` · rozsah 7 až 8 hodin · teorie: t
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | První konverzace s AI | 45 minut | Krátký přehled tří zjištění: která zadání fungovala dobře, kde odpověď selhala a jeden konkrétní tip pro lepší zadání. | PromptLab (draft) |
 | Lekce 2 | Detektiv halucinací | 45 minut | Označený dokument se seznamem nalezených nepřesností a postupem ověření u každé z nich. | AiSandbox (draft) |
 | Lekce 3 | Tokeny a kontextové okno v praxi | 45 minut | Tabulka odhadů a skutečných počtů tokenů a záznam pokusu: kdy model pravidlo porušil a který způsob nápravy fungoval. | TextDetective (reviewed) |
@@ -357,7 +357,7 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-2` · rozsah 7 až 8 hodin · teorie: t
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Záchranář promptů | 45 minut | Tabulka s pěti páry zadání (původní a vylepšené) a poznámkou o rozdílu ve výstupu. | PromptLab (draft) |
 | Lekce 2 | Few-shot v praxi | 45 minut | Oba výstupy, srovnávací statistika a závěrečné hodnocení přínosu příkladů v promptu. | PromptLab (draft) |
 | Lekce 3 | Iterace: od prvního pokusu k použitelnému výsledku | 45 minut | Deník čtyř iterací s hypotézou a výsledkem, hodnocení podle vlastních kritérií a závěr o nejúčinnější úpravě. | ChatSim (reviewed) |
@@ -378,7 +378,7 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-3` · rozsah 7 až 8 hodin · teorie: t
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Kam putují moje data | 45 minut | Vyplněná tabulka šesti otázek s odkazem na příslušnou část podmínek a společné srovnání nástrojů. | TextDetective (reviewed) |
 | Lekce 2 | Co do AI nepatří | 45 minut | Roztříděné karty se zdůvodněními a společný seznam pravidel bezpečného zadávání dat. | PromptLab (draft) |
 | Lekce 3 | Chatbot jako důvěrník | 45 minut | Rozbor dvou rozhovorů a seznam pěti signálů, že rozhovory s chatbotem začínají nahrazovat lidi. | ChatSim (reviewed) |
@@ -399,7 +399,7 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-4` · rozsah 7 až 8 hodin · teorie: t
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | AI, vyhledávač, tabulka, nebo skript? | 45 minut | Přiřazení dvaceti úloh a osm zdůvodnění podle spolehlivosti, času a ceny. | PairMatch (reviewed) |
 | Lekce 2 | Stejný úkol, tři nástroje | 45 až 90 minut | Protokol tří pokusů s časem, správností a nalezenými chybami a závěr pro každý typ úlohy. | ScaleLine (reviewed) |
 | Lekce 3 | Výběr modelu podle úkolu a ceny | 45 minut | Srovnání bezplatné a placené verze dvou nástrojů s datem zjištění a tabulka šesti úloh s doporučeným typem nástroje. | PairMatch (reviewed) |
@@ -420,7 +420,7 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-5` · rozsah 7 až 8 hodin · teorie: t
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Deepfaky a vyrobené obrázky | 45 až 90 minut | Tabulka tipů, protokol ověření původu tří materiálů a třídní postup „než to pošlu dál“. | ChatSim (reviewed) |
 | Lekce 2 | Text od člověka, nebo od AI? Limity detektorů | 45 minut | Tabulka výsledků tipování a detektorů s počtem chyb obou druhů a tři závěry pro školní praxi. | ScaleLine (reviewed) |
 | Lekce 3 | Phishing nové generace | 45 minut | Rozbor osmi případů (cíl, nátlak, znak, ověření) a osobní seznam tří opatření. | TextDetective (reviewed) |
@@ -441,7 +441,7 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-6` · rozsah 7 až 8 hodin · teorie: t
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Mapa trhu AI | 45 až 90 minut | Profily firem se zdroji a daty a společná mapa trhu se třemi zjištěními. | PairMatch (reviewed) |
 | Lekce 2 | API a MCP bez programování | 45 až 90 minut | Nákres cesty dat u tří aplikací a tabulka pěti připojení: co umožní, k čemu dá přístup, povolit nebo ne. | PromptLab (draft) |
 | Lekce 3 | Agenti: co jim svěřit | 45 až 90 minut | Návrh agenta o čtyřech částech, seznam rizik od jiné skupiny a upravená verze s omezenými oprávněními. | ChatSim (reviewed) |
@@ -457,13 +457,13 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-6` · rozsah 7 až 8 hodin · teorie: t
 - Student uvede hlavní zásady evropského nařízení o umělé inteligenci, které se ho týkají.
 - Student si sestaví plán, podle kterého bude sledovat vývoj oboru.
 
-### Level 7: AIFB Advanced · Automatizace a práce s API
+### Level 7: Automatizace a API · Pracovní postupy, no-code nástroje, API a JSON
 
 Adresa `/edu/ai-gramotnost/aifb/ss/level-7` · rozsah 8 až 10 hodin · teorie: téma `automation` · certifikace: Certified AI Automation Practitioner (planned, v aplikaci „Připravuje se“)
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Návrh pracovního postupu na papíře | 45 minut | Nakreslené schéma procesu s označením automatizovatelných kroků a krátkou obhajobou návrhu. | PairMatch (reviewed) |
 | Lekce 2 | První automatizace v n8n nebo Make | 90 minut | Spuštěný a doložený workflow včetně stručné dokumentace ošetřených chyb. | ScaleLine (reviewed) |
 | Lekce 3 | Práce s API klíči a požadavky | 45 až 90 minut | Funkční požadavek s odpovědí a krátký záznam o podmínkách využití vybraného API. | TextDetective (reviewed) |
@@ -479,13 +479,13 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-7` · rozsah 8 až 10 hodin · teorie: 
 - Student využije obrazový nebo zvukový model v rámci konkrétní úlohy.
 - Student posoudí rizika a náklady navržené automatizace a navrhne její zjednodušení.
 
-### Level 8: Advanced API Integration and Scripting
+### Level 8: Model ve vlastním skriptu · Zprávy, tokeny, function calling a spolehlivost
 
 Adresa `/edu/ai-gramotnost/aifb/ss/level-8` · rozsah 10 až 11 hodin · teorie: téma `scripting` · certifikace: bez názvu (planned, v aplikaci „Připravuje se“)
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | První skript volající model | 90 minut | Funkční skript s parametry a ukázka tří výstupů pro různá nastavení. | PromptLab (draft) |
 | Lekce 2 | Správa konverzačního kontextu | 90 minut | Skript s pamětí konverzace, dvě ukázky chování a komentář srovnávající strategie zkracování. | TextDetective (reviewed) |
 | Lekce 3 | Function calling v praxi | 90 minut | Skript s definicemi funkcí a ukázky tří scénářů: volání funkce, opravené volání a odpověď bez funkce. | ChatSim (reviewed) |
@@ -501,13 +501,13 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-8` · rozsah 10 až 11 hodin · teorie:
 - Student ošetří běžné chyby integrace: překročení limitu, vypršení časového limitu a vadnou odpověď.
 - Student porovná robustní a křehký skript a vysvětlí, kde se každý hodí.
 
-### Level 9: Custom AI Developer
+### Level 9: Vlastní aplikace s AI · Návrh, testování kvality, lokální modely a doladění
 
 Adresa `/edu/ai-gramotnost/aifb/ss/level-9` · rozsah 9 až 13 hodin · teorie: téma `developer` · certifikace: bez názvu (planned, v aplikaci „Připravuje se“)
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Návrh vlastní aplikace | 45 minut | Jednostránkový návrh aplikace s vyznačenou rolí modelu a hranicemi použití. | PromptLab (draft) |
 | Lekce 2 | Jednoduchá aplikace s modelem | 90 až 180 minut | Spustitelná aplikace s návodem a záznamem jedné opravy po testování spolužákem. | TextDetective (reviewed) |
 | Lekce 3 | Vyhodnocování kvality modelu | 90 minut | Testovací sada, dvě měření a krátká zpráva o dopadu provedené změny. | ScaleLine (reviewed) |
@@ -523,13 +523,13 @@ Adresa `/edu/ai-gramotnost/aifb/ss/level-9` · rozsah 9 až 13 hodin · teorie: 
 - Student vysvětlí, co dolaďování modelu přináší a kdy je lepší zůstat u promptů a vyhledávání.
 - Student dokumentuje svou práci tak, aby ji spolužák dokázal spustit a použít.
 
-### Level 10: AI Systems Architect
+### Level 10: Architektura AI systémů · Agenti, RAG, vyhledávání a bezpečnost
 
 Adresa `/edu/ai-gramotnost/aifb/ss/level-10` · rozsah 11 až 14 hodin · teorie: téma `architect` · certifikace: bez názvu (planned, v aplikaci „Připravuje se“)
 
 | Lekce | Název | Čas | Co má vzniknout | Interaktivní pilot |
 |---|---|---|---|---|
-| Teorie | Teorie | – | – | – |
+| Teorie | Teorie | – | – | QuizCard (draft) |
 | Lekce 1 | Architektura multiagentního systému | 90 minut | Diagram architektury, tabulka rolí a popis jednoho řešeného konfliktu mezi agenty. | PairMatch (reviewed) |
 | Lekce 2 | Základní RAG pipeline | 90 až 180 minut | Funkční pipeline, ukázky tří dotazů a zápisy o dvou selháních vyhledávání s vysvětlením. | PairMatch (reviewed) |
 | Lekce 3 | Sémantické vyhledávání | 90 minut | Porovnávací tabulka dvou přístupů na dvaceti dotazech a návrh jejich kombinace. | PairMatch (reviewed) |

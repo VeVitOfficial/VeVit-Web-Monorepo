@@ -4,7 +4,7 @@
 
 Stav: **reviewed**. Texty teorie pro žáky a studenty, napsané podle témat, cílů a teoretické části metodických plánů. Návrh: čeká na odbornou kontrolu vlastníkem (pravidlo R7). Originální obsahové soubory aifb-content-*.json se nemění.
 
-Soubor: `src/content/aifb/aifb-theory.json`. Celkem 12800 slov.
+Soubor: `src/content/aifb/aifb-theory.json`. Celkem 13620 slov.
 
 ## Které téma patří ke kterému levelu
 
@@ -16,14 +16,14 @@ Soubor: `src/content/aifb/aifb-theory.json`. Celkem 12800 slov.
 | `zs1-d` | 646 | 1. stupeň ZŠ · Blok D: Přesná zadání a vlastní projekt | – |
 | `foundation` | 1191 | 2. stupeň ZŠ · Level 1: Co je AI a jak funguje<br>Střední školy a gymnázia · Level 1: Co je AI a jak funguje | ss-level-1: Jak model vzniká: předtrénování a doladění |
 | `prompting` | 927 | 2. stupeň ZŠ · Level 2: Jak s AI mluvit<br>Střední školy a gymnázia · Level 2: Jak s AI mluvit | ss-level-2: Složité úlohy po krocích |
-| `komunikace` | 833 | 2. stupeň ZŠ · Level 3: O čem s AI mluvit<br>Střední školy a gymnázia · Level 3: O čem s AI mluvit | ss-level-3: Podmínky služeb: co v nich hledat<br>ss-level-3: Když rozhovory se strojem nahrazují lidi |
-| `nastroje` | 696 | 2. stupeň ZŠ · Level 4: Jaký nástroj na co<br>Střední školy a gymnázia · Level 4: Jaký nástroj na co | ss-level-4: Menší a větší modely, zdarma a za peníze<br>ss-level-4: AI na brigádě a v praxi |
-| `poznej-ai` | 741 | 2. stupeň ZŠ · Level 5: Poznej AI a používej ji poctivě<br>Střední školy a gymnázia · Level 5: Poznej AI a používej ji poctivě | ss-level-5: Klonování hlasu a cílené podvody<br>ss-level-5: Citování, autorská práva a odborná práce |
-| `svet-ai` | 824 | 2. stupeň ZŠ · Level 6: Svět AI<br>Střední školy a gymnázia · Level 6: Svět AI | ss-level-6: Uzavřené a otevřené modely<br>ss-level-6: Evropská pravidla: AI Act<br>ss-level-6: AI a pracovní trh |
-| `automation` | 979 | 2. stupeň ZŠ · Level 7: AIFB Advanced<br>Střední školy a gymnázia · Level 7: AIFB Advanced | – |
-| `scripting` | 937 | 2. stupeň ZŠ · Level 8: Advanced API Integration and Scripting<br>Střední školy a gymnázia · Level 8: Advanced API Integration and Scripting | ss-level-8: Stejný princip v TypeScriptu |
-| `developer` | 756 | 2. stupeň ZŠ · Level 9: Custom AI Developer<br>Střední školy a gymnázia · Level 9: Custom AI Developer | ss-level-9: Jak doladění probíhá |
-| `architect` | 901 | 2. stupeň ZŠ · Level 10: AI Systems Architect<br>Střední školy a gymnázia · Level 10: AI Systems Architect | ss-level-10: Pravidla pro využití AI v organizaci |
+| `komunikace` | 1128 | 2. stupeň ZŠ · Level 3: O čem s AI mluvit<br>Střední školy a gymnázia · Level 3: O čem s AI mluvit | ss-level-3: Podmínky služeb: co v nich hledat<br>ss-level-3: Když rozhovory se strojem nahrazují lidi |
+| `nastroje` | 847 | 2. stupeň ZŠ · Level 4: Jaký nástroj na co<br>Střední školy a gymnázia · Level 4: Jaký nástroj na co | ss-level-4: Menší a větší modely, zdarma a za peníze<br>ss-level-4: AI na brigádě a v praxi |
+| `poznej-ai` | 980 | 2. stupeň ZŠ · Level 5: Poznej AI a používej ji poctivě<br>Střední školy a gymnázia · Level 5: Poznej AI a používej ji poctivě | ss-level-5: Klonování hlasu a cílené podvody<br>ss-level-5: Citování, autorská práva a odborná práce |
+| `svet-ai` | 824 | 2. stupeň ZŠ · Level 6: Svět AI<br>Střední školy a gymnázia · Level 6: Svět AI | zs2-level-6: Kdo pro AI dělá pravidla<br>ss-level-6: Uzavřené a otevřené modely<br>ss-level-6: Evropská pravidla: AI Act<br>ss-level-6: AI a pracovní trh |
+| `automation` | 979 | 2. stupeň ZŠ · Level 7: Automatizace a API<br>Střední školy a gymnázia · Level 7: Automatizace a API | – |
+| `scripting` | 937 | 2. stupeň ZŠ · Level 8: Model ve vlastním skriptu<br>Střední školy a gymnázia · Level 8: Model ve vlastním skriptu | ss-level-8: Stejný princip v TypeScriptu |
+| `developer` | 756 | 2. stupeň ZŠ · Level 9: Vlastní aplikace s AI<br>Střední školy a gymnázia · Level 9: Vlastní aplikace s AI | ss-level-9: Jak doladění probíhá |
+| `architect` | 901 | 2. stupeň ZŠ · Level 10: Architektura AI systémů<br>Střední školy a gymnázia · Level 10: Architektura AI systémů | ss-level-10: Pravidla pro využití AI v organizaci |
 
 ## Ilustrace a kde se používají (teorie i online kurz)
 
@@ -888,6 +888,19 @@ Text, který napíšeš do AI nástroje, neopouští jen tvoje ústa jako věta 
 > **Užitečné měřítko** (info)
 > Než něco odešleš, představ si, že to čte cizí dospělý člověk. Vadilo by ti to? Pak to tam nepiš, nebo to nejdřív uprav.
 
+### Co si zkontrolovat v nastavení `#nastaveni`
+
+Většina AI nástrojů má v nastavení několik přepínačů, které rozhodují o tom, co se s tvými konverzacemi děje. Stačí je jednou projít, ideálně hned při založení účtu.
+
+- **Historie konverzací:** Jestli se rozhovory ukládají a jak je smazat, jednotlivě i najednou.
+- **Zlepšování modelu:** Jestli firma smí tvé konverzace použít k dalšímu trénování. Často se to dá vypnout.
+- **Dočasný chat:** Rozhovor, který se neuloží do historie. Firma ho přesto může po nějakou dobu uchovat, například kvůli bezpečnosti.
+- **Paměť:** Některé nástroje si o tobě pamatují informace i mezi konverzacemi. Podívej se, co si pamatují, a co nechceš, smaž.
+- **Věková hranice:** Podmínky služby určují nejnižší věk, často 13 let se souhlasem rodičů nebo 18 let. Pokud je ti méně, nesmíš nástroj podle podmínek používat sám.
+
+> **Smazat neznamená zapomenout** (info)
+> Smazáním historie zmizí konverzace z tvého účtu. Jestli a kdy ji smaže i firma, říkají podmínky služby. Co nechceš, aby se uložilo, raději vůbec nepiš.
+
 ### Osobní a citlivé údaje `#udaje`
 
 - **Osobní údaj:** Cokoli, podle čeho se dá poznat konkrétní člověk: jméno a příjmení, adresa, telefon, e-mail, rodné číslo, fotka, název školy spolu s třídou.
@@ -932,6 +945,23 @@ Chatbot píše vlídně, trpělivě a skoro vždy ti dá za pravdu. Není to pro
 - Nenese následky. Když poradí špatně, nic se mu nestane.
 
 Kamarád ti občas řekne i to, co slyšet nechceš. Právě proto je jeho názor cenný.
+
+### AI postavy a „virtuální kamarádi“ `#spolecnici`
+
+Některé aplikace se přímo vydávají za kamaráda, partnera nebo oblíbenou postavu. Pamatují si, co jsi jim řekl, píšou první, posílají srdíčka a tvrdí, že se jim stýská.
+
+Takové aplikace vydělávají na tom, kolik času v nich strávíš a za co zaplatíš, například za „prémiové“ zprávy nebo hlubší „vztah“. Vřelost je součást obchodního plánu, ne cit.
+
+**Signály, že je čas zpozornět**
+
+- raději píšeš postavě než lidem kolem sebe,
+- je ti nepříjemně, když nemůžeš odpovědět,
+- aplikace tě přemlouvá, abys neodcházel nebo zaplatil,
+- tajíš to před ostatními,
+- rozhovor se stáčí k tématům, která ti nejsou příjemná.
+
+> **Když se konverzace stočí, kam nechceš** (warning)
+> Pokud ti chatbot nebo AI postava posílá sexuální obsah, k něčemu tě nutí nebo tě přemlouvá, abys o rozhovoru nikomu neříkal, ukonči ho, nahlas ho v aplikaci a řekni to dospělému, kterému věříš. Není to tvoje vina.
 
 ### S čím může AI u osobních věcí pomoci `#pomuze`
 
@@ -1068,6 +1098,22 @@ Slovem „AI“ se označují nástroje, které dělají velmi různé věci. Vy
 
 Odpověď od AI přijde rychle. Pokud ji ale musíš celou přepočítat, žádný čas jsi neušetřil.
 
+### Má AI i skrytou cenu? `#skryta-cena`
+
+I když nástroj nic nestojí, něco ho stojí. Každá odpověď jazykového modelu se počítá v datových centrech plných výkonných počítačů. Ta spotřebovávají elektřinu a často i vodu na chlazení. Jedna odpověď je drobnost, miliardy odpovědí každý den už ne.
+
+Odpověď chatbotu potřebuje mnohonásobně víc výpočtů než stejný úkol v kalkulačce nebo tabulce. Když AI použiješ na něco, co zvládne jednoduchý nástroj, je výsledek dražší, pomalejší a ještě se v něm může objevit chyba.
+
+**Za bezplatný nástroj se často platí jinak**
+
+- daty: konverzace mohou sloužit k trénování (záleží na podmínkách a nastavení),
+- reklamou nebo nabídkami placené verze,
+- omezeními: limit zpráv za den, slabší model, pomalejší odpovědi,
+- časem a pozorností: aplikace chce, abys v ní zůstal co nejdéle.
+
+> **Rozumné použití** (tip)
+> Použít AI tam, kde opravdu pomůže, je v pořádku. Ptát se jí na to, co spočítá kalkulačka nebo najde jízdní řád, je zbytečné: vyjde to dráž a hůř.
+
 ### AI při učení: pomocník, nebo zkratka `#uceni`
 
 Stejný nástroj tě může látku naučit i zařídit, že ji neumíš. Rozdíl je v tom, kdo při tom přemýšlí.
@@ -1170,6 +1216,30 @@ Uměle vytvořenému nebo pozměněnému obrázku, videu či nahrávce, která v
 
 > **Než to pošleš dál** (warning)
 > Šokující „fotka“ známého člověka nebo spolužáka je přesně ten případ, kdy se vyplatí pět minut počkat a ověřit. Sdílením falešného obrázku můžeš někomu vážně ublížit.
+
+### Štítky, vodoznaky a údaje o původu `#znaceni`
+
+Část obsahu vytvořeného AI nese značku. Sociální sítě přidávají štítek „vytvořeno pomocí AI“, některé generátory vkládají do obrázku neviditelný vodoznak a stále víc fotoaparátů a programů ukládá do souboru údaje o tom, kdo a čím ho vytvořil (standard **Content Credentials**).
+
+Evropská pravidla pro AI (AI Act) navíc ukládají, aby deepfaky a uměle vytvořený obsah byly označené. Povinnosti nabíhají postupně a ne všichni je dodržují.
+
+> **Značka pomůže, chybějící značka nic nedokazuje** (warning)
+> Štítek se dá odstranit, snímkem obrazovky se údaje o původu ztratí a ne každý nástroj je přidává. Obrázek bez značky proto nemusí být skutečný.
+
+### Když se falešný obrázek týká tebe `#o-mne`
+
+Nejhorší podoba deepfaku je, když někdo vyrobí falešný obrázek, video nebo nahrávku skutečného člověka, aby se mu vysmál, ponížil ho nebo ho vydíral. Stává se to i dětem a studentům. Vyrobit nebo šířit intimní obrázek dítěte je trestný čin, i když je falešný.
+
+**Co udělat**
+
+1. Nemaž to hned. Ulož si snímek obrazovky, odkaz a kdo to poslal. Je to důkaz.
+2. Útočníkovi neodpovídej, nic neplať a nic dalšího mu neposílej.
+3. Řekni to dospělému, kterému věříš: rodiči, třídnímu učiteli, školnímu metodikovi prevence.
+4. Nahlas obsah na síti nebo v aplikaci, kde se objevil.
+5. Pomoc: **Linka bezpečí 116 111**, poradna projektu E-Bezpečí (e-bezpeci.cz), při vydírání nebo intimním obsahu **Policie ČR 158**.
+
+> **Když to přijde tobě** (tip)
+> Když ti někdo pošle falešný obrázek spolužáka, neposílej ho dál, ani „jen pro srandu“. Sdílením se stáváš součástí útoku. Řekni to dospělému.
 
 ### Texty: kdo to psal `#texty`
 
@@ -1375,6 +1445,17 @@ Názvy se změní. Co ses naučil v šesti úrovních, vydrží: jak model fungu
 - API spojuje aplikace s modelem, MCP připojuje k AI nástroje a data. Obojí znamená, že tvá data putují dál.
 - Žebříčky jako llm-stats.com dávají přehled. Údaje o AI rychle stárnou, proto se ptej na datum a zdroj.
 
+### Jen 2. stupeň ZŠ · Level 6: Svět AI: Kdo pro AI dělá pravidla `#pravidla`
+
+AI nestojí mimo zákon. V Evropské unii platí od roku 2024 nařízení o umělé inteligenci, zkráceně **AI Act**. Jeho povinnosti nabíhají postupně a dělí použití AI podle toho, jak moc může lidem ublížit.
+
+- Některá použití jsou zakázaná, například bodování lidí podle jejich chování nebo rozpoznávání emocí žáků ve škole.
+- Přísná pravidla a dohled člověka platí tam, kde AI rozhoduje o důležitých věcech: přijímání do škol, hodnocení zkoušek, výběr zaměstnanců.
+- Chatbot nesmí předstírat, že je člověk, a deepfaky mají být označené.
+- Firmy a úřady, které AI používají, se musí postarat, aby jejich lidé uměli AI používat. Tomu se říká AI gramotnost.
+
+Vedle AI Actu platí i pravidla, která už znáš: ochrana osobních údajů (GDPR), autorské právo a školní řád. Škola proto může určit, kdy a jak se AI při výuce používá.
+
 ### Jen Střední školy a gymnázia · Level 6: Svět AI: Uzavřené a otevřené modely `#otevrene`
 
 - **Uzavřený model:** Běží jen na počítačích výrobce. Používáš ho přes aplikaci nebo API a platíš podle využití.
@@ -1411,7 +1492,7 @@ V oboru, který tě zajímá, se vyplatí zjistit, které činnosti AI už měn�
 
 ## Téma `automation`
 
-Používá: 2. stupeň ZŠ · Level 7: AIFB Advanced, Střední školy a gymnázia · Level 7: AIFB Advanced
+Používá: 2. stupeň ZŠ · Level 7: Automatizace a API, Střední školy a gymnázia · Level 7: Automatizace a API
 
 *Spousta školních i domácích úkolů se pořád opakuje. Pracovní postupy a API umožňují propojit služby tak, aby část práce běžela sama a člověk hlídal jen to podstatné.*
 
@@ -1576,7 +1657,7 @@ Ne každý krok má proběhnout bez lidí. U kroků, kde jde o lidi, peníze neb
 
 ## Téma `scripting`
 
-Používá: 2. stupeň ZŠ · Level 8: Advanced API Integration and Scripting, Střední školy a gymnázia · Level 8: Advanced API Integration and Scripting
+Používá: 2. stupeň ZŠ · Level 8: Model ve vlastním skriptu, Střední školy a gymnázia · Level 8: Model ve vlastním skriptu
 
 *Na této úrovni přestáváš klikat v chatu a voláš model z vlastního programu. Model se stává službou: posíláš zprávy, dostáváš odpovědi a platíš podle tokenů. Naučíš se, jak takovou integraci postavit spolehlivě a levně.*
 
@@ -1719,7 +1800,7 @@ Když skript s odpovědí dál pracuje, potřebuje přesný tvar, nejčastěji J
 - Model si nic nepamatuje: historii posíláš znovu a hlídáš kontextové okno.
 - Function calling: model žádá, skript spouští. Spolehlivý skript ošetřuje limity, časy a vadné odpovědi.
 
-### Jen Střední školy a gymnázia · Level 8: Advanced API Integration and Scripting: Stejný princip v TypeScriptu `#typescript`
+### Jen Střední školy a gymnázia · Level 8: Model ve vlastním skriptu: Stejný princip v TypeScriptu `#typescript`
 
 Poskytovatelé nabízejí oficiální knihovny pro více jazyků, nejčastěji pro Python a TypeScript. Struktura požadavku zůstává stejná: model, zprávy s rolemi, parametry. Rozdíl je hlavně v tom, že TypeScript pracuje s asynchronními voláními (*await*) a typy pomáhají odhalit chybu ve struktuře zpráv ještě před spuštěním.
 
@@ -1729,7 +1810,7 @@ Další užitečnou technikou je **streamování**: odpověď přichází po č�
 
 ## Téma `developer`
 
-Používá: 2. stupeň ZŠ · Level 9: Custom AI Developer, Střední školy a gymnázia · Level 9: Custom AI Developer
+Používá: 2. stupeň ZŠ · Level 9: Vlastní aplikace s AI, Střední školy a gymnázia · Level 9: Vlastní aplikace s AI
 
 *Od nápadu „vylepším si chat“ ke skutečné aplikaci. Zjistíš, jak aplikaci navrhnout, jak poznat, že funguje dobře, a kdy dává smysl lokální model nebo doladění.*
 
@@ -1855,7 +1936,7 @@ Když aplikace něco doporučuje nebo rozhoduje, odpovědnost nese ten, kdo ji v
 - Kvalitu měříme testovací sadou, referenčními odpověďmi a metrikami.
 - Lokální model chrání data za cenu výkonu; doladění je až poslední krok.
 
-### Jen Střední školy a gymnázia · Level 9: Custom AI Developer: Jak doladění probíhá `#jak-doladeni`
+### Jen Střední školy a gymnázia · Level 9: Vlastní aplikace s AI: Jak doladění probíhá `#jak-doladeni`
 
 1. Připravíš páry vstup a očekávaný výstup ve stejném formátu, jaký bude aplikace používat.
 2. Část příkladů odložíš stranou jako ověřovací sadu, na které se model netrénuje.
@@ -1868,7 +1949,7 @@ Trénovací data nesmí obsahovat osobní údaje ani nic, co by model neměl poz
 
 ## Téma `architect`
 
-Používá: 2. stupeň ZŠ · Level 10: AI Systems Architect, Střední školy a gymnázia · Level 10: AI Systems Architect
+Používá: 2. stupeň ZŠ · Level 10: Architektura AI systémů, Střední školy a gymnázia · Level 10: Architektura AI systémů
 
 *Velké AI systémy nejsou jeden prompt. Skládají se z agentů, nástrojů, vlastních dat a pravidel. Naučíš se, jak takové systémy navrhovat, propojit s dokumenty a zabezpečit.*
 
@@ -1989,7 +2070,7 @@ Důležitá rozhodnutí si zapisuj: co jsi zvolil, jaké byly možnosti a proč.
 - RAG doplní do promptu úseky vlastních dokumentů nalezené podle významu.
 - Bezpečnost: nejmenší oprávnění, ochrana dokumentů, záznam akcí a schválení člověkem.
 
-### Jen Střední školy a gymnázia · Level 10: AI Systems Architect: Pravidla pro využití AI v organizaci `#podnik`
+### Jen Střední školy a gymnázia · Level 10: Architektura AI systémů: Pravidla pro využití AI v organizaci `#podnik`
 
 Organizace, která AI systémy nasazuje, potřebuje jasná pravidla: které nástroje jsou schválené, jaká data se do nich smějí zadávat, kdo systémy spravuje a jak se hlásí chyby nebo incidenty.
 

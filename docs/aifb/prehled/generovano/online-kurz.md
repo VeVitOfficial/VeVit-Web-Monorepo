@@ -4,7 +4,7 @@
 
 Stav: **reviewed**. Samostatný online kurz AI gramotnosti pro všechny, sestavený z témat všech tří kategorií AIFB (1. stupeň ZŠ, 2. stupeň ZŠ, SŠ). Návrh: čeká na odbornou kontrolu vlastníkem (pravidlo R7). Do schválení se zobrazuje jen ve vývoji a v náhledových nasazeních.
 
-Soubor: `src/content/aifb/aifb-kurz.json`. Celkem 9901 slov.
+Soubor: `src/content/aifb/aifb-kurz.json`. Celkem 10584 slov.
 
 *AI gramotnost od základů po agenty, pro děti i dospělé*
 
@@ -23,10 +23,10 @@ Soubor: `src/content/aifb/aifb-kurz.json`. Celkem 9901 slov.
 
 | Modul | Název | Délka | Vychází z | Teorie (slov) | Lekce |
 |---|---|---|---|---|---|
-| 1 | Co je umělá inteligence | 45 min | 1. stupeň ZŠ, Střední školy a gymnázia | 863 | 1. Najdi AI kolem sebe<br>2. Jak se program učí poznávat<br>3. Hádej další slovo<br>4. Kvíz: co AI umí a co ne<br>5. Kdy AI nepotřebuješ |
+| 1 | Co je umělá inteligence | 45 min | 1. stupeň ZŠ, Střední školy a gymnázia | 1014 | 1. Najdi AI kolem sebe<br>2. Jak se program učí poznávat<br>3. Hádej další slovo<br>4. Kvíz: co AI umí a co ne<br>5. Kdy AI nepotřebuješ |
 | 2 | Jak se AI ptát | 50 min | 1. stupeň ZŠ, 2. stupeň ZŠ | 655 | 1. Poznej dobré zadání<br>2. Recept na zadání<br>3. Vylepši zadání<br>4. Pomáhá, nebo dělá za mě?<br>5. Markdown a JSON |
-| 3 | Pravda, nebo výmysl? | 50 min | 1. stupeň ZŠ, 2. stupeň ZŠ, Střední školy a gymnázia | 753 | 1. Detektiv halucinací<br>2. Tři zdroje<br>3. Fotka, nebo podvrh?<br>4. Moje pravidla ověřování<br>5. Podezřelá zpráva |
-| 4 | Soukromí a bezpečnost | 45 min | 1. stupeň ZŠ, 2. stupeň ZŠ, Střední školy a gymnázia | 734 | 1. Můžu to napsat do AI?<br>2. Rozřaď údaje<br>3. Anonymizuj text<br>4. Kvíz: bezpečně online<br>5. O čem s AI mluvit |
+| 3 | Pravda, nebo výmysl? | 50 min | 1. stupeň ZŠ, 2. stupeň ZŠ, Střední školy a gymnázia | 1011 | 1. Detektiv halucinací<br>2. Tři zdroje<br>3. Fotka, nebo podvrh?<br>4. Moje pravidla ověřování<br>5. Podezřelá zpráva |
+| 4 | Soukromí a bezpečnost | 45 min | 1. stupeň ZŠ, 2. stupeň ZŠ, Střední školy a gymnázia | 1008 | 1. Můžu to napsat do AI?<br>2. Rozřaď údaje<br>3. Anonymizuj text<br>4. Kvíz: bezpečně online<br>5. O čem s AI mluvit |
 | 5 | AI jako pomocník | 50 min | 2. stupeň ZŠ, Střední školy a gymnázia | 613 | 1. Plán na opakování<br>2. Správný formát<br>3. Navrhni pracovní postup<br>4. Kdo má rozhodnout?<br>5. Jaký druh AI na co |
 | 6 | Jak AI funguje uvnitř | 55 min | Střední školy a gymnázia | 872 | 1. Co si model pamatuje<br>2. AI s vlastní knihovnou<br>3. Agent na výletě<br>4. Závěrečný test kurzu<br>5. Svět AI: firmy, API a MCP |
 
@@ -128,6 +128,22 @@ AI je jeden z nástrojů, ne odpověď na všechno. Jazykový model text sklád�
 
 > **Nejdřív úkol, potom nástroj** (tip)
 > Než začneš psát do AI, řekni si, co přesně potřebuješ a jestli výsledek umíš zkontrolovat.
+
+#### Má AI i skrytou cenu? `#skryta-cena`
+
+I když nástroj nic nestojí, něco ho stojí. Každá odpověď jazykového modelu se počítá v datových centrech plných výkonných počítačů. Ta spotřebovávají elektřinu a často i vodu na chlazení. Jedna odpověď je drobnost, miliardy odpovědí každý den už ne.
+
+Odpověď chatbotu potřebuje mnohonásobně víc výpočtů než stejný úkol v kalkulačce nebo tabulce. Když AI použiješ na něco, co zvládne jednoduchý nástroj, je výsledek dražší, pomalejší a ještě se v něm může objevit chyba.
+
+**Za bezplatný nástroj se často platí jinak**
+
+- daty: konverzace mohou sloužit k trénování (záleží na podmínkách a nastavení),
+- reklamou nebo nabídkami placené verze,
+- omezeními: limit zpráv za den, slabší model, pomalejší odpovědi,
+- časem a pozorností: aplikace chce, abys v ní zůstal co nejdéle.
+
+> **Rozumné použití** (tip)
+> Použít AI tam, kde opravdu pomůže, je v pořádku. Ptát se jí na to, co spočítá kalkulačka nebo najde jízdní řád, je zbytečné: vyjde to dráž a hůř.
 
 #### Proč AI rozumět, i když ji neprogramuješ `#proc-rozumet`
 
@@ -610,6 +626,30 @@ Umělá inteligence umí vytvořit obrázek, který vypadá jako fotografie, nap
 > **Zastav se před sdílením** (tip)
 > Podvrhy se šíří, protože je lidé rychle posílají dál. Když tě něco hodně vyleká nebo rozzlobí, nejdřív to ověř.
 
+#### Štítky, vodoznaky a údaje o původu `#znaceni`
+
+Část obsahu vytvořeného AI nese značku. Sociální sítě přidávají štítek „vytvořeno pomocí AI“, některé generátory vkládají do obrázku neviditelný vodoznak a stále víc fotoaparátů a programů ukládá do souboru údaje o tom, kdo a čím ho vytvořil (standard **Content Credentials**).
+
+Evropská pravidla pro AI (AI Act) navíc ukládají, aby deepfaky a uměle vytvořený obsah byly označené. Povinnosti nabíhají postupně a ne všichni je dodržují.
+
+> **Značka pomůže, chybějící značka nic nedokazuje** (warning)
+> Štítek se dá odstranit, snímkem obrazovky se údaje o původu ztratí a ne každý nástroj je přidává. Obrázek bez značky proto nemusí být skutečný.
+
+#### Když se falešný obrázek týká tebe `#o-mne`
+
+Nejhorší podoba deepfaku je, když někdo vyrobí falešný obrázek, video nebo nahrávku skutečného člověka, aby se mu vysmál, ponížil ho nebo ho vydíral. Stává se to i dětem a studentům. Vyrobit nebo šířit intimní obrázek dítěte je trestný čin, i když je falešný.
+
+**Co udělat**
+
+1. Nemaž to hned. Ulož si snímek obrazovky, odkaz a kdo to poslal. Je to důkaz.
+2. Útočníkovi neodpovídej, nic neplať a nic dalšího mu neposílej.
+3. Řekni to někomu, komu věříš. Děti a studenti rodičům, třídnímu učiteli nebo školnímu metodikovi prevence.
+4. Nahlas obsah na síti nebo v aplikaci, kde se objevil.
+5. Pomoc: **Linka bezpečí 116 111** (děti a studenti), **Linka první psychické pomoci 116 123** (dospělí), poradna E-Bezpečí (e-bezpeci.cz), při vydírání nebo intimním obsahu **Policie ČR 158**.
+
+> **Když to přijde tobě** (tip)
+> Když ti někdo pošle falešný obrázek jiného člověka, neposílej ho dál, ani „jen pro srandu“. Sdílením se stáváš součástí útoku. Nahlas ho a u dětí to řekni dospělému.
+
 #### Podezřelé zprávy a weby `#zpravy`
 
 Díky AI jsou podvodné zprávy psané bez chyb a mohou znát tvoje jméno. Vznikají i celé weby s vygenerovanými články a recenzemi. Podle vzhledu je nepoznáš.
@@ -802,6 +842,18 @@ Když napíšeš zprávu do konverzačního nástroje, odešle se na servery fir
 
 Neznamená to, že AI nástroje jsou zlé. Znamená to, že bys do nich měl psát jen to, co bys klidně řekl i cizímu člověku na ulici.
 
+#### Co si zkontrolovat v nastavení `#nastaveni`
+
+Většina AI nástrojů má v nastavení několik přepínačů, které rozhodují o tom, co se s tvými konverzacemi děje. Stačí je jednou projít, ideálně hned při založení účtu.
+
+- **Historie konverzací:** Jestli se rozhovory ukládají a jak je smazat, jednotlivě i najednou.
+- **Zlepšování modelu:** Jestli firma smí tvé konverzace použít k dalšímu trénování. Často se to dá vypnout.
+- **Dočasný chat:** Rozhovor, který se neuloží do historie. Firma ho přesto může po nějakou dobu uchovat, například kvůli bezpečnosti.
+- **Paměť:** Některé nástroje si o tobě pamatují informace i mezi konverzacemi. Podívej se, co si pamatují, a co nechceš, smaž.
+
+> **Smazat neznamená zapomenout** (info)
+> Smazáním historie zmizí konverzace z tvého účtu. Jestli a kdy ji smaže i firma, říkají podmínky služby. Co nechceš, aby se uložilo, raději vůbec nepiš.
+
 #### Co do AI nepatří `#co-ne`
 
 *[Ilustrace `privacy-sort`]* Obecné otázky a učivo do AI patří. Jména, adresy, fotky a hesla ne.
@@ -880,6 +932,23 @@ Chatbot píše vlídně a skoro vždy ti dá za pravdu. Je tak vyladěný. Nic n
 
 > **S vážným trápením za člověkem** (warning)
 > Linka bezpečí 116 111 je zdarma a nepřetržitě pro děti a studenty. Pro dospělé funguje Linka první psychické pomoci 116 123. Při ohrožení života volej 155 nebo 112.
+
+#### AI postavy a „virtuální kamarádi“ `#spolecnici`
+
+Některé aplikace se přímo vydávají za kamaráda, partnera nebo oblíbenou postavu. Pamatují si, co jsi jim řekl, píšou první, posílají srdíčka a tvrdí, že se jim stýská.
+
+Takové aplikace vydělávají na tom, kolik času v nich strávíš a za co zaplatíš, například za „prémiové“ zprávy nebo hlubší „vztah“. Vřelost je součást obchodního plánu, ne cit.
+
+**Signály, že je čas zpozornět**
+
+- raději píšeš postavě než lidem kolem sebe,
+- je ti nepříjemně, když nemůžeš odpovědět,
+- aplikace tě přemlouvá, abys neodcházel nebo zaplatil,
+- tajíš to před ostatními,
+- rozhovor se stáčí k tématům, která ti nejsou příjemná.
+
+> **Když se konverzace stočí, kam nechceš** (warning)
+> Pokud ti chatbot nebo AI postava posílá sexuální obsah, k něčemu tě nutí nebo tě přemlouvá, abys o rozhovoru nikomu neříkal, ukonči ho, nahlas ho v aplikaci a řekni to někomu, komu věříš (dítě rodiči nebo jinému dospělému). Není to tvoje vina.
 
 #### Silné heslo a dvoufázové ověření `#hesla`
 

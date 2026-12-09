@@ -200,7 +200,7 @@
               "id": "zs2-level-1-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-1-cv1",
@@ -244,7 +244,7 @@
               "id": "zs2-level-2-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-2-cv1",
@@ -288,7 +288,7 @@
               "id": "zs2-level-3-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-3-cv1",
@@ -332,7 +332,7 @@
               "id": "zs2-level-4-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-4-cv1",
@@ -376,7 +376,7 @@
               "id": "zs2-level-5-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-5-cv1",
@@ -420,7 +420,7 @@
               "id": "zs2-level-6-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-6-cv1",
@@ -457,14 +457,14 @@
         {
           "id": "zs2-level-7",
           "code": "Level 7",
-          "title": "AIFB Advanced",
+          "title": "Automatizace a API",
           "theoryTopic": "automation",
           "lessons": [
             {
               "id": "zs2-level-7-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-7-cv1",
@@ -501,14 +501,14 @@
         {
           "id": "zs2-level-8",
           "code": "Level 8",
-          "title": "Advanced API Integration and Scripting",
+          "title": "Model ve vlastním skriptu",
           "theoryTopic": "scripting",
           "lessons": [
             {
               "id": "zs2-level-8-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-8-cv1",
@@ -545,14 +545,14 @@
         {
           "id": "zs2-level-9",
           "code": "Level 9",
-          "title": "Custom AI Developer",
+          "title": "Vlastní aplikace s AI",
           "theoryTopic": "developer",
           "lessons": [
             {
               "id": "zs2-level-9-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-9-cv1",
@@ -589,14 +589,14 @@
         {
           "id": "zs2-level-10",
           "code": "Level 10",
-          "title": "AI Systems Architect",
+          "title": "Architektura AI systémů",
           "theoryTopic": "architect",
           "lessons": [
             {
               "id": "zs2-level-10-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "zs2-level-10-cv1",
@@ -647,7 +647,7 @@
               "id": "ss-level-1-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-1-cv1",
@@ -691,7 +691,7 @@
               "id": "ss-level-2-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-2-cv1",
@@ -735,7 +735,7 @@
               "id": "ss-level-3-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-3-cv1",
@@ -779,7 +779,7 @@
               "id": "ss-level-4-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-4-cv1",
@@ -823,7 +823,7 @@
               "id": "ss-level-5-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-5-cv1",
@@ -867,7 +867,7 @@
               "id": "ss-level-6-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-6-cv1",
@@ -904,14 +904,14 @@
         {
           "id": "ss-level-7",
           "code": "Level 7",
-          "title": "AIFB Advanced",
+          "title": "Automatizace a API",
           "theoryTopic": "automation",
           "lessons": [
             {
               "id": "ss-level-7-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-7-cv1",
@@ -948,14 +948,14 @@
         {
           "id": "ss-level-8",
           "code": "Level 8",
-          "title": "Advanced API Integration and Scripting",
+          "title": "Model ve vlastním skriptu",
           "theoryTopic": "scripting",
           "lessons": [
             {
               "id": "ss-level-8-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-8-cv1",
@@ -992,14 +992,14 @@
         {
           "id": "ss-level-9",
           "code": "Level 9",
-          "title": "Custom AI Developer",
+          "title": "Vlastní aplikace s AI",
           "theoryTopic": "developer",
           "lessons": [
             {
               "id": "ss-level-9-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-9-cv1",
@@ -1036,14 +1036,14 @@
         {
           "id": "ss-level-10",
           "code": "Level 10",
-          "title": "AI Systems Architect",
+          "title": "Architektura AI systémů",
           "theoryTopic": "architect",
           "lessons": [
             {
               "id": "ss-level-10-teorie",
               "type": "theory",
               "title": "Teorie",
-              "pilot": null
+              "pilot": "QuizCard"
             },
             {
               "id": "ss-level-10-cv1",
@@ -1100,6 +1100,7 @@
           "Jak „píše“ konverzační nástroj",
           "Co umí dobře a co ne",
           "Kdy AI nepotřebuješ",
+          "Má AI i skrytou cenu?",
           "Proč AI rozumět, i když ji neprogramuješ"
         ],
         "lessons": [
@@ -1202,6 +1203,8 @@
           "Který zdroj je důvěryhodný",
           "Zkreslené odpovědi",
           "Vyrobené obrázky, hlasy a videa",
+          "Štítky, vodoznaky a údaje o původu",
+          "Když se falešný obrázek týká tebe",
           "Podezřelé zprávy a weby",
           "Co dělat, když narazíš na chybu"
         ],
@@ -1249,12 +1252,14 @@
         ],
         "theorySections": [
           "Kam putují data",
+          "Co si zkontrolovat v nastavení",
           "Co do AI nepatří",
           "Fotky a hlasy druhých lidí",
           "Jak text upravit",
           "Věkové podmínky a souhlas",
           "Triky, na které si dát pozor",
           "Osobní témata a chatbot",
+          "AI postavy a „virtuální kamarádi“",
           "Silné heslo a dvoufázové ověření"
         ],
         "lessons": [
@@ -1398,7 +1403,7 @@
     "exercises": 120,
     "courseModules": 6,
     "courseLessons": 30,
-    "theoryWords": 12800,
-    "courseWords": 9901
+    "theoryWords": 13620,
+    "courseWords": 10584
   }
 }

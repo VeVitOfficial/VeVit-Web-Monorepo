@@ -50,6 +50,8 @@ Hotovo 2026-11-09 (portál `/edu/school`, migrace 029): U1 zadání s termínem 
 
 Doplněno 2026-12-09 (materiály a teorie, návrh k revizi vlastníkem): materiály k tisku má všech 80 cvičení základní osnovy; materiály lze připojit i k teorii a každá teorie levelů 1–6 (2. stupeň, SŠ) má opakovací test s klíčem; 12 opakovacích kvízů k teoriím (`pupil-pilots.json`, stav draft); teorie levelů 3–6 rozšířena (nastavení soukromí, AI společníci, skrytá cena AI, značení obsahu, deepfake o mně, AI Act pro 2. stupeň); průvodce 2. stupně a SŠ má dopis rodičům, časté otázky a zařazení do ŠVP. Podklad do práce: `~/Documents/ročníková práce/nastroje/podklad-testy-a-teorie-2026-12-09.md`.
 
+Doplněno 2026-12-09 večer (rozšiřující levely 7–10, návrh k revizi vlastníkem): levely 7–10 mají české názvy (Automatizace a API; Model ve vlastním skriptu; Vlastní aplikace s AI; Architektura AI systémů), k teorii opakovací otázky, kvíz (draft) a test k tisku; materiály k tisku mají všechna cvičení 7–10 na 2. stupni i SŠ. Materiály umí nový typ „kód“ (kostry skriptů v Pythonu). Všech 144 lekcí má teď materiály k tisku i interaktivní vrstvu (98 schváleno, 46 draft). Podklad do práce: `~/Documents/ročníková práce/nastroje/podklad-levely-7-10-2026-12-09.md`.
+
 ## Doporučené pořadí
 
 1. ~~Migrace 025 a 029 na produkci.~~
