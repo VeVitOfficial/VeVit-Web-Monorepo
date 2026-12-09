@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "cocoindex": {
+      "commit": "7df4cc5569225c6f0d4ccbb95c0bfdd7df06c2e4",
+      "computedHash": "fec6b868f06a27d6e4c90f41dc21169eed67c636386ba45f7b4e274a5c3de9ee",
+      "skillPath": "skills/cocoindex/SKILL.md",
+      "source": "cocoindex-io/cocoindex",
+      "sourceType": "github"
+    },
+    "earshot": {
+      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "computedHash": "4ce67786e15c6018bd50254c159494d6d70c6b051177fc4b4f9aadd5390872d7",
+      "skillPath": "skills/earshot/SKILL.md",
+      "source": "Leonxlnx/earshot",
+      "sourceType": "github"
+    },
+    "real-sound": {
+      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "computedHash": "0caed483c0c11a7b3dcc7e449d2856a1845a9ea13251f2708ff0e9c4397045fb",
+      "skillPath": "skills/real-sound/SKILL.md",
+      "source": "Leonxlnx/earshot",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

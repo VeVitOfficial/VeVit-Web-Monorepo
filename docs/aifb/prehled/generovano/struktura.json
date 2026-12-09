@@ -1,0 +1,1409 @@
+{
+  "generated": "scripts/aifb-docs.mjs",
+  "version": "2026-10",
+  "categories": [
+    {
+      "id": "zs1",
+      "title": "1. stupeň ZŠ",
+      "route": "/edu/ai-gramotnost/aifb/zs1",
+      "levels": [
+        {
+          "id": "zs1-blok-a",
+          "code": "Blok A",
+          "title": "AI kolem nás",
+          "theoryTopic": "zs1-a",
+          "lessons": [
+            {
+              "id": "zs1-blok-a-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs1-blok-a-cv1",
+              "type": "exercise",
+              "title": "Hledačka AI kolem nás",
+              "pilot": "CardSort"
+            },
+            {
+              "id": "zs1-blok-a-cv2",
+              "type": "exercise",
+              "title": "Hra na robota",
+              "pilot": "PromptBuilder"
+            },
+            {
+              "id": "zs1-blok-a-cv3",
+              "type": "exercise",
+              "title": "Skutečné, nebo vymyšlené",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs1-blok-a-cv4",
+              "type": "exercise",
+              "title": "Naše tajemství",
+              "pilot": "TrafficLightCards"
+            },
+            {
+              "id": "zs1-blok-a-cv5",
+              "type": "exercise",
+              "title": "Kamarád, nebo stroj?",
+              "pilot": "CardSort"
+            }
+          ]
+        },
+        {
+          "id": "zs1-blok-b",
+          "code": "Blok B",
+          "title": "Jak přemýšlí počítač",
+          "theoryTopic": "zs1-b",
+          "lessons": [
+            {
+              "id": "zs1-blok-b-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs1-blok-b-cv1",
+              "type": "exercise",
+              "title": "Hra na učení",
+              "pilot": "TrafficLightCards"
+            },
+            {
+              "id": "zs1-blok-b-cv2",
+              "type": "exercise",
+              "title": "Detektiv chyb",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs1-blok-b-cv3",
+              "type": "exercise",
+              "title": "Tipovačka slov",
+              "pilot": "NextWord"
+            },
+            {
+              "id": "zs1-blok-b-cv4",
+              "type": "exercise",
+              "title": "Kdy počítač nepotřebujeme",
+              "pilot": "CardSort"
+            },
+            {
+              "id": "zs1-blok-b-cv5",
+              "type": "exercise",
+              "title": "Třídní pravidla k umělé inteligenci",
+              "pilot": "TrafficLightCards"
+            }
+          ]
+        },
+        {
+          "id": "zs1-blok-c",
+          "code": "Blok C",
+          "title": "Host AI ve třídě",
+          "theoryTopic": "zs1-c",
+          "lessons": [
+            {
+              "id": "zs1-blok-c-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs1-blok-c-cv1",
+              "type": "exercise",
+              "title": "Společný rozhovor",
+              "pilot": "PromptBuilder"
+            },
+            {
+              "id": "zs1-blok-c-cv2",
+              "type": "exercise",
+              "title": "Co hostovi neříkáme",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs1-blok-c-cv3",
+              "type": "exercise",
+              "title": "Učitel na zkoušku",
+              "pilot": "TrafficLightCards"
+            },
+            {
+              "id": "zs1-blok-c-cv4",
+              "type": "exercise",
+              "title": "Pravda, nebo výmysl",
+              "pilot": "CardSort"
+            },
+            {
+              "id": "zs1-blok-c-cv5",
+              "type": "exercise",
+              "title": "Návrh, prosím",
+              "pilot": "ChatSim"
+            }
+          ]
+        },
+        {
+          "id": "zs1-blok-d",
+          "code": "Blok D",
+          "title": "Přesná zadání a vlastní projekt",
+          "theoryTopic": "zs1-d",
+          "lessons": [
+            {
+              "id": "zs1-blok-d-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs1-blok-d-cv1",
+              "type": "exercise",
+              "title": "Tři podoby jedné odpovědi",
+              "pilot": "CardSort"
+            },
+            {
+              "id": "zs1-blok-d-cv2",
+              "type": "exercise",
+              "title": "Ukaž mi příklad",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs1-blok-d-cv3",
+              "type": "exercise",
+              "title": "Člověk, nebo AI?",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs1-blok-d-cv4",
+              "type": "exercise",
+              "title": "Opravář zadání",
+              "pilot": "PromptBuilder"
+            },
+            {
+              "id": "zs1-blok-d-cv5",
+              "type": "exercise",
+              "title": "Měsíční projekt",
+              "pilot": "ScaleLine"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zs2",
+      "title": "2. stupeň ZŠ",
+      "route": "/edu/ai-gramotnost/aifb/zs2",
+      "levels": [
+        {
+          "id": "zs2-level-1",
+          "code": "Level 1",
+          "title": "Co je AI a jak funguje",
+          "theoryTopic": "foundation",
+          "lessons": [
+            {
+              "id": "zs2-level-1-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-1-cv1",
+              "type": "exercise",
+              "title": "První konverzace s AI",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-1-cv2",
+              "type": "exercise",
+              "title": "Detektiv halucinací",
+              "pilot": "AiSandbox"
+            },
+            {
+              "id": "zs2-level-1-cv3",
+              "type": "exercise",
+              "title": "Hra na jazykový model",
+              "pilot": "NextWord"
+            },
+            {
+              "id": "zs2-level-1-cv4",
+              "type": "exercise",
+              "title": "Co AI umí a co ne",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "zs2-level-1-cv5",
+              "type": "exercise",
+              "title": "Slovníček AI vlastními slovy",
+              "pilot": "PairMatch"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-2",
+          "code": "Level 2",
+          "title": "Jak s AI mluvit",
+          "theoryTopic": "prompting",
+          "lessons": [
+            {
+              "id": "zs2-level-2-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-2-cv1",
+              "type": "exercise",
+              "title": "Záchranář promptů",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-2-cv2",
+              "type": "exercise",
+              "title": "Ukázkové příklady v praxi",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-2-cv3",
+              "type": "exercise",
+              "title": "Ladění na třikrát",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "zs2-level-2-cv4",
+              "type": "exercise",
+              "title": "Správná podoba odpovědi",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-2-cv5",
+              "type": "exercise",
+              "title": "Moje šablona zadání",
+              "pilot": "PromptBuilder"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-3",
+          "code": "Level 3",
+          "title": "O čem s AI mluvit",
+          "theoryTopic": "komunikace",
+          "lessons": [
+            {
+              "id": "zs2-level-3-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-3-cv1",
+              "type": "exercise",
+              "title": "Patří to do AI?",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "zs2-level-3-cv2",
+              "type": "exercise",
+              "title": "Přepiš to bezpečně",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-3-cv3",
+              "type": "exercise",
+              "title": "AI není kamarád",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "zs2-level-3-cv4",
+              "type": "exercise",
+              "title": "Když mě něco trápí",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "zs2-level-3-cv5",
+              "type": "exercise",
+              "title": "Třídní dohoda o povídání s AI",
+              "pilot": "PairMatch"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-4",
+          "code": "Level 4",
+          "title": "Jaký nástroj na co",
+          "theoryTopic": "nastroje",
+          "lessons": [
+            {
+              "id": "zs2-level-4-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-4-cv1",
+              "type": "exercise",
+              "title": "AI, nebo něco jednoduššího?",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "zs2-level-4-cv2",
+              "type": "exercise",
+              "title": "Souboj nástrojů",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "zs2-level-4-cv3",
+              "type": "exercise",
+              "title": "Jeden úkol, různé druhy AI",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "zs2-level-4-cv4",
+              "type": "exercise",
+              "title": "AI jako pomocník na učení",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-4-cv5",
+              "type": "exercise",
+              "title": "Rozhodovací strom: sáhnu po AI?",
+              "pilot": "ChatSim"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-5",
+          "code": "Level 5",
+          "title": "Poznej AI a používej ji poctivě",
+          "theoryTopic": "poznej-ai",
+          "lessons": [
+            {
+              "id": "zs2-level-5-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-5-cv1",
+              "type": "exercise",
+              "title": "Fotka, nebo výtvor AI?",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "zs2-level-5-cv2",
+              "type": "exercise",
+              "title": "Kdo to psal?",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "zs2-level-5-cv3",
+              "type": "exercise",
+              "title": "Podezřelá zpráva",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs2-level-5-cv4",
+              "type": "exercise",
+              "title": "Dá se tomu webu věřit?",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs2-level-5-cv5",
+              "type": "exercise",
+              "title": "Pomáhá, nebo dělá za mě?",
+              "pilot": "PromptLab"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-6",
+          "code": "Level 6",
+          "title": "Svět AI",
+          "theoryTopic": "svet-ai",
+          "lessons": [
+            {
+              "id": "zs2-level-6-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-6-cv1",
+              "type": "exercise",
+              "title": "Kdo AI vyrábí",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "zs2-level-6-cv2",
+              "type": "exercise",
+              "title": "Chatbot, nebo agent?",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "zs2-level-6-cv3",
+              "type": "exercise",
+              "title": "Jak se programy domlouvají",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "zs2-level-6-cv4",
+              "type": "exercise",
+              "title": "Novinka, nebo reklama?",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs2-level-6-cv5",
+              "type": "exercise",
+              "title": "Můj průvodce AI",
+              "pilot": "PromptLab"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-7",
+          "code": "Level 7",
+          "title": "Automatizace a API",
+          "theoryTopic": "automation",
+          "lessons": [
+            {
+              "id": "zs2-level-7-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-7-cv1",
+              "type": "exercise",
+              "title": "Návrh pracovního postupu na papíře",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "zs2-level-7-cv2",
+              "type": "exercise",
+              "title": "Společná první automatizace",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "zs2-level-7-cv3",
+              "type": "exercise",
+              "title": "Práce s API klíči a požadavky",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs2-level-7-cv4",
+              "type": "exercise",
+              "title": "Zpracování JSON odpovědí",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-7-cv5",
+              "type": "exercise",
+              "title": "Multimodální úloha",
+              "pilot": "ScaleLine"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-8",
+          "code": "Level 8",
+          "title": "Model ve vlastním skriptu",
+          "theoryTopic": "scripting",
+          "lessons": [
+            {
+              "id": "zs2-level-8-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-8-cv1",
+              "type": "exercise",
+              "title": "První skript volající model",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-8-cv2",
+              "type": "exercise",
+              "title": "Správa konverzačního kontextu",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs2-level-8-cv3",
+              "type": "exercise",
+              "title": "Function calling v praxi",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "zs2-level-8-cv4",
+              "type": "exercise",
+              "title": "Tokeny a cena",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "zs2-level-8-cv5",
+              "type": "exercise",
+              "title": "Ošetření chyb a spolehlivost",
+              "pilot": "PairMatch"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-9",
+          "code": "Level 9",
+          "title": "Vlastní aplikace s AI",
+          "theoryTopic": "developer",
+          "lessons": [
+            {
+              "id": "zs2-level-9-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-9-cv1",
+              "type": "exercise",
+              "title": "Návrh vlastní aplikace",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "zs2-level-9-cv2",
+              "type": "exercise",
+              "title": "Jednoduchá aplikace s modelem",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs2-level-9-cv3",
+              "type": "exercise",
+              "title": "Vyhodnocování kvality modelu",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "zs2-level-9-cv4",
+              "type": "exercise",
+              "title": "Lokální model přes Ollamu",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "zs2-level-9-cv5",
+              "type": "exercise",
+              "title": "Kdy (ne) dolaďovat model",
+              "pilot": "ChatSim"
+            }
+          ]
+        },
+        {
+          "id": "zs2-level-10",
+          "code": "Level 10",
+          "title": "Architektura AI systémů",
+          "theoryTopic": "architect",
+          "lessons": [
+            {
+              "id": "zs2-level-10-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "zs2-level-10-cv1",
+              "type": "exercise",
+              "title": "Architektura multiagentního systému",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "zs2-level-10-cv2",
+              "type": "exercise",
+              "title": "Základní RAG pipeline",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "zs2-level-10-cv3",
+              "type": "exercise",
+              "title": "Sémantické vyhledávání",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "zs2-level-10-cv4",
+              "type": "exercise",
+              "title": "Bezpečnostní audit",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "zs2-level-10-cv5",
+              "type": "exercise",
+              "title": "Závěrečný projekt",
+              "pilot": "PairMatch"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ss",
+      "title": "Střední školy a gymnázia",
+      "route": "/edu/ai-gramotnost/aifb/ss",
+      "levels": [
+        {
+          "id": "ss-level-1",
+          "code": "Level 1",
+          "title": "Co je AI a jak funguje",
+          "theoryTopic": "foundation",
+          "lessons": [
+            {
+              "id": "ss-level-1-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-1-cv1",
+              "type": "exercise",
+              "title": "První konverzace s AI",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-1-cv2",
+              "type": "exercise",
+              "title": "Detektiv halucinací",
+              "pilot": "AiSandbox"
+            },
+            {
+              "id": "ss-level-1-cv3",
+              "type": "exercise",
+              "title": "Tokeny a kontextové okno v praxi",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-1-cv4",
+              "type": "exercise",
+              "title": "Odkud model ví, co ví",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "ss-level-1-cv5",
+              "type": "exercise",
+              "title": "Pojmy pro laika",
+              "pilot": "PairMatch"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-2",
+          "code": "Level 2",
+          "title": "Jak s AI mluvit",
+          "theoryTopic": "prompting",
+          "lessons": [
+            {
+              "id": "ss-level-2-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-2-cv1",
+              "type": "exercise",
+              "title": "Záchranář promptů",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-2-cv2",
+              "type": "exercise",
+              "title": "Few-shot v praxi",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-2-cv3",
+              "type": "exercise",
+              "title": "Iterace: od prvního pokusu k použitelnému výsledku",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "ss-level-2-cv4",
+              "type": "exercise",
+              "title": "Strukturovaný výstup: Markdown a JSON",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-2-cv5",
+              "type": "exercise",
+              "title": "Dlouhá úloha po krocích",
+              "pilot": "PromptBuilder"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-3",
+          "code": "Level 3",
+          "title": "O čem s AI mluvit",
+          "theoryTopic": "komunikace",
+          "lessons": [
+            {
+              "id": "ss-level-3-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-3-cv1",
+              "type": "exercise",
+              "title": "Kam putují moje data",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-3-cv2",
+              "type": "exercise",
+              "title": "Co do AI nepatří",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-3-cv3",
+              "type": "exercise",
+              "title": "Chatbot jako důvěrník",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "ss-level-3-cv4",
+              "type": "exercise",
+              "title": "Těžká témata: kde AI pomůže a kde ne",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "ss-level-3-cv5",
+              "type": "exercise",
+              "title": "Osobní zásady",
+              "pilot": "ScaleLine"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-4",
+          "code": "Level 4",
+          "title": "Jaký nástroj na co",
+          "theoryTopic": "nastroje",
+          "lessons": [
+            {
+              "id": "ss-level-4-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-4-cv1",
+              "type": "exercise",
+              "title": "AI, vyhledávač, tabulka, nebo skript?",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "ss-level-4-cv2",
+              "type": "exercise",
+              "title": "Stejný úkol, tři nástroje",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "ss-level-4-cv3",
+              "type": "exercise",
+              "title": "Výběr modelu podle úkolu a ceny",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "ss-level-4-cv4",
+              "type": "exercise",
+              "title": "AI při studiu",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-4-cv5",
+              "type": "exercise",
+              "title": "AI na brigádě a v praxi",
+              "pilot": "TextDetective"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-5",
+          "code": "Level 5",
+          "title": "Poznej AI a používej ji poctivě",
+          "theoryTopic": "poznej-ai",
+          "lessons": [
+            {
+              "id": "ss-level-5-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-5-cv1",
+              "type": "exercise",
+              "title": "Deepfaky a vyrobené obrázky",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "ss-level-5-cv2",
+              "type": "exercise",
+              "title": "Text od člověka, nebo od AI? Limity detektorů",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "ss-level-5-cv3",
+              "type": "exercise",
+              "title": "Phishing nové generace",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-5-cv4",
+              "type": "exercise",
+              "title": "Web vygenerovaný AI",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-5-cv5",
+              "type": "exercise",
+              "title": "Seminárka poctivě",
+              "pilot": "PromptLab"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-6",
+          "code": "Level 6",
+          "title": "Svět AI",
+          "theoryTopic": "svet-ai",
+          "lessons": [
+            {
+              "id": "ss-level-6-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-6-cv1",
+              "type": "exercise",
+              "title": "Mapa trhu AI",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "ss-level-6-cv2",
+              "type": "exercise",
+              "title": "API a MCP bez programování",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-6-cv3",
+              "type": "exercise",
+              "title": "Agenti: co jim svěřit",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "ss-level-6-cv4",
+              "type": "exercise",
+              "title": "Žebříčky a benchmarky",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-6-cv5",
+              "type": "exercise",
+              "title": "AI, pravidla a budoucnost práce",
+              "pilot": "ScaleLine"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-7",
+          "code": "Level 7",
+          "title": "Automatizace a API",
+          "theoryTopic": "automation",
+          "lessons": [
+            {
+              "id": "ss-level-7-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-7-cv1",
+              "type": "exercise",
+              "title": "Návrh pracovního postupu na papíře",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "ss-level-7-cv2",
+              "type": "exercise",
+              "title": "První automatizace v n8n nebo Make",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "ss-level-7-cv3",
+              "type": "exercise",
+              "title": "Práce s API klíči a požadavky",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-7-cv4",
+              "type": "exercise",
+              "title": "Zpracování JSON odpovědí",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-7-cv5",
+              "type": "exercise",
+              "title": "Multimodální úloha",
+              "pilot": "ScaleLine"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-8",
+          "code": "Level 8",
+          "title": "Model ve vlastním skriptu",
+          "theoryTopic": "scripting",
+          "lessons": [
+            {
+              "id": "ss-level-8-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-8-cv1",
+              "type": "exercise",
+              "title": "První skript volající model",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-8-cv2",
+              "type": "exercise",
+              "title": "Správa konverzačního kontextu",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-8-cv3",
+              "type": "exercise",
+              "title": "Function calling v praxi",
+              "pilot": "ChatSim"
+            },
+            {
+              "id": "ss-level-8-cv4",
+              "type": "exercise",
+              "title": "Tokeny a cena",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "ss-level-8-cv5",
+              "type": "exercise",
+              "title": "Ošetření chyb a spolehlivost",
+              "pilot": "PairMatch"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-9",
+          "code": "Level 9",
+          "title": "Vlastní aplikace s AI",
+          "theoryTopic": "developer",
+          "lessons": [
+            {
+              "id": "ss-level-9-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-9-cv1",
+              "type": "exercise",
+              "title": "Návrh vlastní aplikace",
+              "pilot": "PromptLab"
+            },
+            {
+              "id": "ss-level-9-cv2",
+              "type": "exercise",
+              "title": "Jednoduchá aplikace s modelem",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-9-cv3",
+              "type": "exercise",
+              "title": "Vyhodnocování kvality modelu",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "ss-level-9-cv4",
+              "type": "exercise",
+              "title": "Lokální model přes Ollamu",
+              "pilot": "ScaleLine"
+            },
+            {
+              "id": "ss-level-9-cv5",
+              "type": "exercise",
+              "title": "Kdy (ne) dolaďovat model",
+              "pilot": "ChatSim"
+            }
+          ]
+        },
+        {
+          "id": "ss-level-10",
+          "code": "Level 10",
+          "title": "Architektura AI systémů",
+          "theoryTopic": "architect",
+          "lessons": [
+            {
+              "id": "ss-level-10-teorie",
+              "type": "theory",
+              "title": "Teorie",
+              "pilot": "QuizCard"
+            },
+            {
+              "id": "ss-level-10-cv1",
+              "type": "exercise",
+              "title": "Architektura multiagentního systému",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "ss-level-10-cv2",
+              "type": "exercise",
+              "title": "Základní RAG pipeline",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "ss-level-10-cv3",
+              "type": "exercise",
+              "title": "Sémantické vyhledávání",
+              "pilot": "PairMatch"
+            },
+            {
+              "id": "ss-level-10-cv4",
+              "type": "exercise",
+              "title": "Bezpečnostní audit",
+              "pilot": "TextDetective"
+            },
+            {
+              "id": "ss-level-10-cv5",
+              "type": "exercise",
+              "title": "Závěrečný projekt",
+              "pilot": "PairMatch"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "course": {
+    "status": "reviewed",
+    "route": "/edu/ai-gramotnost/kurz",
+    "modules": [
+      {
+        "id": "kurz-m1",
+        "title": "Co je umělá inteligence",
+        "minutes": 45,
+        "sources": [
+          "zs1",
+          "ss"
+        ],
+        "theorySections": [
+          "Program, který se učil z příkladů",
+          "Krátce z historie",
+          "Kde ji potkáváme",
+          "Jak se program učí",
+          "Jak „píše“ konverzační nástroj",
+          "Co umí dobře a co ne",
+          "Kdy AI nepotřebuješ",
+          "Má AI i skrytou cenu?",
+          "Proč AI rozumět, i když ji neprogramuješ"
+        ],
+        "lessons": [
+          {
+            "id": "kurz-m1-cv1",
+            "title": "Najdi AI kolem sebe",
+            "minutes": 10,
+            "activity": "CardSort"
+          },
+          {
+            "id": "kurz-m1-cv2",
+            "title": "Jak se program učí poznávat",
+            "minutes": 10,
+            "activity": "QuizCard"
+          },
+          {
+            "id": "kurz-m1-cv3",
+            "title": "Hádej další slovo",
+            "minutes": 15,
+            "activity": "NextWord"
+          },
+          {
+            "id": "kurz-m1-cv4",
+            "title": "Kvíz: co AI umí a co ne",
+            "minutes": 10,
+            "activity": "QuizCard"
+          },
+          {
+            "id": "kurz-m1-cv5",
+            "title": "Kdy AI nepotřebuješ",
+            "minutes": 10,
+            "activity": "PairMatch"
+          }
+        ]
+      },
+      {
+        "id": "kurz-m2",
+        "title": "Jak se AI ptát",
+        "minutes": 50,
+        "sources": [
+          "zs1",
+          "zs2"
+        ],
+        "theorySections": [
+          "Co je zadání (prompt)",
+          "Recept na dobré zadání",
+          "Pro koho a jak dlouhé",
+          "Ukaž příklad",
+          "Zadání se ladí",
+          "Nejčastější chyby",
+          "Kdy začít nový rozhovor",
+          "Učit se s AI, ne místo sebe"
+        ],
+        "lessons": [
+          {
+            "id": "kurz-m2-cv1",
+            "title": "Poznej dobré zadání",
+            "minutes": 10,
+            "activity": "QuizCard"
+          },
+          {
+            "id": "kurz-m2-cv2",
+            "title": "Recept na zadání",
+            "minutes": 10,
+            "activity": "CardSort"
+          },
+          {
+            "id": "kurz-m2-cv3",
+            "title": "Vylepši zadání",
+            "minutes": 15,
+            "activity": "PromptBuilder"
+          },
+          {
+            "id": "kurz-m2-cv4",
+            "title": "Pomáhá, nebo dělá za mě?",
+            "minutes": 10,
+            "activity": "TrafficLightCards"
+          },
+          {
+            "id": "kurz-m2-cv5",
+            "title": "Markdown a JSON",
+            "minutes": 10,
+            "activity": "PairMatch"
+          }
+        ]
+      },
+      {
+        "id": "kurz-m3",
+        "title": "Pravda, nebo výmysl?",
+        "minutes": 50,
+        "sources": [
+          "zs1",
+          "zs2",
+          "ss"
+        ],
+        "theorySections": [
+          "Proč si model vymýšlí",
+          "Proč máme sklon věřit",
+          "Jak ověřovat",
+          "Který zdroj je důvěryhodný",
+          "Zkreslené odpovědi",
+          "Vyrobené obrázky, hlasy a videa",
+          "Štítky, vodoznaky a údaje o původu",
+          "Když se falešný obrázek týká tebe",
+          "Podezřelé zprávy a weby",
+          "Co dělat, když narazíš na chybu"
+        ],
+        "lessons": [
+          {
+            "id": "kurz-m3-cv1",
+            "title": "Detektiv halucinací",
+            "minutes": 10,
+            "activity": "TrafficLightCards"
+          },
+          {
+            "id": "kurz-m3-cv2",
+            "title": "Tři zdroje",
+            "minutes": 15,
+            "activity": "ScaleLine"
+          },
+          {
+            "id": "kurz-m3-cv3",
+            "title": "Fotka, nebo podvrh?",
+            "minutes": 10,
+            "activity": "QuizCard"
+          },
+          {
+            "id": "kurz-m3-cv4",
+            "title": "Moje pravidla ověřování",
+            "minutes": 10,
+            "activity": "PairMatch"
+          },
+          {
+            "id": "kurz-m3-cv5",
+            "title": "Podezřelá zpráva",
+            "minutes": 10,
+            "activity": "TextDetective"
+          }
+        ]
+      },
+      {
+        "id": "kurz-m4",
+        "title": "Soukromí a bezpečnost",
+        "minutes": 45,
+        "sources": [
+          "zs1",
+          "zs2",
+          "ss"
+        ],
+        "theorySections": [
+          "Kam putují data",
+          "Co si zkontrolovat v nastavení",
+          "Co do AI nepatří",
+          "Fotky a hlasy druhých lidí",
+          "Jak text upravit",
+          "Věkové podmínky a souhlas",
+          "Triky, na které si dát pozor",
+          "Osobní témata a chatbot",
+          "AI postavy a „virtuální kamarádi“",
+          "Silné heslo a dvoufázové ověření"
+        ],
+        "lessons": [
+          {
+            "id": "kurz-m4-cv1",
+            "title": "Můžu to napsat do AI?",
+            "minutes": 10,
+            "activity": "TrafficLightCards"
+          },
+          {
+            "id": "kurz-m4-cv2",
+            "title": "Rozřaď údaje",
+            "minutes": 10,
+            "activity": "CardSort"
+          },
+          {
+            "id": "kurz-m4-cv3",
+            "title": "Anonymizuj text",
+            "minutes": 15,
+            "activity": "TextDetective"
+          },
+          {
+            "id": "kurz-m4-cv4",
+            "title": "Kvíz: bezpečně online",
+            "minutes": 10,
+            "activity": "QuizCard"
+          },
+          {
+            "id": "kurz-m4-cv5",
+            "title": "O čem s AI mluvit",
+            "minutes": 15,
+            "activity": "ChatSim"
+          }
+        ]
+      },
+      {
+        "id": "kurz-m5",
+        "title": "AI jako pomocník",
+        "minutes": 50,
+        "sources": [
+          "zs2",
+          "ss"
+        ],
+        "theorySections": [
+          "AI jako studijní parťák",
+          "Výstup v použitelné podobě",
+          "Text, obrázek, zvuk",
+          "Z opakované práce pracovní postup",
+          "Kde rozhoduje člověk",
+          "Poctivě přiznat pomoc"
+        ],
+        "lessons": [
+          {
+            "id": "kurz-m5-cv1",
+            "title": "Plán na opakování",
+            "minutes": 15,
+            "activity": "ChatSim"
+          },
+          {
+            "id": "kurz-m5-cv2",
+            "title": "Správný formát",
+            "minutes": 10,
+            "activity": "QuizCard"
+          },
+          {
+            "id": "kurz-m5-cv3",
+            "title": "Navrhni pracovní postup",
+            "minutes": 15,
+            "activity": "PairMatch"
+          },
+          {
+            "id": "kurz-m5-cv4",
+            "title": "Kdo má rozhodnout?",
+            "minutes": 10,
+            "activity": "TrafficLightCards"
+          },
+          {
+            "id": "kurz-m5-cv5",
+            "title": "Jaký druh AI na co",
+            "minutes": 10,
+            "activity": "PairMatch"
+          }
+        ]
+      },
+      {
+        "id": "kurz-m6",
+        "title": "Jak AI funguje uvnitř",
+        "minutes": 55,
+        "sources": [
+          "ss"
+        ],
+        "theorySections": [
+          "Kontextové okno: krátkodobá paměť",
+          "Tokeny, rychlost a cena",
+          "Model a nástroje",
+          "Odpovědi z vlastních dokumentů (RAG)",
+          "Agenti: AI, která jedná",
+          "Jak se pozná, že systém funguje dobře",
+          "Kdo AI vyrábí, API, MCP a žebříčky",
+          "V cloudu, nebo v počítači",
+          "Kam dál"
+        ],
+        "lessons": [
+          {
+            "id": "kurz-m6-cv1",
+            "title": "Co si model pamatuje",
+            "minutes": 10,
+            "activity": "QuizCard"
+          },
+          {
+            "id": "kurz-m6-cv2",
+            "title": "AI s vlastní knihovnou",
+            "minutes": 10,
+            "activity": "CardSort"
+          },
+          {
+            "id": "kurz-m6-cv3",
+            "title": "Agent na výletě",
+            "minutes": 15,
+            "activity": "ChatSim"
+          },
+          {
+            "id": "kurz-m6-cv4",
+            "title": "Závěrečný test kurzu",
+            "minutes": 15,
+            "activity": "QuizCard"
+          },
+          {
+            "id": "kurz-m6-cv5",
+            "title": "Svět AI: firmy, API a MCP",
+            "minutes": 15,
+            "activity": "PairMatch"
+          }
+        ]
+      }
+    ]
+  },
+  "totals": {
+    "levels": 24,
+    "theoryPages": 24,
+    "exercises": 120,
+    "courseModules": 6,
+    "courseLessons": 30,
+    "theoryWords": 13620,
+    "courseWords": 10584
+  }
+}

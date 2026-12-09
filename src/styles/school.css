@@ -53,3 +53,21 @@
 
 .school-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 0.2rem 1rem; max-height: 20rem; overflow-y: auto; margin: 0; padding: 0.5rem 0.75rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); list-style: none; }
 .school-card { margin-bottom: 0.75rem; }
+
+/* Vlastní obsah učitele: editor (U2, U5, U6), komunita (U3), ze sešitu (U4) */
+.tc-editor { display: grid; gap: 1rem; }
+.tc-block { display: grid; gap: 0.6rem; }
+.tc-block > legend { width: 100%; }
+.tc-options { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+ol.tc-options { padding-left: 1.5rem; list-style: decimal; }
+.tc-option { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.tc-option > input[type="text"] { flex: 1 1 14rem; min-width: 0; }
+.tc-situation { display: grid; gap: 0.4rem; padding: 0.6rem 0; border-bottom: 1px dashed var(--border-color); }
+.tc-list { display: grid; gap: 0.6rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.tc-item { display: grid; gap: 0.35rem; padding: 0.8rem 1rem; border-radius: var(--radius-md); background: var(--bg-surface); border: 1.5px solid var(--border-color); }
+.tc-item__meta { margin: 0; font-size: 0.85rem; color: var(--text-secondary); }
+.tc-theory h2 { margin-top: 1.5rem; }
+.tc-theory ul { padding-left: 1.25rem; }
+/* Náhled fotky nebo strany PDF ve „Ze sešitu přes AI“: vlastní řádek, vlevo, s okrajem stránky. */
+.tc-wb-preview { flex-basis: 100%; }
+.tc-wb-preview img { display: block; max-width: 18rem; width: 100%; height: auto; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: #fff; }

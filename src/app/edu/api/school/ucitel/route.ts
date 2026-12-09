@@ -5,6 +5,8 @@ import {
   addGroupMembers, archiveGroup, assignLessons, createGroup, groupForTeacher, groupMemberIds, isUuid, loadMemberships,
   removeGroupMember, renameGroup, resetProgress, schoolDetail, studentsOfSchoolClasses, teacherSchoolClasses, unassignLessons,
 } from "@/lib/edu/school/store";
+import { isTeacherItemId } from "@/lib/edu/school/teacher-content";
+import { itemsByLessonIds } from "@/lib/edu/school/teacher-store";
 import { isVevitAdmin } from "@/lib/edu/school/viewer";
 
 export const runtime = "nodejs";
@@ -66,8 +68,16 @@ export async function POST(request: Request): Promise<Response> {
 
   const group = await groupForTeacher(text(body.group_id, 40), { userId: actor.userId, isAdmin });
   if (!group) return json({ ok: false, error: "not_found" }, 404);
-  // Jen lekce kategorie třídy (žák jiné kategorie stejně nevidí).
-  const lessons = strings(body.lessons).filter((id) => id.startsWith(`${group.category}-`));
+  // Jen lekce kategorie třídy (žák jiné kategorie stejně nevidí) a vlastní cvičení a teorie
+  // učitele třídy téže kategorie (kurz se zadává celý přes /edu/api/school/obsah).
+  const requested = strings(body.lessons);
+  const custom = requested.filter(isTeacherItemId);
+  const owned = custom.length === 0 ? new Set<string>() : new Set(
+    [...(await itemsByLessonIds(custom)).entries()]
+      .filter(([, item]) => item.ownerId === group.teacherId && item.category === group.category && item.kind !== "course")
+      .map(([id]) => id),
+  );
+  const lessons = requested.filter((id) => id.startsWith(`${group.category}-`) || owned.has(id));
 
   switch (action) {
     case "rename": {

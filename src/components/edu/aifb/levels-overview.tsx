@@ -1,49 +1,49 @@
 "use client";
 
-// Přehled levelů kategorie podle tématu (pirate-map / trail / clean). Komponenty dostávají stejná
-// data (LevelSummary[]); téma řeší jen vzhled a texty. Každé zobrazení má seznamovou variantu
-// (Mapa/Seznam, Karty/Tabulka), kterou čtečka i klávesnice projdou stejně dobře.
+// Přehled levelů kategorie podle motivu (piráti / vesmír / agentura). Komponenty dostávají stejná
+// data (LevelSummary[]); motiv řeší jen vzhled a texty. Každé zobrazení má seznamovou variantu
+// (Mapa/Seznam, u SŠ i Karty/Tabulka), kterou čtečka i klávesnice projdou stejně dobře.
 
 import { useState } from "react";
 import { useEduLang } from "../i18n";
-import type { CategoryId, Theme } from "@/lib/edu/aifb/types";
+import type { CategoryId } from "@/lib/edu/aifb/types";
+import type { MotifId } from "@/lib/edu/aifb/voice";
 import { computeXp, levelProgress } from "@/lib/edu/aifb/progress";
 import { gemsFromXp, maxXpForLevel } from "@/lib/edu/aifb/xp";
-import { AdventureMap, type LevelProgress } from "./adventure-map";
 import { CleanOverview } from "./clean-overview";
 import { LevelCard, type LevelSummary } from "./level-card";
+import { QuestMap, XpMeter, type LevelProgress } from "./quest-map";
 import { ProgressBadge } from "./shared";
-import { TrailMap } from "./trail-map";
 import { useAifbProgress } from "./use-progress";
 import { ViewToggle } from "./view-toggle";
 
 export function LevelsOverview({
-  categoryId, theme, levels,
-}: { categoryId: CategoryId; theme: Theme; levels: LevelSummary[] }) {
+  categoryId, motif, levels, guide,
+}: { categoryId: CategoryId; motif: MotifId; levels: LevelSummary[]; guide?: { name: string; finale: string } }) {
   const { t, lang } = useEduLang();
   const stored = useAifbProgress();
   const progress: LevelProgress = Object.fromEntries(levels.map((level) => [level.id, levelProgress(stored, level.lessonIds)]));
   const xp = computeXp(stored, levels);
-  const [view, setView] = useState<string>(theme === "clean" ? "cards" : "map");
-  const visual = theme !== "clean";
-  const options = visual
-    ? [{ value: "map", label: t(theme === "pirate-map" ? "aifb.map.pirate" : "aifb.map.trail") }, { value: "list", label: t("aifb.view.list") }]
-    : [{ value: "cards", label: t("aifb.view.cards") }, { value: "table", label: t("aifb.view.table") }];
+  const [view, setView] = useState<string>("map");
+  const options = [
+    { value: "map", label: t(`aifb.motif.${motif}.map`) },
+    ...(motif === "agency"
+      ? [{ value: "cards", label: t("aifb.view.cards") }, { value: "table", label: t("aifb.view.table") }]
+      : [{ value: "list", label: t("aifb.view.list") }]),
+  ];
   const xpMax = levels.reduce(
     (sum, level) => sum + maxXpForLevel(level.lessonIds.map((id) => (id.endsWith("-teorie") ? "theory" : "exercise"))),
     0,
   );
 
   let body;
-  if (view === "map" && theme === "pirate-map") {
-    body = <AdventureMap locale={lang} categoryId={categoryId} levels={levels} progress={progress} />;
-  } else if (view === "map") {
-    body = <TrailMap locale={lang} categoryId={categoryId} levels={levels} progress={progress} xp={xp} xpMax={xpMax} />;
+  if (view === "map") {
+    body = <QuestMap motif={motif} locale={lang} categoryId={categoryId} levels={levels} progress={progress} guide={guide} />;
   } else if (view === "list") {
     body = (
       <ol className="aifb-level-list">
         {levels.map((level) => {
-          const p = progress?.[level.id];
+          const p = progress[level.id];
           return (
             <LevelCard
               key={level.id}
@@ -61,9 +61,11 @@ export function LevelsOverview({
   }
 
   return (
-    <div className={`aifb-overview aifb-overview--${theme}`}>
+    <div className={`aifb-overview aifb-overview--${motif}`}>
       <ViewToggle options={options} value={view} onChange={setView} label={t("aifb.view.label")} />
-      {theme === "pirate-map" ? <p className="aifb-gems" role="status">{t("aifb.progress.gems", { gems: gemsFromXp(xp) })}</p> : null}
+      {motif === "pirate"
+        ? <p className="aifb-gems" role="status">{t("aifb.progress.gems", { gems: gemsFromXp(xp) })}</p>
+        : <XpMeter label={t(`aifb.motif.${motif}.xp`)} value={xp} max={xpMax} unit={t("aifb.xp.unit")} />}
       {body}
     </div>
   );

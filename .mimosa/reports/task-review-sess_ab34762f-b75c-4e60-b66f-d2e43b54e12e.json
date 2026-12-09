@@ -1,12 +1,12 @@
 {
   "schema_version": "mimosa-task-review/v2",
-  "run_id": "20261202T194612669Z-3369799-c96f893fe816",
+  "run_id": "20261204T062529021Z-257073-6969c829138e",
   "run_status": "inconclusive",
   "errors": [
     {
-      "stage": "baseline",
-      "target": ".",
-      "reason": "baseline_partial: baseline capture had enumeration or snapshot errors"
+      "stage": "scan",
+      "target": "src/components/start/HomePreview.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
     }
   ],
   "coverage": {
@@ -14,34 +14,34 @@
     "status": "partial",
     "scope": "hook_observed_diff",
     "baseline": {
-      "complete": false,
-      "captured_files": 1083,
+      "complete": true,
+      "captured_files": 1099,
       "candidate_limit": 5000,
       "truncated": false,
       "enumeration_error_count": 0,
-      "snapshot_error_count": 2,
-      "compensated_target_count": 0
+      "snapshot_error_count": 0,
+      "compensated_target_count": 1
     },
     "change_tracking": {
-      "touched_observed": 0,
-      "touched_retained": 0,
+      "touched_observed": 1,
+      "touched_retained": 1,
       "truncated": false,
       "bash_mutation": true,
-      "bash_discovered": 0,
+      "bash_discovered": 1,
       "bash_discovery_limit": 80,
       "bash_discovery_truncated": false
     },
     "candidates": {
-      "eligible_files": 0,
-      "selected_files": 0,
+      "eligible_files": 1,
+      "selected_files": 1,
       "limit": 20,
       "truncated": false
     },
     "scanning": {
-      "required_files": 0,
+      "required_files": 1,
       "scanned_files": 0,
       "skipped_files": 0,
-      "failed_files": 0,
+      "failed_files": 1,
       "project_checks_required": 0,
       "project_checks_completed": 0
     },
@@ -52,42 +52,58 @@
       "truncated": false
     },
     "reason_counts": {
-      "baseline_partial": 1,
+      "scanner_failed": 1,
       "project_check_failed": 1
     },
     "reasons": [
       {
-        "code": "baseline_partial",
-        "stage": "baseline",
-        "target": ".",
-        "detail": "baseline capture had enumeration or snapshot errors",
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/start/HomePreview.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
-        "stage": "baseline",
-        "target": ".",
-        "detail": "baseline_partial: baseline capture had enumeration or snapshot errors",
+        "stage": "scan",
+        "target": "src/components/start/HomePreview.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
         "affects_completion": true
       }
     ],
     "reasons_truncated": false
   },
-  "generated_at": "2026-12-02T19:46:12.669Z",
+  "generated_at": "2026-12-04T06:25:29.021Z",
   "session_id": "sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e",
   "target": ".",
-  "revision": "028c2abcec7b28dbf6a5c4f6a5bda2da55fa525c",
+  "revision": "43e02b2b7c251b2b6be7e9fb4d0ef10d1e5a17c8",
   "rules_version": "unavailable",
-  "diff_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "diff_hash": "2097349f66288057058c07f5ba8d310acc235961f77bb6dd5554cafd88d3f307",
   "diff": {
     "algorithm": "sha256",
-    "changed_file_count": 0,
-    "changed_files": []
+    "changed_file_count": 1,
+    "changed_files": [
+      {
+        "file": "src/components/start/HomePreview.tsx",
+        "ranges": [
+          {
+            "start": 63,
+            "end": 65
+          },
+          {
+            "start": 74,
+            "end": 74
+          }
+        ],
+        "before_hash": "51ffd7537aa4f7887e2c63e78945034e4074e6711454be01fa56e14e18fadd90",
+        "after_hash": "c83996c3ebfa0f7d3d85920caecd1b6841c9a1da9a923a83a8dbf781f6eb0265"
+      }
+    ]
   },
   "timing": {
-    "started_at": "2026-12-02T19:46:03.411Z",
-    "completed_at": "2026-12-02T19:46:12.669Z",
-    "duration_ms": 9258,
+    "started_at": "2026-12-04T06:25:21.403Z",
+    "completed_at": "2026-12-04T06:25:29.021Z",
+    "duration_ms": 7618,
     "measurement": "hook_wall_clock"
   },
   "tokens": {
@@ -102,8 +118,8 @@
     "profile": "gate",
     "operation": "Stop",
     "outcome": "partial/INCONCLUSIVE",
-    "latencyMs": 9258,
-    "peakMemoryBytes": 123408384,
+    "latencyMs": 7618,
+    "peakMemoryBytes": 120307712,
     "memoryMeasurement": "max-observed-process-rss",
     "scannedFiles": 0,
     "cache": {
@@ -130,8 +146,8 @@
   "finding_events": [],
   "findings": [],
   "artifacts": {
-    "immutable_report": ".mimosa/reports/task-review-sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e-20261202T194612669Z-3369799-c96f893fe816.json",
+    "immutable_report": ".mimosa/reports/task-review-sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e-20261204T062529021Z-257073-6969c829138e.json",
     "latest_report": ".mimosa/reports/task-review-sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e.json",
-    "history_summary": ".mimosa/history/run-20261202T194612669Z-3369799-c96f893fe816.json"
+    "history_summary": ".mimosa/history/run-20261204T062529021Z-257073-6969c829138e.json"
   }
 }

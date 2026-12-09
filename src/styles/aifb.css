@@ -665,3 +665,47 @@ ol.aifb-list { list-style: decimal; }
 .aifb .aifb-memory__card[data-state="open"] { border-color: var(--aifb-accent); }
 .aifb .aifb-flash__card { width: 100%; min-height: 9rem; flex-direction: column; justify-content: center; text-align: center; gap: 0.4rem; font-size: 1.2rem; font-weight: 700; }
 .aifb .aifb-flash__card small { font-weight: 400; color: var(--text-secondary); }
+
+/* Osvědčení o absolvování levelu (2. stupeň ZŠ, SŠ): karta na stránce levelu a list k tisku */
+.aifb-cert-card { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; min-height: 4.5rem; padding: 1rem 1.25rem; border: 1px dashed var(--border-color, rgba(127,127,127,.35)); border-radius: 14px; }
+.aifb-cert-card p { flex: 1 1 18rem; margin: 0; }
+.aifb-cert-card__icon { font-size: 1.8rem; line-height: 1; }
+.aifb-cert-card--earned { border-style: solid; border-color: var(--aifb-accent, currentColor); }
+.aifb-cert-page h1 { margin-bottom: 0.5rem; }
+.aifb-cert-controls { max-width: 40rem; margin-bottom: 1.5rem; }
+.aifb-cert-name { display: grid; gap: 0.35rem; margin-top: 1rem; font-weight: 600; }
+.aifb-cert-name input { font: inherit; font-weight: 400; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid var(--border-color, rgba(127,127,127,.45)); background: var(--bg-secondary, transparent); color: inherit; }
+.aifb-cert-sheet {
+  position: relative; max-width: 960px; aspect-ratio: 297 / 210; margin: 0 auto; padding: 3.2rem 4rem 2.4rem;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  background: #fffdf7; color: #1b1b1f; border-radius: 6px;
+  outline: 2px solid #b8913a; outline-offset: -14px; box-shadow: 0 10px 40px rgba(0,0,0,.25);
+  font-family: Georgia, "Times New Roman", serif;
+}
+.aifb-cert-sheet p { margin: 0; color: inherit; }
+.aifb-cert-sheet__issuer { font-family: system-ui, sans-serif; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: #6b5a2e !important; }
+.aifb-cert-sheet__title { margin: 0.9rem 0 0; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: 0.12em; text-transform: uppercase; color: #1b1b1f; }
+.aifb-cert-sheet__sub { font-style: italic; }
+.aifb-cert-sheet__name { margin-top: 1.6rem !important; min-width: 60%; padding-bottom: 0.3rem; border-bottom: 1px solid #b8913a; font-size: clamp(1.5rem, 3.4vw, 2.3rem); font-weight: 700; }
+.aifb-cert-sheet__text { margin-top: 0.9rem !important; }
+.aifb-cert-sheet__level { margin-top: 0.35rem !important; font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 700; }
+.aifb-cert-sheet__meta { font-family: system-ui, sans-serif; font-size: 0.85rem; color: #55525c !important; }
+.aifb-cert-sheet__goals { margin-top: 1rem; max-width: 46rem; font-family: system-ui, sans-serif; font-size: 0.8rem; text-align: left; }
+.aifb-cert-sheet__goals p { font-weight: 700; margin-bottom: 0.2rem; }
+.aifb-cert-sheet__goals ul { margin: 0; padding-left: 1.1rem; list-style: disc; columns: 2; column-gap: 2rem; }
+.aifb-cert-sheet__goals li { break-inside: avoid; margin-bottom: 0.15rem; }
+.aifb-cert-sheet__foot { margin-top: auto; padding-top: 1rem; display: flex; justify-content: space-around; width: 100%; gap: 2rem; font-family: system-ui, sans-serif; font-size: 0.78rem; color: #55525c; }
+.aifb-cert-sheet__foot div { display: grid; gap: 0.2rem; min-width: 12rem; }
+.aifb-cert-sheet__line { padding-bottom: 0.25rem; border-bottom: 1px solid #b8913a; font-family: Georgia, serif; font-size: 1rem; color: #1b1b1f; }
+.aifb-cert-sheet__note { margin-top: 0.8rem !important; font-family: system-ui, sans-serif; font-size: 0.66rem; color: #6d6a72 !important; }
+@media (max-width: 700px) {
+  .aifb-cert-sheet { aspect-ratio: auto; padding: 2.2rem 1.4rem 1.6rem; }
+  .aifb-cert-sheet__goals ul { columns: 1; }
+}
+@page osvedceni { size: A4 landscape; margin: 0; }
+@media print {
+  body:has(.aifb) .aifb-cert-sheet { page: osvedceni; width: 297mm; height: 209mm; max-width: none; aspect-ratio: auto; margin: 0; border-radius: 0; box-shadow: none; padding: 16mm 22mm 12mm; break-inside: avoid;
+    background: #fffdf7 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .aifb .aifb-cert-sheet, .aifb .aifb-cert-sheet * { color: #1b1b1f !important; }
+  body:has(.aifb-cert-sheet) .mb, body:has(.aifb-cert-sheet) footer, body:has(.aifb-cert-sheet) .vv-consent { display: none !important; }
+}

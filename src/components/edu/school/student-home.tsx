@@ -64,7 +64,7 @@ export function StudentHome({
       <section className="aifb-section" aria-labelledby="school-lessons">
         <h2 className="eh-h2" id="school-lessons"><span className="eh-bullet" aria-hidden="true" />{t("school.student.lessons")}</h2>
         {visibleCourses.length === 0 ? <p className="aifb-muted">{t("school.student.noLessons")}</p> : visibleCourses.map((course) => (
-          <div key={course.category} className="aifb-section">
+          <div key={`${course.category}-${course.title}`} className="aifb-section">
             <h3>{course.title}</h3>
             {course.levels.map((level) => (
               <div key={level.id} className="aifb-class-card school-card">

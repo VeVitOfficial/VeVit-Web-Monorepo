@@ -11,7 +11,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { AI_LESSONS } from "../src/lib/edu/aifb/ai-config.ts";
 import { validatePupilLayer } from "../src/lib/edu/aifb/pupil.ts";
-import { validateTheory } from "../src/lib/edu/aifb/theory.ts";
+import { resolveTheory, validateTheory } from "../src/lib/edu/aifb/theory.ts";
+import { validateVoice } from "../src/lib/edu/aifb/voice.ts";
+import { validateMaterials } from "../src/lib/edu/aifb/materials.ts";
 import { validateCourse } from "../src/lib/edu/aifb/course.ts";
 import { DATA_PROTECTION_ANCHOR, PRINTABLE_SECTIONS } from "../src/lib/edu/aifb/guide.ts";
 import { guideRefsIn } from "../src/lib/edu/aifb/markdown.ts";
@@ -165,6 +167,14 @@ export function validateAifb(dir = defaultDir, publicDir = join(repoRoot, "publi
   // Teorie: každý level má vlastní text před lekcemi (aifb-theory.json).
   const allLevelIds = [...lessonIndex.values()].map((entry) => entry.lesson.id.replace(/-(?:teorie|cv[1-5])$/, ""));
   errors.push(...validateTheory(read("aifb-theory.json"), [...new Set(allLevelIds)]));
+
+  // Hlas průvodců motivů (aifb-guide-voice.json) a materiály pro učitele (aifb-materials.json).
+  const theoryFile = read("aifb-theory.json");
+  const levelsByCategory = Object.fromEntries(Object.entries(CATEGORY_FILES).map(([categoryId, fileName]) => [categoryId, read(fileName).levels]));
+  const theorySections = (levelId) => resolveTheory(theoryFile, levelId)?.sections.map((section) => section.id) ?? [];
+  errors.push(...validateVoice(read("aifb-guide-voice.json"), levelsByCategory, theorySections));
+  const lessonIds = new Set([...lessonIndex.values()].map((entry) => entry.lesson.id));
+  errors.push(...validateMaterials(read("aifb-materials.json"), lessonIds));
 
   // Online kurz pro všechny (vlastní soubor aifb-kurz.json).
   errors.push(...validateCourse(read("aifb-kurz.json")));

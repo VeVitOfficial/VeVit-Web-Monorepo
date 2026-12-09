@@ -13,12 +13,16 @@ import downloadsJson from "@/content/aifb/downloads.json";
 import pupilPilotsJson from "@/content/aifb/pupil-pilots.json";
 import theoryJson from "@/content/aifb/aifb-theory.json";
 import courseJson from "@/content/aifb/aifb-kurz.json";
+import voiceJson from "@/content/aifb/aifb-guide-voice.json";
+import materialsJson from "@/content/aifb/aifb-materials.json";
 import type { AifbContent, Catalog, CategoryId, Level, Lesson } from "./types.ts";
 import { isCategoryId } from "./types.ts";
 import { lessonIdFromSlug, levelIdFromSlug } from "./routes.ts";
 import type { PupilLayer, PupilOverlay } from "./pupil.ts";
 import { resolveTheory, type ResolvedTheory, type TheoryFile } from "./theory.ts";
 import type { Course } from "./course.ts";
+import type { VoiceCategory, VoiceFile, VoiceLesson, VoiceLevel } from "./voice.ts";
+import type { LessonMaterials, MaterialsFile } from "./materials.ts";
 import type { AifbAccess } from "./access.ts";
 import { applyEdits, type EditDoc } from "./edits.ts";
 import { editsFor, editsVersion, refreshContentEdits } from "./edits-store";
@@ -145,4 +149,35 @@ export function getCourse(): Course {
 /** Kurz je celý text pro žáky: návrh vidí admin, vývoj a náhled, ostatní až po schválení (R7). */
 export function courseVisible(access: Pick<AifbAccess, "role">): boolean {
   return getCourse().status !== "draft" || previewDrafts(access);
+}
+
+const voice = voiceJson as unknown as VoiceFile;
+const materials = materialsJson as unknown as MaterialsFile;
+
+/** Hlas průvodce (motiv kurzu). Návrh (draft) jen v náhledu, jinak se zobrazuje. */
+export type GuideVoice = {
+  category: VoiceCategory | undefined;
+  level: (levelId: string) => VoiceLevel | undefined;
+  lesson: (lessonId: string) => VoiceLesson | undefined;
+};
+
+const NO_VOICE: GuideVoice = { category: undefined, level: () => undefined, lesson: () => undefined };
+
+export function getGuideVoice(categoryId: string, access: Pick<AifbAccess, "role">): GuideVoice {
+  if (voice.status === "draft" && !previewDrafts(access)) return NO_VOICE;
+  return {
+    category: voice.categories[categoryId],
+    level: (levelId) => voice.levels[levelId],
+    lesson: (lessonId) => voice.lessons[lessonId],
+  };
+}
+
+/** Materiály pro učitele k lekci (karty, pravidla, pracovní listy). */
+export function getMaterials(lessonId: string): LessonMaterials | undefined {
+  return materials.lessons[lessonId];
+}
+
+/** Id lekcí, ke kterým existují materiály (pro odkazy v přehledech). */
+export function materialLessonIds(): Set<string> {
+  return new Set(Object.keys(materials.lessons));
 }

@@ -1,0 +1,6 @@
+node_modules/
+.venv/
+.piper/
+out/
+assets/voice/raw-*.wav
+assets/voice/proc-*.wav

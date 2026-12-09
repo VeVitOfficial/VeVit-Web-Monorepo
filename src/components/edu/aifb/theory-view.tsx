@@ -4,8 +4,9 @@
 
 import Link from "next/link";
 import { isStaff, lessonUnlocked, type AifbAccess } from "@/lib/edu/aifb/access";
-import { getPupilLayer } from "@/lib/edu/aifb/content";
+import { getGuideVoice, getMaterials, getPupilLayer } from "@/lib/edu/aifb/content";
 import { aifbT } from "@/lib/edu/aifb/i18n";
+import { motifOf, notesBySection } from "@/lib/edu/aifb/voice";
 import { categoryPath, hubPath, lessonPath, lessonSlug, levelPath, levelSlug } from "@/lib/edu/aifb/routes";
 import { readingMinutes, type ResolvedTheory } from "@/lib/edu/aifb/theory";
 import type { AifbContent, Level, TheoryLesson } from "@/lib/edu/aifb/types";
@@ -13,6 +14,7 @@ import type { EduLocale } from "@/lib/edu/i18n-data";
 import { EditLink } from "./access-ui";
 import { Paragraphs } from "./blocks";
 import { Crumbs } from "./crumbs";
+import { GuideSays } from "./guide-character";
 import { publicLayer } from "@/lib/edu/aifb/pupil";
 import { PupilLayerView } from "./interactive/pupil-layer";
 import { LessonProgressControls } from "./lesson-progress";
@@ -34,6 +36,12 @@ export function TheoryView({
   const firstLesson = first && lessonUnlocked(viewer, first.id) ? first : undefined;
   const layer = getPupilLayer(lesson.id);
   const showLayer = layer !== undefined && (layer.status !== "draft" || preview);
+  const motif = motifOf(category.id);
+  const voice = getGuideVoice(category.id, viewer);
+  const guide = voice.category;
+  const line = voice.lesson(lesson.id);
+  const notes = notesBySection(line);
+  const materials = isStaff(viewer) ? getMaterials(lesson.id) : undefined;
 
   return (
     <>
@@ -57,10 +65,26 @@ export function TheoryView({
         <p className="aifb-chips">
           <span className="aifb-badge">{t("aifb.theory.read", { n: readingMinutes(theory) })}</span>
           <PrintButton label={t("aifb.print.theory")} />
+          {materials ? (
+            <Link className="aifb-badge aifb-badge--materials aifb-noprint" href={`${lessonPath(locale, category.id, lvl, lessonSlug(level.id, lesson.id))}/materialy`}>
+              {t("aifb.materials.open")}
+            </Link>
+          ) : null}
         </p>
       </header>
 
-      <TheoryLayout theory={theory} ctx={ctx} t={t}>
+      {motif && guide && line ? (
+        <GuideSays motif={motif} name={guide.name} role={guide.role} label={t(`aifb.motif.${motif}.theory`)} text={line.say} ctx={ctx} />
+      ) : null}
+
+      <TheoryLayout
+        theory={theory}
+        ctx={ctx}
+        t={t}
+        after={motif && guide ? (sectionId) => notes[sectionId]?.map((text, index) => (
+          <GuideSays key={index} motif={motif} variant="note" name={guide.name} label={t(`aifb.motif.${motif}.note`)} text={text} ctx={ctx} />
+        )) : undefined}
+      >
         {showLayer && layer ? (
           <section className="th-section" aria-labelledby="th-try">
             <h2 id="th-try">{t("aifb.theory.tryIt")}</h2>

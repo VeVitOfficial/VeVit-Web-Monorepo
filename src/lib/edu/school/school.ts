@@ -49,6 +49,11 @@ export const schoolProgressPath = (locale: string) => `${schoolHome(locale)}/pru
 export const schoolCreatePath = (locale: string) => `${schoolHome(locale)}/tvorba`;
 export const schoolCommunityPath = (locale: string) => `${schoolHome(locale)}/komunita`;
 export const schoolWorkbookPath = (locale: string) => `${schoolHome(locale)}/sesit`;
+/** Editor vlastní položky: uuid, nebo nová položka (nove-cviceni, nova-teorie, novy-kurz). */
+export const schoolItemEditPath = (locale: string, id: string) => `${schoolCreatePath(locale)}/${id}`;
+export const NEW_ITEM_SLUG = { exercise: "nove-cviceni", theory: "nova-teorie", course: "novy-kurz" } as const;
+/** Vlastní položka pro žáka (i náhled učitele): id „t-<uuid>“. */
+export const schoolItemPath = (locale: string, lessonId: string) => `${schoolHome(locale)}/ukol/${lessonId}`;
 export const schoolManagePath = (locale: string) => `${schoolHome(locale)}/sprava`;
 export const schoolAdminPath = (locale: string) => `${schoolHome(locale)}/admin`;
 /** Vstup kódem školy (veřejná stránka VeVit Edu pro školy). */

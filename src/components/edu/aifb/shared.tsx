@@ -1,19 +1,9 @@
-// Sdílené malé komponenty AIFB: štítek certifikace (vždy „Připravuje se"), řádek lekce,
+// Sdílené malé komponenty AIFB: řádek lekce, štítek lekce a ukazatel postupu,
 // karta levelu. Téma (pirate-map / trail / clean) mění vzhled přes CSS třídu rodiče, data jsou stejná.
 
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { AifbT } from "@/lib/edu/aifb/i18n";
-import type { Certification } from "@/lib/edu/aifb/types";
-
-export function CertBadge({ certification, t }: { certification: Certification; t: AifbT }) {
-  if (!certification) return null;
-  const label = certification.name
-    ? t("aifb.level.certificationNamed", { name: certification.name })
-    : t("aifb.level.certification");
-  // Stav je vždy „Připravuje se", dokud provozovatel nerozhodne jinak (pravidlo R4).
-  return <span className="aifb-badge aifb-badge--cert">{label}</span>;
-}
 
 /** Zamčená lekce (student, učitel ji ještě neodemkl) není odkaz; `locked` je text stavu. */
 export function LessonRow({

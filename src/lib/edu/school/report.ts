@@ -4,6 +4,7 @@ import "server-only";
 // průběhu). Podklad pro přehled učitele, detail třídy a stránku Průběh žáků.
 
 import { assignmentState, type AssignmentState } from "./school";
+import { isTeacherItemId } from "./teacher-content";
 import { groupAssignments, groupMemberIds, progressOf, schoolStudentsByIds, type Assignment, type Group, type SchoolStudent } from "./store";
 
 export type CellState = "todo" | "started" | "done";
@@ -38,7 +39,7 @@ export async function groupReport(group: Group): Promise<GroupReport> {
   const states = new Map<string, Map<string, CellState>>();
   const lastActivity = new Map<string, string>();
   for (const row of rows) {
-    if (!row.lessonId.startsWith(`${group.category}-`)) continue;
+    if (!row.lessonId.startsWith(`${group.category}-`) && !isTeacherItemId(row.lessonId)) continue;
     if (!states.has(row.userId)) states.set(row.userId, new Map());
     states.get(row.userId)!.set(row.lessonId, row.status);
     if ((lastActivity.get(row.userId) ?? "") < row.updatedAt) lastActivity.set(row.userId, row.updatedAt);

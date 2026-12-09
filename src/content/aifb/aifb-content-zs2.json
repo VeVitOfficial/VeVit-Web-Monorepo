@@ -196,25 +196,25 @@
       ],
       [
        "7",
-       "AIFB Advanced – Automatizace a práce s API",
+       "Automatizace a API – Pracovní postupy, no-code nástroje, API a JSON",
        "Návrh pracovních postupů, jednoduchá automatizace, práce s API a JSON odpověďmi, multimodalita.",
        "8. až 9. třída"
       ],
       [
        "8",
-       "Advanced API Integration and Scripting",
+       "Model ve vlastním skriptu – Zprávy, tokeny, function calling a spolehlivost",
        "Programové volání modelů v Pythonu, správa kontextu, function calling, tokeny a ceny.",
        "8. až 9. třída, kroužek programování"
       ],
       [
        "9",
-       "Custom AI Developer",
+       "Vlastní aplikace s AI – Návrh, testování kvality, lokální modely a doladění",
        "Návrh a tvorba vlastní aplikace, vyhodnocování kvality modelů, lokální modely.",
        "kroužek po úrovni 8, projektová výuka"
       ],
       [
        "10",
-       "AI Systems Architect",
+       "Architektura AI systémů – Agenti, RAG, vyhledávání a bezpečnost",
        "Multiagentní systémy, RAG a vektorové databáze, bezpečnost a řízení přístupu.",
        "výjimečně, jako individuální projekt"
       ]
@@ -341,6 +341,114 @@
       {
        "type": "p",
        "text": "Zavedení úrovní do výuky na druhém stupni nevyžaduje, aby škola začala hned od všeho. Smysluplný první krok tvoří úrovně 1 a 2, které nepotřebují nic jiného než běžný počítač, sjednocený nástroj a pravidla, která si třída sama stanoví, a přitom žákům dají největší porci praktických dovedností pro každodenní práci s umělou inteligencí. Rozšiřující úroveň 7 lze přidat, jakmile má škola učitele, který si osvojí práci s jedním automatizačním nástrojem, a úrovně 8 až 10 pak představují nabídku pro žáky, kteří chtějí jít dál. Každý mezikrok je přínosem sám o sobě."
+      }
+     ]
+    },
+    {
+     "number": "9.5",
+     "id": "g9-5",
+     "title": "Spolupráce s rodiči a vzorový dopis",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Rodiče žáků druhého stupně mají k umělé inteligenci často vyhraněný postoj: jedni se obávají, že se děti přestanou učit, druzí očekávají, že škola naučí ovládat konkrétní aplikaci. Krátký dopis před zahájením levelu 1 oba postoje vyrovná, protože vysvětlí, že cílem je úsudek, ne obsluha nástroje. Dopis odešlete i tehdy, když škola nevyžaduje souhlas, protože rodiče pak doma navazují na stejná pravidla."
+      },
+      {
+       "type": "p",
+       "text": "Pokud žáci pracují s AI nástrojem na vlastních účtech, ověřte nejdřív věkové podmínky služby (oddíl 1.3). Řada služeb vyžaduje věk alespoň 13 let a souhlas zákonného zástupce, některé 18 let. Souhlas, který škola potřebuje, připraví vedení s pověřencem pro ochranu osobních údajů; dopis níže ho nenahrazuje."
+      },
+      {
+       "type": "callout",
+       "title": "Vzorový dopis (upravte a doplňte údaje školy)",
+       "paras": [
+        "Vážení rodiče,",
+        "v [třída] na naší škole začínáme s výukou AI gramotnosti. Nejde o programování ani o to, aby děti dělaly úkoly za pomoci počítače. Učíme je, jak umělá inteligence funguje, proč se plete, jak jí srozumitelně zadat úkol, co jí nesvěřovat, kdy stačí jednodušší nástroj a jak poznat podvodnou zprávu nebo vyrobený obrázek.",
+        "Při práci s AI nástroji používáme jen nástroje schválené školou a dodržujeme pravidlo, že do nich nikdo nezadává jména, adresy, fotografie ani jiné údaje o sobě nebo o druhých. Osobní a citlivá témata probíráme jen na vymyšlených příbězích.",
+        "Pokud budou žáci pracovat na vlastních účtech, pošleme vám zvlášť žádost o souhlas. Do té doby pracují jen na školním účtu pod vedením učitele.",
+        "Doma vám doporučujeme vyzkoušet AI nástroj spolu s dítětem a zeptat se ho, co se ve škole naučilo: jak by poznalo, že si AI vymýšlí, a co by do ní nikdy nenapsalo. S dotazy se obracejte na [jméno vyučujícího, e-mail].",
+        "Děkujeme za spolupráci."
+       ]
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "title": "Co rodiče nejčastěji zajímá",
+       "items": [
+        "**Nebude dítě s AI podvádět?** Level 5 se poctivému používání věnuje celý. Žáci se učí přiznat pomoc AI a odlišit pomoc od práce za ně.",
+        "**Proč to učit, když se nástroje mění?** Názvy se mění, princip ne. Učíme ověřovat, chránit údaje a vybírat nástroj podle úkolu.",
+        "**Co když dítě s chatbotem mluví o osobních věcech?** Level 3 vede k tomu, kdy jít za člověkem. Kontakty (Linka bezpečí 116 111) žáci dostanou i domů."
+       ]
+      }
+     ]
+    },
+    {
+     "number": "9.6",
+     "id": "g9-6",
+     "title": "Časté otázky učitelů",
+     "blocks": [
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Škola nemá schválený AI nástroj. Dá se plán učit?** Ano. Teorie a většina cvičení levelů 3 až 6 se obejde bez nástroje; u levelů 1 a 2 promítá učitel práci se svým školním účtem a žáci navrhují zadání. Interaktivní cvičení v aplikaci fungují bez AI.",
+        "**Žák odevzdal úkol napsaný AI. Jak postupovat?** Detektor AI textu není důkaz (level 5). Požádejte žáka, aby postup vysvětlil, ukázal poznámky nebo starší verzi. Pomůže předem říct, kde je AI u úkolu povolená a jak se pomoc přiznává.",
+        "**Co když se žák při cvičení o těžkých tématech svěří?** Vyslechněte ho mimo třídu, nic neslibujte o mlčenlivosti a postupujte podle krizového plánu školy (metodik prevence, školní psycholog). Ve třídě se pracuje jen s vymyšlenými příběhy a nikdo nemusí mluvit o sobě.",
+        "**Žáci o AI vědí víc než já.** To je v pořádku. Plán nestojí na znalosti nejnovějších nástrojů, ale na úsudku. Zkušené žáky zapojte jako pomocníky a ptejte se jich na zdůvodnění, ne na triky.",
+        "**Mám na level jen dvě hodiny.** Vyberte teorii a dvě cvičení, která mají v aplikaci interaktivní podobu, a zbytek zadejte jako úkol. Rozpis hodin u každého levelu pomůže rozhodnout, co zkrátit.",
+        "**Kde najdu podklady k tisku?** U každého cvičení je odkaz Materiály: karty, pracovní listy, tabulky a řešení pro učitele."
+       ]
+      }
+     ]
+    },
+    {
+     "number": "9.7",
+     "id": "g9-7",
+     "title": "Zařazení do ŠVP",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "AI gramotnost nemá v rámcovém vzdělávacím programu samostatný předmět. Nejlépe zapadá do vzdělávací oblasti Informatika a do rozvoje digitální kompetence, kterou RVP ZV uvádí mezi klíčovými kompetencemi. Části levelů se dají vést i v dalších předmětech; tabulka ukazuje, kde se to nabízí. Při úpravě ŠVP vycházejte z aktuálního znění RVP a z pokynů vedení školy."
+      },
+      {
+       "type": "table",
+       "caption": "Návaznost levelů na oblasti a průřezová témata",
+       "header": [
+        "Level",
+        "Hlavní místo v ŠVP",
+        "Další možnosti"
+       ],
+       "rows": [
+        [
+         "1 Co je AI a jak funguje",
+         "Informatika (data, informace, modelování)",
+         "Digitální kompetence napříč předměty"
+        ],
+        [
+         "2 Jak s AI mluvit",
+         "Informatika",
+         "Český jazyk (formulace, práce s textem), cizí jazyk"
+        ],
+        [
+         "3 O čem s AI mluvit",
+         "Výchova ke zdraví, výchova k občanství",
+         "Osobnostní a sociální výchova (průřezové téma)"
+        ],
+        [
+         "4 Jaký nástroj na co",
+         "Informatika (digitální technologie)",
+         "Matematika (tabulka místo AI), projektová výuka"
+        ],
+        [
+         "5 Poznej AI",
+         "Mediální výchova (průřezové téma)",
+         "Český jazyk (kritické čtení), výchova k občanství"
+        ],
+        [
+         "6 Svět AI",
+         "Informatika, výchova k občanství",
+         "Projektová výuka (závěrečný průvodce)"
+        ]
+       ]
       }
      ]
     }
@@ -768,7 +876,9 @@
        "Jak upravíte zprávu, aby se z ní nedalo poznat, o kom je?",
        "Proč chatbot skoro vždy souhlasí a chválí?",
        "V čem se chatbot liší od kamaráda?",
-       "Na koho se můžete obrátit, když vás něco trápí? Jaké číslo má Linka bezpečí?"
+       "Na koho se můžete obrátit, když vás něco trápí? Jaké číslo má Linka bezpečí?",
+       "Které tři věci si zkontrolujete v nastavení AI nástroje a proč?",
+       "Podle čeho poznáte, že aplikace s AI postavou chce hlavně váš čas nebo peníze?"
       ],
       "discussionTopics": [
        "Je v pořádku svěřit se chatbotu s něčím, co nechci říct nikomu? Co tím získám a co ne?",
@@ -942,7 +1052,8 @@
        "Jaké druhy AI nástrojů znáte podle toho, s čím pracují?",
        "Jak poznáte, že vám AI při učení pomohla, a ne jen ušetřila práci?",
        "Proč je důležité umět výsledek zkontrolovat?",
-       "Jaké otázky si položíte, než sáhnete po AI?"
+       "Jaké otázky si položíte, než sáhnete po AI?",
+       "Proč není AI úplně „zdarma“, i když za ni neplatíte? Uveďte dva druhy skryté ceny."
       ],
       "discussionTopics": [
        "Spolužák používá chatbot místo kalkulačky, protože „je to pohodlnější“. Vadí to něčemu?",
@@ -1115,7 +1226,9 @@
        "Co je detektor AI textu a proč mu nelze slepě věřit?",
        "Jaké tři znaky má většina podvodných zpráv?",
        "Co uděláte, když vám přijde zpráva, že máte rychle kliknout na odkaz?",
-       "Na co se podíváte, než uvěříte neznámému webu?"
+       "Na co se podíváte, než uvěříte neznámému webu?",
+       "Proč chybějící štítek „vytvořeno AI“ nedokazuje, že je obrázek skutečný?",
+       "Co uděláte jako první, když se objeví falešný obrázek vás nebo spolužáka?"
       ],
       "discussionTopics": [
        "Kamarád sdílí „fotku“ známé osobnosti v trapné situaci. Co uděláte, než ji pošlete dál?",
@@ -1289,7 +1402,8 @@
        "Co by měl agent udělat, než provede krok, který nejde vrátit?",
        "K čemu slouží API? Použijte přirovnání.",
        "K čemu slouží MCP?",
-       "Proč model, který je dnes v žebříčku první, za půl roku první být nemusí?"
+       "Proč model, který je dnes v žebříčku první, za půl roku první být nemusí?",
+       "Co AI Act zakazuje a kde vyžaduje dohled člověka? Uveďte příklad ze školy."
       ],
       "discussionTopics": [
        "Svěřili byste agentovi nákup dárku za vlastní kapesné? Za jakých podmínek?",
@@ -1400,8 +1514,8 @@
    "id": "zs2-level-7",
    "order": 7,
    "code": "Level 7",
-   "title": "AIFB Advanced",
-   "subtitle": "Automatizace a práce s API",
+   "title": "Automatizace a API",
+   "subtitle": "Pracovní postupy, no-code nástroje, API a JSON",
    "intro": [
     "Sedmá úroveň posouvá práci s umělou inteligencí od jednotlivých konverzací k propojeným pracovním postupům. Žáci se naučí popsat proces jako sled kroků, sestavit jednoduchou automatizaci v no-code nástroji a vyzkoušet si práci s veřejným rozhraním API, jehož odpověď ve formátu JSON zpracují. Důraz je kladen na pochopení principů, které jsou společné všem automatizačním nástrojům, nikoli na detailní ovládání konkrétního produktu. Úroveň tím připravuje půdu pro programovou integraci modelů v úrovni 8 a zároveň rozvíjí schopnost přemýšlet o práci s daty systematicky. Na druhém stupni je úroveň 7 první z rozšiřujících úrovní a jedinou z nich, kterou lze zvládnout i v povinné výuce; třídy, kterým automatizace dá zabrat, mohou část cvičení nahradit rozšířenou prací s datovými strukturami."
    ],
@@ -1463,7 +1577,9 @@
        "K čemu slouží API klíč a jaká rizika by nastala, pokud by se klíč dostal k neoprávněné osobě?",
        "Co říká stavový kód 200 odpovědi a co naopak kód 404 nebo 429?",
        "Proč API často vrací odpověď právě ve formátu JSON a ne v běžném textu?",
-       "Jaké úlohy řeší multimodální modely a uveďte jeden příklad využití ve škole."
+       "Jaké úlohy řeší multimodální modely a uveďte jeden příklad využití ve škole.",
+       "Co je kontrolní bod (člověk v okruhu) a před kterými kroky automatizace by neměl chybět?",
+       "Proč se vyplatí nový postup nejdřív navrhnout na papíře a pak ho nechat nějakou dobu běžet „naprázdno“?"
       ],
       "discussionTopics": [
        "Automatizace školního zpracování přihlášek na kroužky ušetří práci, ale jeden krok funguje chybně. Kdo by měl být odpovědný za kontrolu, člověk nebo systém, a v jaké podobě?",
@@ -1577,7 +1693,8 @@
    "id": "zs2-level-8",
    "order": 8,
    "code": "Level 8",
-   "title": "Advanced API Integration and Scripting",
+   "title": "Model ve vlastním skriptu",
+   "subtitle": "Zprávy, tokeny, function calling a spolehlivost",
    "intro": [
     "Osmá úroveň je první, ve které žáci přecházejí od klikání ve webových rozhraních k programové práci s modely, a na druhém stupni proto patří do zájmového kroužku programování nebo přípravy na střední školu. Všechny úlohy lze řešit v Pythonu, který žáci z kroužku obvykle znají; stačí jim znalost proměnných, podmínek, cyklů a funkcí. Žáci se naučí model zavolat ze skriptu, vést vícekolovou konverzaci s pamětí, předat modelu volatelné funkce a odhadnout náklady na provoz. Úroveň je náročná, ale přináší největší přidanou hodnotu pro žáky, kteří uvažují o studiu informatiky, protože ukazuje, jak se AI používá v reálném vývoji."
    ],
@@ -1639,7 +1756,10 @@
        "Jak funguje function calling a k čemu je modelovi užitečné, když sám funkci nespustí?",
        "Které tři chyby integrace jsme uvedli jako nejčastější a jak se proti nim skript chrání?",
        "Proč se u opakovaných úloh vyplatí výstup ukládat a nechat model volat znovu jen tehdy, když je to nutné?",
-       "Jaký je rozdíl mezi rychlou chybnou odpovědí a zdržením kvůli překročení limitu, a jak poznáte, který problém nastal?"
+       "Jaký je rozdíl mezi rychlou chybnou odpovědí a zdržením kvůli překročení limitu, a jak poznáte, který problém nastal?",
+       "Kdy zvolíte nízkou a kdy vyšší teplotu? Uveďte ke každé jednu úlohu.",
+       "Proč nestačí si od modelu JSON jen vyžádat a jak skript odpověď ověří, než s ní pracuje?",
+       "Kam patří API klíč, když píšete skript, a co uděláte, když ho omylem zveřejníte?"
       ],
       "discussionTopics": [
        "Skript má být levný, rychlý i přesný, ale každá volba zlepšující jednu vlastnost zhorší jinou. Co byste priorizovali u úlohy, která každý den shrnuje školní zpravodaj, a co u úlohy spouštěné na požádání?"
@@ -1752,7 +1872,8 @@
    "id": "zs2-level-9",
    "order": 9,
    "code": "Level 9",
-   "title": "Custom AI Developer",
+   "title": "Vlastní aplikace s AI",
+   "subtitle": "Návrh, testování kvality, lokální modely a doladění",
    "intro": [
     "Devátá úroveň mění roli žáka z uživatele v tvůrce. Cílem je navrhnout a naprogramovat malou vlastní aplikaci, která jazykový model smysluplně využívá, a naučit se její kvalitu měřit. K tomu patří seznámení s vyhodnocováním modelů, tedy s přípravou testovacích sad a hodnocením odpovědí, a s provozem modelů lokálně, který ukazuje, že cloud není jediná možnost. Tematicky uzavírá úroveň pohled na dolaďování modelů: žáci si neprovedou vlastní fine-tuning, ale naučí se rozpoznat, kdy má smysl a kdy jde o zbytečně drahou cestu. Na druhém stupni je úroveň určena pro nejhlouběji zainteresované žáky, kteří už mají za sebou úroveň 8 (nejlépe z kroužku v osmé nebo na začátku deváté třídy), a nejlépe funguje jako celoroční projekt s pravidelnými konzultacemi. Pro žáky, kteří se programování teprve učí, je k dispozici low-code cesta popsaná v poznámkách pro učitele."
    ],
@@ -1814,7 +1935,9 @@
        "Jaká jsou hlavní pro a proti lokálního provozu modelu oproti cloudové službě?",
        "Co přináší dolaďování modelu na vlastních datech a jaká rizika s sebou nese?",
        "Proč se u malé aplikace často obejde jak fine-tuning, tak vektorové vyhledávání?",
-       "K čemu je při práci na aplikaci dokumentace a co by měla obsahovat, aby projekt mohl převzít někdo jiný?"
+       "K čemu je při práci na aplikaci dokumentace a co by měla obsahovat, aby projekt mohl převzít někdo jiný?",
+       "Co by mělo rozhraní aplikace s AI uživateli říct a co by mu mělo umožnit?",
+       "Jak aplikace chrání osobní údaje uživatelů a co znamená zásada minimalizace údajů?"
       ],
       "discussionTopics": [
        "Aplikace pro přípravu ke zkouškám se má rozhodnout, které učivo žákovi doporučit. Kdo nese odpovědnost, pokud doporučení povede k propadnutí zkoušky?",
@@ -1928,7 +2051,8 @@
    "id": "zs2-level-10",
    "order": 10,
    "code": "Level 10",
-   "title": "AI Systems Architect",
+   "title": "Architektura AI systémů",
+   "subtitle": "Agenti, RAG, vyhledávání a bezpečnost",
    "intro": [
     "Desátá, nejvyšší úroveň navazuje na všechny předchozí: žáci navrhují systémy, v nichž spolupracuje více komponent a více agentů, data se doplňují vyhledáváním ve vlastních dokumentech a celé řešení musí obstát v bezpečnostní kontrole. Na druhém stupni je tato úroveň výjimečná: překračuje rámec běžné výuky i kroužku a je určena pouze pro jednotlivce, kteří prošli úrovnemi 8 a 9 a hledají vrcholné výzvy. Nejlepší formou je individuální projekt vedený učitelem jako závěrečná práce kroužku, případně spolupráce s místní střední školou, kde žák najde prostředí i konzultanta. Učitel, který takového žáka má, ocení, že obsah úrovně zůstává stejný jako ve středoškolské verzi plánu; liší se pouze míra vedení a tempa."
    ],
@@ -1991,7 +2115,10 @@
        "K čemu slouží vektorová databáze a co se v ní ukládá?",
        "V čem se liší sémantické vyhledávání od běžného vyhledávání podle klíčových slov?",
        "Která rizika je nutné řešit u systému, který přistupuje k dokumentům školy?",
-       "Co by měl obsahovat bezpečnostní kontrolní seznam před nasazením AI systému v organizaci?"
+       "Co by měl obsahovat bezpečnostní kontrolní seznam před nasazením AI systému v organizaci?",
+       "Co je prompt injection a proč proti ní nestačí jedna ochrana?",
+       "Proč záleží na velikosti úseků, překryvu a metadatech, když se dokumenty připravují pro RAG?",
+       "Proč je užitečné zapisovat si architektonická rozhodnutí a co má takový záznam obsahovat?"
       ],
       "discussionTopics": [
        "Systém s více agenty se rozhodne špatně a rozhodnutí má nepříjemné následky. Jak se takovému selhání předchází a kdo nese odpovědnost?",

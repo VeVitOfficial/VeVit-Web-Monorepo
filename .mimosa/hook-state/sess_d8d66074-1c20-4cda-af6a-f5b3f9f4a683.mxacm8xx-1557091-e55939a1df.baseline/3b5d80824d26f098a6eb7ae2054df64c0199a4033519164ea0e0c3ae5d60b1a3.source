@@ -1,0 +1,44 @@
+// Mřížka aplikací VeVit (náhrada bývalé 3D desky) — ve stylu proton.me:
+// karta s ikonou vlevo nahoře, šipkou vpravo nahoře, názvem a krátkým
+// vysvětlením, co která aplikace dělá. Server component: žádný JS,
+// jen odkazy na spuštěné aplikace (nespuštěné vedou na „Připravuje se").
+
+import { SCENE_APPS, appHref } from "./scene-data";
+import { SceneIcon } from "./scene-icon";
+import { sceneStrings, type SceneStrings } from "./scene-i18n";
+
+export function AppsGrid({ locale }: { locale: string }) {
+  const S: SceneStrings = sceneStrings(locale);
+  return (
+    <div className="hs-apps">
+      {SCENE_APPS.map((a) => {
+        const href = appHref(a, locale);
+        const external = a.href.startsWith("http");
+        return (
+          <a
+            key={a.id}
+            className="hs-app-card"
+            href={href}
+            rel={external ? "noopener" : undefined}
+            style={{ ["--c" as string]: a.color }}
+            data-track={`apps:${a.id}`}
+          >
+            <span className="hs-app-top">
+              <span className="hs-app-ico" aria-hidden="true">
+                <SceneIcon name={a.icon} size={24} />
+              </span>
+              <span className="hs-app-go" aria-hidden="true">
+                <SceneIcon name="arrow" size={20} />
+              </span>
+            </span>
+            <span className="hs-app-name">
+              {a.name}
+              <em className="hs-app-status">{S.status[a.status]}</em>
+            </span>
+            <span className="hs-app-desc">{S.card[a.id]}</span>
+          </a>
+        );
+      })}
+    </div>
+  );
+}

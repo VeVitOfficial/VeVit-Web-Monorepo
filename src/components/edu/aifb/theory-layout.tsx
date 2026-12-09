@@ -1,5 +1,6 @@
 // Rozvržení textu teorie (levely AIFB i moduly online kurzu): obsah vlevo, sekce s ilustracemi
-// a shrnutí. Co následuje za shrnutím (cvičení, průběh, další krok), dodává stránka jako children.
+// a shrnutí. Co následuje za shrnutím (cvičení, průběh, další krok), dodává stránka jako children;
+// `after` vloží obsah na konec sekce (poznámky průvodce motivu).
 
 import type { ReactNode } from "react";
 import type { AifbT } from "@/lib/edu/aifb/i18n";
@@ -7,7 +8,9 @@ import type { TheoryDoc } from "@/lib/edu/aifb/theory";
 import { RichText, type RichTextContext } from "./rich-text";
 import { TheoryBlocks } from "./theory-blocks";
 
-export function TheoryLayout({ theory, ctx, t, children }: { theory: TheoryDoc; ctx: RichTextContext; t: AifbT; children?: ReactNode }) {
+export function TheoryLayout({
+  theory, ctx, t, children, after,
+}: { theory: TheoryDoc; ctx: RichTextContext; t: AifbT; children?: ReactNode; after?: (sectionId: string) => ReactNode }) {
   return (
     <div className="th-layout">
       <nav className="aifb-toc th-toc aifb-noprint" aria-label={t("aifb.theory.contents")}>
@@ -23,6 +26,7 @@ export function TheoryLayout({ theory, ctx, t, children }: { theory: TheoryDoc; 
           <section key={section.id} id={section.id} className="th-section" aria-labelledby={`${section.id}-h`}>
             <h2 id={`${section.id}-h`}>{section.heading}</h2>
             <TheoryBlocks blocks={section.blocks} ctx={ctx} />
+            {after?.(section.id)}
           </section>
         ))}
 

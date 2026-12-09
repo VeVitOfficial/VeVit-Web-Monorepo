@@ -3,7 +3,7 @@
 
 import type { ApiResult } from "../aifb/api-client";
 
-export async function postSchool(path: "vstup" | "sprava" | "ucitel", body: Record<string, unknown>, csrfToken: string | null): Promise<ApiResult> {
+export async function postSchool(path: "vstup" | "sprava" | "ucitel" | "obsah" | "sesit", body: Record<string, unknown>, csrfToken: string | null): Promise<ApiResult> {
   try {
     const response = await fetch(`/edu/api/school/${path}`, {
       method: "POST",

@@ -6,10 +6,11 @@ import { useEduLang } from "../i18n";
 import { levelPath } from "@/lib/edu/aifb/routes";
 import type { CategoryId } from "@/lib/edu/aifb/types";
 import type { EduLocale } from "@/lib/edu/i18n-data";
-import type { LevelProgress } from "./adventure-map";
+import type { LevelProgress } from "./quest-map";
 import { LevelCard, type LevelSummary } from "./level-card";
 import { LockBadge } from "./access-ui";
-import { CertBadge, ProgressBadge } from "./shared";
+import { CertificateBadge } from "./certificate";
+import { ProgressBadge } from "./shared";
 
 export function CleanOverview({
   locale, categoryId, levels, progress, view,
@@ -71,7 +72,7 @@ export function CleanOverview({
                   {statusOf(level)}
                   {p ? <ProgressBadge done={p.done} total={p.total} label={t("aifb.progress.label")} /> : null}
                 </td>
-                <td><CertBadge certification={level.certification} t={t} /></td>
+                <td><CertificateBadge categoryId={categoryId} lessonIds={level.lessonIds} /></td>
               </tr>
             );
           })}

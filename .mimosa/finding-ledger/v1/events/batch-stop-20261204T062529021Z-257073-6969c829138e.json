@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "mimosa-finding-ledger-batch/v1",
+  "batchId": "stop-20261204T062529021Z-257073-6969c829138e",
+  "runId": "20261204T062529021Z-257073-6969c829138e",
+  "runStatus": "inconclusive",
+  "coverage": {
+    "status": "partial",
+    "reasons": [
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/start/HomePreview.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affectsCompletion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/start/HomePreview.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affectsCompletion": true
+      }
+    ]
+  },
+  "source": {
+    "component": "zcode-hook",
+    "operationId": "Stop"
+  },
+  "revision": "43e02b2b7c251b2b6be7e9fb4d0ef10d1e5a17c8",
+  "diffHash": "2097349f66288057058c07f5ba8d310acc235961f77bb6dd5554cafd88d3f307",
+  "rulesVersion": "unavailable",
+  "sessionHash": "ea9b815985c743c27253dceef10233f576241f94f364eefee60ca0f9b1f7c639",
+  "reportRef": ".mimosa/reports/task-review-sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e-20261204T062529021Z-257073-6969c829138e.json",
+  "events": [],
+  "observedFindingIds": [],
+  "verifiedFiles": [],
+  "recordedAt": "2026-12-04T06:25:29.626Z"
+}

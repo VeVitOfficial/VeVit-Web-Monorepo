@@ -933,8 +933,8 @@ html[data-theme="dark"] .tools-app {
   background: color-mix(in srgb, var(--et-bg) 88%, transparent);
   backdrop-filter: blur(10px);
 }
-.et-hdr-in { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
-.et-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--et-ink); margin-right: 8px; }
+.et-hdr-in { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+.et-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--et-ink); margin-right: 0; }
 .et-mark {
   width: 42px; height: 42px; border-radius: 13px; background: var(--et-dark);
   display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 8px;
@@ -998,6 +998,40 @@ html[data-theme="dark"] .tools-app {
 .tools-app .vv-session--anonymous:hover { border-color: var(--et-ink); }
 .tools-app .vv-session--authenticated {
   height: 44px; border-radius: 12px; border: 1.5px solid var(--et-line2); background: var(--et-surface);
+  max-width: 11rem;
+}
+/* Přihlášený: e-mail se na užších desktopech schová, ať hlavička zůstane na jednom řádku. */
+@media (min-width: 641px) and (max-width: 1500px) {
+  .tools-app .vv-session--authenticated .vv-session__email { display: none; }
+  .tools-app .vv-session--authenticated { max-width: 9rem; }
+}
+/* Hlavička je na desktopu VŽDY na jednom řádku (nikdy se nezalomí). Když se nevejde:
+   ≤1280 px jazyky jen vlaječky, ≤1120 px pryč kategorie, ≤900 px Premium a přihlášení jen ikonou.
+   Do 640 px nastupuje burger menu. */
+@media (min-width: 641px) {
+  .et-hdr-in { flex-wrap: nowrap; }
+  .et-hdr .vv-mm-panel .et-nav { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; overflow: hidden; }
+  .et-hdr .et-actions { flex-wrap: nowrap; flex: none; }
+  .et-logo { flex: none; }
+}
+@media (min-width: 641px) and (max-width: 1280px) {
+  .et-hdr-in { gap: 8px; }
+  .et-nav a { padding: 10px 8px; gap: 6px; }
+  .et-actions { gap: 6px; }
+  .et-actions .et-btn { padding: 0 12px; }
+  .et-hdr .vv-locale__label { display: none; }
+  .et-hdr .vv-locale { grid-template-columns: repeat(var(--vv-locale-count), minmax(40px, 1fr)); }
+  .et-hdr .vv-locale__btn { padding-inline: 8px; }
+}
+@media (min-width: 641px) and (max-width: 1120px) {
+  .et-hdr .vv-mm-panel .et-nav { display: none; }
+  .et-hdr-in { justify-content: space-between; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .et-hdr .et-btn-t { display: none; }
+  .et-hdr .et-actions .et-btn { padding: 0; width: 44px; }
+  .tools-app .vv-session--authenticated .vv-session__meta { display: none; }
+  .tools-app .vv-session--authenticated { grid-template-columns: 2.25rem 1rem; max-width: none; }
 }
 .tools-app .et-lang-slot, .tools-app .et-switcher-slot { display: inline-flex; }
 .tools-app .et-lang-slot .vv-locale, .tools-app .et-switcher-slot .vv-app-switcher { min-height: 44px; }

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "mimosa-finding-history/v1",
+  "runId": "20261204T231052317Z-1369462-28c3f2b0fffd",
+  "runStatus": "inconclusive",
+  "errors": [
+    "scan:src/components/tools/site-header.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+  ],
+  "target": ".",
+  "revision": "43e02b2b7c251b2b6be7e9fb4d0ef10d1e5a17c8",
+  "diffHash": "e9e2585c68a961c6894b0460284504b6f76b8a00650cd8d3c7c444148de2a165",
+  "rulesVersion": "unavailable",
+  "recordedAt": "2026-12-04T23:10:52.317Z",
+  "timing": {
+    "startedAt": "2026-12-04T23:10:42.545Z",
+    "completedAt": "2026-12-04T23:10:52.317Z",
+    "durationMs": 9772
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "modelCalls": 0,
+    "measurement": "known-zero"
+  },
+  "findings": {
+    "total": 0,
+    "bySeverity": {},
+    "byStatus": {}
+  },
+  "coverage": {
+    "status": "partial",
+    "reasonCounts": {
+      "scanner_failed": 1,
+      "project_check_failed": 1
+    }
+  },
+  "evidenceBoundary": "static_only",
+  "immutableReport": ".mimosa/reports/task-review-sess_d8d66074-1c20-4cda-af6a-f5b3f9f4a683-20261204T231052317Z-1369462-28c3f2b0fffd.json"
+}

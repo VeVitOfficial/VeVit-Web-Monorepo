@@ -7,6 +7,8 @@ import type { AifbT } from "../aifb/i18n";
 import { requireCategory } from "../aifb/content";
 import { lessonPath, lessonSlug, levelSlug } from "../aifb/routes";
 import type { CategoryId } from "../aifb/types";
+import { schoolItemPath } from "./school";
+import { teacherItemId, type TeacherItem } from "./teacher-content";
 
 export type SchoolLesson = { id: string; kind: string; title: string; href: string; levelId: string };
 export type SchoolLevel = { id: string; code: string; title: string; lessons: SchoolLesson[] };
@@ -46,4 +48,16 @@ export function lessonIndex(courses: SchoolCourse[]): Map<string, SchoolLesson &
     }
   }
   return map;
+}
+
+/** Vlastní cvičení a teorie učitele jako další „level“ (výběr v třídě, seznam úkolů žáka). Kurzy ne: zadávají se celé. */
+export function customLevel(items: TeacherItem[], locale: string, t: AifbT): SchoolLevel | null {
+  const lessons = items.filter((item) => item.kind !== "course").map((item) => ({
+    id: teacherItemId(item.id),
+    kind: t(`school.tc.kind.${item.kind}`),
+    title: item.title,
+    href: schoolItemPath(locale, teacherItemId(item.id)),
+    levelId: "vlastni",
+  }));
+  return lessons.length ? { id: "vlastni", code: t("school.tc.ownCode"), title: t("school.tc.ownLevelTitle"), lessons } : null;
 }

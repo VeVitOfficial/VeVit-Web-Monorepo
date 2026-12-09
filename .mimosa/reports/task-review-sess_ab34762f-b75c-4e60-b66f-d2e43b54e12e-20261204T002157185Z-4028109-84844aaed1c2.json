@@ -1,0 +1,1287 @@
+{
+  "schema_version": "mimosa-task-review/v2",
+  "run_id": "20261204T002157185Z-4028109-84844aaed1c2",
+  "run_status": "inconclusive",
+  "errors": [
+    {
+      "stage": "bash-discovery",
+      "target": "src/components/tools/tools/image-filters.tsx",
+      "reason": "bash_discovery_truncated: changed-file discovery exceeded 80 files"
+    },
+    {
+      "stage": "candidate-select",
+      "target": "src/components/tools/tools/ai-commit-message.tsx",
+      "reason": "candidate_limit_exceeded: 61 changed reviewable file(s) were not scanned because the limit is 20"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/lib/premium-tiers.ts",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/components/tools/et-colors.ts",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/components/tools/fonts.ts",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/components/tools/hub-premium.tsx",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/components/tools/legal-page.tsx",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "scan",
+      "target": "src/app/store/layout.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "next.config.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/proxy.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/lib/account-auth-i18n.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/lib/consent.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/lib/premium-tiers.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/lib/store-data.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/consent-banner.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/et-colors.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/fonts.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/hub-app.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/hub-premium.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/legal-page.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/search-core.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/site-footer.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/site-header.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/terms-content.ts",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/tools/_ai-shared.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/tools/ai-chat.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/components/tools/tools/ai-code-explainer.tsx",
+      "reason": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+    }
+  ],
+  "coverage": {
+    "schema_version": "mimosa-hook-coverage/v1",
+    "status": "partial",
+    "scope": "hook_observed_diff",
+    "baseline": {
+      "complete": true,
+      "captured_files": 1088,
+      "candidate_limit": 5000,
+      "truncated": false,
+      "enumeration_error_count": 0,
+      "snapshot_error_count": 0,
+      "compensated_target_count": 75
+    },
+    "change_tracking": {
+      "touched_observed": 1,
+      "touched_retained": 1,
+      "truncated": false,
+      "bash_mutation": true,
+      "bash_discovered": 80,
+      "bash_discovery_limit": 80,
+      "bash_discovery_truncated": true
+    },
+    "candidates": {
+      "eligible_files": 81,
+      "selected_files": 20,
+      "limit": 20,
+      "truncated": true
+    },
+    "scanning": {
+      "required_files": 20,
+      "scanned_files": 0,
+      "skipped_files": 0,
+      "failed_files": 20,
+      "project_checks_required": 0,
+      "project_checks_completed": 0
+    },
+    "notification": {
+      "eligible_findings": 0,
+      "detailed_findings": 0,
+      "detail_limit": 3,
+      "truncated": false
+    },
+    "reason_counts": {
+      "bash_discovery_truncated": 1,
+      "candidate_limit_exceeded": 1,
+      "baseline_snapshot_unreadable": 5,
+      "scanner_failed": 20,
+      "project_check_failed": 27
+    },
+    "reasons": [
+      {
+        "code": "bash_discovery_truncated",
+        "stage": "bash-discovery",
+        "target": "src/components/tools/tools/image-filters.tsx",
+        "detail": "changed-file discovery exceeded 80 files",
+        "affects_completion": true
+      },
+      {
+        "code": "candidate_limit_exceeded",
+        "stage": "candidate-select",
+        "target": "src/components/tools/tools/ai-commit-message.tsx",
+        "detail": "61 changed reviewable file(s) were not scanned because the limit is 20",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/lib/premium-tiers.ts",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/components/tools/et-colors.ts",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/components/tools/fonts.ts",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/components/tools/hub-premium.tsx",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/components/tools/legal-page.tsx",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/app/store/layout.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "next.config.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/proxy.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/lib/account-auth-i18n.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/lib/consent.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/lib/premium-tiers.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/lib/store-data.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/consent-banner.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/et-colors.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/fonts.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/hub-app.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/hub-premium.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/legal-page.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/search-core.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/site-footer.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/site-header.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/terms-content.ts",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/tools/_ai-shared.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/tools/ai-chat.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/components/tools/tools/ai-code-explainer.tsx",
+        "detail": "spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "bash-discovery",
+        "target": "src/components/tools/tools/image-filters.tsx",
+        "detail": "bash_discovery_truncated: changed-file discovery exceeded 80 files",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "candidate-select",
+        "target": "src/components/tools/tools/ai-commit-message.tsx",
+        "detail": "candidate_limit_exceeded: 61 changed reviewable file(s) were not scanned because the limit is 20",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/lib/premium-tiers.ts",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/components/tools/et-colors.ts",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/components/tools/fonts.ts",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/components/tools/hub-premium.tsx",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/components/tools/legal-page.tsx",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/app/store/layout.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "next.config.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/proxy.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/lib/account-auth-i18n.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/lib/consent.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/lib/premium-tiers.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/lib/store-data.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/consent-banner.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/et-colors.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/fonts.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/hub-app.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/hub-premium.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/legal-page.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/search-core.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/site-footer.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/site-header.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/terms-content.ts",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/tools/_ai-shared.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/tools/ai-chat.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/components/tools/tools/ai-code-explainer.tsx",
+        "detail": "scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+        "affects_completion": true
+      }
+    ],
+    "reasons_truncated": false
+  },
+  "generated_at": "2026-12-04T00:21:57.185Z",
+  "session_id": "sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e",
+  "target": ".",
+  "revision": "ca154426cbe93935af200fa1989a25bcb5abfbb2",
+  "rules_version": "unavailable",
+  "diff_hash": "a7cc7dbe2a40b7b4e3e86a9e116bdffc8ce985a1f5527372244a98ff2993eb78",
+  "diff": {
+    "algorithm": "sha256",
+    "changed_file_count": 20,
+    "changed_files": [
+      {
+        "file": "next.config.ts",
+        "ranges": [
+          {
+            "start": 32,
+            "end": 35
+          },
+          {
+            "start": 37,
+            "end": 37
+          }
+        ],
+        "before_hash": "ea57a1a6142f6c97d44033bc1d459a9415b92dd73c8e0798d5a2627ccff757fd",
+        "after_hash": "b9eb94120a1a8059e419cc8adad7e472c61aae67160e9dbf3fbb9982ad2601a0"
+      },
+      {
+        "file": "src/app/store/layout.tsx",
+        "ranges": [
+          {
+            "start": 19,
+            "end": 26
+          }
+        ],
+        "before_hash": "ab48209f7f2edc52c4097a21f677e06d3fdce72b2cadac5e11e6a71a545f9249",
+        "after_hash": "00e19d698d72faeee5d489a654edc4737eb3bf557318dd591cc655c0016bc46f"
+      },
+      {
+        "file": "src/components/tools/consent-banner.tsx",
+        "ranges": [
+          {
+            "start": 15,
+            "end": 17
+          },
+          {
+            "start": 25,
+            "end": 25
+          },
+          {
+            "start": 28,
+            "end": 29
+          },
+          {
+            "start": 59,
+            "end": 59
+          }
+        ],
+        "before_hash": "1c43ff480bc75b6d7643c6e3f3a2c2614a11c59e56aea134c20a563afdd77772",
+        "after_hash": "eb77422f20b792059daac16b0b855cc8f57d86a0a4a462bddfb1a312f5d99302"
+      },
+      {
+        "file": "src/components/tools/et-colors.ts",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 19
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "d69c767015c1aa0ac6c2a3735540cc644c912463a53c04fa63653b4f6a338565"
+      },
+      {
+        "file": "src/components/tools/fonts.ts",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 22
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "e26ab595095ff6b67ffe0d8983250890b708b36305341f37063a2a3641189328"
+      },
+      {
+        "file": "src/components/tools/hub-app.tsx",
+        "ranges": [
+          {
+            "start": 3,
+            "end": 6
+          },
+          {
+            "start": 10,
+            "end": 12
+          },
+          {
+            "start": 19,
+            "end": 19
+          },
+          {
+            "start": 22,
+            "end": 22
+          },
+          {
+            "start": 49,
+            "end": 49
+          },
+          {
+            "start": 52,
+            "end": 52
+          },
+          {
+            "start": 66,
+            "end": 66
+          },
+          {
+            "start": 77,
+            "end": 103
+          },
+          {
+            "start": 106,
+            "end": 195
+          },
+          {
+            "start": 197,
+            "end": 197
+          },
+          {
+            "start": 201,
+            "end": 202
+          },
+          {
+            "start": 204,
+            "end": 204
+          },
+          {
+            "start": 212,
+            "end": 212
+          },
+          {
+            "start": 220,
+            "end": 228
+          },
+          {
+            "start": 231,
+            "end": 232
+          },
+          {
+            "start": 245,
+            "end": 254
+          },
+          {
+            "start": 267,
+            "end": 320
+          },
+          {
+            "start": 322,
+            "end": 322
+          },
+          {
+            "start": 334,
+            "end": 336
+          },
+          {
+            "start": 346,
+            "end": 351
+          },
+          {
+            "start": 353,
+            "end": 406
+          },
+          {
+            "start": 408,
+            "end": 408
+          },
+          {
+            "start": 416,
+            "end": 418
+          },
+          {
+            "start": 425,
+            "end": 427
+          },
+          {
+            "start": 430,
+            "end": 507
+          },
+          {
+            "start": 509,
+            "end": 528
+          },
+          {
+            "start": 530,
+            "end": 540
+          },
+          {
+            "start": 544,
+            "end": 583
+          },
+          {
+            "start": 586,
+            "end": 654
+          },
+          {
+            "start": 656,
+            "end": 671
+          },
+          {
+            "start": 676,
+            "end": 678
+          },
+          {
+            "start": 682,
+            "end": 683
+          },
+          {
+            "start": 687,
+            "end": 688
+          },
+          {
+            "start": 690,
+            "end": 718
+          },
+          {
+            "start": 720,
+            "end": 740
+          },
+          {
+            "start": 745,
+            "end": 745
+          },
+          {
+            "start": 748,
+            "end": 748
+          },
+          {
+            "start": 766,
+            "end": 767
+          },
+          {
+            "start": 770,
+            "end": 774
+          },
+          {
+            "start": 779,
+            "end": 779
+          },
+          {
+            "start": 819,
+            "end": 819
+          },
+          {
+            "start": 821,
+            "end": 822
+          },
+          {
+            "start": 825,
+            "end": 825
+          },
+          {
+            "start": 827,
+            "end": 839
+          },
+          {
+            "start": 841,
+            "end": 842
+          },
+          {
+            "start": 848,
+            "end": 848
+          },
+          {
+            "start": 850,
+            "end": 850
+          },
+          {
+            "start": 854,
+            "end": 854
+          },
+          {
+            "start": 858,
+            "end": 859
+          },
+          {
+            "start": 861,
+            "end": 863
+          },
+          {
+            "start": 865,
+            "end": 865
+          },
+          {
+            "start": 868,
+            "end": 868
+          },
+          {
+            "start": 878,
+            "end": 878
+          },
+          {
+            "start": 883,
+            "end": 887
+          }
+        ],
+        "before_hash": "ce3584fa5ead53a3ab14e596e06440c666fd32bcfeb7c20e5002c0ac1bdd9c07",
+        "after_hash": "ec23f064ddc63ea8d43bb6eb7c9d0a8023c8c9d0ce2463a7fb015adbbc4b2055"
+      },
+      {
+        "file": "src/components/tools/hub-premium.tsx",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 134
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "d06087c81083c6fc2cebba6158ea23b71c3dfe7e9ab553decb63ccea79c9ee72"
+      },
+      {
+        "file": "src/components/tools/legal-page.tsx",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 180
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "b9f9505269b64f4d2f4a55a6a5a4335e8324ac8ef40ee5f8be8cc12ca1043e2c"
+      },
+      {
+        "file": "src/components/tools/search-core.tsx",
+        "ranges": [
+          {
+            "start": 133,
+            "end": 135
+          }
+        ],
+        "before_hash": "b838c89e2de3a702542fe809b7d2f30368050876e3febe8432f9aee54b658a7c",
+        "after_hash": "00e76ddd753414f396c47fdfe1ee8fb698ffb10c6c611c2d03d28a4792ba4a0b"
+      },
+      {
+        "file": "src/components/tools/site-footer.tsx",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 6
+          },
+          {
+            "start": 9,
+            "end": 19
+          },
+          {
+            "start": 22,
+            "end": 23
+          },
+          {
+            "start": 25,
+            "end": 58
+          },
+          {
+            "start": 62,
+            "end": 62
+          }
+        ],
+        "before_hash": "b46974b882669c80d3f72eca9a5fafebbbc660185ca9719b1c9d1d4809b2eff2",
+        "after_hash": "2b1b44aed4bc517b1bd16d070f24954515565c9c0fded8f203c6925aac0c7f66"
+      },
+      {
+        "file": "src/components/tools/site-header.tsx",
+        "ranges": [
+          {
+            "start": 3,
+            "end": 4
+          },
+          {
+            "start": 6,
+            "end": 14
+          },
+          {
+            "start": 16,
+            "end": 16
+          },
+          {
+            "start": 19,
+            "end": 19
+          },
+          {
+            "start": 22,
+            "end": 22
+          },
+          {
+            "start": 31,
+            "end": 35
+          },
+          {
+            "start": 64,
+            "end": 82
+          },
+          {
+            "start": 84,
+            "end": 90
+          },
+          {
+            "start": 94,
+            "end": 99
+          },
+          {
+            "start": 104,
+            "end": 104
+          }
+        ],
+        "before_hash": "5fe8ce74c4bdec83f837f4cbd6d1b3746eb2553d6a1f292d0e4a86d84a045349",
+        "after_hash": "4bb92e8cf3b784f72b15c188ef9f9db2813a5bb67ae9973f418a0a70781a40ad"
+      },
+      {
+        "file": "src/components/tools/terms-content.ts",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 10
+          },
+          {
+            "start": 12,
+            "end": 12
+          },
+          {
+            "start": 14,
+            "end": 17
+          },
+          {
+            "start": 19,
+            "end": 46
+          },
+          {
+            "start": 48,
+            "end": 104
+          },
+          {
+            "start": 108,
+            "end": 177
+          },
+          {
+            "start": 179,
+            "end": 185
+          },
+          {
+            "start": 187,
+            "end": 243
+          },
+          {
+            "start": 247,
+            "end": 316
+          }
+        ],
+        "before_hash": "88af119f10d0820efa21b67f845751912178a130858275e28faf25e1d9873520",
+        "after_hash": "287f6dced7883e4258b8a81168952b68898d10d9c6f91d49764829a82270d46c"
+      },
+      {
+        "file": "src/components/tools/tools/_ai-shared.tsx",
+        "ranges": [
+          {
+            "start": 28,
+            "end": 28
+          },
+          {
+            "start": 83,
+            "end": 83
+          },
+          {
+            "start": 89,
+            "end": 90
+          },
+          {
+            "start": 94,
+            "end": 94
+          },
+          {
+            "start": 97,
+            "end": 97
+          },
+          {
+            "start": 123,
+            "end": 124
+          },
+          {
+            "start": 135,
+            "end": 135
+          }
+        ],
+        "before_hash": "43fd26769c6d71dba80479982ed1faaaed4c5736667d099d895d7c5937b6000b",
+        "after_hash": "33f28ba7345988e2cedb7d291c1667db92d060ae3f146662e616da44b30dbe02"
+      },
+      {
+        "file": "src/components/tools/tools/ai-chat.tsx",
+        "ranges": [
+          {
+            "start": 38,
+            "end": 38
+          },
+          {
+            "start": 87,
+            "end": 87
+          },
+          {
+            "start": 93,
+            "end": 93
+          },
+          {
+            "start": 111,
+            "end": 128
+          },
+          {
+            "start": 133,
+            "end": 133
+          },
+          {
+            "start": 171,
+            "end": 171
+          }
+        ],
+        "before_hash": "ef9b92e53403639bf06bf432d7ca8ba8be229df2f3d0daa8646d03e98b8afedf",
+        "after_hash": "0edd45452bb32eef1395cab8462f7a181065eb8bdb4927ffd5709404cd164c94"
+      },
+      {
+        "file": "src/components/tools/tools/ai-code-explainer.tsx",
+        "ranges": [
+          {
+            "start": 11,
+            "end": 11
+          },
+          {
+            "start": 15,
+            "end": 15
+          },
+          {
+            "start": 23,
+            "end": 23
+          },
+          {
+            "start": 28,
+            "end": 29
+          },
+          {
+            "start": 39,
+            "end": 39
+          },
+          {
+            "start": 44,
+            "end": 44
+          }
+        ],
+        "before_hash": "af45a5062979158cd8ab5bafe24b87c1613fbcb879b2109f3be730bc9d8b34a5",
+        "after_hash": "0fb20d21b411b974e554773e83d01c91939925db6e27d2ce1d95a0af64ede557"
+      },
+      {
+        "file": "src/lib/account-auth-i18n.ts",
+        "ranges": [
+          {
+            "start": 79,
+            "end": 82
+          },
+          {
+            "start": 146,
+            "end": 148
+          },
+          {
+            "start": 237,
+            "end": 240
+          },
+          {
+            "start": 304,
+            "end": 306
+          },
+          {
+            "start": 395,
+            "end": 398
+          },
+          {
+            "start": 462,
+            "end": 464
+          },
+          {
+            "start": 553,
+            "end": 556
+          },
+          {
+            "start": 620,
+            "end": 622
+          },
+          {
+            "start": 711,
+            "end": 714
+          },
+          {
+            "start": 778,
+            "end": 780
+          },
+          {
+            "start": 869,
+            "end": 872
+          },
+          {
+            "start": 936,
+            "end": 938
+          },
+          {
+            "start": 1027,
+            "end": 1030
+          },
+          {
+            "start": 1094,
+            "end": 1096
+          }
+        ],
+        "before_hash": "8a2b4d3212376f5f604347a5faf55f42f5dc82377c2547442312a7018e720365",
+        "after_hash": "c99b0c3bc8bc37ff704de4a64aff2e13fe54fe912db6d0bb722e65232f083f5e"
+      },
+      {
+        "file": "src/lib/consent.ts",
+        "ranges": [
+          {
+            "start": 7,
+            "end": 7
+          }
+        ],
+        "before_hash": "c554facf3777bd83439bc1cf275cb2c8451be3019c795a01b45d90145d558b33",
+        "after_hash": "d31b2792c45b077ead1f9d7a8d11d88a7bb323b7d32ce4d8cd0ef5624dee031e"
+      },
+      {
+        "file": "src/lib/premium-tiers.ts",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 109
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "a4cc9a302065c9aafdf4b7e1eb802985cdada8bca7850361d3bc053a07a657d4"
+      },
+      {
+        "file": "src/lib/store-data.ts",
+        "ranges": [
+          {
+            "start": 197,
+            "end": 206
+          }
+        ],
+        "before_hash": "240a017675ec78cca18685bd76b325ecd7ceec6a7408e6852ba1f8800319ef0e",
+        "after_hash": "81f960991e7558862e82349bac8f0b3367b2591566fa9a9881e3a913e2d375ea"
+      },
+      {
+        "file": "src/proxy.ts",
+        "ranges": [
+          {
+            "start": 22,
+            "end": 22
+          },
+          {
+            "start": 106,
+            "end": 113
+          }
+        ],
+        "before_hash": "b0567be4a3aea894fd8242227a1f51bfc0e55dc89762c58d0704d017a49a56c8",
+        "after_hash": "76addfa8756b2df6cfe268eca6373af8a430dfe706a5aa502bfadbc9c5a47f76"
+      }
+    ]
+  },
+  "timing": {
+    "started_at": "2026-12-04T00:21:53.716Z",
+    "completed_at": "2026-12-04T00:21:57.185Z",
+    "duration_ms": 3469,
+    "measurement": "hook_wall_clock"
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "model_calls": 0,
+    "measurement": "known-zero"
+  },
+  "telemetry": {
+    "schemaVersion": "mimosa-gate-telemetry/v1",
+    "profile": "gate",
+    "operation": "Stop",
+    "outcome": "partial/INCONCLUSIVE",
+    "latencyMs": 3469,
+    "peakMemoryBytes": 119459840,
+    "memoryMeasurement": "max-observed-process-rss",
+    "scannedFiles": 0,
+    "cache": {
+      "hits": 0,
+      "misses": 0,
+      "measurement": "not-applicable"
+    },
+    "denyCount": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "total": 0,
+      "modelCalls": 0,
+      "measurement": "known-zero"
+    }
+  },
+  "finding_count": 0,
+  "rewake_finding_count": 0,
+  "evidence_boundary": {
+    "scan": "candidate",
+    "static_fix_verification": "observed_static_only",
+    "runtime_verification": "not_performed"
+  },
+  "finding_events": [],
+  "findings": [],
+  "artifacts": {
+    "immutable_report": ".mimosa/reports/task-review-sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e-20261204T002157185Z-4028109-84844aaed1c2.json",
+    "latest_report": ".mimosa/reports/task-review-sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e.json",
+    "history_summary": ".mimosa/history/run-20261204T002157185Z-4028109-84844aaed1c2.json"
+  }
+}

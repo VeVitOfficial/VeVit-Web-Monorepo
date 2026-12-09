@@ -1,5 +1,5 @@
 // Karta levelu (seznamový pohled i podklad pro mapy): kód, název, podtitul, ročníky, hodiny,
-// počet lekcí, označení rozšiřujících úrovní „Pro zájemce“ a štítek certifikace („Připravuje se").
+// počet lekcí, označení rozšiřujících úrovní „Pro zájemce“ a štítek získaného osvědčení.
 // Pracuje s LevelSummary (malý podstrom obsahu), aby se na klienta neposílal celý obsah.
 
 import Link from "next/link";
@@ -11,7 +11,7 @@ import { levelPath, levelSlug } from "@/lib/edu/aifb/routes";
 import type { Certification, CategoryId, Level, Visual } from "@/lib/edu/aifb/types";
 import type { EduLocale } from "@/lib/edu/i18n-data";
 import { LockBadge } from "./access-ui";
-import { CertBadge } from "./shared";
+import { CertificateBadge } from "./certificate";
 
 /** Co o levelu potřebují přehledy (karty, mapy, tabulka); posílá se do klientských komponent. */
 export type LevelSummary = {
@@ -32,6 +32,10 @@ export type LevelSummary = {
   lessonIds: string[];
   /** Jen student: počet lekcí, které mu učitel odemkl (ostatní role vidí vše). */
   unlocked?: number;
+  /** Motiv kurzu: název místa na mapě (ostrov, planeta, operace), ikona a replika po dokončení. */
+  place?: string;
+  placeIcon?: string;
+  doneLine?: string;
 };
 
 /** Levely 1–6 (2. stupeň, SŠ) jsou praktické jádro pro všechny; levely 7–10 rozšíření pro zájemce (kroužky, semináře). */
@@ -39,7 +43,9 @@ export function isAdvanced(level: Pick<Level, "order">, categoryId: string): boo
   return categoryId !== "zs1" && level.order >= 7;
 }
 
-export function toLevelSummary(categoryId: CategoryId, level: Level): LevelSummary {
+export function toLevelSummary(
+  categoryId: CategoryId, level: Level, voice?: { place: string; icon: string; done: string },
+): LevelSummary {
   return {
     id: level.id,
     slug: levelSlug(categoryId, level.id),
@@ -55,6 +61,9 @@ export function toLevelSummary(categoryId: CategoryId, level: Level): LevelSumma
     visual: level.visual,
     advanced: isAdvanced(level, categoryId),
     lessonIds: level.lessons.map((lesson) => lesson.id),
+    place: level.visual?.islandName ?? voice?.place,
+    placeIcon: level.visual?.icon ?? voice?.icon,
+    doneLine: voice?.done,
   };
 }
 
@@ -78,7 +87,7 @@ export function LevelCard({
         </span>
         <span className="aifb-level-card__badges">
           {level.advanced ? <span className="aifb-badge">{t("aifb.level.advanced")}</span> : null}
-          <CertBadge certification={level.certification} t={t} />
+          <CertificateBadge categoryId={categoryId} lessonIds={level.lessonIds} />
           {level.unlocked !== undefined ? <LockBadge unlocked={level.unlocked} total={level.lessonCount} t={t} /> : null}
         </span>
         {progress}

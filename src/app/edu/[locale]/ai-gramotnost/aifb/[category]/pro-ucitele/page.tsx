@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import type { Metadata } from "next";
 import { readEduLocale } from "@/lib/edu/locale";
 import { aifbT } from "@/lib/edu/aifb/i18n";
-import { getDownloads, requireCategory } from "@/lib/edu/aifb/content";
+import { getDownloads, materialLessonIds, requireCategory } from "@/lib/edu/aifb/content";
 import { gateStaff } from "@/lib/edu/aifb/gate";
 import { prepareAifb } from "@/lib/edu/aifb/viewer";
 import { AifbFrame } from "@/components/edu/aifb/frame";
@@ -25,7 +25,7 @@ export default async function AifbGuideRoute({ params }: Props) {
   const content = await requireCategory(category);
   return (
     <AifbFrame locale={locale} theme={content.category.theme}>
-      <GuideView locale={locale} content={content} downloads={getDownloads(content.category.id)} />
+      <GuideView locale={locale} content={content} downloads={getDownloads(content.category.id)} materials={materialLessonIds()} />
     </AifbFrame>
   );
 }
