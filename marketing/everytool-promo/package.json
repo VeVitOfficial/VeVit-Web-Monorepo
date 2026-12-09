@@ -1,0 +1,32 @@
+{
+  "name": "everytool-promo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Promo video EveryTool.cz (Remotion)",
+  "scripts": {
+    "stats": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/stats.mts",
+    "audio": "bash scripts/make-audio.sh",
+    "studio": "npm run stats && remotion studio",
+    "stills": "npm run stats && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/stills.mts",
+    "render:16x9": "npm run stats && remotion render everytool-16x9 out/everytool-promo-16x9.mp4 --codec=h264 --crf=18",
+    "render:9x16": "npm run stats && remotion render everytool-9x16 out/everytool-promo-9x16.mp4 --codec=h264 --crf=18",
+    "render": "npm run render:16x9 && npm run render:9x16",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}
