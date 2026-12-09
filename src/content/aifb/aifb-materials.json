@@ -7156,6 +7156,641 @@
     }
    ]
   },
+  "zs2-level-8-cv1": {
+   "summary": "Kostra skriptu k doplnění, postup spuštění s klíčem v proměnné prostředí, tabulka pokusů s parametry, kontrola klíče a časté chyby.",
+   "prep": [
+    "Připravte Python 3 na školních počítačích nebo online prostředí, kde jde nastavit proměnnou prostředí. Nepoužívejte sdílený sešit, kde by klíč zůstal v buňce.",
+    "Nainstalujte knihovnu poskytovatele (např. pip install openai). Stejná knihovna funguje i s dalšími službami s rozhraním kompatibilním s OpenAI a s lokální Ollamou přes base_url.",
+    "Vytvořte školní klíč s limitem útraty. Žákům ho vydejte na dobu kroužku a potom ho zrušte.",
+    "Připravte soubor .gitignore, ve kterém je zapsaný soubor .env."
+   ],
+   "items": [
+    {
+     "type": "code",
+     "title": "Kostra skriptu (prvni_skript.py)",
+     "intro": "Doplň otázku a název modelu. Klíč do kódu nepiš.",
+     "code": "import os\nfrom openai import OpenAI\n\n# Klíč se čte z proměnné prostředí, v kódu není.\nclient = OpenAI(api_key=os.environ[\"SKOLNI_API_KLIC\"])\n# Jiný poskytovatel s rozhraním kompatibilním s OpenAI nebo lokální model:\n# client = OpenAI(base_url=\"ADRESA_SLUŽBY\", api_key=...)\n\nMODEL = \"nazev-modelu\"    # opište z ceníku nebo dokumentace\nTEPLOTA = 0.2             # 0 = stálé odpovědi, vyšší = pestřejší\nMAX_DELKA = 150           # nejvyšší počet výstupních tokenů\n\nzpravy = [\n    {\"role\": \"system\", \"content\": \"Jsi stručný pomocník. Odpovídej česky.\"},\n    {\"role\": \"user\", \"content\": \"DOPLŇ SVOU OTÁZKU\"},\n]\n\nodpoved = client.chat.completions.create(\n    model=MODEL,\n    messages=zpravy,\n    temperature=TEPLOTA,\n    max_tokens=MAX_DELKA,  # u některých modelů se parametr jmenuje max_completion_tokens\n)\nprint(odpoved.choices[0].message.content)\nprint(\"Tokeny:\", odpoved.usage.prompt_tokens, \"vstup +\", odpoved.usage.completion_tokens, \"výstup\")"
+    },
+    {
+     "type": "rules",
+     "title": "Jak skript spustit",
+     "steps": [
+      "Ulož klíč do proměnné prostředí. macOS a Linux: export SKOLNI_API_KLIC=…, Windows PowerShell: $env:SKOLNI_API_KLIC=\"…\". Platí jen v otevřeném okně terminálu.",
+      "Nebo klíč ulož do souboru .env, načti ho knihovnou python-dotenv a soubor .env zapiš do .gitignore.",
+      "Doplň otázku a název modelu a spusť python prvni_skript.py.",
+      "Měň vždy jen jeden parametr a výsledek zapiš do tabulky."
+     ],
+     "tips": [
+      "KeyError: 'SKOLNI_API_KLIC' znamená, že proměnná prostředí v tomto okně není nastavená.",
+      "Chyba 401 (AuthenticationError) znamená, že klíč chybí nebo je špatně zkopírovaný."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Tři pokusy s parametry",
+     "header": [
+      "Pokus",
+      "Model",
+      "Teplota",
+      "Max. délka",
+      "Co se změnilo ve výstupu"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "0",
+       "150",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "1",
+       "150",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "0",
+       "20",
+       ""
+      ]
+     ],
+     "blankRows": 1
+    },
+    {
+     "type": "list",
+     "title": "Kontrola klíče před sdílením kódu",
+     "items": [
+      "V kódu není žádný řetězec, který vypadá jako klíč.",
+      "Soubor .env je v .gitignore.",
+      "Klíč není vidět na snímcích obrazovky ani v prezentaci.",
+      "Skript bez klíče skončí srozumitelnou chybou.",
+      "Na sdíleném počítači po hodině klíč zrušíme (zůstává v historii terminálu)."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Časté chyby (pro učitele)",
+     "header": [
+      "Hláška",
+      "Příčina",
+      "Řešení"
+     ],
+     "rows": [
+      [
+       "ModuleNotFoundError: openai",
+       "Knihovna není nainstalovaná v tomto prostředí",
+       "pip install openai ve stejném prostředí, ve kterém se skript spouští"
+      ],
+      [
+       "KeyError: 'SKOLNI_API_KLIC'",
+       "Proměnná prostředí není nastavená",
+       "Nastavit ji v tomto okně terminálu, nebo načíst .env"
+      ],
+      [
+       "AuthenticationError (401)",
+       "Špatný nebo zrušený klíč",
+       "Zkontrolovat klíč, případně vydat nový"
+      ],
+      [
+       "NotFoundError (404)",
+       "Neexistující název modelu",
+       "Opsat název z ceníku nebo dokumentace"
+      ],
+      [
+       "RateLimitError (429)",
+       "Moc požadavků nebo vyčerpaný kredit",
+       "Počkat, zkontrolovat limit účtu"
+      ],
+      [
+       "Odpověď je useknutá",
+       "Malá maximální délka",
+       "Zvýšit MAX_DELKA; právě to ukazuje pokus 3"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Práce v páru (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Autor píše a spouští, kontrolor hlídá klíč a zapisuje výsledky do tabulky. Po každém pokusu si role vymění.",
+      "Pokus 2 ukáže pestřejší a méně předvídatelný text, pokus 3 useknutou odpověď. Zeptejte se, kdy se hodí nízká teplota (třídění, vytahování údajů).",
+      "Na konci kontrolor projde kontrolu klíče bod po bodu."
+     ]
+    }
+   ]
+  },
+  "zs2-level-8-cv2": {
+   "summary": "Kostra konverzace s pamětí a zkracováním historie, pracovní list pokusů s historií a bez ní, tabulka strategií a klíč.",
+   "prep": [
+    "Žáci pokračují ve skriptu ze cvičení 1 (client a MODEL už mají).",
+    "Vytiskněte kostru a pracovní list. Kostru lze rozdat i jako soubor.",
+    "Domluvte téma rozhovoru, které má souvislosti (dějepis, zeměpis), aby bylo vidět, co si model pamatuje."
+   ],
+   "items": [
+    {
+     "type": "code",
+     "title": "Kostra konverzace s pamětí",
+     "intro": "Shrnutí starší části rozhovoru se vkládá do systémové zprávy, takže se zprávy dál střídají otázka a odpověď.",
+     "code": "MAX_ZPRAV = 7     # kolik posledních zpráv držet celých (liché číslo: začíná se otázkou)\nhistorie = []     # zprávy uživatele a asistenta\nshrnuti = \"\"      # shrnutí starší části rozhovoru\n\ndef zpravy_pro_model():\n    system = \"Jsi trpělivý pomocník na opakování dějepisu. Odpovídej česky a stručně.\"\n    if shrnuti:\n        system += \"\\nShrnutí dřívější části rozhovoru: \" + shrnuti\n    return [{\"role\": \"system\", \"content\": system}] + historie\n\ndef zkrat_historii():\n    global historie, shrnuti\n    if len(historie) <= MAX_ZPRAV:\n        return\n    stare, historie = historie[:-MAX_ZPRAV], historie[-MAX_ZPRAV:]\n    text = \"\\n\".join(z[\"role\"] + \": \" + z[\"content\"] for z in stare)\n    shrnuti = client.chat.completions.create(\n        model=MODEL,\n        messages=[{\"role\": \"user\", \"content\":\n                   \"Shrň rozhovor do 3 vět, zachovej jména a fakta.\\n\"\n                   + \"Předchozí shrnutí: \" + shrnuti + \"\\n\" + text}],\n    ).choices[0].message.content\n\ndef zeptej_se(otazka):\n    historie.append({\"role\": \"user\", \"content\": otazka})\n    zkrat_historii()\n    odpoved = client.chat.completions.create(model=MODEL, messages=zpravy_pro_model())\n    text = odpoved.choices[0].message.content\n    historie.append({\"role\": \"assistant\", \"content\": text})\n    return text\n\nwhile True:\n    otazka = input(\"Ty: \")\n    if otazka == \"konec\":\n        break\n    print(\"Model:\", zeptej_se(otazka))"
+    },
+    {
+     "type": "worksheet",
+     "title": "Pokusy s historií a bez ní",
+     "tasks": [
+      {
+       "text": "1. Zeptej se „Kdo byl Karel IV.?“ a potom „Kdy se narodil?“. Co odpoví skript s historií?",
+       "lines": 2
+      },
+      {
+       "text": "2. Vypni historii (posílej jen systémovou zprávu a poslední otázku). Co odpoví teď a proč?",
+       "lines": 2
+      },
+      {
+       "text": "3. Nastav MAX_ZPRAV = 3 a veď rozhovor o šesti otázkách. Co si model ze začátku pamatuje a co ztratil?",
+       "lines": 2
+      },
+      {
+       "text": "4. Kolik vstupních tokenů měl poslední požadavek s historií a bez ní (usage.prompt_tokens)?",
+       "lines": 1
+      },
+      {
+       "text": "5. Napiš do komentáře v kódu, kdy stačí bez historie, kdy držet posledních N zpráv a kdy shrnovat.",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Strategie zkracování",
+     "header": [
+      "Strategie",
+      "Výhoda",
+      "Nevýhoda",
+      "Kdy se hodí"
+     ],
+     "rows": [
+      [
+       "Bez historie",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Posledních N zpráv",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Shrnutí starší části",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč ke strategiím (pro učitele)",
+     "header": [
+      "Strategie",
+      "Výhoda",
+      "Nevýhoda",
+      "Kdy se hodí"
+     ],
+     "rows": [
+      [
+       "Bez historie",
+       "Nejlevnější, předvídatelné",
+       "Nenaváže na předchozí otázku",
+       "Jednorázové úlohy: překlad, třídění"
+      ],
+      [
+       "Posledních N zpráv",
+       "Jednoduché, cena je omezená",
+       "Zapomene začátek (jména, zadání)",
+       "Krátké rozhovory, chat podpory"
+      ],
+      [
+       "Shrnutí starší části",
+       "Zachová podstatu dlouhého rozhovoru",
+       "Stojí další volání, shrnutí může vynechat detail",
+       "Dlouhé konzultace, doučování"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Časté chyby (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Odpověď asistenta se nepřidá do historie, model pak „zapomíná“ vlastní odpovědi.",
+      "Při zkracování se smaže i systémová zpráva a model ztratí roli a pravidla. V kostře se proto skládá zvlášť.",
+      "Odpověď na otázku 1 ukazuje, že model nic nepamatuje: bez historie neví, na koho se ptáme.",
+      "Shrnutí je další volání modelu: stojí tokeny a může zkreslit fakta. Proto pokyn „zachovej jména a fakta“."
+     ]
+    }
+   ]
+  },
+  "zs2-level-8-cv3": {
+   "summary": "Kostra dvou funkcí s popisem pro model, kostra smyčky volání, tabulka tří scénářů, otázky k rozboru a vysvětlení pro učitele.",
+   "prep": [
+    "Ověřte, že zvolený model podporuje volání nástrojů (function calling, tools). Malé lokální modely ho často nezvládají.",
+    "Žáci pokračují ve skriptu ze cvičení 1 nebo 2.",
+    "Rozdejte obě kostry jako soubor; tisk slouží k poznámkám."
+   ],
+   "items": [
+    {
+     "type": "code",
+     "title": "Kostra: dvě funkce a jejich popis",
+     "intro": "Popis funkce a parametrů je pro model zadání: podle něj se rozhodne, jestli a jak funkci použít.",
+     "code": "import json\nfrom datetime import date, timedelta\n\ndef preved_jednotky(hodnota, z, na):\n    prevody = {(\"km\", \"m\"): 1000, (\"m\", \"km\"): 0.001, (\"kg\", \"g\"): 1000, (\"g\", \"kg\"): 0.001}\n    if (z, na) not in prevody:\n        return {\"chyba\": f\"Převod {z} → {na} neumím.\"}\n    return {\"vysledek\": hodnota * prevody[(z, na)], \"jednotka\": na}\n\ndef datum_za(dni):\n    if not isinstance(dni, int) or abs(dni) > 3650:\n        return {\"chyba\": \"Počet dní musí být celé číslo do 3650.\"}\n    return {\"datum\": (date.today() + timedelta(days=dni)).isoformat()}\n\nFUNKCE = {\"preved_jednotky\": preved_jednotky, \"datum_za\": datum_za}\n\nNASTROJE = [\n    {\"type\": \"function\", \"function\": {\n        \"name\": \"preved_jednotky\",\n        \"description\": \"Převede hodnotu mezi jednotkami délky nebo hmotnosti (km, m, kg, g).\",\n        \"parameters\": {\"type\": \"object\", \"properties\": {\n            \"hodnota\": {\"type\": \"number\"},\n            \"z\": {\"type\": \"string\", \"enum\": [\"km\", \"m\", \"kg\", \"g\"]},\n            \"na\": {\"type\": \"string\", \"enum\": [\"km\", \"m\", \"kg\", \"g\"]}},\n            \"required\": [\"hodnota\", \"z\", \"na\"]}}},\n    {\"type\": \"function\", \"function\": {\n        \"name\": \"datum_za\",\n        \"description\": \"Vrátí datum, které bude za zadaný počet dní od dneška.\",\n        \"parameters\": {\"type\": \"object\", \"properties\": {\n            \"dni\": {\"type\": \"integer\"}},\n            \"required\": [\"dni\"]}}},\n]"
+    },
+    {
+     "type": "code",
+     "title": "Kostra: zpracování volání",
+     "intro": "Proměnná otazka obsahuje dotaz uživatele.",
+     "code": "zpravy = [{\"role\": \"user\", \"content\": otazka}]\nodpoved = client.chat.completions.create(model=MODEL, messages=zpravy, tools=NASTROJE)\nzprava = odpoved.choices[0].message\n\nif not zprava.tool_calls:                  # model funkci nepotřebuje\n    print(zprava.content)\nelse:\n    zpravy.append(zprava)                  # žádost modelu patří do historie\n    for volani in zprava.tool_calls:\n        try:\n            argumenty = json.loads(volani.function.arguments)\n            vysledek = FUNKCE[volani.function.name](**argumenty)\n        except (KeyError, json.JSONDecodeError, TypeError):\n            vysledek = {\"chyba\": \"Neznámá funkce nebo vadné parametry.\"}\n        zpravy.append({\"role\": \"tool\", \"tool_call_id\": volani.id,\n                       \"content\": json.dumps(vysledek, ensure_ascii=False)})\n    konec = client.chat.completions.create(model=MODEL, messages=zpravy, tools=NASTROJE)\n    print(konec.choices[0].message.content)"
+    },
+    {
+     "type": "table",
+     "title": "Tři scénáře",
+     "header": [
+      "Scénář",
+      "Dotaz",
+      "Zavolal model funkci? Jakou a s čím?",
+      "Výsledná odpověď"
+     ],
+     "rows": [
+      [
+       "Volání funkce",
+       "Kolik metrů je 3,5 km?",
+       "",
+       ""
+      ],
+      [
+       "Opravené volání",
+       "Kolik gramů jsou 2 libry? (libry funkce neumí)",
+       "",
+       ""
+      ],
+      [
+       "Bez funkce",
+       "Kdo napsal Babičku?",
+       "",
+       ""
+      ]
+     ],
+     "blankRows": 2
+    },
+    {
+     "type": "worksheet",
+     "title": "Otázky k rozboru",
+     "tasks": [
+      {
+       "text": "1. Podle čeho model poznal, kterou funkci zavolat? Co se stane, když popis funkce zhoršíš nebo smažeš?",
+       "lines": 2
+      },
+      {
+       "text": "2. Co skript udělá, když model pošle neznámý název funkce nebo vadné parametry?",
+       "lines": 2
+      },
+      {
+       "text": "3. Které parametry musíš zkontrolovat, než funkci spustíš? Proč?",
+       "lines": 2
+      },
+      {
+       "text": "4. Napiš dotaz, při kterém model funkci volat nemá, a ověř, že ji nezavolá.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Co ukazuje správné řešení (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Model funkci nespouští. Vrací jen název a parametry (tool_calls); spouští je skript.",
+      "Výsledek funkce se vrací jako zpráva s rolí tool a s id volání. Model z něj sestaví odpověď.",
+      "Scénář s librami: funkce vrátí chybu a model by měl odpovědět, že převod neumí, nebo nabídne výpočet sám a upozorní na to. Obojí je v pořádku, když nic nevymýšlí.",
+      "Kontrola parametrů (enum, rozsah u počtu dní) brání nesmyslům i zneužití.",
+      "Popis funkce je prompt: čím přesnější, tím spolehlivější volání."
+     ]
+    }
+   ]
+  },
+  "zs2-level-8-cv4": {
+   "summary": "Postup výpočtu ceny volání, tabulka rozboru tří promptů před úpravou a po ní, porovnání dvou modelů, vzorový výpočet s vymyšleným ceníkem a tipy na úsporu.",
+   "prep": [
+    "Připravte aktuální ceník dvou modelů (většího a menšího) od poskytovatele, se kterým škola pracuje. Ceny se obvykle uvádějí v USD za milion tokenů; domluvte kurz pro přepočet na Kč a napište datum ceníku.",
+    "Počet tokenů žáci zjistí z odpovědi (usage) nebo nástrojem poskytovatele na počítání tokenů.",
+    "Žáci si přinesou tři prompty z předchozích cvičení."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Jak počítat cenu",
+     "steps": [
+      "Zjisti vstupní tokeny (prompt_tokens) a výstupní tokeny (completion_tokens) jednoho volání.",
+      "Cena jednoho volání = vstupní tokeny × cena vstupu + výstupní tokeny × cena výstupu. Cenu za jeden token získáš, když cenu za milion vydělíš 1 000 000.",
+      "Denní náklad = cena volání × 100.",
+      "Roční náklad = denní × 365 (u školního provozu spíš × 190 dní).",
+      "Prompt uprav tak, aby odpověď byla stejně dobrá, a spočítej znovu."
+     ],
+     "tips": [
+      "České texty mívají víc tokenů než anglické.",
+      "Výstupní tokeny bývají dražší. Kratší požadovaný výstup šetří nejvíc."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Rozbor tří promptů",
+     "header": [
+      "Prompt",
+      "Vstup (tokeny)",
+      "Výstup (tokeny)",
+      "Cena 1 volání",
+      "Za den (100×)",
+      "Za rok"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "1 upravený",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2 upravený",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3 upravený",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Porovnání dvou modelů",
+     "header": [
+      "",
+      "Model A (větší)",
+      "Model B (menší)"
+     ],
+     "rows": [
+      [
+       "Cena vstupu za 1 mil. tokenů",
+       "",
+       ""
+      ],
+      [
+       "Cena výstupu za 1 mil. tokenů",
+       "",
+       ""
+      ],
+      [
+       "Cena mého promptu za rok",
+       "",
+       ""
+      ],
+      [
+       "Kvalita odpovědi (1–5)",
+       "",
+       ""
+      ],
+      [
+       "Který bych použil a proč",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Vzorový výpočet (vymyšlený ceník)",
+     "header": [
+      "Položka",
+      "Hodnota"
+     ],
+     "rows": [
+      [
+       "Ceník",
+       "vstup 0,50 USD, výstup 2,00 USD za milion tokenů; kurz 23 Kč za USD"
+      ],
+      [
+       "Jedno volání",
+       "1 200 vstupních + 300 výstupních tokenů"
+      ],
+      [
+       "Cena volání",
+       "1 200 × 0,0000005 + 300 × 0,000002 = 0,0006 + 0,0006 = 0,0012 USD ≈ 0,03 Kč"
+      ],
+      [
+       "Za den (100×)",
+       "0,12 USD ≈ 2,76 Kč"
+      ],
+      [
+       "Za rok (365 dní)",
+       "43,80 USD ≈ 1 007 Kč"
+      ],
+      [
+       "Po úpravě (600 + 150 tokenů)",
+       "poloviční cena, ≈ 504 Kč za rok"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Jak prompt zlevnit",
+     "items": [
+      "Vynech zdvořilosti a opakování, nech jasné pokyny.",
+      "Požádej o kratší výstup: počet vět nebo bodů, JSON jen s potřebnými poli.",
+      "Neposílej celou historii, když není potřeba.",
+      "Ukázkové příklady zkrať na jeden dobrý.",
+      "Opakované dotazy ukládej, místo abys volal model znovu.",
+      "Zvaž menší model, ale nejdřív porovnej kvalitu odpovědí."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co dát pozor (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Ceny se mění a liší se podle modelu. Pracujte s aktuálním ceníkem a uveďte jeho datum.",
+      "Úspora nesmí zhoršit kvalitu: žáci porovnávají odpovědi před úpravou a po ní.",
+      "U jednotlivého volání vycházejí haléře; smysl je vidět až u stovek volání denně. Proto denní a roční náklad.",
+      "Pro skutečný provoz vždy limit útraty u poskytovatele."
+     ]
+    }
+   ]
+  },
+  "zs2-level-8-cv5": {
+   "summary": "Kostra zpevněného volání s opakováním, časovým limitem a záložním modelem, tabulka testů chyb, kontrola v páru a vzorové pravidlo přiměřenosti.",
+   "prep": [
+    "Žáci pracují se skriptem ze cvičení 2 nebo 3.",
+    "Domluvte záložní (menší, levnější) model a ověřte jeho název.",
+    "Pro test „nedostupná služba“ stačí dočasně zadat špatnou base_url; síť není nutné odpojovat."
+   ],
+   "items": [
+    {
+     "type": "code",
+     "title": "Kostra: zpevněné volání",
+     "intro": "Funkci zavolej(zpravy) použij místo přímého volání modelu.",
+     "code": "import time\nimport openai\n\nclient = openai.OpenAI(timeout=20.0, max_retries=0)   # opakování řídíme sami\nHLAVNI_MODEL = \"nazev-hlavniho-modelu\"\nZALOZNI_MODEL = \"nazev-mensiho-modelu\"\n\ndef zavolej(zpravy):\n    for model in (HLAVNI_MODEL, ZALOZNI_MODEL):\n        for pokus in range(4):\n            try:\n                odpoved = client.chat.completions.create(model=model, messages=zpravy)\n                return odpoved.choices[0].message.content\n            except openai.AuthenticationError:\n                return \"Chyba přístupu: zkontroluj klíč. Opakování nepomůže.\"\n            except openai.NotFoundError:\n                break                              # model neexistuje, zkusíme záložní\n            except openai.RateLimitError:\n                time.sleep(2 ** pokus)             # 1, 2, 4, 8 sekund\n            except openai.APIConnectionError:      # zahrnuje i vypršení časového limitu\n                time.sleep(2 ** pokus)\n            except openai.APIStatusError as chyba:\n                if chyba.status_code < 500:\n                    return f\"Chybný požadavek ({chyba.status_code}). Opakování nepomůže.\"\n                time.sleep(2 ** pokus)             # chyba služby, zkusíme znovu\n    return \"Služba je teď nedostupná. Zkus to prosím za chvíli.\""
+    },
+    {
+     "type": "table",
+     "title": "Testy chyb",
+     "header": [
+      "Situace",
+      "Jak ji vyvolám",
+      "Co skript udělal",
+      "Prošlo?"
+     ],
+     "rows": [
+      [
+       "Vadný klíč",
+       "Proměnnou prostředí nastavím na nesmysl",
+       "",
+       ""
+      ],
+      [
+       "Nedostupná služba",
+       "Zadám špatnou base_url",
+       "",
+       ""
+      ],
+      [
+       "Pomalá odpověď",
+       "Nastavím timeout na 0.01 sekundy",
+       "",
+       ""
+      ],
+      [
+       "Neexistující model",
+       "Hlavní model přejmenuji na nesmysl",
+       "",
+       ""
+      ],
+      [
+       "Překročený limit",
+       "Pošlu rychle za sebou krátkou smyčku požadavků s velmi malou max. délkou",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Pravidlo přiměřenosti",
+     "tasks": [
+      {
+       "text": "1. Kdy se zpevnění vyplatí? Uveď dvě situace.",
+       "lines": 2
+      },
+      {
+       "text": "2. Kdy je to zbytečná práce? Uveď dvě situace.",
+       "lines": 2
+      },
+      {
+       "text": "3. Které chyby má smysl opakovat a které ne? Proč?",
+       "lines": 2
+      },
+      {
+       "text": "4. Co uvidí uživatel, když selže všechno? Je hláška srozumitelná?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Vzájemná kontrola v páru",
+     "header": [
+      "Kontrola",
+      "Ano / ne",
+      "Poznámka"
+     ],
+     "rows": [
+      [
+       "Skript při žádné chybě nespadne s nevypsanou výjimkou",
+       "",
+       ""
+      ],
+      [
+       "Opakuje jen dočasné chyby (429, časový limit, chyby 5xx)",
+       "",
+       ""
+      ],
+      [
+       "Prodleva roste a počet pokusů je omezený",
+       "",
+       ""
+      ],
+      [
+       "Záložní model se použije, až když hlavní selže",
+       "",
+       ""
+      ],
+      [
+       "Hlášení chyby je srozumitelné a neukazuje klíč",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorové pravidlo (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Zpevňuj, co běží pravidelně, bez dozoru nebo to používají další lidé. Na jednorázový pokus stačí křehký skript.",
+      "Opakuj jen dočasné chyby (429, vypršení času, 5xx). Špatný klíč ani chybný požadavek opakování nespraví.",
+      "Knihovna sama některé chyby opakuje (max_retries, výchozí hodnota 2). V kostře je to vypnuté, aby bylo vidět, co se děje.",
+      "Test „překročený limit“ stojí tokeny; stačí ho předvést jednou za třídu."
+     ]
+    }
+   ]
+  },
   "zs2-level-9-teorie": {
    "summary": "Opakovací test k teorii (8 úloh, 16 bodů) s klíčem a orientačním hodnocením.",
    "prep": [
@@ -12760,6 +13395,640 @@
        "pod 60 %",
        "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
       ]
+     ]
+    }
+   ]
+  },
+  "ss-level-8-cv1": {
+   "summary": "Kostra skriptu k doplnění, postup spuštění s klíčem v proměnné prostředí, tabulka pokusů s parametry, kontrola klíče a časté chyby.",
+   "prep": [
+    "Studenti si knihovnu poskytovatele nainstalují sami (např. pip install openai, ideálně ve virtuálním prostředí python -m venv). Stejná knihovna funguje i s dalšími službami s rozhraním kompatibilním s OpenAI a s lokální Ollamou přes base_url.",
+    "Vytvořte školní klíč s limitem útraty. Studentům ho vydejte na dobu výuky a potom ho zrušte.",
+    "Připravte soubor .gitignore, ve kterém je zapsaný soubor .env, a ukažte ho dřív, než studenti založí repozitář."
+   ],
+   "items": [
+    {
+     "type": "code",
+     "title": "Kostra skriptu (prvni_skript.py)",
+     "intro": "Doplň otázku a název modelu. Klíč do kódu nepiš.",
+     "code": "import os\nfrom openai import OpenAI\n\n# Klíč se čte z proměnné prostředí, v kódu není.\nclient = OpenAI(api_key=os.environ[\"SKOLNI_API_KLIC\"])\n# Jiný poskytovatel s rozhraním kompatibilním s OpenAI nebo lokální model:\n# client = OpenAI(base_url=\"ADRESA_SLUŽBY\", api_key=...)\n\nMODEL = \"nazev-modelu\"    # opište z ceníku nebo dokumentace\nTEPLOTA = 0.2             # 0 = stálé odpovědi, vyšší = pestřejší\nMAX_DELKA = 150           # nejvyšší počet výstupních tokenů\n\nzpravy = [\n    {\"role\": \"system\", \"content\": \"Jsi stručný pomocník. Odpovídej česky.\"},\n    {\"role\": \"user\", \"content\": \"DOPLŇ SVOU OTÁZKU\"},\n]\n\nodpoved = client.chat.completions.create(\n    model=MODEL,\n    messages=zpravy,\n    temperature=TEPLOTA,\n    max_tokens=MAX_DELKA,  # u některých modelů se parametr jmenuje max_completion_tokens\n)\nprint(odpoved.choices[0].message.content)\nprint(\"Tokeny:\", odpoved.usage.prompt_tokens, \"vstup +\", odpoved.usage.completion_tokens, \"výstup\")"
+    },
+    {
+     "type": "rules",
+     "title": "Jak skript spustit",
+     "steps": [
+      "Ulož klíč do proměnné prostředí. macOS a Linux: export SKOLNI_API_KLIC=…, Windows PowerShell: $env:SKOLNI_API_KLIC=\"…\". Platí jen v otevřeném okně terminálu.",
+      "Nebo klíč ulož do souboru .env, načti ho knihovnou python-dotenv a soubor .env zapiš do .gitignore.",
+      "Doplň otázku a název modelu a spusť python prvni_skript.py.",
+      "Měň vždy jen jeden parametr a výsledek zapiš do tabulky."
+     ],
+     "tips": [
+      "KeyError: 'SKOLNI_API_KLIC' znamená, že proměnná prostředí v tomto okně není nastavená.",
+      "Chyba 401 (AuthenticationError) znamená, že klíč chybí nebo je špatně zkopírovaný."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Tři pokusy s parametry",
+     "header": [
+      "Pokus",
+      "Model",
+      "Teplota",
+      "Max. délka",
+      "Co se změnilo ve výstupu"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "0",
+       "150",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "1",
+       "150",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "0",
+       "20",
+       ""
+      ]
+     ],
+     "blankRows": 1
+    },
+    {
+     "type": "list",
+     "title": "Kontrola klíče před sdílením kódu",
+     "items": [
+      "V kódu není žádný řetězec, který vypadá jako klíč.",
+      "Soubor .env je v .gitignore.",
+      "Klíč není vidět na snímcích obrazovky ani v prezentaci.",
+      "Skript bez klíče skončí srozumitelnou chybou.",
+      "Na sdíleném počítači po hodině klíč zrušíme (zůstává v historii terminálu)."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Časté chyby (pro učitele)",
+     "header": [
+      "Hláška",
+      "Příčina",
+      "Řešení"
+     ],
+     "rows": [
+      [
+       "ModuleNotFoundError: openai",
+       "Knihovna není nainstalovaná v tomto prostředí",
+       "pip install openai ve stejném prostředí, ve kterém se skript spouští"
+      ],
+      [
+       "KeyError: 'SKOLNI_API_KLIC'",
+       "Proměnná prostředí není nastavená",
+       "Nastavit ji v tomto okně terminálu, nebo načíst .env"
+      ],
+      [
+       "AuthenticationError (401)",
+       "Špatný nebo zrušený klíč",
+       "Zkontrolovat klíč, případně vydat nový"
+      ],
+      [
+       "NotFoundError (404)",
+       "Neexistující název modelu",
+       "Opsat název z ceníku nebo dokumentace"
+      ],
+      [
+       "RateLimitError (429)",
+       "Moc požadavků nebo vyčerpaný kredit",
+       "Počkat, zkontrolovat limit účtu"
+      ],
+      [
+       "Odpověď je useknutá",
+       "Malá maximální délka",
+       "Zvýšit MAX_DELKA; právě to ukazuje pokus 3"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Práce v páru (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Autor píše a spouští, kontrolor hlídá klíč a zapisuje výsledky do tabulky. Po každém pokusu si role vymění.",
+      "Pokus 2 ukáže pestřejší a méně předvídatelný text, pokus 3 useknutou odpověď. Zeptejte se, kdy se hodí nízká teplota (třídění, vytahování údajů).",
+      "Na konci kontrolor projde kontrolu klíče bod po bodu."
+     ]
+    }
+   ]
+  },
+  "ss-level-8-cv2": {
+   "summary": "Kostra konverzace s pamětí a zkracováním historie, pracovní list pokusů s historií a bez ní, tabulka strategií a klíč.",
+   "prep": [
+    "Studenti pokračují ve skriptu ze cvičení 1 (client a MODEL už mají).",
+    "Vytiskněte kostru a pracovní list. Kostru lze rozdat i jako soubor.",
+    "Domluvte téma rozhovoru, které má souvislosti (dějepis, zeměpis), aby bylo vidět, co si model pamatuje."
+   ],
+   "items": [
+    {
+     "type": "code",
+     "title": "Kostra konverzace s pamětí",
+     "intro": "Shrnutí starší části rozhovoru se vkládá do systémové zprávy, takže se zprávy dál střídají otázka a odpověď.",
+     "code": "MAX_ZPRAV = 7     # kolik posledních zpráv držet celých (liché číslo: začíná se otázkou)\nhistorie = []     # zprávy uživatele a asistenta\nshrnuti = \"\"      # shrnutí starší části rozhovoru\n\ndef zpravy_pro_model():\n    system = \"Jsi trpělivý pomocník na opakování dějepisu. Odpovídej česky a stručně.\"\n    if shrnuti:\n        system += \"\\nShrnutí dřívější části rozhovoru: \" + shrnuti\n    return [{\"role\": \"system\", \"content\": system}] + historie\n\ndef zkrat_historii():\n    global historie, shrnuti\n    if len(historie) <= MAX_ZPRAV:\n        return\n    stare, historie = historie[:-MAX_ZPRAV], historie[-MAX_ZPRAV:]\n    text = \"\\n\".join(z[\"role\"] + \": \" + z[\"content\"] for z in stare)\n    shrnuti = client.chat.completions.create(\n        model=MODEL,\n        messages=[{\"role\": \"user\", \"content\":\n                   \"Shrň rozhovor do 3 vět, zachovej jména a fakta.\\n\"\n                   + \"Předchozí shrnutí: \" + shrnuti + \"\\n\" + text}],\n    ).choices[0].message.content\n\ndef zeptej_se(otazka):\n    historie.append({\"role\": \"user\", \"content\": otazka})\n    zkrat_historii()\n    odpoved = client.chat.completions.create(model=MODEL, messages=zpravy_pro_model())\n    text = odpoved.choices[0].message.content\n    historie.append({\"role\": \"assistant\", \"content\": text})\n    return text\n\nwhile True:\n    otazka = input(\"Ty: \")\n    if otazka == \"konec\":\n        break\n    print(\"Model:\", zeptej_se(otazka))"
+    },
+    {
+     "type": "worksheet",
+     "title": "Pokusy s historií a bez ní",
+     "tasks": [
+      {
+       "text": "1. Zeptej se „Kdo byl Karel IV.?“ a potom „Kdy se narodil?“. Co odpoví skript s historií?",
+       "lines": 2
+      },
+      {
+       "text": "2. Vypni historii (posílej jen systémovou zprávu a poslední otázku). Co odpoví teď a proč?",
+       "lines": 2
+      },
+      {
+       "text": "3. Nastav MAX_ZPRAV = 3 a veď rozhovor o šesti otázkách. Co si model ze začátku pamatuje a co ztratil?",
+       "lines": 2
+      },
+      {
+       "text": "4. Kolik vstupních tokenů měl poslední požadavek s historií a bez ní (usage.prompt_tokens)?",
+       "lines": 1
+      },
+      {
+       "text": "5. Napiš do komentáře v kódu, kdy stačí bez historie, kdy držet posledních N zpráv a kdy shrnovat.",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Strategie zkracování",
+     "header": [
+      "Strategie",
+      "Výhoda",
+      "Nevýhoda",
+      "Kdy se hodí"
+     ],
+     "rows": [
+      [
+       "Bez historie",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Posledních N zpráv",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Shrnutí starší části",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč ke strategiím (pro učitele)",
+     "header": [
+      "Strategie",
+      "Výhoda",
+      "Nevýhoda",
+      "Kdy se hodí"
+     ],
+     "rows": [
+      [
+       "Bez historie",
+       "Nejlevnější, předvídatelné",
+       "Nenaváže na předchozí otázku",
+       "Jednorázové úlohy: překlad, třídění"
+      ],
+      [
+       "Posledních N zpráv",
+       "Jednoduché, cena je omezená",
+       "Zapomene začátek (jména, zadání)",
+       "Krátké rozhovory, chat podpory"
+      ],
+      [
+       "Shrnutí starší části",
+       "Zachová podstatu dlouhého rozhovoru",
+       "Stojí další volání, shrnutí může vynechat detail",
+       "Dlouhé konzultace, doučování"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Časté chyby (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Odpověď asistenta se nepřidá do historie, model pak „zapomíná“ vlastní odpovědi.",
+      "Při zkracování se smaže i systémová zpráva a model ztratí roli a pravidla. V kostře se proto skládá zvlášť.",
+      "Odpověď na otázku 1 ukazuje, že model nic nepamatuje: bez historie neví, na koho se ptáme.",
+      "Shrnutí je další volání modelu: stojí tokeny a může zkreslit fakta. Proto pokyn „zachovej jména a fakta“."
+     ]
+    }
+   ]
+  },
+  "ss-level-8-cv3": {
+   "summary": "Kostra dvou funkcí s popisem pro model, kostra smyčky volání, tabulka tří scénářů, otázky k rozboru a vysvětlení pro učitele.",
+   "prep": [
+    "Ověřte, že zvolený model podporuje volání nástrojů (function calling, tools). Malé lokální modely ho často nezvládají.",
+    "Studenti pokračují ve skriptu ze cvičení 1 nebo 2.",
+    "Rozdejte obě kostry jako soubor; tisk slouží k poznámkám."
+   ],
+   "items": [
+    {
+     "type": "code",
+     "title": "Kostra: dvě funkce a jejich popis",
+     "intro": "Popis funkce a parametrů je pro model zadání: podle něj se rozhodne, jestli a jak funkci použít.",
+     "code": "import json\nfrom datetime import date, timedelta\n\ndef preved_jednotky(hodnota, z, na):\n    prevody = {(\"km\", \"m\"): 1000, (\"m\", \"km\"): 0.001, (\"kg\", \"g\"): 1000, (\"g\", \"kg\"): 0.001}\n    if (z, na) not in prevody:\n        return {\"chyba\": f\"Převod {z} → {na} neumím.\"}\n    return {\"vysledek\": hodnota * prevody[(z, na)], \"jednotka\": na}\n\ndef datum_za(dni):\n    if not isinstance(dni, int) or abs(dni) > 3650:\n        return {\"chyba\": \"Počet dní musí být celé číslo do 3650.\"}\n    return {\"datum\": (date.today() + timedelta(days=dni)).isoformat()}\n\nFUNKCE = {\"preved_jednotky\": preved_jednotky, \"datum_za\": datum_za}\n\nNASTROJE = [\n    {\"type\": \"function\", \"function\": {\n        \"name\": \"preved_jednotky\",\n        \"description\": \"Převede hodnotu mezi jednotkami délky nebo hmotnosti (km, m, kg, g).\",\n        \"parameters\": {\"type\": \"object\", \"properties\": {\n            \"hodnota\": {\"type\": \"number\"},\n            \"z\": {\"type\": \"string\", \"enum\": [\"km\", \"m\", \"kg\", \"g\"]},\n            \"na\": {\"type\": \"string\", \"enum\": [\"km\", \"m\", \"kg\", \"g\"]}},\n            \"required\": [\"hodnota\", \"z\", \"na\"]}}},\n    {\"type\": \"function\", \"function\": {\n        \"name\": \"datum_za\",\n        \"description\": \"Vrátí datum, které bude za zadaný počet dní od dneška.\",\n        \"parameters\": {\"type\": \"object\", \"properties\": {\n            \"dni\": {\"type\": \"integer\"}},\n            \"required\": [\"dni\"]}}},\n]"
+    },
+    {
+     "type": "code",
+     "title": "Kostra: zpracování volání",
+     "intro": "Proměnná otazka obsahuje dotaz uživatele.",
+     "code": "zpravy = [{\"role\": \"user\", \"content\": otazka}]\nodpoved = client.chat.completions.create(model=MODEL, messages=zpravy, tools=NASTROJE)\nzprava = odpoved.choices[0].message\n\nif not zprava.tool_calls:                  # model funkci nepotřebuje\n    print(zprava.content)\nelse:\n    zpravy.append(zprava)                  # žádost modelu patří do historie\n    for volani in zprava.tool_calls:\n        try:\n            argumenty = json.loads(volani.function.arguments)\n            vysledek = FUNKCE[volani.function.name](**argumenty)\n        except (KeyError, json.JSONDecodeError, TypeError):\n            vysledek = {\"chyba\": \"Neznámá funkce nebo vadné parametry.\"}\n        zpravy.append({\"role\": \"tool\", \"tool_call_id\": volani.id,\n                       \"content\": json.dumps(vysledek, ensure_ascii=False)})\n    konec = client.chat.completions.create(model=MODEL, messages=zpravy, tools=NASTROJE)\n    print(konec.choices[0].message.content)"
+    },
+    {
+     "type": "table",
+     "title": "Tři scénáře",
+     "header": [
+      "Scénář",
+      "Dotaz",
+      "Zavolal model funkci? Jakou a s čím?",
+      "Výsledná odpověď"
+     ],
+     "rows": [
+      [
+       "Volání funkce",
+       "Kolik metrů je 3,5 km?",
+       "",
+       ""
+      ],
+      [
+       "Opravené volání",
+       "Kolik gramů jsou 2 libry? (libry funkce neumí)",
+       "",
+       ""
+      ],
+      [
+       "Bez funkce",
+       "Kdo napsal Babičku?",
+       "",
+       ""
+      ]
+     ],
+     "blankRows": 2
+    },
+    {
+     "type": "worksheet",
+     "title": "Otázky k rozboru",
+     "tasks": [
+      {
+       "text": "1. Podle čeho model poznal, kterou funkci zavolat? Co se stane, když popis funkce zhoršíš nebo smažeš?",
+       "lines": 2
+      },
+      {
+       "text": "2. Co skript udělá, když model pošle neznámý název funkce nebo vadné parametry?",
+       "lines": 2
+      },
+      {
+       "text": "3. Které parametry musíš zkontrolovat, než funkci spustíš? Proč?",
+       "lines": 2
+      },
+      {
+       "text": "4. Napiš dotaz, při kterém model funkci volat nemá, a ověř, že ji nezavolá.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Co ukazuje správné řešení (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Model funkci nespouští. Vrací jen název a parametry (tool_calls); spouští je skript.",
+      "Výsledek funkce se vrací jako zpráva s rolí tool a s id volání. Model z něj sestaví odpověď.",
+      "Scénář s librami: funkce vrátí chybu a model by měl odpovědět, že převod neumí, nebo nabídne výpočet sám a upozorní na to. Obojí je v pořádku, když nic nevymýšlí.",
+      "Kontrola parametrů (enum, rozsah u počtu dní) brání nesmyslům i zneužití.",
+      "Popis funkce je prompt: čím přesnější, tím spolehlivější volání."
+     ]
+    }
+   ]
+  },
+  "ss-level-8-cv4": {
+   "summary": "Postup výpočtu ceny volání, tabulka rozboru tří promptů před úpravou a po ní, porovnání dvou modelů, vzorový výpočet s vymyšleným ceníkem a tipy na úsporu.",
+   "prep": [
+    "Připravte aktuální ceník dvou modelů (většího a menšího) od poskytovatele, se kterým škola pracuje. Ceny se obvykle uvádějí v USD za milion tokenů; domluvte kurz pro přepočet na Kč a napište datum ceníku.",
+    "Počet tokenů studenti zjistí z odpovědi (usage) nebo nástrojem poskytovatele na počítání tokenů.",
+    "Studenti si přinesou tři prompty z předchozích cvičení."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Jak počítat cenu",
+     "steps": [
+      "Zjisti vstupní tokeny (prompt_tokens) a výstupní tokeny (completion_tokens) jednoho volání.",
+      "Cena jednoho volání = vstupní tokeny × cena vstupu + výstupní tokeny × cena výstupu. Cenu za jeden token získáš, když cenu za milion vydělíš 1 000 000.",
+      "Denní náklad = cena volání × 100.",
+      "Roční náklad = denní × 365 (u školního provozu spíš × 190 dní).",
+      "Prompt uprav tak, aby odpověď byla stejně dobrá, a spočítej znovu."
+     ],
+     "tips": [
+      "České texty mívají víc tokenů než anglické.",
+      "Výstupní tokeny bývají dražší. Kratší požadovaný výstup šetří nejvíc."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Rozbor tří promptů",
+     "header": [
+      "Prompt",
+      "Vstup (tokeny)",
+      "Výstup (tokeny)",
+      "Cena 1 volání",
+      "Za den (100×)",
+      "Za rok"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "1 upravený",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2 upravený",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3 upravený",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Porovnání dvou modelů",
+     "header": [
+      "",
+      "Model A (větší)",
+      "Model B (menší)"
+     ],
+     "rows": [
+      [
+       "Cena vstupu za 1 mil. tokenů",
+       "",
+       ""
+      ],
+      [
+       "Cena výstupu za 1 mil. tokenů",
+       "",
+       ""
+      ],
+      [
+       "Cena mého promptu za rok",
+       "",
+       ""
+      ],
+      [
+       "Kvalita odpovědi (1–5)",
+       "",
+       ""
+      ],
+      [
+       "Který bych použil a proč",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Vzorový výpočet (vymyšlený ceník)",
+     "header": [
+      "Položka",
+      "Hodnota"
+     ],
+     "rows": [
+      [
+       "Ceník",
+       "vstup 0,50 USD, výstup 2,00 USD za milion tokenů; kurz 23 Kč za USD"
+      ],
+      [
+       "Jedno volání",
+       "1 200 vstupních + 300 výstupních tokenů"
+      ],
+      [
+       "Cena volání",
+       "1 200 × 0,0000005 + 300 × 0,000002 = 0,0006 + 0,0006 = 0,0012 USD ≈ 0,03 Kč"
+      ],
+      [
+       "Za den (100×)",
+       "0,12 USD ≈ 2,76 Kč"
+      ],
+      [
+       "Za rok (365 dní)",
+       "43,80 USD ≈ 1 007 Kč"
+      ],
+      [
+       "Po úpravě (600 + 150 tokenů)",
+       "poloviční cena, ≈ 504 Kč za rok"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Jak prompt zlevnit",
+     "items": [
+      "Vynech zdvořilosti a opakování, nech jasné pokyny.",
+      "Požádej o kratší výstup: počet vět nebo bodů, JSON jen s potřebnými poli.",
+      "Neposílej celou historii, když není potřeba.",
+      "Ukázkové příklady zkrať na jeden dobrý.",
+      "Opakované dotazy ukládej, místo abys volal model znovu.",
+      "Zvaž menší model, ale nejdřív porovnej kvalitu odpovědí."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co dát pozor (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Ceny se mění a liší se podle modelu. Pracujte s aktuálním ceníkem a uveďte jeho datum.",
+      "Úspora nesmí zhoršit kvalitu: studenti porovnávají odpovědi před úpravou a po ní.",
+      "U jednotlivého volání vycházejí haléře; smysl je vidět až u stovek volání denně. Proto denní a roční náklad.",
+      "Pro skutečný provoz vždy limit útraty u poskytovatele."
+     ]
+    }
+   ]
+  },
+  "ss-level-8-cv5": {
+   "summary": "Kostra zpevněného volání s opakováním, časovým limitem a záložním modelem, tabulka testů chyb, kontrola v páru a vzorové pravidlo přiměřenosti.",
+   "prep": [
+    "Studenti pracují se skriptem ze cvičení 2 nebo 3.",
+    "Domluvte záložní (menší, levnější) model a ověřte jeho název.",
+    "Pro test „nedostupná služba“ stačí dočasně zadat špatnou base_url; síť není nutné odpojovat."
+   ],
+   "items": [
+    {
+     "type": "code",
+     "title": "Kostra: zpevněné volání",
+     "intro": "Funkci zavolej(zpravy) použij místo přímého volání modelu.",
+     "code": "import time\nimport openai\n\nclient = openai.OpenAI(timeout=20.0, max_retries=0)   # opakování řídíme sami\nHLAVNI_MODEL = \"nazev-hlavniho-modelu\"\nZALOZNI_MODEL = \"nazev-mensiho-modelu\"\n\ndef zavolej(zpravy):\n    for model in (HLAVNI_MODEL, ZALOZNI_MODEL):\n        for pokus in range(4):\n            try:\n                odpoved = client.chat.completions.create(model=model, messages=zpravy)\n                return odpoved.choices[0].message.content\n            except openai.AuthenticationError:\n                return \"Chyba přístupu: zkontroluj klíč. Opakování nepomůže.\"\n            except openai.NotFoundError:\n                break                              # model neexistuje, zkusíme záložní\n            except openai.RateLimitError:\n                time.sleep(2 ** pokus)             # 1, 2, 4, 8 sekund\n            except openai.APIConnectionError:      # zahrnuje i vypršení časového limitu\n                time.sleep(2 ** pokus)\n            except openai.APIStatusError as chyba:\n                if chyba.status_code < 500:\n                    return f\"Chybný požadavek ({chyba.status_code}). Opakování nepomůže.\"\n                time.sleep(2 ** pokus)             # chyba služby, zkusíme znovu\n    return \"Služba je teď nedostupná. Zkus to prosím za chvíli.\""
+    },
+    {
+     "type": "table",
+     "title": "Testy chyb",
+     "header": [
+      "Situace",
+      "Jak ji vyvolám",
+      "Co skript udělal",
+      "Prošlo?"
+     ],
+     "rows": [
+      [
+       "Vadný klíč",
+       "Proměnnou prostředí nastavím na nesmysl",
+       "",
+       ""
+      ],
+      [
+       "Nedostupná služba",
+       "Zadám špatnou base_url",
+       "",
+       ""
+      ],
+      [
+       "Pomalá odpověď",
+       "Nastavím timeout na 0.01 sekundy",
+       "",
+       ""
+      ],
+      [
+       "Neexistující model",
+       "Hlavní model přejmenuji na nesmysl",
+       "",
+       ""
+      ],
+      [
+       "Překročený limit",
+       "Pošlu rychle za sebou krátkou smyčku požadavků s velmi malou max. délkou",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Pravidlo přiměřenosti",
+     "tasks": [
+      {
+       "text": "1. Kdy se zpevnění vyplatí? Uveď dvě situace.",
+       "lines": 2
+      },
+      {
+       "text": "2. Kdy je to zbytečná práce? Uveď dvě situace.",
+       "lines": 2
+      },
+      {
+       "text": "3. Které chyby má smysl opakovat a které ne? Proč?",
+       "lines": 2
+      },
+      {
+       "text": "4. Co uvidí uživatel, když selže všechno? Je hláška srozumitelná?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Vzájemná kontrola v páru",
+     "header": [
+      "Kontrola",
+      "Ano / ne",
+      "Poznámka"
+     ],
+     "rows": [
+      [
+       "Skript při žádné chybě nespadne s nevypsanou výjimkou",
+       "",
+       ""
+      ],
+      [
+       "Opakuje jen dočasné chyby (429, časový limit, chyby 5xx)",
+       "",
+       ""
+      ],
+      [
+       "Prodleva roste a počet pokusů je omezený",
+       "",
+       ""
+      ],
+      [
+       "Záložní model se použije, až když hlavní selže",
+       "",
+       ""
+      ],
+      [
+       "Hlášení chyby je srozumitelné a neukazuje klíč",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorové pravidlo (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Zpevňuj, co běží pravidelně, bez dozoru nebo to používají další lidé. Na jednorázový pokus stačí křehký skript.",
+      "Opakuj jen dočasné chyby (429, vypršení času, 5xx). Špatný klíč ani chybný požadavek opakování nespraví.",
+      "Knihovna sama některé chyby opakuje (max_retries, výchozí hodnota 2). V kostře je to vypnuté, aby bylo vidět, co se děje.",
+      "Test „překročený limit“ stojí tokeny; stačí ho předvést jednou za třídu."
      ]
     }
    ]

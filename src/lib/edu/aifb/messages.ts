@@ -169,6 +169,7 @@ const cs: Messages = {
   "aifb.materials.kind.worksheet": "Pracovní list",
   "aifb.materials.kind.table": "Tabulka",
   "aifb.materials.kind.list": "Podklady",
+  "aifb.materials.kind.code": "Kód",
 
   "aifb.print.lesson": "Vytisknout lekci",
   "aifb.print.level": "Vytisknout celý blok",

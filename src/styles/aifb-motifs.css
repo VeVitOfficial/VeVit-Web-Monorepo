@@ -312,6 +312,7 @@ html.light .qm--agency .qm-board { background: #d9c7a5; }
 .mt-line { display: block; height: 1.9rem; border-bottom: 1.5px solid color-mix(in srgb, var(--text-primary) 35%, transparent); }
 .mt-blank td { height: 2.4rem; }
 .mt-teacher { margin-bottom: 0.6rem; }
+.mt-code { margin: 0.75rem 0 0; padding: 0.8rem 1rem; overflow-x: auto; white-space: pre-wrap; border-radius: var(--radius-md); border: 1.5px dashed var(--border-color); background: var(--bg-elevated); font: 0.88rem/1.55 var(--font-plex-mono), ui-monospace, monospace; color: var(--text-primary); }
 .mt-index .aifb-link-list a { font-weight: 600; }
 
 @media print {
@@ -328,6 +329,7 @@ html.light .qm--agency .qm-board { background: #d9c7a5; }
   .mt-card__title { font-size: 13pt; }
   .mt-card__text { font-size: 10pt; }
   .mt-line { border-bottom: 1px solid CanvasText; }
+  .mt-code { font-size: 9pt; border: 1px solid CanvasText !important; background: Canvas !important; }
   .mt-prep { break-after: avoid; }
 }
 

@@ -83,6 +83,12 @@ function MaterialBlock({ item, ctx, t, index }: { item: Material; ctx: RichTextC
             : <ul className="aifb-list">{item.items.map((text, i) => <li key={i}><RichText text={text} ctx={ctx} /></li>)}</ul>}
         </>
       ) : null}
+      {item.type === "code" ? (
+        <>
+          {item.teacherOnly ? <p className="aifb-badge mt-teacher">{t("aifb.materials.teacherOnly")}</p> : null}
+          <pre className="mt-code">{item.code}</pre>
+        </>
+      ) : null}
     </section>
   );
 }

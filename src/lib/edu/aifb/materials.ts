@@ -1,5 +1,5 @@
 // Materiály pro učitele: hotové podklady ke cvičením (karty k vystřižení, pravidla her, pracovní
-// listy, tabulky, texty k přečtení, řešení). Obsah je v src/content/aifb/aifb-materials.json podle
+// listy, tabulky, texty k přečtení, řešení, kostry kódu). Obsah je v src/content/aifb/aifb-materials.json podle
 // id lekce; autorský popis cvičení (aifb-content-*.json) zůstává beze změny.
 // Soubor je bez importů (server, klient, testy, validace).
 
@@ -10,7 +10,8 @@ export type Material =
   | { type: "rules"; title: string; intro?: string; meta?: string[]; steps: string[]; tips?: string[] }
   | { type: "worksheet"; title: string; intro?: string; tasks: { text: string; lines?: number }[] }
   | { type: "table"; title: string; intro?: string; header: string[]; rows: string[][]; blankRows?: number }
-  | { type: "list"; title: string; intro?: string; ordered?: boolean; items: string[]; teacherOnly?: boolean };
+  | { type: "list"; title: string; intro?: string; ordered?: boolean; items: string[]; teacherOnly?: boolean }
+  | { type: "code"; title: string; intro?: string; code: string; teacherOnly?: boolean };
 
 export type LessonMaterials = {
   /** Jedna věta: co v balíčku je. */
@@ -26,7 +27,7 @@ export type MaterialsFile = {
   lessons: Record<string, LessonMaterials>;
 };
 
-const TYPES = new Set(["cards", "rules", "worksheet", "table", "list"]);
+const TYPES = new Set(["cards", "rules", "worksheet", "table", "list", "code"]);
 
 /** Kontrola souboru materiálů: klíče jsou existující lekce (cvičení nebo teorie), každý materiál má očekávaný tvar. */
 export function validateMaterials(file: MaterialsFile, lessonIds: Set<string>): string[] {
@@ -45,6 +46,7 @@ export function validateMaterials(file: MaterialsFile, lessonIds: Set<string>): 
       if (item.type === "rules" && !item.steps?.length) errors.push(`${at}.steps: prázdné`);
       if (item.type === "worksheet" && !item.tasks?.length) errors.push(`${at}.tasks: prázdné`);
       if (item.type === "list" && !item.items?.length) errors.push(`${at}.items: prázdné`);
+      if (item.type === "code" && !item.code?.trim()) errors.push(`${at}.code: prázdné`);
       if (item.type === "table") {
         if (!item.header?.length) errors.push(`${at}.header: prázdné`);
         else if (item.rows.some((row) => row.length !== item.header.length)) errors.push(`${at}.rows: řádek nemá ${item.header.length} buněk`);
