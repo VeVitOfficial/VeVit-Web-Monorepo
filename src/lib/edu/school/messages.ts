@@ -329,8 +329,11 @@ const cs: Messages = {
   "school.cm.changed": "Autor položku mezitím upravil. Načti stránku znovu a zkontroluj novou verzi.",
 
   // Ze sešitu přes AI (U4)
-  "school.wb.lead": "Vyfoť úlohu z pracovního sešitu nebo vlož její text. AI z ní připraví návrh online cvičení, který pak zkontroluješ a upravíš v editoru.",
-  "school.wb.photo": "Fotka úlohy (JPG, PNG nebo WebP, nejvýš 4 MB)",
+  "school.wb.lead": "Vyfoť úlohu z pracovního sešitu, nahraj PDF nebo vlož text úlohy. AI z ní připraví návrh online cvičení, který pak zkontroluješ a upravíš v editoru.",
+  "school.wb.photo": "Fotka nebo PDF úlohy (JPG, PNG, WebP do 4 MB, PDF do 10 MB)",
+  "school.wb.page": "Strana PDF (celkem {{n}})",
+  "school.wb.pdfFailed": "PDF se nepodařilo otevřít. Zkus fotku stránky nebo vlož text.",
+  "school.wb.pdfTooBig": "PDF je větší než 10 MB. Vyfoť nebo vyexportuj jen stránku s úlohou.",
   "school.wb.text": "Nebo text úlohy",
   "school.wb.type": "Jaké cvičení chceš",
   "school.wb.make": "Připravit návrh",
@@ -343,7 +346,7 @@ const cs: Messages = {
   "school.wb.limit": "Dosáhl(a) jsi limitu převodů. Zkus to za chvíli.",
   "school.wb.pii": "V textu je osobní údaj ({{kind}}). Vynech ho a zkus to znovu.",
   "school.wb.rights": "Převáděj jen úlohy, které smíš ve výuce použít. Převzaté úlohy z cizích sešitů používej jen pro své třídy a nesdílej je v komunitě.",
-  "school.wb.privacy": "Fotka ani text se neukládají. Pošlou se jen poskytovateli AI k převodu. Na fotce nesmí být jména ani tváře žáků.",
+  "school.wb.privacy": "Fotka, PDF ani text se neukládají. Z PDF se pošle jen vybraná strana jako obrázek, a to jen poskytovateli AI k převodu. Na fotce nesmí být jména ani tváře žáků.",
 };
 
 export const schoolMessages: Record<Locale, Messages> = { cs, en: {}, es: {}, de: {}, uk: {}, fr: {}, sk: {} };
