@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "mimosa-finding-history/v1",
+  "runId": "20261204T002157185Z-4028109-84844aaed1c2",
+  "runStatus": "inconclusive",
+  "errors": [
+    "bash-discovery:src/components/tools/tools/image-filters.tsx: bash_discovery_truncated: changed-file discovery exceeded 80 files",
+    "candidate-select:src/components/tools/tools/ai-commit-message.tsx: candidate_limit_exceeded: 61 changed reviewable file(s) were not scanned because the limit is 20",
+    "baseline-read:src/lib/premium-tiers.ts: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:src/components/tools/et-colors.ts: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:src/components/tools/fonts.ts: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:src/components/tools/hub-premium.tsx: baseline_snapshot_unreadable: file is missing from task baseline",
+    "baseline-read:src/components/tools/legal-page.tsx: baseline_snapshot_unreadable: file is missing from task baseline",
+    "scan:src/app/store/layout.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:next.config.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/proxy.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/lib/account-auth-i18n.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/lib/consent.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/lib/premium-tiers.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/lib/store-data.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/consent-banner.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/et-colors.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/fonts.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/hub-app.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/hub-premium.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/legal-page.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/search-core.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/site-footer.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/site-header.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/terms-content.ts: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/tools/_ai-shared.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/tools/ai-chat.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT",
+    "scan:src/components/tools/tools/ai-code-explainer.tsx: scanner_failed: spawnSync /home/vitekeee/.local/share/mise/installs/node/26.13.1/bin/node ETIMEDOUT"
+  ],
+  "target": ".",
+  "revision": "ca154426cbe93935af200fa1989a25bcb5abfbb2",
+  "diffHash": "a7cc7dbe2a40b7b4e3e86a9e116bdffc8ce985a1f5527372244a98ff2993eb78",
+  "rulesVersion": "unavailable",
+  "recordedAt": "2026-12-04T00:21:57.185Z",
+  "timing": {
+    "startedAt": "2026-12-04T00:21:53.716Z",
+    "completedAt": "2026-12-04T00:21:57.185Z",
+    "durationMs": 3469
+  },
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "total": 0,
+    "modelCalls": 0,
+    "measurement": "known-zero"
+  },
+  "findings": {
+    "total": 0,
+    "bySeverity": {},
+    "byStatus": {}
+  },
+  "coverage": {
+    "status": "partial",
+    "reasonCounts": {
+      "bash_discovery_truncated": 1,
+      "candidate_limit_exceeded": 1,
+      "baseline_snapshot_unreadable": 5,
+      "scanner_failed": 20,
+      "project_check_failed": 27
+    }
+  },
+  "evidenceBoundary": "static_only",
+  "immutableReport": ".mimosa/reports/task-review-sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e-20261204T002157185Z-4028109-84844aaed1c2.json"
+}

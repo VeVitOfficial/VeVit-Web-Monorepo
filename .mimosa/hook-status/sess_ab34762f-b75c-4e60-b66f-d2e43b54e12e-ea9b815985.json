@@ -1,14 +1,14 @@
 {
   "schemaVersion": "mimosa-hook-status/v1",
-  "recordedAt": "2026-12-02T19:58:55.862Z",
+  "recordedAt": "2026-12-04T05:15:26.388Z",
   "sessionId": "sess_ab34762f-b75c-4e60-b66f-d2e43b54e12e",
   "event": "PostToolUse",
   "toolName": "Edit",
-  "file": "/home/vitekeee/Projects/vevit-everytool-wt/src/styles/home/events.css",
+  "file": "src/components/start/HomePreview.tsx",
   "outcome": "clear",
   "coverage": "complete",
   "findingCount": 0,
-  "durationMs": 4,
+  "durationMs": 9,
   "hostState": "hook_complete",
   "reportHint": ".mimosa/reports/"
 }
