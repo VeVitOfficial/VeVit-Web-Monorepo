@@ -20,11 +20,11 @@ Stav k 2026-11-09. Funkce, které ročníková práce („Vývoj edukační webo
 | # | Funkce | Co to znamená | Poznámky / rizika |
 |---|---|---|---|
 | U1 ✅ | **Zadávání lekcí** | Učitel zadá třídě lekci jako úkol (termín, poznámka). Žák vidí seznam zadaných úkolů. | Liší se od odemknutí: odemknutá lekce je jen přístupná, zadaná je povinná s termínem. |
-| U2 | **Vlastní cvičení** | Učitel vytvoří cvičení (kvíz, třídění karet, semafor) v editoru a zadá ho třídě. | Využít `validatePupilLayer` a existující komponenty. Na 1. stupni žádné AI cvičení (R1). |
-| U3 | **Cvičení z komunity** | Učitelé sdílí svá cvičení do společné knihovny, ostatní je mohou zadat své třídě. | Potřeba moderace / schválení (R7), nahlášení, licence sdíleného obsahu. |
-| U4 | **Cvičení z pracovního sešitu přes AI** | Učitel nahraje fotku nebo PDF úlohy, AI z ní vytvoří online cvičení, učitel ho zkontroluje a upraví. | Autorská práva vydavatelů sešitů; nahraný soubor neukládat déle, než je nutné; výstup AI vždy jako návrh ke kontrole; kontrola osobních údajů (R2). |
-| U5 | **Vlastní teorie** | Učitel napíše vlastní teorii (bloky textu, ilustrace) a připojí ji ke kurzu nebo lekci. | Stejná validace jako `validateTheory`. |
-| U6 | **Vlastní kurzy** | Učitel složí celý kurz: moduly, teorie, lekce, cvičení (vlastní, komunitní i z AIFB). | Tvar jako `aifb-kurz.json` / `validateCourse`. |
+| U2 ✅ | **Vlastní cvičení** | Učitel vytvoří cvičení (kvíz, třídění karet, semafor) v editoru a zadá ho třídě. | Využít `validatePupilLayer` a existující komponenty. Na 1. stupni žádné AI cvičení (R1). |
+| U3 ✅ | **Cvičení z komunity** | Učitelé sdílí svá cvičení do společné knihovny, ostatní je mohou zadat své třídě. | Potřeba moderace / schválení (R7), nahlášení, licence sdíleného obsahu. |
+| U4 ✅ | **Cvičení z pracovního sešitu přes AI** | Učitel nahraje fotku nebo PDF úlohy, AI z ní vytvoří online cvičení, učitel ho zkontroluje a upraví. | Autorská práva vydavatelů sešitů; nahraný soubor neukládat déle, než je nutné; výstup AI vždy jako návrh ke kontrole; kontrola osobních údajů (R2). |
+| U5 ✅ | **Vlastní teorie** | Učitel napíše vlastní teorii (bloky textu, ilustrace) a připojí ji ke kurzu nebo lekci. | Stejná validace jako `validateTheory`. |
+| U6 ✅ | **Vlastní kurzy** | Učitel složí celý kurz: moduly, teorie, lekce, cvičení (vlastní, komunitní i z AIFB). | Tvar jako `aifb-kurz.json` / `validateCourse`. |
 | U7 ✅ | **Průběh žáků** | Učitel vidí, kdo které lekce a úkoly splnil, XP, kdy naposledy. | Průběh je teď jen v `localStorage` žáka → musí se ukládat na server u žáků ve třídě. Osobní údaje dětí: GDPR, souhlas zákonných zástupců u žáků pod 15 let, pověřenec školy. Žádná analytika třetích stran (R3). |
 | U8 ✅ | **Kontrola splnění úkolu** | U zadaného úkolu přehled: splnil / nesplnil / po termínu, odpovědi ve cvičení. | Navazuje na U1 a U7. |
 | U9 ✅ | **Reset průběhu žáka** | Učitel vynuluje žákovi průběh lekce, úkolu nebo celé třídy. | Jen v rámci své třídy; potvrzovací dialog. |
@@ -48,6 +48,10 @@ Hotovo 2026-11-10 (1. stupeň a cvičení): čtyři nové lekce 1. stupně (A5 K
 
 Hotovo 2026-11-09 (portál `/edu/school`, migrace 029): U1 zadání s termínem a poznámkou, U7 průběh žáka ve škole se ukládá na server (`edu_lesson_progress`), U8 přehled splněno / po termínu u každého úkolu a tabulka žák × lekce, U9 reset průběhu žáka v detailu třídy. U2–U6 mají v menu učitele stránku s popisem, funkce zatím chybí.
 
+Hotovo 2026-12-09 (migrace 032, tabulka `edu_teacher_items`): U2 editor cvičení (kvíz, třídění karet, semafor) s živým náhledem, U5 vlastní teorie (oddíly s nadpisem a textem; odrážky, tučné písmo, kurzíva), U6 vlastní kurzy z modulů (lekce AIFB téhož stupně + vlastní cvičení a teorie), zadání celého kurzu třídě jedním tlačítkem. Vlastní cvičení a teorie jsou v detailu třídy jako level „Vlastní obsah“ (odemknutí, zadání, průběh jako u ostatních lekcí; id lekce `t-<uuid>`). U3 komunita: sdílení pod CC BY 4.0 se souhlasem autora, schválení správcem VeVit (R7, po úpravě znovu), převzetí kopie, nahlášení, stažení správcem; převzatý obsah a kurzy sdílet nejde. U4 ze sešitu: fotka (JPEG/PNG/WebP, zmenšená v prohlížeči, neukládá se) nebo text úlohy → návrh od AI → stejný editor; limit 20 převodů za hodinu na učitele; bez `AIFB_AI_API_KEY` stránka oznámí, že převod není dostupný.
+
+Zatím ne: ilustrace v teorii (potřebuje úložiště obrázků a jejich kontrolu), PDF v U4 (učitel vyfotí stránku nebo vloží text), komunitní kurzy (sdílí se jen cvičení a teorie).
+
 Doplněno 2026-12-09 (materiály a teorie, návrh k revizi vlastníkem): materiály k tisku má všech 80 cvičení základní osnovy; materiály lze připojit i k teorii a každá teorie levelů 1–6 (2. stupeň, SŠ) má opakovací test s klíčem; 12 opakovacích kvízů k teoriím (`pupil-pilots.json`, stav draft); teorie levelů 3–6 rozšířena (nastavení soukromí, AI společníci, skrytá cena AI, značení obsahu, deepfake o mně, AI Act pro 2. stupeň); průvodce 2. stupně a SŠ má dopis rodičům, časté otázky a zařazení do ŠVP. Podklad do práce: `~/Documents/ročníková práce/nastroje/podklad-testy-a-teorie-2026-12-09.md`.
 
 Doplněno 2026-12-09 večer (rozšiřující levely 7–10, návrh k revizi vlastníkem): levely 7–10 mají české názvy (Automatizace a API; Model ve vlastním skriptu; Vlastní aplikace s AI; Architektura AI systémů), k teorii opakovací otázky, kvíz (draft) a test k tisku; materiály k tisku mají všechna cvičení 7–10 na 2. stupni i SŠ. Materiály umí nový typ „kód“ (kostry skriptů v Pythonu). Všech 144 lekcí má teď materiály k tisku i interaktivní vrstvu (98 schváleno, 46 draft). Podklad do práce: `~/Documents/ročníková práce/nastroje/podklad-levely-7-10-2026-12-09.md`.
@@ -57,9 +61,9 @@ Doplněno 2026-12-09 večer (rozšiřující levely 7–10, návrh k revizi vlas
 1. ~~Migrace 025 a 029 na produkci.~~
 2. ~~U7 serverový průběh.~~
 3. ~~U1 zadávání lekcí → U8 kontrola splnění → U9 reset.~~
-4. U2 vlastní cvičení → U5 vlastní teorie → U6 vlastní kurzy.
-5. U3 komunita (potřebuje U2 a moderaci).
-6. U4 AI z pracovních sešitů (potřebuje U2 a klíč k modelu).
+4. ~~U2 vlastní cvičení → U5 vlastní teorie → U6 vlastní kurzy.~~
+5. ~~U3 komunita (potřebuje U2 a moderaci).~~
+6. ~~U4 AI z pracovních sešitů (potřebuje U2 a klíč k modelu).~~
 
 ## Po dokončení každé funkce
 

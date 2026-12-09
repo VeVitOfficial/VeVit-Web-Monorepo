@@ -5,7 +5,8 @@ import "server-only";
 // Chyba čtení = žádné třídy (student pak nevidí nic odemčeného, nikdy víc).
 
 import { accountSupabase } from "@/lib/account-auth";
-import { isAifbLessonId, type StudentClass } from "./access";
+import { type StudentClass } from "./access";
+import { isClassLessonId } from "../school/teacher-content";
 import { isCategoryId } from "./types";
 
 const sb = () => accountSupabase();
@@ -44,7 +45,7 @@ export async function classUnlocks(classId: string): Promise<string[]> {
 }
 
 export async function setUnlocked(classId: string, lessonIds: string[], unlocked: boolean, actorId: string): Promise<boolean> {
-  const ids = lessonIds.filter(isAifbLessonId);
+  const ids = lessonIds.filter(isClassLessonId);
   if (ids.length === 0) return true;
   if (unlocked) {
     const { error } = await sb()

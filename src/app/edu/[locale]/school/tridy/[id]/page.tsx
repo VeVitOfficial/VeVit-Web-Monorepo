@@ -7,7 +7,8 @@ import type { LocaleParams } from "@/lib/edu/locale";
 import { classUnlocks } from "@/lib/edu/aifb/classes";
 import { aifbT } from "@/lib/edu/aifb/i18n";
 import { gateTeacher } from "@/lib/edu/school/gate";
-import { schoolCourse } from "@/lib/edu/school/lessons";
+import { customLevel, schoolCourse } from "@/lib/edu/school/lessons";
+import { listOwnItems } from "@/lib/edu/school/teacher-store";
 import { groupReport } from "@/lib/edu/school/report";
 import { fullName, schoolGroupPath } from "@/lib/edu/school/school";
 import { groupForTeacher, schoolDetail, studentsOfSchoolClasses, teacherSchoolClasses } from "@/lib/edu/school/store";
@@ -33,13 +34,17 @@ export default async function SchoolGroupRoute({ params }: Props) {
   const visibleClasses = viewer.isAdmin && group.teacherId !== viewer.userId
     ? (await schoolDetail(group.schoolId))?.classes ?? []
     : await teacherSchoolClasses(group.teacherId, [group.schoolId]);
-  const [course, unlocked, report, pool, detail] = await Promise.all([
+  const [course, unlocked, report, pool, detail, own] = await Promise.all([
     schoolCourse(group.category, locale, t),
     classUnlocks(group.id),
     groupReport(group),
     studentsOfSchoolClasses(visibleClasses.map((c) => c.id)),
     schoolDetail(group.schoolId),
+    listOwnItems(group.teacherId),
   ]);
+  // Vlastní cvičení a teorie učitele třídy téhož stupně jako další level „Vlastní obsah“.
+  const custom = customLevel((own ?? []).filter((item) => item.category === group.category), locale, t);
+  const levels = custom ? [...course.levels, custom] : course.levels;
   const classNames = new Map((detail?.classes ?? []).map((c) => [c.id, c.name]));
   const memberIds = new Set(report.students.map((s) => s.userId));
   const states: Record<string, Record<string, "todo" | "started" | "done">> = {};
@@ -52,7 +57,7 @@ export default async function SchoolGroupRoute({ params }: Props) {
         groupId={group.id}
         name={group.name}
         courseTitle={course.title}
-        levels={course.levels}
+        levels={levels}
         unlocked={unlocked}
         assignments={report.assignments}
         students={report.students.map((s) => ({

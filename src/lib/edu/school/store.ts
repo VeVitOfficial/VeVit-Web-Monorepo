@@ -7,7 +7,8 @@ import "server-only";
 
 import { randomInt } from "node:crypto";
 import { accountSupabase } from "@/lib/account-auth";
-import { generateClassCode, isAifbLessonId } from "../aifb/access";
+import { generateClassCode } from "../aifb/access";
+import { isClassLessonId } from "./teacher-content";
 import { isCategoryId, type CategoryId } from "../aifb/types";
 import { compareStudents } from "./school";
 
@@ -457,7 +458,7 @@ export async function groupAssignments(groupId: string): Promise<Assignment[]> {
 }
 
 export async function assignLessons(groupId: string, lessonIds: string[], dueAt: string | null, note: string, by: string): Promise<boolean> {
-  const ids = lessonIds.filter(isAifbLessonId);
+  const ids = lessonIds.filter(isClassLessonId);
   if (ids.length === 0) return true;
   const { error } = await sb().from("edu_class_assignments").upsert(
     ids.map((lesson_id) => ({ class_id: groupId, lesson_id, due_at: dueAt, note: note || null, assigned_by: by, assigned_at: new Date().toISOString() })),
@@ -467,7 +468,7 @@ export async function assignLessons(groupId: string, lessonIds: string[], dueAt:
 }
 
 export async function unassignLessons(groupId: string, lessonIds: string[]): Promise<boolean> {
-  const ids = lessonIds.filter(isAifbLessonId);
+  const ids = lessonIds.filter(isClassLessonId);
   if (ids.length === 0) return true;
   const { error } = await sb().from("edu_class_assignments").delete().eq("class_id", groupId).in("lesson_id", ids);
   return !error;

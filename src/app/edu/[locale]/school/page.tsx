@@ -9,7 +9,9 @@ import { aifbT } from "@/lib/edu/aifb/i18n";
 import { getViewer } from "@/lib/edu/aifb/viewer";
 import { isCategoryId, type CategoryId } from "@/lib/edu/aifb/types";
 import { gateSchool } from "@/lib/edu/school/gate";
-import { schoolCourse } from "@/lib/edu/school/lessons";
+import { customLevel, schoolCourse } from "@/lib/edu/school/lessons";
+import { isTeacherItemId } from "@/lib/edu/school/teacher-content";
+import { itemsByLessonIds } from "@/lib/edu/school/teacher-store";
 import { groupReport } from "@/lib/edu/school/report";
 import { schoolAdminPath, schoolHome, schoolManagePath } from "@/lib/edu/school/school";
 import { listGroups, progressOf, studentAssignments, teacherSchoolClasses } from "@/lib/edu/school/store";
@@ -53,11 +55,15 @@ export default async function SchoolHomeRoute({ params }: LocaleParams) {
   if (viewer.student) {
     const access = await getViewer();
     const categories = [...new Set(access.classes.map((c) => c.category))].filter(isCategoryId);
-    const [courses, assignments, progress] = await Promise.all([
+    const [aifbCourses, custom, assignments, progress] = await Promise.all([
       Promise.all(categories.map((c) => schoolCourse(c, locale, t))),
+      itemsByLessonIds([...access.unlocked].filter(isTeacherItemId)),
       studentAssignments(access.classes.map((c) => ({ id: c.id, name: c.name }))),
       progressOf([userId]),
     ]);
+    // Vlastní cvičení a teorie učitelů, které třída odemkla nebo zadala.
+    const own = customLevel([...custom.values()], locale, t);
+    const courses = own ? [...aifbCourses, { category: categories[0] ?? "zs2", title: t("school.tc.ownLevel"), theme: "", levels: [own] }] : aifbCourses;
     return (
       <SchoolFrame locale={locale} viewer={viewer} active="home">
         <StudentHome
