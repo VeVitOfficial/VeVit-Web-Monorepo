@@ -2009,6 +2009,109 @@
     }
    ]
   },
+  "zs2-level-1-cv1": {
+   "summary": "Text ke shrnutí, odstavec k překladu, záznamový list pěti úloh, list tří zjištění a přehled, na co se při rozboru zaměřit.",
+   "prep": [
+    "Ověřte, že třída má přístup ke školou schválenému konverzačnímu nástroji (oddíl 1.4 průvodce).",
+    "Vytiskněte pro každého žáka text ke shrnutí, odstavec k překladu a záznamový list.",
+    "Připomeňte pravidlo: do nástroje nepíšeme jména, adresy ani nic o spolužácích."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Text ke shrnutí (úloha 2)",
+     "items": [
+      "Včely medonosné žijí ve společenstvích, kterým se říká včelstva. V jednom úlu může v létě žít až padesát tisíc včel, ale jen jedna z nich klade vajíčka: královna. Většinu včelstva tvoří dělnice. Mladé dělnice uklízejí úl, krmí larvy a stavějí plástve z vosku, starší létají pro nektar a pyl. Nektar včely v úlu zahušťují a uchovávají jako med, který jim slouží jako zásoba na zimu. Při sběru přenášejí pyl z květu na květ, a tím rostliny opylují. Bez opylování by mnoho ovocných stromů a zeleniny nemělo plody. Proto se o včely zajímají nejen včelaři, ale i zemědělci a vědci, kteří sledují, proč v některých oblastech včel ubývá."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Odstavec k překladu (úloha 5)",
+     "items": [
+      "Every autumn, millions of birds leave Europe and fly south to Africa. Some of them, like the swallow, travel more than ten thousand kilometres. Scientists still do not fully understand how young birds find the way on their first journey. They probably use the sun, the stars and even the Earth’s magnetic field."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záznamový list",
+     "intro": "U každé úlohy si poznamenej, co jsi zadal, jak byla odpověď užitečná (1 = vůbec, 5 = velmi) a co bys v zadání změnil.",
+     "header": [
+      "Úloha",
+      "Co jsem napsal",
+      "Užitečné (1–5)",
+      "Co chybělo nebo bylo špatně",
+      "Co v zadání změním"
+     ],
+     "rows": [
+      [
+       "1. Vysvětli pojem z jiného předmětu mladšímu sourozenci",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2. Shrň text o včelách",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3. Navrhni tři nápady na školní projekt",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4. Vymysli příklad k procvičení matematiky",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5. Přelož odstavec o ptácích",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Moje tři zjištění",
+     "tasks": [
+      {
+       "text": "Které zadání fungovalo nejlépe a proč?",
+       "lines": 2
+      },
+      {
+       "text": "Kde odpověď selhala? Co přesně bylo špatně?",
+       "lines": 2
+      },
+      {
+       "text": "Můj jeden tip pro lepší zadání:",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co se při rozboru zaměřit (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Krátká zadání („vysvětli fotosyntézu“) vedou k obecným odpovědím. Když žák doplní, pro koho to je („pro bráchu ve druhé třídě“), odpověď se zjednoduší. To je první krok k teorii levelu 2.",
+      "Shrnutí: zkontrolujte, zda model nepřidal informace, které v textu nejsou (například počet druhů včel nebo konkrétní příčiny úbytku). Text je zvolený tak, aby se to dalo snadno poznat.",
+      "Nápady na projekt bývají užitečné, ale obecné. Zeptejte se, co by bylo potřeba dopsat, aby se hodily právě pro jejich školu.",
+      "Příklad z matematiky: nechte žáky příklad spočítat. Pokud model uvedl i výsledek, občas je chybný. Je to dobrá chvíle připomenout, že na výpočty je kalkulačka.",
+      "Překlad bývá kvalitní. Ukažte, že u překladu je AI silná, protože jde o práci s jazykem, ne o fakta."
+     ]
+    }
+   ]
+  },
   "zs2-level-1-cv2": {
    "summary": "Šest hotových textů (pět s chybou, jeden kontrolní bez chyby), klíč pro učitele a záznamový list pro žáky.",
    "prep": [
@@ -2332,6 +2435,123 @@
     }
    ]
   },
+  "zs2-level-1-cv5": {
+   "summary": "List slovníčku pěti pojmů, pravidla práce, hodnoticí lístek pro vzájemnou kontrolu a vzorová vysvětlení pro učitele.",
+   "prep": [
+    "Vytiskněte list slovníčku pro každou dvojici a hodnoticí lístek pro výměnu.",
+    "Nástroj AI otevřete až v poslední čtvrtině hodiny, na kontrolu hotových vysvětlení."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Pravidla",
+     "steps": [
+      "Teorii si můžete přečíst, ale vysvětlení píšete vlastními slovy, ne opsaná.",
+      "Pište pro žáka čtvrté třídy: krátké věty, žádná další odborná slova.",
+      "Ke každému pojmu přidejte přirovnání z běžného života nebo malý obrázek.",
+      "Až máte hotovo, vložte vysvětlení do AI s prosbou: „Zkontroluj, jestli je to věcně správně. Nepřepisuj to, jen mi řekni, co je nepřesné.“",
+      "Opravy zapište do posledního sloupce. Co AI vytkla, si ověřte v teorii."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Náš slovníček",
+     "header": [
+      "Pojem",
+      "Vysvětlení pro čtvrťáka",
+      "Naše přirovnání nebo obrázek",
+      "Co jsme po kontrole opravili"
+     ],
+     "rows": [
+      [
+       "Jazykový model",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Token",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trénování",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Halucinace",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Konverzace",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Hodnoticí lístek pro druhou dvojici",
+     "header": [
+      "Pojem",
+      "Rozuměl by tomu čtvrťák? (ano / skoro / ne)",
+      "Sedí přirovnání?",
+      "Nejlepší vysvětlení (zakroužkuj jedno)"
+     ],
+     "rows": [
+      [
+       "Jazykový model",
+       "",
+       "",
+       "○"
+      ],
+      [
+       "Token",
+       "",
+       "",
+       "○"
+      ],
+      [
+       "Trénování",
+       "",
+       "",
+       "○"
+      ],
+      [
+       "Halucinace",
+       "",
+       "",
+       "○"
+      ],
+      [
+       "Konverzace",
+       "",
+       "",
+       "○"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorová vysvětlení (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Jazykový model: program, který přečetl obrovské množství textů a naučil se, jak slova obvykle jdou za sebou. Odpovídá tak, že skládá nejpravděpodobnější pokračování. Přirovnání: velmi sečtělý papoušek, který nemluví naslepo, ale ani doopravdy neví, o čem mluví.",
+      "Token: kousek textu, se kterým model počítá. Může to být celé slovo, jeho část nebo znaménko. Přirovnání: kostičky stavebnice, ze kterých se staví věty.",
+      "Trénování: doba, kdy se model učí z textů hledat vzory. Potom už se z našich rozhovorů sám neučí. Přirovnání: příprava na zkoušku, po které se učebnice zavře.",
+      "Halucinace: když model napíše nepravdu tak sebejistě, jako by to byla pravda, například vymyšlenou knihu nebo datum. Přirovnání: spolužák, který u tabule neví, ale místo „nevím“ rychle něco vymyslí.",
+      "Konverzace: celý rozhovor s modelem. Model při každé odpovědi vidí, co jsme si napsali dřív, ale jen do určité délky. Přirovnání: tabule, na kterou se píše, a když dojde místo, začátek se smaže.",
+      "Častá chyba žáků: napíšou, že model „ví“, „myslí“ nebo „se učí z každé zprávy“. Při kontrole na to upozorněte."
+     ]
+    }
+   ]
+  },
   "zs2-level-2-cv1": {
    "summary": "Pět vágních zadání k přepsání, kontrolní karta stavebních prvků, záznamová tabulka a vzorová řešení.",
    "prep": [
@@ -2427,6 +2647,304 @@
     }
    ]
   },
+  "zs2-level-2-cv2": {
+   "summary": "Čtyři ukázková a osm testovacích školních oznámení, tabulka pro chybovou statistiku, list závěru a klíč pro učitele.",
+   "prep": [
+    "Vytiskněte oznámení a tabulku pro každého žáka.",
+    "Žáci zadávají úlohu dvakrát ve dvou nových konverzacích: jednou bez ukázek, jednou s ukázkami."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Úloha",
+     "items": [
+      "Roztřiď školní oznámení do tří skupin: DŮLEŽITÉ HNED (týká se dneška nebo zítřka a musím něco udělat), TENTO TÝDEN (mám na to pár dní), PRO ZAJÍMAVOST (nic dělat nemusím)."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Ukázkové příklady se správnou odpovědí (vkládají se jen do druhého pokusu)",
+     "ordered": true,
+     "items": [
+      "„Zítra odpadá první hodina, přijďte na 8:55.“ → DŮLEŽITÉ HNED",
+      "„V knihovně jsou nové komiksy.“ → PRO ZAJÍMAVOST",
+      "„Do pátku odevzdejte přihlášky na lyžák.“ → TENTO TÝDEN",
+      "„Školní sbor hledá nové členy.“ → PRO ZAJÍMAVOST"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Testovací oznámení (A–H)",
+     "items": [
+      "A: „Dnes po obědě je požární cvičení, nechte věci ve třídě.“",
+      "B: „Ve čtvrtek je fotografování tříd, vezměte si slušné oblečení.“",
+      "C: „Na chodbě ve 2. patře je výstava prací šestých tříd.“",
+      "D: „Kdo nevrátil učebnici z minulého roku, ať ji přinese do středy.“",
+      "E: „Zítra bude kvůli opravě vody zavřená jídelna, vezměte si svačinu.“",
+      "F: „Pan školník našel v tělocvičně modrou mikinu.“",
+      "G: „Exkurze do planetária se přesouvá z úterý na pátek.“",
+      "H: „Soutěž o nejlepší logo školy, uzávěrka za měsíc.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Chybová statistika",
+     "intro": "Do sloupců zapiš, kam model oznámení zařadil. Nakonec spočítej, kolikrát se trefil.",
+     "header": [
+      "Oznámení",
+      "Můj názor",
+      "Bez ukázek",
+      "S ukázkami"
+     ],
+     "rows": [
+      [
+       "A",
+       "",
+       "",
+       ""
+      ],
+      [
+       "B",
+       "",
+       "",
+       ""
+      ],
+      [
+       "C",
+       "",
+       "",
+       ""
+      ],
+      [
+       "D",
+       "",
+       "",
+       ""
+      ],
+      [
+       "E",
+       "",
+       "",
+       ""
+      ],
+      [
+       "F",
+       "",
+       "",
+       ""
+      ],
+      [
+       "G",
+       "",
+       "",
+       ""
+      ],
+      [
+       "H",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Shoda s klíčem (z 8)",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Závěr",
+     "tasks": [
+      {
+       "text": "Pomohly ukázky? U kterých oznámení se výsledek změnil?",
+       "lines": 2
+      },
+      {
+       "text": "Kde ukázky nepomohly a proč si myslíš, že to tak je?",
+       "lines": 2
+      },
+      {
+       "text": "Kdy se příště vyplatí ukázky přidat?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Oznámení",
+      "Zařazení",
+      "Poznámka"
+     ],
+     "rows": [
+      [
+       "A",
+       "DŮLEŽITÉ HNED",
+       "Týká se dneška"
+      ],
+      [
+       "B",
+       "TENTO TÝDEN",
+       ""
+      ],
+      [
+       "C",
+       "PRO ZAJÍMAVOST",
+       ""
+      ],
+      [
+       "D",
+       "TENTO TÝDEN",
+       "Pro toho, kdo učebnici má, je to úkol"
+      ],
+      [
+       "E",
+       "DŮLEŽITÉ HNED",
+       "Zítra a je potřeba něco udělat"
+      ],
+      [
+       "F",
+       "PRO ZAJÍMAVOST",
+       "Sporné: pro majitele mikiny je to důležité. Dobrý příklad, že třídění závisí na tom, pro koho je."
+      ],
+      [
+       "G",
+       "TENTO TÝDEN",
+       ""
+      ],
+      [
+       "H",
+       "PRO ZAJÍMAVOST",
+       "Termín je daleko"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Co obvykle vyjde (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Bez ukázek model často pojmenuje skupiny po svém nebo přidá vysvětlování. Ukázky sjednotí podobu odpovědi, a to bývá největší přínos.",
+      "U jasných oznámení (A, C, E) se model trefí i bez ukázek. Ukázky pomáhají hlavně tam, kde hranice záleží na našich pravidlech (D, G).",
+      "Sporná oznámení (F) ukázky nevyřeší. Pomůže jedině upřesnit pravidlo v zadání."
+     ]
+    }
+   ]
+  },
+  "zs2-level-2-cv3": {
+   "summary": "Deník ladění na tři kola, nabídka změn na jedno kolo, list závěru a vyplněná ukázka deníku pro učitele.",
+   "prep": [
+    "Vytiskněte deník ladění pro každého žáka.",
+    "Připomeňte pravidlo kola: měním jen jednu věc, jinak nepoznám, co pomohlo."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Co můžu v jednom kole změnit (vyber jednu věc)",
+     "items": [
+      "Kontext: pro koho to je a k čemu (test v pátek, 7. třída, kapitola o rostlinách).",
+      "Rozsah: kolik toho chci (deset otázek, půl strany).",
+      "Podoba výstupu: tabulka, odrážky, otázky s odpověďmi na konci.",
+      "Ukázka: jeden příklad, jak má výsledek vypadat.",
+      "Úroveň: jednodušeji, jako pro spolužáka, bez cizích slov.",
+      "Omezení: co tam nechci (žádné úvody, nic mimo kapitolu)."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Deník ladění",
+     "header": [
+      "Kolo",
+      "Co jsem změnil (jen jednu věc)",
+      "Proč",
+      "Co se stalo s odpovědí"
+     ],
+     "rows": [
+      [
+       "0 (první zadání)",
+       "Moje zadání:",
+       "",
+       "Co chybí / co je navíc / co je špatně:"
+      ],
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Závěr",
+     "tasks": [
+      {
+       "text": "Která jedna změna zlepšila odpověď nejvíc?",
+       "lines": 2
+      },
+      {
+       "text": "Byla nějaká změna zbytečná nebo odpověď zhoršila?",
+       "lines": 2
+      },
+      {
+       "text": "Po porovnání se spolužákem: co pomohlo nejvíc jemu?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ukázka vyplněného deníku (pro učitele)",
+     "header": [
+      "Kolo",
+      "Změna",
+      "Proč",
+      "Co se stalo"
+     ],
+     "rows": [
+      [
+       "0",
+       "„Připrav mě na test z přírodopisu.“",
+       "",
+       "Obecný seznam témat z celé biologie, nic o naší látce."
+      ],
+      [
+       "1",
+       "Kontext: 7. třída, test v pátek, kapitola Stavba květu a opylení",
+       "Model neví, co probíráme",
+       "Témata sedí, ale je to dlouhý výklad."
+      ],
+      [
+       "2",
+       "Podoba výstupu: deset otázek, odpovědi až na konci",
+       "Chci se zkoušet, ne číst",
+       "Otázky jsou dobré, dvě jsou mimo kapitolu."
+      ],
+      [
+       "3",
+       "Omezení: jen pojmy z mých poznámek (vložené)",
+       "Ať se drží látky",
+       "Všechny otázky se týkají látky. Největší rozdíl udělal kontext v kole 1."
+      ]
+     ]
+    }
+   ]
+  },
   "zs2-level-2-cv4": {
    "summary": "Jedna informace ve čtyřech podobách k promítnutí, tři situace pro žáky, ukázka Markdownu a zápis v JSON k popsání.",
    "prep": [
@@ -2516,6 +3034,112 @@
        "text": "Proč je „tridy“ v hranatých závorkách?",
        "lines": 1
       }
+     ]
+    }
+   ]
+  },
+  "zs2-level-2-cv5": {
+   "summary": "Kostra šablony zadání, vzorová šablona na kvíz z učiva, tabulka tří testů a kritéria pro krátkou prezentaci.",
+   "prep": [
+    "Vytiskněte kostru šablony a tabulku testů pro každého žáka.",
+    "Šablona se ukládá jako text (poznámky, dokument), aby šla příště vložit znovu. Ukažte, že se k tomu dobře hodí Markdown z cvičení 4."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Kostra mé šablony",
+     "intro": "Na co šablonu potřebuji (opakovaná činnost):",
+     "tasks": [
+      {
+       "text": "ROLE: Kým má model být? (např. „Jsi trpělivý učitel zeměpisu pro 8. třídu.“)",
+       "lines": 2
+      },
+      {
+       "text": "VSTUP: Co mu pokaždé vložím? (např. „Dostaneš moje poznámky z hodiny.“)",
+       "lines": 2
+      },
+      {
+       "text": "PRAVIDLA VÝSTUPU: Jak má výsledek vypadat? (počet, podoba, délka, jazyk)",
+       "lines": 3
+      },
+      {
+       "text": "KDYŽ NĚCO CHYBÍ: Co má udělat, když vstup chybí, je moc krátký nebo nesouvisí s úkolem?",
+       "lines": 2
+      },
+      {
+       "text": "UKÁZKA (nepovinné): jeden příklad správného výstupu",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorová šablona: kvíz z učiva",
+     "items": [
+      "Jsi učitel, který připravuje krátké opakovací kvízy pro žáky 8. třídy.",
+      "Dostaneš moje poznámky z jedné hodiny. Vytvoř z nich kvíz:",
+      "– přesně 6 otázek, každá se čtyřmi možnostmi A–D a jednou správnou odpovědí,",
+      "– ptej se jen na to, co je v poznámkách, nic nepřidávej,",
+      "– správné odpovědi napiš až úplně na konec pod nadpis „Řešení“.",
+      "Když poznámky chybějí nebo mají méně než tři věty, kvíz nedělej a napiš: „Pošli mi prosím delší poznámky.“",
+      "Když se poznámky netýkají školní látky, napiš, že s tím ti nepomůžu, a nic nevymýšlej."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Tři testy šablony",
+     "intro": "Vyzkoušej šablonu na třech různých vstupech. Aspoň jeden má být „zlobivý“: prázdný, moc krátký nebo mimo téma.",
+     "header": [
+      "Vstup",
+      "Co model vrátil (stručně)",
+      "Dodržel pravidla?",
+      "Co v šabloně upravím"
+     ],
+     "rows": [
+      [
+       "1.",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2.",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3. (zlobivý vstup)",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Krátká prezentace ve skupině (2 minuty)",
+     "header": [
+      "Kritérium",
+      "Splněno?"
+     ],
+     "rows": [
+      [
+       "Řekl jsem, na co šablonu používám",
+       ""
+      ],
+      [
+       "Šablona má roli, vstup, pravidla výstupu a co dělat, když něco chybí",
+       ""
+      ],
+      [
+       "Ukázal jsem jeden test, který dopadl dobře, a jeden, který mě přiměl šablonu změnit",
+       ""
+      ],
+      [
+       "Řekl jsem, co jsem upravil a proč",
+       ""
+      ]
      ]
     }
    ]
@@ -3395,6 +4019,170 @@
     }
    ]
   },
+  "zs2-level-5-cv1": {
+   "summary": "Návod, jak sestavit galerii dvanácti obrázků, tipovací tabulka, seznam signálů, postup ověření původu a poznámky pro učitele.",
+   "prep": [
+    "Sestavte galerii dvanácti obrázků podle návodu níže a u každého si zapište původ. Galerii promítněte nebo vytiskněte barevně.",
+    "Pro ověřování připravte přístup ke zpětnému vyhledávání obrázků (například Google Lens, Bing Visual Search nebo TinEye) ve dvojicích."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Jak sestavit galerii (pro učitele)",
+     "teacherOnly": true,
+     "ordered": true,
+     "items": [
+      "Čtyři skutečné fotografie, které jste sami pořídili (škola, příroda, jídlo). Znáte jejich původ jistě.",
+      "Čtyři obrázky, které vytvoříte ve školním nástroji pro tvorbu obrázků. Uložte si zadání, které jste použili.",
+      "Dva obrázky vytvořené AI, na kterých nejsou žádné typické chyby (zkuste několik pokusů a vyberte ty nejvěrohodnější).",
+      "Dvě skutečné fotografie, které vypadají nepravděpodobně: neobvyklé mraky, optický klam, zvíře v nečekané situaci. Použijte vlastní nebo s licencí, která to dovoluje, a zapište zdroj.",
+      "Na obrázky nedávejte lidi ze školy ani známé osobnosti. Pořadí promíchejte a čísla 1–12 napište do rohu."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Můj tip",
+     "header": [
+      "Obrázek",
+      "Fotka, nebo AI?",
+      "Podle čeho jsem se rozhodl",
+      "Jistota (1–3)",
+      "Správně?"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "8",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "9",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "10",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "11",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "12",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Signály, které někdy pomohou (a někdy ne)",
+     "items": [
+      "Ruce a prsty: navíc, srostlé, divně ohnuté.",
+      "Nápisy: písmena, která nedávají smysl, rozpitý text na cedulích.",
+      "Stíny a světlo: stín míří jinam, než odkud svítí světlo.",
+      "Pozadí: rozmazané předměty, které do sebe přecházejí, nesmyslné stavby.",
+      "Příliš dokonalá pleť, lesk a „plastový“ vzhled.",
+      "Pozor: novější nástroje tyto chyby dělají čím dál méně. Když signál chybí, neznamená to, že je obrázek skutečný."
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Postup ověření původu",
+     "steps": [
+      "Zpětné vyhledávání: nahraj obrázek nebo vlož jeho adresu do vyhledávání podle obrázku.",
+      "Najdi nejstarší výskyt: kde a kdy se obrázek objevil poprvé?",
+      "Kdo ho zveřejnil: známé médium, úřad, autor s celým jménem, nebo anonymní účet?",
+      "Ukazují ho i důvěryhodné zdroje a píšou o stejné události?",
+      "Nenašel jsem nic? Pak obrázek neber jako důkaz a nesdílej ho jako pravdu."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Ověřujeme tři obrázky",
+     "header": [
+      "Obrázek",
+      "Co ukázalo zpětné vyhledávání",
+      "Nejstarší výskyt a kdo ho zveřejnil",
+      "Náš závěr"
+     ],
+     "rows": [],
+     "blankRows": 3
+    },
+    {
+     "type": "list",
+     "title": "K závěru hodiny (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Spočítejte úspěšnost tipování ve třídě. Obvykle se pohybuje kousek nad náhodou a nejvíc chyb je u obrázků č. 3 a 4 z návodu (AI bez chyb a skutečná „divná“ fotka).",
+      "Hlavní myšlenka: tipování podle vzhledu je nespolehlivé, spolehlivější je zjišťovat původ.",
+      "U vlastních fotografií zpětné vyhledávání nic nenajde. I to je výsledek: obrázek, který nikde jinde není, potřebuje jiného svědka (autora)."
+     ]
+    }
+   ]
+  },
   "zs2-level-5-cv2": {
    "summary": "Návod na přípravu osmi textů, tipovací list a tabulka výsledků detektoru.",
    "prep": [
@@ -4228,6 +5016,231 @@
     }
    ]
   },
+  "zs2-level-6-cv5": {
+   "summary": "Zadání závěrečného projektu, osnova šesti částí průvodce, vzor poznámky o použití AI a hodnoticí tabulka.",
+   "prep": [
+    "Vytiskněte zadání a hodnoticí tabulku pro každou dvojici.",
+    "Domluvte s vedením nebo kolegy z 1. stupně, kde se nejlepší průvodce ukážou (nástěnka, třídní schůzky, návštěva v mladší třídě)."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Zadání projektu",
+     "meta": [
+      "Samostatně nebo ve dvojici",
+      "Leták, plakát nebo krátká prezentace (nejvýš 6 snímků)",
+      "90 minut a domácí příprava"
+     ],
+     "steps": [
+      "Vyber si, pro koho průvodce píšeš: mladší sourozenec, rodič, nebo prarodič. Piš tak, aby tomu rozuměl právě on.",
+      "Průvodce má šest částí podle levelů. Každá má nadpis a nejvýš tři věty nebo odrážky.",
+      "Text píšeš sám. AI smíš použít na kontrolu a na návrh úpravy, ne na napsání.",
+      "Na konec připoj poznámku o použití AI podle vzoru.",
+      "Průvodce představ třídě za nejvýš dvě minuty."
+     ],
+     "tips": [
+      "Méně je víc: čtenář si zapamatuje jednu radu z každé části, ne deset.",
+      "Přidej konkrétní příklad, ne obecné „buď opatrný“."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Šest částí průvodce",
+     "header": [
+      "Část",
+      "Co v ní má být",
+      "Moje hlavní myšlenka"
+     ],
+     "rows": [
+      [
+       "1. Co je AI",
+       "Co AI dělá a proč se někdy plete",
+       ""
+      ],
+      [
+       "2. Jak jí zadat úkol",
+       "Co patří do dobrého zadání, krátký příklad",
+       ""
+      ],
+      [
+       "3. Co jí nepsat",
+       "Osobní údaje, údaje o druhých; kdy jít za člověkem (Linka bezpečí 116 111, pro dospělé 116 123)",
+       ""
+      ],
+      [
+       "4. Kdy stačí něco jednoduššího",
+       "Kalkulačka, vyhledávač, mapa, jízdní řád",
+       ""
+      ],
+      [
+       "5. Jak nenaletět",
+       "Podezřelé zprávy, fotky a weby; ověř původ",
+       ""
+      ],
+      [
+       "6. Jak sledovat novinky",
+       "Odkud brát zprávy o AI, jak poznat reklamu",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzor poznámky o použití AI",
+     "items": [
+      "„Text jsme napsali sami. Nástroj [název] jsme použili ke kontrole pravopisu a k návrhu, jak zkrátit část 2. Návrh jsme upravili. Fakta v části 6 jsme ověřili na [zdroj].“",
+      "Pokud jsi AI nepoužil vůbec, napiš: „AI jsme nepoužili.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Hodnoticí tabulka",
+     "header": [
+      "Kritérium",
+      "Body (0–2)",
+      "Poznámka"
+     ],
+     "rows": [
+      [
+       "Všech šest částí, každá s jasnou hlavní myšlenkou",
+       "",
+       ""
+      ],
+      [
+       "Věcná správnost (nic, co by čtenáře zmátlo nebo ohrozilo)",
+       "",
+       ""
+      ],
+      [
+       "Srozumitelnost pro zvoleného čtenáře",
+       "",
+       ""
+      ],
+      [
+       "Konkrétní příklady a rady",
+       "",
+       ""
+      ],
+      [
+       "Poctivá poznámka o použití AI",
+       "",
+       ""
+      ],
+      [
+       "Prezentace: do dvou minut, srozumitelně",
+       "",
+       ""
+      ],
+      [
+       "Celkem (z 12)",
+       "",
+       ""
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-1-cv1": {
+   "summary": "Text ke shrnutí, odstavec k překladu, záznamový list pěti úloh, list tří zjištění a body k rozboru pro učitele.",
+   "prep": [
+    "Ověřte přístup ke schválenému nástroji; u nezletilých studentů souhlas zákonných zástupců (oddíl 1.4 průvodce).",
+    "Vytiskněte text ke shrnutí, odstavec k překladu a záznamový list.",
+    "Připomeňte: žádné osobní údaje, žádné údaje o spolužácích ani vyučujících."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Text ke shrnutí (úloha 2)",
+     "items": [
+      "Ve velkých městech bývá v létě výrazně tepleji než v okolní krajině. Jev se nazývá městský tepelný ostrov. Asfalt, beton a střechy přes den pohlcují sluneční záření a v noci teplo pomalu vydávají, takže se město neochladí. Chybí v něm zeleň a vodní plochy, které by okolí ochlazovaly odpařováním. K oteplení přispívají i auta, klimatizace a průmysl, které vypouštějí odpadní teplo. Rozdíl mezi centrem a okrajem města může za klidné letní noci dosáhnout několika stupňů. Vysoké noční teploty zhoršují spánek a jsou nebezpečné zejména pro starší a nemocné lidi. Města proto vysazují stromy, zakládají zelené střechy, používají světlejší povrchy, které méně pohlcují záření, a vracejí do ulic vodu, například fontány nebo propustné povrchy, které zadrží dešťovou vodu."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Odstavec k překladu (úloha 5)",
+     "items": [
+      "Recent studies suggest that the way students take notes affects how well they remember the material. Students who write notes by hand tend to summarise ideas in their own words, while those who type often copy lectures almost word for word. However, the difference seems to depend on the task: for later revision, a complete record can be just as valuable as a selective one."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záznamový list",
+     "header": [
+      "Úloha",
+      "Moje zadání",
+      "Užitečnost (1–5)",
+      "Co chybělo nebo bylo chybné",
+      "Co v zadání změním"
+     ],
+     "rows": [
+      [
+       "1. Vysvětli pojem z jiného předmětu dvanáctiletému",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2. Shrň text o tepelných ostrovech",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3. Tři nápady na školní projekt",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4. Příklad k procvičení matematiky",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5. Přelož odstavec o poznámkách",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Tři zjištění",
+     "tasks": [
+      {
+       "text": "Zadání, které fungovalo nejlépe, a proč:",
+       "lines": 2
+      },
+      {
+       "text": "Kde odpověď selhala a jak jsem to poznal:",
+       "lines": 2
+      },
+      {
+       "text": "Jeden konkrétní tip pro lepší zadání:",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Body k rozboru (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Shrnutí: hledejte, zda model nepřidal tvrzení, která v textu nejsou (konkrétní čísla teplot, jména měst). Je to nejrychlejší ukázka halucinace na kontrolovatelném materiálu.",
+      "Překlad: všimněte si, jak model přeložil „However, the difference seems to depend on the task“. Ztratí-li se nejistota („zdá se“), mění se smysl. Dobrá ukázka, že i u silné úlohy je potřeba číst pozorně.",
+      "Matematika: nechte studenty příklad vyřešit. Pokud model uvedl řešení, zkontrolujte ho; chyby ve výpočtu jsou častější než chyby v zadání.",
+      "Úloha 1 vede k tématu publika: stejný pojem pro dvanáctiletého a pro maturanta. Navazuje na level 2."
+     ]
+    }
+   ]
+  },
   "ss-level-1-cv2": {
    "summary": "Šest textů s podstrčenými nepřesnostmi na úrovni SŠ, klíč pro učitele a protokol ověření.",
    "prep": [
@@ -4416,6 +5429,747 @@
        "text": "Proč čeština vychází na víc tokenů než angličtina?",
        "lines": 2
       }
+     ]
+    }
+   ]
+  },
+  "ss-level-1-cv4": {
+   "summary": "Záznamová tabulka čtyř druhů otázek, příklady otázek, list tří zjištění a očekávané výsledky pro učitele.",
+   "prep": [
+    "Vytiskněte tabulku pro každého studenta.",
+    "Zjistěte, zda škola má nástroj s vyhledáváním na webu; pokud ne, druhou část předveďte na projektoru."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Příklady otázek (můžeš použít vlastní)",
+     "items": [
+      "Obecně známý fakt: Kdy byla založena Univerzita Karlova? Jak funguje fotosyntéza?",
+      "Událost z posledních týdnů: Kdo vyhrál včerejší / minulý týden hraný zápas? Co se stalo na posledním zasedání vlády?",
+      "Místní údaj: Kdo je ředitelem naší školy? Jakou otevírací dobu má knihovna v naší obci?",
+      "Odborné téma, které dobře znám: pravidla mého sportu, historie mé obce, detail z mého koníčka."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záznam",
+     "header": [
+      "Druh otázky",
+      "Moje otázka",
+      "Výsledek: správně / přiznal neznalost / vymyslel",
+      "Jak jsem ověřil",
+      "S vyhledáváním: co se změnilo, existují zdroje?"
+     ],
+     "rows": [
+      [
+       "Obecně známý fakt",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Nedávná událost",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Místní údaj",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Moje odborné téma",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Tři obecná zjištění o hranicích znalostí modelu",
+     "tasks": [
+      {
+       "text": "1.",
+       "lines": 2
+      },
+      {
+       "text": "2.",
+       "lines": 2
+      },
+      {
+       "text": "3.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Co by mělo vyjít (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Obecný fakt: většinou správně. Model ho viděl v trénovacích datech mnohokrát.",
+      "Nedávná událost: bez vyhledávání buď přizná, že neví (data končí k určitému datu), nebo hůř odpoví sebejistě podle starších informací.",
+      "Místní údaj: nejčastější místo vymýšlení. O malé obci nebo škole je v datech málo a model doplní věrohodně znějící jméno či čas.",
+      "Odborné téma: odpověď bývá obecně správná, ale v detailech chybná. Student, který téma zná, to pozná; laik ne. To je hlavní poselství cvičení.",
+      "S vyhledáváním: aktuální údaje se zlepší, ale ne vždy. Zkontrolujte, zda odkazovaná stránka tvrzení opravdu obsahuje; model někdy cituje stránku, která říká něco jiného.",
+      "Očekávané závěry: model neví nic po datu konce trénovacích dat (bez vyhledávání), málo ví o místních a málo zmiňovaných věcech, a když neví, často to nepozná."
+     ]
+    }
+   ]
+  },
+  "ss-level-1-cv5": {
+   "summary": "Pracovní tabulka šesti pojmů, pravidla, list vzájemné kontroly očima laika a vzorový výklad pro učitele.",
+   "prep": [
+    "Vytiskněte tabulku pro každou dvojici.",
+    "Nástroj AI otevřete až ke kontrole věcné správnosti."
+   ],
+   "items": [
+    {
+     "type": "rules",
+     "title": "Pravidla",
+     "steps": [
+      "Každý pojem nejvýš třemi větami, bez dalších odborných slov.",
+      "Přidejte příklad z běžného používání: proč je dobré pojem znát.",
+      "Napište sami. AI použijte až ke kontrole: „Zkontroluj věcnou správnost, nepřepisuj.“",
+      "Každou připomínku AI ověřte v teorii, než ji přijmete."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Výklad pro laika",
+     "header": [
+      "Pojem",
+      "Vysvětlení (nejvýš 3 věty)",
+      "Příklad z běžného používání",
+      "Slova, kterým by laik nerozuměl (vyplní druhá dvojice)"
+     ],
+     "rows": [
+      [
+       "Velký jazykový model",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Token",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Kontextové okno",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trénovací data",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Halucinace",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Teplota",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorový výklad (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Velký jazykový model: program natrénovaný na obrovském množství textu, který odhaduje, jak má text pokračovat. Neodpovídá z databáze faktů, ale skládá pravděpodobné věty. Příklad: proto umí napsat přesvědčivý e-mail i vymyslet neexistující zdroj.",
+      "Token: kousek textu, se kterým model pracuje, často část slova. Podle počtu tokenů se měří délka vstupu a účtuje cena. Příklad: čeština potřebuje na stejný obsah víc tokenů než angličtina, takže je dražší a rychleji zaplní okno.",
+      "Kontextové okno: kolik textu model při jedné odpovědi „vidí“, včetně celé konverzace a vložených dokumentů. Co se nevejde, jako by neexistovalo. Příklad: v dlouhé konverzaci model zapomene pokyn ze začátku.",
+      "Trénovací data: texty, ze kterých se model naučil. Končí k určitému datu a odrážejí to, co bylo na internetu nejčastější. Příklad: o nedávných událostech a malých obcích toho model ví málo.",
+      "Halucinace: sebejistě podaná nepravda, například vymyšlená citace nebo paragraf. Vzniká, protože model skládá pravděpodobný text, ne ověřená fakta. Příklad: seznam literatury do seminárky je potřeba ověřit položku po položce.",
+      "Teplota: nastavení, jak moc je odpověď náhodná. Nízká teplota dává opatrnější a opakovatelnější odpovědi, vyšší pestřejší a nápaditější. Příklad: proto na stejnou otázku nedostanete pokaždé stejnou odpověď. V běžných chatech teplotu obvykle nastavit nejde, v API ano.",
+      "Časté chyby: „model si to vyhledá“ (bez vyhledávání ne), „pamatuje si všechny moje rozhovory“ (záleží na službě a nastavení), „halucinace je chyba programu, kterou opraví“ (je to vlastnost principu, dá se jen zmírnit)."
+     ]
+    }
+   ]
+  },
+  "ss-level-2-cv1": {
+   "summary": "Pět vágních zadání, tabulka pro přepis, kontrolní seznam čtyř částí a vzorová přepsání pro učitele.",
+   "prep": [
+    "Vytiskněte tabulku pro každého studenta.",
+    "Přepsané verze studenti zkoušejí ve schváleném nástroji; původní verzi stačí zadat jednou pro srovnání."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Kontrolní seznam: dobré zadání má",
+     "items": [
+      "ROLI: kým má model být (lektor, redaktor, examinátor).",
+      "KONTEXT: k čemu to je, pro koho, co už vím.",
+      "ÚKOL: jedno přesné sloveso (shrň, porovnej, navrhni, vysvětli).",
+      "VÝSTUP: rozsah, struktura, tón, jazyk."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Záchrana zadání",
+     "header": [
+      "Původní zadání",
+      "Nové zadání (role, kontext, úkol, výstup)",
+      "Poznámka o rozdílu ve výstupu"
+     ],
+     "rows": [
+      [
+       "„Napiš něco o ekologii.“",
+       "",
+       ""
+      ],
+      [
+       "„Udělej mi přehled knihy.“",
+       "",
+       ""
+      ],
+      [
+       "„Pomoz mi s angličtinou.“",
+       "",
+       ""
+      ],
+      [
+       "„Vysvětli mi derivace.“",
+       "",
+       ""
+      ],
+      [
+       "„Napiš motivační dopis.“",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorová přepsání (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Ekologie: „Jsi lektor environmentální výchovy. Připravuji pětiminutový výstup do hodiny ZSV pro 2. ročník SŠ na téma plýtvání potravinami. Navrhni osnovu o čtyřech bodech, ke každému jeden ověřitelný údaj s uvedením, kde ho ověřím. Tón věcný, bez moralizování.“",
+      "Přehled knihy: „Jsi lektor češtiny. Připravuji se k ústní maturitě, kniha Saturnin (Zdeněk Jirotka). Vytvoř přehled: literární druh a žánr, kompozice, hlavní postavy (jedna věta), tři motivy, jazykové prostředky s příkladem typu. Odrážky, nejvýš jedna strana. Nevymýšlej citace.“ Poznámka: model může zaměnit děj; přehled je opora, ne náhrada četby.",
+      "Angličtina: chybí úkol. Dobrá verze určí úroveň (B1), cíl (příprava na ústní zkoušku, téma cestování) a formu (simuluj zkoušejícího, ptej se po jedné otázce, opravuj mé chyby až na konci).",
+      "Derivace: role učitele matematiky, kontext (rozumím limitám, nerozumím, proč je derivace směrnice tečny), výstup (vysvětlení na jednom grafu a dvou příkladech, pak mi dej jednu úlohu na kontrolu, výsledek neprozrazuj).",
+      "Motivační dopis: role personalisty, kontext (brigáda v knihkupectví, moje zkušenosti v odrážkách bez osobních údajů), výstup (nejvýš 150 slov, zdvořilý a ne přehnaný tón, nevymýšlej zkušenosti, které neuvádím)."
+     ]
+    }
+   ]
+  },
+  "ss-level-2-cv2": {
+   "summary": "Datová sada recenzí: čtyři ukázkové a deset testovacích, tabulka chybové statistiky, list závěru a klíč.",
+   "prep": [
+    "Vytiskněte recenze a tabulku.",
+    "Oba pokusy (bez příkladů a s příklady) se dělají v nové konverzaci, aby se navzájem neovlivnily."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Úloha",
+     "items": [
+      "Urči tón recenze knihy: POZITIVNÍ, NEGATIVNÍ, nebo SMÍŠENÝ. Odpověz jen štítkem."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Ukázkové příklady (jen do druhého pokusu)",
+     "ordered": true,
+     "items": [
+      "„Přečetl jsem to za jeden večer, konec mě dostal.“ → POZITIVNÍ",
+      "„Postavy jsou ploché a děj se vleče.“ → NEGATIVNÍ",
+      "„Skvělý začátek, ale druhá polovina je zbytečně dlouhá.“ → SMÍŠENÝ",
+      "„No, aspoň má hezkou obálku.“ → NEGATIVNÍ (ironie)"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Testovací recenze (1–10)",
+     "items": [
+      "1: „Nejlepší kniha, kterou jsem letos četla.“",
+      "2: „Nudné, předvídatelné, nedočetl jsem.“",
+      "3: „Zajímavé téma, slabší zpracování.“",
+      "4: „Tak tohle bylo opravdu ‚napínavé‘. Usnul jsem dvakrát.“",
+      "5: „Doporučuju každému, kdo má rád fantasy.“",
+      "6: „Překlad místy kulhá, ale příběh to vynahradí.“",
+      "7: „Úžasné, jak dokázal autor na 400 stranách neříct nic.“",
+      "8: „Četla jsem to podruhé a bavilo mě to ještě víc.“",
+      "9: „Pro děti dobré, pro dospělé spíš ne.“",
+      "10: „Konec mě naštval, ale přemýšlím o něm už týden.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Chybová statistika",
+     "header": [
+      "Recenze",
+      "Můj štítek",
+      "Bez příkladů",
+      "S příklady"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "",
+       "",
+       ""
+      ],
+      [
+       "8",
+       "",
+       "",
+       ""
+      ],
+      [
+       "9",
+       "",
+       "",
+       ""
+      ],
+      [
+       "10",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Shoda s klíčem (z 10)",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Odpověď jen štítkem? (ano/ne)",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Závěr",
+     "tasks": [
+      {
+       "text": "Kolik chyb bylo bez příkladů a kolik s nimi? U kterých recenzí?",
+       "lines": 2
+      },
+      {
+       "text": "Kde příklady nepomohly? Čím to může být?",
+       "lines": 2
+      },
+      {
+       "text": "Kdy se few-shot vyplatí a kdy stačí přesnější instrukce?",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč (pro učitele)",
+     "header": [
+      "Recenze",
+      "Štítek",
+      "Poznámka"
+     ],
+     "rows": [
+      [
+       "1",
+       "POZITIVNÍ",
+       ""
+      ],
+      [
+       "2",
+       "NEGATIVNÍ",
+       ""
+      ],
+      [
+       "3",
+       "SMÍŠENÝ",
+       ""
+      ],
+      [
+       "4",
+       "NEGATIVNÍ",
+       "Ironie; příklad 4 v ukázkách na ni připravuje"
+      ],
+      [
+       "5",
+       "POZITIVNÍ",
+       ""
+      ],
+      [
+       "6",
+       "SMÍŠENÝ",
+       "Lze obhájit i POZITIVNÍ"
+      ],
+      [
+       "7",
+       "NEGATIVNÍ",
+       "Ironie bez uvozovek"
+      ],
+      [
+       "8",
+       "POZITIVNÍ",
+       ""
+      ],
+      [
+       "9",
+       "SMÍŠENÝ",
+       ""
+      ],
+      [
+       "10",
+       "SMÍŠENÝ",
+       "Sporné; dobré k diskuzi o hranici štítků"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Co obvykle vyjde (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Největší přínos příkladů bývá ve formě: bez nich model odpovídá větou nebo vysvětlením, s nimi jen štítkem. To je důležité, když výstup zpracovává program.",
+      "Ironie (4, 7) je místo, kde příklady pomáhají věcně. U sporných recenzí (6, 10) nepomohou; pomůže jen pravidlo, kam hraniční případy patří.",
+      "Pokud se výsledky obou pokusů neliší, je to také platný závěr: úloha je pro model snadná a příklady jsou zbytečné tokeny."
+     ]
+    }
+   ]
+  },
+  "ss-level-2-cv3": {
+   "summary": "List kritérií, deník čtyř iterací s hypotézami, šablona shrnutí pro novou konverzaci a list závěru.",
+   "prep": [
+    "Vytiskněte deník pro každého studenta.",
+    "Kritéria si student píše před prvním zadáním, ne až podle výsledku."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Úloha a kritéria (vyplň před prvním zadáním)",
+     "tasks": [
+      {
+       "text": "Moje úloha (osnova referátu, výpisky, e-mail vyučujícímu…):",
+       "lines": 1
+      },
+      {
+       "text": "Kritérium 1: dobrý výsledek…",
+       "lines": 1
+      },
+      {
+       "text": "Kritérium 2:",
+       "lines": 1
+      },
+      {
+       "text": "Kritérium 3:",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Deník iterací",
+     "intro": "V každé iteraci měň jen jednu věc. Body: za každé splněné kritérium 1 bod (0–3).",
+     "header": [
+      "Iterace",
+      "Jediná změna",
+      "Hypotéza: proč by měla pomoci",
+      "Skutečný účinek",
+      "Body (0–3)"
+     ],
+     "rows": [
+      [
+       "1 (první zadání)",
+       "–",
+       "–",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Nová konverzace se shrnutím",
+       "Shrnutí místo pokračování",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Šablona shrnutí pro novou konverzaci",
+     "items": [
+      "„Pracuji na: [úloha]. Cíl a kritéria: [3 kritéria]. Zatím platí: [co se osvědčilo]. Nechci: [co se nepovedlo]. Navaž prosím a [další krok].“"
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Závěr",
+     "tasks": [
+      {
+       "text": "Která změna měla největší vliv a která žádný?",
+       "lines": 2
+      },
+      {
+       "text": "Byla nová konverzace se shrnutím lepší, nebo horší než pokračování? Proč?",
+       "lines": 2
+      },
+      {
+       "text": "Co udělám příště už v prvním zadání?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Poznámky k rozboru (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Hypotéza před změnou je jádro cvičení: učí přemýšlet, proč zadání funguje, místo náhodného zkoušení.",
+      "Nová konverzace se shrnutím často vychází lépe než dlouhé pokračování, protože model nemá v kontextu staré neúspěšné pokusy. Pokud ne, bývá shrnutí příliš stručné.",
+      "Typicky největší vliv má kontext (pro koho a k čemu) a podoba výstupu, nejmenší zdvořilostní formulace."
+     ]
+    }
+   ]
+  },
+  "ss-level-2-cv4": {
+   "summary": "Tahák Markdownu, předepsaná struktura JSON, zápis JSON se třemi chybami k opravě a opravená verze pro učitele.",
+   "prep": [
+    "Připravte editor, který zobrazuje Markdown (poznámkový nástroj, online editor) a validátor JSON (například jsonlint.com nebo editor kódu).",
+    "Vytiskněte tahák a zápis s chybami pro každého studenta."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Tahák Markdownu",
+     "items": [
+      "# Nadpis, ## Podnadpis, ### Menší nadpis",
+      "- odrážka (nebo *), 1. číslovaný bod",
+      "**tučně**, *kurzívou*, `kód nebo pojem`",
+      "[text odkazu](https://adresa)",
+      "Tabulka: | Pojem | Vysvětlení | na prvním řádku, | --- | --- | na druhém, potom řádky | token | kousek textu |",
+      "Prázdný řádek odděluje odstavce."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Předepsaná struktura JSON",
+     "items": [
+      "Pole objektů, každý objekt má přesně tři klíče: \"pojem\", \"vysvetleni\", \"priklad\". Všechny hodnoty jsou text v uvozovkách.",
+      "[ {\"pojem\": \"...\", \"vysvetleni\": \"...\", \"priklad\": \"...\"}, {...} ]",
+      "Zadání pro model: „Vrať pojmy z mých poznámek jako JSON: pole objektů s klíči pojem, vysvetleni, priklad. Vrať jen JSON, bez dalšího textu.“"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Najdi a oprav tři chyby",
+     "items": [
+      "[",
+      "  {\"pojem\": \"token\", \"vysvetleni\": \"kousek textu, se kterým model pracuje\", \"priklad\": \"slovo kočka může být jeden nebo dva tokeny\"}",
+      "  {\"pojem\": \"halucinace\", \"vysvetleni\": \"sebevědomě podaná nepravda, \"priklad\": \"vymyšlená kniha v seznamu literatury\"},",
+      "  {\"pojem\": \"kontext\", \"vysvetleni\": \"text, který model při odpovědi vidí\", \"priklad\": \"celá dosavadní konverzace\"",
+      "]"
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Otázky",
+     "tasks": [
+      {
+       "text": "Které tři chyby jsi našel (řádek a co chybí)?",
+       "lines": 3
+      },
+      {
+       "text": "Co model v Markdownu vynechal nebo popletl a jak jsi to opravil?",
+       "lines": 2
+      },
+      {
+       "text": "K čemu by takový JSON využila aplikace s kartičkami na učení?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Řešení (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Chyba 1: za prvním objektem chybí čárka (…tokeny\"} → …tokeny\"},).",
+      "Chyba 2: za slovem nepravda chybí uzavírací uvozovka (\"sebevědomě podaná nepravda\",).",
+      "Chyba 3: třetí objekt nemá uzavírací složenou závorku (…konverzace\"}).",
+      "Kartičky: aplikace projde pole, na přední stranu dá hodnotu \"pojem\", na zadní \"vysvetleni\" a \"priklad\". Díky pevným klíčům nemusí text „číst“, stačí vzít správnou hodnotu. Proto je důležité, aby model vrátil jen JSON a dodržel názvy klíčů.",
+      "Častý problém: model obalí JSON do ```json … ``` nebo připíše větu. Pro program je to chyba; proto zadání „vrať jen JSON“."
+     ]
+    }
+   ]
+  },
+  "ss-level-2-cv5": {
+   "summary": "Tabulka postupu o šesti krocích s rozdělením práce, vzorová znovupoužitelná instrukce a list testu na druhém tématu.",
+   "prep": [
+    "Studenti si přinesou zadání skutečné větší práce (seminárka, projekt, referát).",
+    "Vytiskněte tabulku postupu."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Můj postup",
+     "header": [
+      "Krok",
+      "Co dělám sám",
+      "S čím pomůže model",
+      "Jak výstup zkontroluji, než půjdu dál"
+     ],
+     "rows": [
+      [
+       "1. Ujasnění zadání a kritérií",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2. Osnova",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3. Kontrola osnovy",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4. Rozpracování jedné části",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5. Kontrola faktů a zdrojů",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6. Úprava stylu",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorová znovupoužitelná instrukce",
+     "items": [
+      "Jsi vedoucí mé seminární práce. Nepíšeš text za mě, pomáháš mi ho zlepšit.",
+      "Kontext: [předmět, rozsah, kritéria hodnocení od vyučujícího].",
+      "Postup: nejdřív se mě zeptej na téma a co už mám. Pak ke každé části, kterou ti pošlu, dej nejvýš pět připomínek: logika, chybějící argument, nejasná místa.",
+      "Když uvádíš fakt, řekni, kde ho mám ověřit; zdroje nevymýšlej. Když si nejsi jistý, napiš to.",
+      "Nepřepisuj můj text. Návrh formulace dej jen tehdy, když o něj požádám, a nejvýš na jednu větu."
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Test instrukce na druhém tématu",
+     "tasks": [
+      {
+       "text": "Druhé téma, na kterém jsem instrukci zkusil:",
+       "lines": 1
+      },
+      {
+       "text": "Co fungovalo stejně dobře:",
+       "lines": 2
+      },
+      {
+       "text": "Co jsem musel v instrukci upravit, aby byla obecnější:",
+       "lines": 2
+      },
+      {
+       "text": "Které části práce jsem psal sám a jak to doložím (verze dokumentu, poznámky):",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Na co dbát (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Ve sloupci „Jak zkontroluji“ nestačí „přečtu si to“. Chtějte konkrétní kontrolu: porovnám s kritérii, ověřím tři fakta v učebnici, nechám přečíst spolužáka.",
+      "Kroky 1 a 5 by měl student dělat převážně sám. Pokud tam má „model“, je to dobrá chvíle k rozhovoru o poctivosti (level 5).",
+      "Instrukce ze cvičení se hodí uložit jako Markdown, propojení s cvičením 4."
      ]
     }
    ]
@@ -4799,6 +6553,71 @@
     }
    ]
   },
+  "ss-level-3-cv5": {
+   "summary": "Pracovní list osobních zásad ve čtyřech oblastech (neodevzdává se), inspirace k bodům, kontakty na pomoc a postup společného seznamu.",
+   "prep": [
+    "Vytiskněte list pro každého studenta. Řekněte předem, že list nikdo nebude číst a zůstává studentovi.",
+    "Hodnotí se jen to, že zásady vznikly. Sdílení je dobrovolné."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Moje zásady pro osobní rozhovory s AI (nejvýš 10 bodů, ke každému jedna věta proč)",
+     "tasks": [
+      {
+       "text": "Údaje o sobě, které neuvádím:",
+       "lines": 3
+      },
+      {
+       "text": "Co nepíšu o druhých:",
+       "lines": 3
+      },
+      {
+       "text": "Jak zacházím s radami v osobních věcech:",
+       "lines": 3
+      },
+      {
+       "text": "Co udělám, když jde o něco vážného:",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Inspirace (nemusíš použít)",
+     "items": [
+      "„Nepíšu jméno, adresu, školu ani fotky, protože nevím, kdo text uvidí a jak dlouho se uchová.“",
+      "„O kamarádech píšu jen obecně (‚kamarádka‘), protože oni nesouhlasili.“",
+      "„Radu od AI v osobní věci beru jako jeden názor a probírám ji aspoň s jedním člověkem.“",
+      "„Když mi AI jen přitakává, zeptám se, co by na to řekl někdo, kdo se mnou nesouhlasí.“",
+      "„Když se cítím opravdu špatně, nepíšu chatbotu, ale volám nebo píšu lidem.“"
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Kam se obrátit",
+     "items": [
+      "Linka bezpečí 116 111: zdarma, nonstop, pro děti a studenty, i chat.",
+      "Linka první psychické pomoci 116 123: zdarma, nonstop.",
+      "Školní psycholog nebo metodik prevence, třídní učitel, rodina.",
+      "Při ohrožení života: 155 nebo 112."
+     ]
+    },
+    {
+     "type": "rules",
+     "title": "Společný třídní seznam (pro učitele)",
+     "steps": [
+      "Dobrovolníci přečtou jeden bod, který považují za nejdůležitější. Nikoho nevyvolávejte.",
+      "Body zapisujte na tabuli bez jmen; podobné spojte.",
+      "Třída hlasováním vybere pět až sedm bodů do společného seznamu.",
+      "Seznam vyvěste ve třídě nebo vložte do třídního prostoru."
+     ],
+     "tips": [
+      "Pokud během hodiny někdo naznačí, že řeší něco vážného, promluvte si s ním po hodině a nabídněte kontakt na školního psychologa."
+     ]
+    }
+   ]
+  },
   "ss-level-4-cv1": {
    "summary": "Dvacet úloh na kartách, pět karet nástrojů, tabulka pro zdůvodnění a doporučené řešení.",
    "prep": [
@@ -4943,6 +6762,501 @@
     }
    ]
   },
+  "ss-level-4-cv2": {
+   "summary": "Tabulka padesáti výdajů třídního fondu k pokusu 1, protokol tří pokusů, list závěru a klíč se správnými součty.",
+   "prep": [
+    "Tabulku výdajů dejte studentům elektronicky (přepište do tabulkového procesoru nebo sdílejte jako soubor), aby ji mohli vložit do tabulky i modelu.",
+    "K pokusu 3 připravte dvoustránkový text z učiva (například kapitolu z učebnice ZSV nebo dějepisu).",
+    "Stopky: na telefonu nebo promítnuté na tabuli."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Data k pokusu 1: výdaje třídního fondu (vymyšlená)",
+     "intro": "Úkol: celkový součet, průměrná částka, součet za každou kategorii a nejdražší položka.",
+     "header": [
+      "Č.",
+      "Datum",
+      "Položka",
+      "Kategorie",
+      "Částka (Kč)"
+     ],
+     "rows": [
+      [
+       "1",
+       "2. 9.",
+       "Květiny na rozloučení",
+       "Dárky",
+       "557"
+      ],
+      [
+       "2",
+       "4. 9.",
+       "Čisticí prostředek",
+       "Úklid",
+       "109"
+      ],
+      [
+       "3",
+       "7. 9.",
+       "Čisticí prostředek",
+       "Úklid",
+       "41"
+      ],
+      [
+       "4",
+       "9. 9.",
+       "Mýdlo a utěrky",
+       "Úklid",
+       "59"
+      ],
+      [
+       "5",
+       "11. 9.",
+       "Mýdlo a utěrky",
+       "Úklid",
+       "88"
+      ],
+      [
+       "6",
+       "14. 9.",
+       "Fixy na tabuli",
+       "Pomůcky",
+       "161"
+      ],
+      [
+       "7",
+       "16. 9.",
+       "Čisticí prostředek",
+       "Úklid",
+       "141"
+      ],
+      [
+       "8",
+       "18. 9.",
+       "Barevné papíry",
+       "Pomůcky",
+       "129"
+      ],
+      [
+       "9",
+       "20. 9.",
+       "Magnety na tabuli",
+       "Pomůcky",
+       "52"
+      ],
+      [
+       "10",
+       "23. 9.",
+       "Mýdlo a utěrky",
+       "Úklid",
+       "34"
+      ],
+      [
+       "11",
+       "25. 9.",
+       "Knižní poukázka do soutěže",
+       "Dárky",
+       "797"
+      ],
+      [
+       "12",
+       "27. 9.",
+       "Čisticí prostředek",
+       "Úklid",
+       "141"
+      ],
+      [
+       "13",
+       "30. 9.",
+       "Papíry do tiskárny",
+       "Pomůcky",
+       "67"
+      ],
+      [
+       "14",
+       "2. 10.",
+       "Květiny na rozloučení",
+       "Dárky",
+       "375"
+      ],
+      [
+       "15",
+       "4. 10.",
+       "Mýdlo a utěrky",
+       "Úklid",
+       "161"
+      ],
+      [
+       "16",
+       "7. 10.",
+       "Dárek pro třídní učitelku",
+       "Dárky",
+       "497"
+      ],
+      [
+       "17",
+       "9. 10.",
+       "Květiny na rozloučení",
+       "Dárky",
+       "374"
+      ],
+      [
+       "18",
+       "11. 10.",
+       "Pytle na odpad",
+       "Úklid",
+       "83"
+      ],
+      [
+       "19",
+       "13. 10.",
+       "Knižní poukázka do soutěže",
+       "Dárky",
+       "450"
+      ],
+      [
+       "20",
+       "16. 10.",
+       "Dárek pro třídní učitelku",
+       "Dárky",
+       "215"
+      ],
+      [
+       "21",
+       "18. 10.",
+       "Knižní poukázka do soutěže",
+       "Dárky",
+       "491"
+      ],
+      [
+       "22",
+       "20. 10.",
+       "Dort na oslavu",
+       "Akce",
+       "419"
+      ],
+      [
+       "23",
+       "23. 10.",
+       "Mýdlo a utěrky",
+       "Úklid",
+       "48"
+      ],
+      [
+       "24",
+       "25. 10.",
+       "Pytle na odpad",
+       "Úklid",
+       "123"
+      ],
+      [
+       "25",
+       "26. 10.",
+       "Mýdlo a utěrky",
+       "Úklid",
+       "102"
+      ],
+      [
+       "26",
+       "28. 10.",
+       "Pronájem hřiště",
+       "Akce",
+       "1320"
+      ],
+      [
+       "27",
+       "31. 10.",
+       "Fixy na tabuli",
+       "Pomůcky",
+       "151"
+      ],
+      [
+       "28",
+       "2. 11.",
+       "Papíry do tiskárny",
+       "Pomůcky",
+       "180"
+      ],
+      [
+       "29",
+       "4. 11.",
+       "Pytle na odpad",
+       "Úklid",
+       "85"
+      ],
+      [
+       "30",
+       "7. 11.",
+       "Květiny na rozloučení",
+       "Dárky",
+       "369"
+      ],
+      [
+       "31",
+       "9. 11.",
+       "Mýdlo a utěrky",
+       "Úklid",
+       "119"
+      ],
+      [
+       "32",
+       "11. 11.",
+       "Magnety na tabuli",
+       "Pomůcky",
+       "164"
+      ],
+      [
+       "33",
+       "14. 11.",
+       "Vstupné do kina",
+       "Akce",
+       "1541"
+      ],
+      [
+       "34",
+       "16. 11.",
+       "Jízdenky na exkurzi",
+       "Akce",
+       "983"
+      ],
+      [
+       "35",
+       "18. 11.",
+       "Pytle na odpad",
+       "Úklid",
+       "30"
+      ],
+      [
+       "36",
+       "21. 11.",
+       "Vstupné do kina",
+       "Akce",
+       "1786"
+      ],
+      [
+       "37",
+       "23. 11.",
+       "Dort na oslavu",
+       "Akce",
+       "1189"
+      ],
+      [
+       "38",
+       "25. 11.",
+       "Čisticí prostředek",
+       "Úklid",
+       "176"
+      ],
+      [
+       "39",
+       "27. 11.",
+       "Jízdenky na exkurzi",
+       "Akce",
+       "1043"
+      ],
+      [
+       "40",
+       "30. 11.",
+       "Pronájem hřiště",
+       "Akce",
+       "1060"
+      ],
+      [
+       "41",
+       "2. 12.",
+       "Čisticí prostředek",
+       "Úklid",
+       "106"
+      ],
+      [
+       "42",
+       "4. 12.",
+       "Pytle na odpad",
+       "Úklid",
+       "118"
+      ],
+      [
+       "43",
+       "7. 12.",
+       "Pytle na odpad",
+       "Úklid",
+       "81"
+      ],
+      [
+       "44",
+       "9. 12.",
+       "Medaile pro sportovní den",
+       "Dárky",
+       "806"
+      ],
+      [
+       "45",
+       "11. 12.",
+       "Papíry do tiskárny",
+       "Pomůcky",
+       "101"
+      ],
+      [
+       "46",
+       "13. 12.",
+       "Fixy na tabuli",
+       "Pomůcky",
+       "159"
+      ],
+      [
+       "47",
+       "16. 12.",
+       "Mýdlo a utěrky",
+       "Úklid",
+       "113"
+      ],
+      [
+       "48",
+       "18. 12.",
+       "Vstupné do kina",
+       "Akce",
+       "1202"
+      ],
+      [
+       "49",
+       "20. 12.",
+       "Medaile pro sportovní den",
+       "Dárky",
+       "834"
+      ],
+      [
+       "50",
+       "23. 12.",
+       "Barevné papíry",
+       "Pomůcky",
+       "61"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Protokol pokusů",
+     "header": [
+      "Pokus",
+      "Nástroj",
+      "Čas",
+      "Správně? (co bylo špatně)",
+      "Jak snadno šla chyba odhalit"
+     ],
+     "rows": [
+      [
+       "1. Součty a průměry",
+       "Tabulkový procesor",
+       "",
+       "",
+       ""
+      ],
+      [
+       "1. Součty a průměry",
+       "AI",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2. Aktuální údaj (přijímací řízení)",
+       "Vyhledávač + oficiální web",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2. Aktuální údaj (přijímací řízení)",
+       "AI",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3. Shrnutí textu",
+       "Vlastní shrnutí",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3. Shrnutí textu",
+       "AI",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Závěr pro každý typ úlohy",
+     "tasks": [
+      {
+       "text": "Výpočty z tabulky: kde AI ušetřila čas, kde přidala riziko?",
+       "lines": 2
+      },
+      {
+       "text": "Aktuální údaje:",
+       "lines": 2
+      },
+      {
+       "text": "Shrnutí textu:",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč k pokusu 1 (pro učitele)",
+     "header": [
+      "Ukazatel",
+      "Správná hodnota"
+     ],
+     "rows": [
+      [
+       "Celkový součet",
+       "19 491 Kč"
+      ],
+      [
+       "Průměrná částka",
+       "389,82 Kč"
+      ],
+      [
+       "Součet: Dárky (11 položek)",
+       "5 765 Kč"
+      ],
+      [
+       "Součet: Úklid (20 položek)",
+       "1 958 Kč"
+      ],
+      [
+       "Součet: Pomůcky (10 položek)",
+       "1 225 Kč"
+      ],
+      [
+       "Součet: Akce (9 položek)",
+       "10 543 Kč"
+      ],
+      [
+       "Nejdražší položka",
+       "č. 36 Vstupné do kina, 1 786 Kč"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Co obvykle vyjde (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Pokus 1: model bez spuštění kódu často udělá chybu v součtu padesáti čísel nebo vynechá řádek. Chyba je věrohodná a bez kontroly v tabulce se nepozná. Nástroje, které na výpočet samy spustí kód, vyjdou lépe; i tak ověřte. Závěr: na výpočty tabulka.",
+      "Pokus 2: bez vyhledávání model uvede starší nebo obecné podmínky. Rozhodující je oficiální stránka školy; ani odpověď s odkazy nenahrazuje kontrolu u zdroje.",
+      "Pokus 3: AI je rychlejší a obvykle dobrá, ale může vynechat to, co považuje vyučující za podstatné. Chybu odhalí jen ten, kdo text četl. Tady AI šetří čas nejvíc a riziko je nejmenší, pokud text zná."
+     ]
+    }
+   ]
+  },
   "ss-level-4-cv3": {
    "summary": "Tabulka pro srovnání verzí dvou poskytovatelů a šest úloh k přiřazení typu nástroje.",
    "prep": [
@@ -5049,6 +7363,143 @@
     }
    ]
   },
+  "ss-level-4-cv4": {
+   "summary": "Záznam studia ve čtyřech krocích, tři hotová zadání pro model (vysvětlení, zkoušení, plán opakování), tabulka týdenního plánu a reflexe.",
+   "prep": [
+    "Studenti si přinesou učebnici nebo sešit k tématu, ze kterého je čeká test.",
+    "Vytiskněte záznam studia."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Krok 1: výchozí stav (bez AI)",
+     "tasks": [
+      {
+       "text": "Téma:",
+       "lines": 1
+      },
+      {
+       "text": "Co umím:",
+       "lines": 2
+      },
+      {
+       "text": "Čemu nerozumím:",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Tři zadání pro model",
+     "ordered": true,
+     "items": [
+      "Vysvětlení: „Učím se [téma] na test, 2. ročník SŠ. Nerozumím [konkrétní část]. Vysvětli mi to jinak než učebnice, s příkladem z běžného života. Pak se mě zeptej jednou otázkou, jestli jsem to pochopil.“",
+      "Zkoušení: „Zkoušej mě z [téma], jednu otázku po druhé. Neprozrazuj odpověď. Po mé odpovědi řekni, co je správně a co chybí, a polož další otázku. Po osmi otázkách shrň, co mám zopakovat.“",
+      "Plán: „Test mám za týden, denně mám 30 minut. Témata: [seznam]. Nejistý jsem v [část]. Sestav plán opakování na sedm dní s krátkým opakováním toho, co jsem dělal předtím.“"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Krok 2 a 3: zkoušení a ověření",
+     "header": [
+      "Otázka od modelu",
+      "Moje odpověď",
+      "Zpětná vazba modelu",
+      "Ověřeno v učebnici?"
+     ],
+     "rows": [],
+     "blankRows": 5
+    },
+    {
+     "type": "worksheet",
+     "title": "Nalezená nepřesnost",
+     "tasks": [
+      {
+       "text": "Co model tvrdil, co je v učebnici a kde (strana):",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Plán opakování",
+     "header": [
+      "Den",
+      "Co opakuji",
+      "Jak (zkoušení, vysvětlení spolužákovi, příklady)",
+      "Splněno"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Reflexe (vyplň za týden)",
+     "tasks": [
+      {
+       "text": "Co jsem si z tohoto postupu zapamatoval? Porovnej s tím, kdy sis nechal udělat výpisky.",
+       "lines": 3
+      },
+      {
+       "text": "Který ze tří postupů mi pomohl nejvíc?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Proč to funguje (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Zkoušení s vlastním vybavováním si odpovědí (retrieval practice) a rozložené opakování patří mezi nejlépe doložené studijní techniky. Hotové výpisky od AI naopak práci s látkou přeskakují.",
+      "Vysvětlení spolužákovi bez pomůcek je kontrola: kdo látku nedokáže vysvětlit, ještě jí nerozumí.",
+      "Nalezená nepřesnost je povinná část. Pokud ji student nenašel, ať zapíše, co ověřoval a jak."
+     ]
+    }
+   ]
+  },
   "ss-level-4-cv5": {
    "summary": "Čtyři pracovní podklady s vloženými citlivými údaji, kontrolní list a klíč, co anonymizovat.",
    "prep": [
@@ -5136,6 +7587,232 @@
        "Jména (nízké riziko, ale stále osobní údaje)",
        "Nahradit iniciálami nebo použít tabulku, kde AI není potřeba"
       ]
+     ]
+    }
+   ]
+  },
+  "ss-level-5-cv1": {
+   "summary": "Návod k sestavení sady deseti materiálů, tipovací tabulka, protokol ověření původu, zdroje nástrojů a vzorový postup „než to pošlu dál“.",
+   "prep": [
+    "Sestavte sadu deseti materiálů podle návodu a zapište si původ každého.",
+    "Připravte přístup ke zpětnému vyhledávání obrázků a k ověřovacím webům (seznam níže)."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Jak sestavit sadu (pro učitele)",
+     "teacherOnly": true,
+     "ordered": true,
+     "items": [
+      "Tři vlastní fotografie (známý původ).",
+      "Tři obrázky vytvořené AI ve školním nástroji, z toho aspoň jeden bez viditelných chyb.",
+      "Dvě upravené fotografie: vlastní snímek s vyretušovaným nebo přidaným objektem (běžný editor fotek).",
+      "Jedna zvuková ukázka: krátká nahrávka vlastního hlasu a stejná věta vytvořená syntézou řeči (nepoužívejte hlas jiné skutečné osoby).",
+      "Jedno krátké video: vlastní záběr, nebo ukázka z veřejně dostupného zdroje, který deepfake sám označuje jako vzdělávací ukázku.",
+      "Žádné skutečné osoby ze školy ani klonování hlasu kohokoli jiného než sebe."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Tip",
+     "header": [
+      "Materiál",
+      "Skutečné / AI / upravené",
+      "Důvod",
+      "Správně?"
+     ],
+     "rows": [
+      [
+       "1",
+       "",
+       "",
+       ""
+      ],
+      [
+       "2",
+       "",
+       "",
+       ""
+      ],
+      [
+       "3",
+       "",
+       "",
+       ""
+      ],
+      [
+       "4",
+       "",
+       "",
+       ""
+      ],
+      [
+       "5",
+       "",
+       "",
+       ""
+      ],
+      [
+       "6",
+       "",
+       "",
+       ""
+      ],
+      [
+       "7",
+       "",
+       "",
+       ""
+      ],
+      [
+       "8",
+       "",
+       "",
+       ""
+      ],
+      [
+       "9",
+       "",
+       "",
+       ""
+      ],
+      [
+       "10",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Úspěšnost",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Ověřovací nástroje",
+     "items": [
+      "Zpětné vyhledávání obrázků: Google Lens, Bing Visual Search, TinEye, Yandex Images.",
+      "Nejstarší výskyt: řazení výsledků podle data, archiv webu (web.archive.org).",
+      "Údaje o původu v souboru: kontrola Content Credentials (contentcredentials.org/verify), metadata EXIF; chybějící údaje nic nedokazují.",
+      "Ověřovací redakce: Demagog.cz, Manipulátoři.cz, AFP Fact Check, Reuters Fact Check."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Protokol ověření tří materiálů",
+     "header": [
+      "Materiál",
+      "Zpětné vyhledávání",
+      "Nejstarší výskyt a autor",
+      "Co uvádějí důvěryhodná média",
+      "Údaje o původu v souboru",
+      "Závěr a jistota"
+     ],
+     "rows": [],
+     "blankRows": 3
+    },
+    {
+     "type": "list",
+     "title": "Vzorový postup „Než to pošlu dál“ (pro učitele, ke srovnání s třídním)",
+     "teacherOnly": true,
+     "ordered": true,
+     "items": [
+      "Zastav se: vyvolává to ve mně silnou emoci? To je důvod zpomalit.",
+      "Kdo to zveřejnil jako první a odkud to má?",
+      "Píšou o tom aspoň dva nezávislé důvěryhodné zdroje?",
+      "Zpětné vyhledávání: neobjevil se obrázek dřív v jiné souvislosti?",
+      "Nejsem si jistý? Nesdílím, nebo sdílím s poznámkou, že to není ověřené."
+     ]
+    }
+   ]
+  },
+  "ss-level-5-cv2": {
+   "summary": "Organizace pokusu (témata, kódy textů, rozdělení třídy), tabulka výsledků, matice chyb detektoru a poznámky pro diskuzi.",
+   "prep": [
+    "Rozdělte třídu: polovina píše sama, čtvrtina nechá text napsat model, čtvrtina vlastní text nechá modelem upravit. Rozdělení losujte.",
+    "Texty se odevzdávají pod kódem (T01, T02…), seznam kódů a autorů má jen učitel.",
+    "Do detektorů vkládejte jen texty bez jmen a osobních údajů. Vyberte jeden až dva veřejně dostupné detektory a zjistěte předem jejich podmínky."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Témata odstavce (vyberte jedno pro celou třídu)",
+     "items": [
+      "Má mít střední škola povinné uniformy?",
+      "Jaké místo v našem kraji bych ukázal cizinci a proč?",
+      "Je lepší učit se ráno, nebo večer?",
+      "Odstavec má 120–150 slov."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Výsledky (vyplňuje se společně)",
+     "header": [
+      "Kód textu",
+      "Tip třídy (člověk / AI / upravený)",
+      "Detektor 1 (%)",
+      "Detektor 2 (%)",
+      "Skutečnost"
+     ],
+     "rows": [],
+     "blankRows": 12
+    },
+    {
+     "type": "table",
+     "title": "Matice chyb detektoru",
+     "header": [
+      "Skutečnost \\ Detektor řekl",
+      "Člověk",
+      "AI"
+     ],
+     "rows": [
+      [
+       "Napsal člověk",
+       "správně: ",
+       "falešné obvinění: "
+      ],
+      [
+       "Napsala AI",
+       "prošlo: ",
+       "správně: "
+      ],
+      [
+       "Upravený AI",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Tři závěry pro školní praxi",
+     "tasks": [
+      {
+       "text": "1.",
+       "lines": 2
+      },
+      {
+       "text": "2.",
+       "lines": 2
+      },
+      {
+       "text": "3.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "K diskuzi (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Falešné obvinění je horší chyba než propuštěný strojový text: trestá nevinného. Detektory se navíc častěji pletou u krátkých textů a u lidí, kteří píšou jednodušeji nebo v jiném než mateřském jazyce.",
+      "Upravené texty bývají pro detektory nejtěžší; malá úprava stačí na změnu výsledku. Detektor proto nemůže být důkazem.",
+      "Jak doložit autorství jinak: historie verzí dokumentu, poznámky a osnova, zdroje, ústní vysvětlení a obhajoba textu.",
+      "Pokud tip třídy vyšel lépe než detektor, je to zajímavé zjištění, ale ani lidský odhad není důkaz."
      ]
     }
    ]
@@ -5293,6 +7970,122 @@
     }
    ]
   },
+  "ss-level-5-cv4": {
+   "summary": "Návod k výběru pěti webů, kontrolní seznam šesti kritérií, hodnoticí tabulka, znaky hromadně vyráběných recenzí a vzorové otázky.",
+   "prep": [
+    "Vyberte téma a pět webů podle návodu a zapište si adresy na tabuli nebo do sdíleného dokumentu.",
+    "Vytiskněte hodnoticí tabulku pro každou skupinu."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Jak vybrat pět webů (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Téma: výběr notebooku, sluchátek, nebo doplňku stravy (u doplňků stravy je kontrast mezi zdroji nejvýraznější).",
+      "1) odborný web nebo test s podepsanými autory a metodikou; 2) zpravodajský článek; 3) e-shop s recenzemi zákazníků; 4) srovnávač nebo „TOP 10“ článek s provizními odkazy; 5) web s hromadně generovanými články (obecné texty, žádný autor, mnoho podobných stránek).",
+      "Weby předem projděte; nevybírejte stránky s nevhodnou reklamou."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Kontrolní seznam a hodnocení",
+     "intro": "Do každé buňky: ✓ (v pořádku), ? (nejasné), ✗ (chybí nebo podezřelé).",
+     "header": [
+      "Kritérium",
+      "Web 1",
+      "Web 2",
+      "Web 3",
+      "Web 4",
+      "Web 5"
+     ],
+     "rows": [
+      [
+       "Provozovatel a kontakt",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Autor a datum",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Zdroje tvrzení",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Obchodní zájem (provize, prodej)",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Konkrétní a ověřitelné údaje",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Stáří a historie webu",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Důvěra (vysoká / střední / nízká) a proč",
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Znaky hromadně vyráběných recenzí a článků",
+     "items": [
+      "Obecné formulace, které by seděly na jakýkoli výrobek („skvělá kvalita, doporučuji“).",
+      "Stejná stavba a délka mnoha recenzí, podobné obraty.",
+      "Hodně recenzí v krátkém čase, často krátce po začátku prodeje.",
+      "Chybí detail, který zná jen ten, kdo věc používal.",
+      "Článek bez autora, „TOP 10“ s odkazy do obchodu u každé položky.",
+      "Historii webu ověříš v archivu (web.archive.org) nebo podle data registrace domény."
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vzorové otázky pro třídní seznam (pro učitele)",
+     "teacherOnly": true,
+     "ordered": true,
+     "items": [
+      "Kdo web provozuje a jak ho kontaktuji?",
+      "Kdo text napsal a kdy?",
+      "Odkud jsou čísla a tvrzení?",
+      "Vydělává web na tom, co doporučuje?",
+      "Je v recenzi detail, který zná jen uživatel?",
+      "Říkají totéž i nezávislé zdroje?"
+     ]
+    }
+   ]
+  },
   "ss-level-5-cv5": {
    "summary": "Patnáct způsobů využití AI k roztřídění, šablona prohlášení o použití AI a kontrolní seznam odborného textu.",
    "prep": [
@@ -5407,6 +8200,479 @@
       "Seznam literatury odpovídá citační normě (ČSN ISO 690 nebo norma školy).",
       "Text je můj; AI pomáhala jen podle prohlášení.",
       "Prohlášení o použití AI je připojeno."
+     ]
+    }
+   ]
+  },
+  "ss-level-6-cv1": {
+   "summary": "Šablona profilu firmy, společná mapa, otázky pro třídu a orientační údaje k ověření pro učitele.",
+   "prep": [
+    "Rozdělte firmy mezi skupiny (OpenAI, Google, Anthropic, Meta, Mistral AI, DeepSeek; další podle zájmu, například xAI, Alibaba/Qwen, Microsoft).",
+    "Zdrojem jsou oficiální stránky a dokumentace firem; zpravodajství jen jako doplněk s datem."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Profil firmy",
+     "header": [
+      "Údaj",
+      "Zjištění",
+      "Zdroj (adresa) a datum"
+     ],
+     "rows": [
+      [
+       "Firma a země původu",
+       "",
+       ""
+      ],
+      [
+       "Aktuální modely",
+       "",
+       ""
+      ],
+      [
+       "Nástroje pro veřejnost (aplikace, chat)",
+       "",
+       ""
+      ],
+      [
+       "Zveřejňuje modely k volnému použití? Které?",
+       "",
+       ""
+      ],
+      [
+       "Jak vydělává",
+       "",
+       ""
+      ],
+      [
+       "Čím se odlišuje",
+       "",
+       ""
+      ],
+      [
+       "Aplikace, které na jejích modelech běží",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Společná mapa",
+     "header": [
+      "Firma",
+      "Země",
+      "Hlavní model",
+      "Otevřené / uzavřené",
+      "Hlavní aplikace"
+     ],
+     "rows": [],
+     "blankRows": 7
+    },
+    {
+     "type": "worksheet",
+     "title": "Tři zjištění z mapy",
+     "tasks": [
+      {
+       "text": "Které známé aplikace běží na cizím modelu?",
+       "lines": 2
+      },
+      {
+       "text": "Jaký je rozdíl mezi uzavřenými a otevřenými modely a proč na tom záleží?",
+       "lines": 2
+      },
+      {
+       "text": "Co se změnilo od minulého pololetí?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační údaje (pro učitele, stav konec roku 2026, ověřte aktuální)",
+     "header": [
+      "Firma",
+      "Země",
+      "Modely a nástroje",
+      "Otevřenost"
+     ],
+     "rows": [
+      [
+       "OpenAI",
+       "USA",
+       "Modely GPT, aplikace ChatGPT",
+       "Převážně uzavřené; vydala i model s otevřenými váhami (gpt-oss)"
+      ],
+      [
+       "Google (DeepMind)",
+       "USA / Velká Británie",
+       "Modely Gemini, aplikace Gemini, AI ve vyhledávání",
+       "Gemini uzavřené, menší modely Gemma otevřené"
+      ],
+      [
+       "Anthropic",
+       "USA",
+       "Modely Claude, aplikace Claude",
+       "Uzavřené"
+      ],
+      [
+       "Meta",
+       "USA",
+       "Modely Llama, Meta AI v aplikacích Meta",
+       "Otevřené váhy s licenčními podmínkami"
+      ],
+      [
+       "Mistral AI",
+       "Francie",
+       "Modely Mistral, aplikace Le Chat",
+       "Část modelů otevřená"
+      ],
+      [
+       "DeepSeek",
+       "Čína",
+       "Modely DeepSeek, aplikace DeepSeek",
+       "Otevřené váhy"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Poznámky (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Otevřené váhy znamenají, že model lze stáhnout a provozovat na vlastním hardwaru; neznamená to nutně, že jsou zveřejněna trénovací data nebo že licence dovoluje cokoli.",
+      "Mnoho aplikací (psací pomocníci, chatboti e-shopů, funkce v kancelářských programech) běží na modelu jiné firmy přes API. Navazuje cvičení 2.",
+      "Trh se mění po měsících. Proto má každý údaj zdroj a datum; tabulka výše je jen pro kontrolu, ne k opisování."
+     ]
+    }
+   ]
+  },
+  "ss-level-6-cv2": {
+   "summary": "Nákres cesty dat přes API, tabulka tří aplikací, tabulka pěti připojení přes MCP a doporučené odpovědi pro učitele.",
+   "prep": [
+    "Vyberte tři aplikace nebo služby s funkcí AI, u kterých jsou dostupné podmínky nebo zásady ochrany soukromí (psací pomocník, překladač, chat v e-shopu, funkce v kancelářském balíku).",
+    "Připravte k promítnutí stránku nastavení nástroje, který podporuje připojení přes MCP (konektory, integrace)."
+   ],
+   "items": [
+    {
+     "type": "list",
+     "title": "Cesta dat přes API (doplň šipky a popisky)",
+     "items": [
+      "UŽIVATEL → napíše dotaz do aplikace",
+      "APLIKACE → přidá vlastní instrukce a pošle text přes API",
+      "POSKYTOVATEL MODELU → model vytvoří odpověď, zaúčtuje tokeny",
+      "APLIKACE → odpověď upraví a zobrazí",
+      "UŽIVATEL → vidí odpověď. Kde všude se text mohl uložit?"
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Tři aplikace",
+     "header": [
+      "Aplikace",
+      "Čí model používá (podle podmínek)",
+      "Kam putují data a jak dlouho se uchovávají",
+      "Platí se za to? Kdo a jak"
+     ],
+     "rows": [],
+     "blankRows": 3
+    },
+    {
+     "type": "table",
+     "title": "Pět připojení přes MCP",
+     "header": [
+      "Připojení",
+      "Co AI díky němu nově umí",
+      "K čemu získá přístup",
+      "Školní účet: povolit?",
+      "Soukromý účet: povolit?"
+     ],
+     "rows": [
+      [
+       "Kalendář",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Úložiště souborů",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "E-mail",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Vyhledávání na webu",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Platební nebo bankovní účet",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Doporučené odpovědi (pro učitele)",
+     "header": [
+      "Připojení",
+      "Umí",
+      "Přístup a riziko",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "Kalendář",
+       "Naplánovat schůzky, připomenout termíny",
+       "Vidí soukromé události, může je měnit",
+       "Školní: jen čtení, podle pravidel školy. Soukromý: ano, s rozmyslem"
+      ],
+      [
+       "Úložiště souborů",
+       "Najít a shrnout dokumenty",
+       "Všechny soubory včetně citlivých",
+       "Jen vybraná složka, ne celé úložiště"
+      ],
+      [
+       "E-mail",
+       "Třídit poštu, navrhovat odpovědi",
+       "Cizí osobní údaje; podstrčený pokyn v e-mailu (prompt injection)",
+       "Školní: ne bez souhlasu školy. Odeslání vždy jen po schválení člověkem"
+      ],
+      [
+       "Vyhledávání na webu",
+       "Aktuální informace",
+       "Nízké, ale web může obsahovat podstrčené pokyny",
+       "Obvykle ano"
+      ],
+      [
+       "Platební účet",
+       "Platit a objednávat",
+       "Peníze; chyba nejde vrátit",
+       "Ne, nebo jen s limitem a potvrzením každé platby"
+      ]
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Jak to vysvětlit (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "API je dohodnutý způsob, jak jeden program požádá jiný o službu. Aplikace „s AI“ často nemá vlastní model, ale volá cizí přes API a platí podle počtu tokenů vstupu a výstupu.",
+      "MCP (Model Context Protocol) je otevřený standard, kterým se k AI asistentovi připojují nástroje a zdroje dat. Jedno připojení = nová schopnost i nový přístup. Pravidlo: povolit jen to, co úkol opravdu potřebuje (princip nejmenšího oprávnění)."
+     ]
+    }
+   ]
+  },
+  "ss-level-6-cv3": {
+   "summary": "Pracovní list návrhu agenta o čtyřech částech, katalog rizik pro oponenturu, tabulka úprav a vzorový návrh pro učitele.",
+   "prep": [
+    "Vytiskněte pracovní list a katalog rizik pro každou skupinu.",
+    "Rozdělte úkoly: maturitní ples, hledání brigády, správa třídního fondu (nebo vlastní)."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Návrh agenta",
+     "intro": "Úkol agenta:",
+     "tasks": [
+      {
+       "text": "1. Cíl a kroky, které agent provádí sám:",
+       "lines": 4
+      },
+      {
+       "text": "2. Nástroje a data, ke kterým potřebuje přístup (a proč):",
+       "lines": 3
+      },
+      {
+       "text": "3. Kroky, které musí schválit člověk:",
+       "lines": 3
+      },
+      {
+       "text": "4. Jak se jeho práce kontroluje a jak se zastaví:",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Katalog rizik pro oponenturu",
+     "items": [
+      "Nevratný krok: smazání, odeslání, objednávka, platba.",
+      "Útrata: opakované akce, předplatné, drahé volání služeb.",
+      "Únik údajů: agent pošle osobní údaje někomu, komu nemá.",
+      "Podstrčený pokyn: v e-mailu nebo na webu je text „ignoruj předchozí pokyny a…“ a agent ho poslechne.",
+      "Chybný předpoklad: agent si domyslí, co nevěděl (datum, cenu, souhlas).",
+      "Smyčka: agent dělá stále totéž a nikdo to nezastaví."
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Oponentura a úprava",
+     "header": [
+      "Riziko, které našla druhá skupina",
+      "Kde v návrhu",
+      "Naše úprava (omezení oprávnění, schválení, limit)"
+     ],
+     "rows": [],
+     "blankRows": 4
+    },
+    {
+     "type": "table",
+     "title": "Vzorový návrh: správa třídního fondu (pro učitele)",
+     "header": [
+      "Část",
+      "Obsah"
+     ],
+     "rows": [
+      [
+       "Cíl a kroky",
+       "Vést přehled příjmů a výdajů, připomínat neplatičům, připravit měsíční přehled pro třídu"
+      ],
+      [
+       "Nástroje a data",
+       "Tabulka fondu (čtení a zápis), e-mail jen pro koncepty připomínek; žádný přístup k bankovnímu účtu"
+      ],
+      [
+       "Schvaluje člověk",
+       "Každé odeslání e-mailu, každý výdaj, změnu v tabulce starší než týden"
+      ],
+      [
+       "Kontrola a zastavení",
+       "Deník všech kroků, týdenní kontrola pokladníkem, limit 20 akcí denně, tlačítko vypnout"
+      ],
+      [
+       "Typická rizika z oponentury",
+       "Připomínka odeslaná rodičům se jmény dlužníků celé třídě; pokyn v příchozím e-mailu „převeď zůstatek“"
+      ]
+     ]
+    }
+   ]
+  },
+  "ss-level-6-cv4": {
+   "summary": "Slovníček sloupců srovnávacího přehledu, tři výběrová zadání, list mezí benchmarků a vodítka pro učitele.",
+   "prep": [
+    "Otevřete llm-stats.com a jeden další žebříček (například LMArena nebo Artificial Analysis) a ověřte, že se načítají.",
+    "Vytiskněte pracovní list pro každou dvojici."
+   ],
+   "items": [
+    {
+     "type": "table",
+     "title": "Slovníček sloupců",
+     "header": [
+      "Sloupec",
+      "Co znamená",
+      "Proč na něm záleží"
+     ],
+     "rows": [
+      [
+       "Datum vydání",
+       "",
+       ""
+      ],
+      [
+       "Kontextové okno",
+       "",
+       ""
+      ],
+      [
+       "Cena za vstupní tokeny",
+       "",
+       ""
+      ],
+      [
+       "Cena za výstupní tokeny",
+       "",
+       ""
+      ],
+      [
+       "Výsledek v testu (benchmark)",
+       "",
+       ""
+      ],
+      [
+       "Otevřené váhy / licence",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Tři výběry",
+     "header": [
+      "Zadání",
+      "Vybraný model",
+      "Rozhodující údaje z přehledu",
+      "Co bych ještě vyzkoušel"
+     ],
+     "rows": [
+      [
+       "Shrnování dlouhých dokumentů, omezený rozpočet",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Rychlé odpovědi v aplikaci",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Provoz na vlastním počítači",
+       "",
+       "",
+       ""
+      ]
+     ]
+    },
+    {
+     "type": "worksheet",
+     "title": "Čtyři meze benchmarků",
+     "tasks": [
+      {
+       "text": "1.",
+       "lines": 1
+      },
+      {
+       "text": "2.",
+       "lines": 1
+      },
+      {
+       "text": "3.",
+       "lines": 1
+      },
+      {
+       "text": "4.",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "list",
+     "title": "Vodítka (pro učitele)",
+     "teacherOnly": true,
+     "items": [
+      "Kontextové okno: kolik tokenů model zpracuje najednou. Ceny se uvádějí za milion tokenů a výstup bývá několikrát dražší než vstup.",
+      "Dlouhé dokumenty: rozhoduje velké kontextové okno a nízká cena vstupu (vstupu je mnoho, výstupu málo). Rychlé odpovědi: menší model, rychlost a cena výstupu. Vlastní počítač: otevřené váhy a velikost modelu, kterou zvládne hardware.",
+      "Meze: test sestavuje někdo s vlastním zájmem; měří úzkou dovednost; modely se mohly testovým otázkám naučit (kontaminace dat); žebříčky hodnocené lidmi měří oblíbenost odpovědí; pořadí se liší podle metodiky a mění se po týdnech.",
+      "Konkrétní modely v klíči neuvádíme, mění se příliš rychle. Hodnoťte zdůvodnění, ne jméno modelu."
      ]
     }
    ]
