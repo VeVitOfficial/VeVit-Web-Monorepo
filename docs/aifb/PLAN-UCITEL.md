@@ -48,6 +48,8 @@ Hotovo 2026-11-10 (1. stupeň a cvičení): čtyři nové lekce 1. stupně (A5 K
 
 Hotovo 2026-11-09 (portál `/edu/school`, migrace 029): U1 zadání s termínem a poznámkou, U7 průběh žáka ve škole se ukládá na server (`edu_lesson_progress`), U8 přehled splněno / po termínu u každého úkolu a tabulka žák × lekce, U9 reset průběhu žáka v detailu třídy. U2–U6 mají v menu učitele stránku s popisem, funkce zatím chybí.
 
+Doplněno 2026-12-09 (materiály a teorie, návrh k revizi vlastníkem): materiály k tisku má všech 80 cvičení základní osnovy; materiály lze připojit i k teorii a každá teorie levelů 1–6 (2. stupeň, SŠ) má opakovací test s klíčem; 12 opakovacích kvízů k teoriím (`pupil-pilots.json`, stav draft); teorie levelů 3–6 rozšířena (nastavení soukromí, AI společníci, skrytá cena AI, značení obsahu, deepfake o mně, AI Act pro 2. stupeň); průvodce 2. stupně a SŠ má dopis rodičům, časté otázky a zařazení do ŠVP. Podklad do práce: `~/Documents/ročníková práce/nastroje/podklad-testy-a-teorie-2026-12-09.md`.
+
 ## Doporučené pořadí
 
 1. ~~Migrace 025 a 029 na produkci.~~
