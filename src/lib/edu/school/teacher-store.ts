@@ -86,6 +86,19 @@ export async function setShare(id: string, shared: ShareState, by: string | null
   return !error;
 }
 
+/**
+ * Rozhodnutí správce o žádosti o sdílení. Platí jen pro verzi, kterou správce viděl: když autor
+ * položku mezitím upravil (jiné updated_at) nebo už není ve stavu pending, nic se nezmění ("stale").
+ */
+export async function reviewItem(id: string, approve: boolean, by: string, note: string | null, seenUpdatedAt: string): Promise<"ok" | "stale" | "error"> {
+  const { data, error } = await sb().from("edu_teacher_items")
+    .update({ shared: approve ? "shared" : "rejected", reviewed_by: by, review_note: approve ? null : note })
+    .eq("id", id).eq("shared", "pending").eq("updated_at", seenUpdatedAt).is("archived_at", null)
+    .select("id");
+  if (error) return "error";
+  return Array.isArray(data) && data.length === 1 ? "ok" : "stale";
+}
+
 // ── Komunita ───────────────────────────────────────────────────────────────
 
 export type CommunityItem = TeacherItem & { ownerName: string; reports: number };

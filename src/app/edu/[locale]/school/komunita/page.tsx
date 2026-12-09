@@ -51,7 +51,7 @@ export default async function SchoolCommunityRoute({ params, searchParams }: Pro
         {item.kind === "exercise" && "component" in item.body ? ` · ${t(`school.tc.type.${item.body.component}`)}` : ""}
       </p>
       {extra ? <p className="tc-item__meta">{extra}</p> : null}
-      <CommunityActions locale={locale} id={item.id} mode={mode} own={item.ownerId === viewer.userId} csrfToken={viewer.csrfToken} />
+      <CommunityActions locale={locale} id={item.id} mode={mode} own={item.ownerId === viewer.userId} csrfToken={viewer.csrfToken} version={item.updatedAt} />
     </li>
   );
 

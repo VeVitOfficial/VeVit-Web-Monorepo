@@ -18,6 +18,7 @@ import { getSchoolViewer, isSchoolTeacher } from "@/lib/edu/school/viewer";
 import { SchoolFrame } from "@/components/edu/school/frame";
 import { SchoolProgressSync } from "@/components/edu/school/progress-sync";
 import { TeacherItemView, type CourseLink } from "@/components/edu/school/teacher-item-view";
+import { CommunityActions } from "@/components/edu/school/community-actions";
 
 type Props = { params: Promise<{ locale: string; id: string }> };
 
@@ -73,6 +74,13 @@ export default async function SchoolItemRoute({ params }: Props) {
           {t("school.tc.teacherPreview")} <Link className="aifb-textlink" href={schoolItemEditPath(locale, item.id)}>{t("school.tc.edit")}</Link>
           {" · "}<Link className="aifb-textlink" href={schoolCreatePath(locale)}>{t("school.tc.back")}</Link>
         </p>
+      ) : null}
+      {viewer.isAdmin && item.shared === "pending" ? (
+        // Schválení u obsahu, který správce právě čte (vázané na tuto verzi).
+        <div className="aifb-callout" role="note">
+          <p>{t("school.cm.queue")}</p>
+          <CommunityActions locale={locale} id={item.id} mode="review" own={false} csrfToken={viewer.csrfToken} version={item.updatedAt} />
+        </div>
       ) : null}
       <TeacherItemView t={t} locale={locale} item={item} courseLinks={courseLinks} progress={!owner || viewer.student !== null} />
     </SchoolFrame>

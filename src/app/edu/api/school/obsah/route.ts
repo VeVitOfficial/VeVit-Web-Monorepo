@@ -2,7 +2,7 @@ import { apiActor, json, readBody, text } from "@/lib/edu/aifb/api";
 import { assignLessons, groupForTeacher, loadMemberships } from "@/lib/edu/school/store";
 import { canShare, cleanItem, courseLessons, isTeacherItemId, type CourseBody, type TeacherItem } from "@/lib/edu/school/teacher-content";
 import {
-  archiveItem, copyItem, createItem, getItem, itemsByLessonIds, reportItem, resolveReports, setShare, updateItem,
+  archiveItem, copyItem, createItem, getItem, itemsByLessonIds, reportItem, resolveReports, reviewItem, setShare, updateItem,
 } from "@/lib/edu/school/teacher-store";
 import { isVevitAdmin } from "@/lib/edu/school/viewer";
 
@@ -99,9 +99,15 @@ export async function POST(request: Request): Promise<Response> {
     }
     case "review": {
       if (!actor.isAdmin) return forbidden();
-      if (item.shared !== "pending") return bad();
+      // Schválení platí jen pro verzi, kterou správce viděl (seen = updatedAt). Upravil-li ji autor
+      // mezitím, vrací se 409 a správce musí zkontrolovat novou verzi.
+      const seen = text(body.seen, 40);
+      if (!seen) return bad();
+      const stale = () => json({ ok: false, error: "changed" }, 409);
+      if (item.shared !== "pending" || item.updatedAt !== seen) return stale();
       const approve = body.decision === "approve";
-      return done(await setShare(item.id, approve ? "shared" : "rejected", actor.userId, approve ? null : text(body.note, 500) || null));
+      const result = await reviewItem(item.id, approve, actor.userId, approve ? null : text(body.note, 500) || null, seen);
+      return result === "stale" ? stale() : done(result === "ok");
     }
     case "takedown": {
       if (!actor.isAdmin) return forbidden();

@@ -11,7 +11,7 @@ import { postSchool } from "./api-client";
 
 type Mode = "browse" | "review" | "reported";
 
-export function CommunityActions({ locale, id, mode, own, csrfToken }: { locale: string; id: string; mode: Mode; own: boolean; csrfToken: string | null }) {
+export function CommunityActions({ locale, id, mode, own, csrfToken, version }: { locale: string; id: string; mode: Mode; own: boolean; csrfToken: string | null; version?: string }) {
   const { t } = useEduLang();
   const router = useRouter();
   const [busy, setBusy] = useState(false);
@@ -24,8 +24,8 @@ export function CommunityActions({ locale, id, mode, own, csrfToken }: { locale:
     const result = await postSchool("obsah", { id, ...payload }, csrfToken);
     setBusy(false);
     if (!result.ok) {
-      const errors = (result as { errors?: string[] }).errors;
-      setMessage(errors?.join(" ") || t("school.failed"));
+      const { errors, error } = result as { errors?: string[]; error?: string };
+      setMessage(error === "changed" ? t("school.cm.changed") : errors?.join(" ") || t("school.failed"));
       return null;
     }
     setMessage(success);
@@ -57,9 +57,9 @@ export function CommunityActions({ locale, id, mode, own, csrfToken }: { locale:
       ) : null}
       {mode === "review" ? (
         <>
-          <button type="button" className="btn btn-primary aifb-btn-sm" disabled={busy} onClick={() => call({ action: "review", decision: "approve" }, t("school.tc.saved"))}>{t("school.cm.approve")}</button>
+          <button type="button" className="btn btn-primary aifb-btn-sm" disabled={busy} onClick={() => call({ action: "review", decision: "approve", seen: version }, t("school.tc.saved"))}>{t("school.cm.approve")}</button>
           <button type="button" className="btn btn-ghost aifb-btn-sm" disabled={busy} onClick={() => setWriting("reject")}>{t("school.cm.reject")}</button>
-          {writing === "reject" ? reasonField(t("school.cm.rejectNote"), () => call({ action: "review", decision: "reject", note: reason }, t("school.tc.saved"))) : null}
+          {writing === "reject" ? reasonField(t("school.cm.rejectNote"), () => call({ action: "review", decision: "reject", note: reason, seen: version }, t("school.tc.saved"))) : null}
         </>
       ) : null}
       {mode === "reported" ? (

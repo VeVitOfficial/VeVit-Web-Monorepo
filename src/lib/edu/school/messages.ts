@@ -326,6 +326,7 @@ const cs: Messages = {
   "school.cm.takedown": "Stáhnout ze sdílení",
   "school.cm.dismiss": "Nahlášení zamítnout",
   "school.cm.reports": "Nahlášení: {{n}}",
+  "school.cm.changed": "Autor položku mezitím upravil. Načti stránku znovu a zkontroluj novou verzi.",
 
   // Ze sešitu přes AI (U4)
   "school.wb.lead": "Vyfoť úlohu z pracovního sešitu nebo vlož její text. AI z ní připraví návrh online cvičení, který pak zkontroluješ a upravíš v editoru.",
