@@ -227,6 +227,37 @@
       ]
      },
      {
+      "id": "skryta-cena",
+      "heading": "Má AI i skrytou cenu?",
+      "blocks": [
+       {
+        "type": "p",
+        "text": "I když nástroj nic nestojí, něco ho stojí. Každá odpověď jazykového modelu se počítá v datových centrech plných výkonných počítačů. Ta spotřebovávají elektřinu a často i vodu na chlazení. Jedna odpověď je drobnost, miliardy odpovědí každý den už ne."
+       },
+       {
+        "type": "p",
+        "text": "Odpověď chatbotu potřebuje mnohonásobně víc výpočtů než stejný úkol v kalkulačce nebo tabulce. Když AI použiješ na něco, co zvládne jednoduchý nástroj, je výsledek dražší, pomalejší a ještě se v něm může objevit chyba."
+       },
+       {
+        "type": "list",
+        "ordered": false,
+        "title": "Za bezplatný nástroj se často platí jinak",
+        "items": [
+         "daty: konverzace mohou sloužit k trénování (záleží na podmínkách a nastavení),",
+         "reklamou nebo nabídkami placené verze,",
+         "omezeními: limit zpráv za den, slabší model, pomalejší odpovědi,",
+         "časem a pozorností: aplikace chce, abys v ní zůstal co nejdéle."
+        ]
+       },
+       {
+        "type": "callout",
+        "tone": "tip",
+        "title": "Rozumné použití",
+        "text": "Použít AI tam, kde opravdu pomůže, je v pořádku. Ptát se jí na to, co spočítá kalkulačka nebo najde jízdní řád, je zbytečné: vyjde to dráž a hůř."
+       }
+      ]
+     },
+     {
       "id": "proc-rozumet",
       "heading": "Proč AI rozumět, i když ji neprogramuješ",
       "blocks": [
@@ -1409,6 +1440,54 @@
       ]
      },
      {
+      "id": "znaceni",
+      "heading": "Štítky, vodoznaky a údaje o původu",
+      "blocks": [
+       {
+        "type": "p",
+        "text": "Část obsahu vytvořeného AI nese značku. Sociální sítě přidávají štítek „vytvořeno pomocí AI“, některé generátory vkládají do obrázku neviditelný vodoznak a stále víc fotoaparátů a programů ukládá do souboru údaje o tom, kdo a čím ho vytvořil (standard **Content Credentials**)."
+       },
+       {
+        "type": "p",
+        "text": "Evropská pravidla pro AI (AI Act) navíc ukládají, aby deepfaky a uměle vytvořený obsah byly označené. Povinnosti nabíhají postupně a ne všichni je dodržují."
+       },
+       {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Značka pomůže, chybějící značka nic nedokazuje",
+        "text": "Štítek se dá odstranit, snímkem obrazovky se údaje o původu ztratí a ne každý nástroj je přidává. Obrázek bez značky proto nemusí být skutečný."
+       }
+      ]
+     },
+     {
+      "id": "o-mne",
+      "heading": "Když se falešný obrázek týká tebe",
+      "blocks": [
+       {
+        "type": "p",
+        "text": "Nejhorší podoba deepfaku je, když někdo vyrobí falešný obrázek, video nebo nahrávku skutečného člověka, aby se mu vysmál, ponížil ho nebo ho vydíral. Stává se to i dětem a studentům. Vyrobit nebo šířit intimní obrázek dítěte je trestný čin, i když je falešný."
+       },
+       {
+        "type": "list",
+        "ordered": true,
+        "title": "Co udělat",
+        "items": [
+         "Nemaž to hned. Ulož si snímek obrazovky, odkaz a kdo to poslal. Je to důkaz.",
+         "Útočníkovi neodpovídej, nic neplať a nic dalšího mu neposílej.",
+         "Řekni to někomu, komu věříš. Děti a studenti rodičům, třídnímu učiteli nebo školnímu metodikovi prevence.",
+         "Nahlas obsah na síti nebo v aplikaci, kde se objevil.",
+         "Pomoc: **Linka bezpečí 116 111** (děti a studenti), **Linka první psychické pomoci 116 123** (dospělí), poradna E-Bezpečí (e-bezpeci.cz), při vydírání nebo intimním obsahu **Policie ČR 158**."
+        ]
+       },
+       {
+        "type": "callout",
+        "tone": "tip",
+        "title": "Když to přijde tobě",
+        "text": "Když ti někdo pošle falešný obrázek jiného člověka, neposílej ho dál, ani „jen pro srandu“. Sdílením se stáváš součástí útoku. Nahlas ho a u dětí to řekni dospělému."
+       }
+      ]
+     },
+     {
       "id": "zpravy",
       "heading": "Podezřelé zprávy a weby",
       "blocks": [
@@ -1847,6 +1926,43 @@
       ]
      },
      {
+      "id": "nastaveni",
+      "heading": "Co si zkontrolovat v nastavení",
+      "blocks": [
+       {
+        "type": "p",
+        "text": "Většina AI nástrojů má v nastavení několik přepínačů, které rozhodují o tom, co se s tvými konverzacemi děje. Stačí je jednou projít, ideálně hned při založení účtu."
+       },
+       {
+        "type": "terms",
+        "items": [
+         {
+          "term": "Historie konverzací",
+          "text": "Jestli se rozhovory ukládají a jak je smazat, jednotlivě i najednou."
+         },
+         {
+          "term": "Zlepšování modelu",
+          "text": "Jestli firma smí tvé konverzace použít k dalšímu trénování. Často se to dá vypnout."
+         },
+         {
+          "term": "Dočasný chat",
+          "text": "Rozhovor, který se neuloží do historie. Firma ho přesto může po nějakou dobu uchovat, například kvůli bezpečnosti."
+         },
+         {
+          "term": "Paměť",
+          "text": "Některé nástroje si o tobě pamatují informace i mezi konverzacemi. Podívej se, co si pamatují, a co nechceš, smaž."
+         }
+        ]
+       },
+       {
+        "type": "callout",
+        "tone": "info",
+        "title": "Smazat neznamená zapomenout",
+        "text": "Smazáním historie zmizí konverzace z tvého účtu. Jestli a kdy ji smaže i firma, říkají podmínky služby. Co nechceš, aby se uložilo, raději vůbec nepiš."
+       }
+      ]
+     },
+     {
       "id": "co-ne",
       "heading": "Co do AI nepatří",
       "blocks": [
@@ -1999,6 +2115,38 @@
         "tone": "warning",
         "title": "S vážným trápením za člověkem",
         "text": "Linka bezpečí 116 111 je zdarma a nepřetržitě pro děti a studenty. Pro dospělé funguje Linka první psychické pomoci 116 123. Při ohrožení života volej 155 nebo 112."
+       }
+      ]
+     },
+     {
+      "id": "spolecnici",
+      "heading": "AI postavy a „virtuální kamarádi“",
+      "blocks": [
+       {
+        "type": "p",
+        "text": "Některé aplikace se přímo vydávají za kamaráda, partnera nebo oblíbenou postavu. Pamatují si, co jsi jim řekl, píšou první, posílají srdíčka a tvrdí, že se jim stýská."
+       },
+       {
+        "type": "p",
+        "text": "Takové aplikace vydělávají na tom, kolik času v nich strávíš a za co zaplatíš, například za „prémiové“ zprávy nebo hlubší „vztah“. Vřelost je součást obchodního plánu, ne cit."
+       },
+       {
+        "type": "list",
+        "ordered": false,
+        "title": "Signály, že je čas zpozornět",
+        "items": [
+         "raději píšeš postavě než lidem kolem sebe,",
+         "je ti nepříjemně, když nemůžeš odpovědět,",
+         "aplikace tě přemlouvá, abys neodcházel nebo zaplatil,",
+         "tajíš to před ostatními,",
+         "rozhovor se stáčí k tématům, která ti nejsou příjemná."
+        ]
+       },
+       {
+        "type": "callout",
+        "tone": "warning",
+        "title": "Když se konverzace stočí, kam nechceš",
+        "text": "Pokud ti chatbot nebo AI postava posílá sexuální obsah, k něčemu tě nutí nebo tě přemlouvá, abys o rozhovoru nikomu neříkal, ukonči ho, nahlas ho v aplikaci a řekni to někomu, komu věříš (dítě rodiči nebo jinému dospělému). Není to tvoje vina."
        }
       ]
      },
