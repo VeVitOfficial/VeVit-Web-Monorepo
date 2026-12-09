@@ -1038,7 +1038,7 @@ Uprav text tak, aby nikoho neprozradil, ale pořád dával smysl. Pracuješ jen 
 - se mnou přestala mluvit.
 - 🎯 **Její máma je teď v nemocnici s nohou.** → „Má teď doma starosti.“ (Zdravotní údaj o cizím člověku.)
 - Jak jí mám napsat, že mi chybí?
-- 🎯 **Její číslo je 720 555 014.** → „(číslo vynechám)“ (Telefonní číslo nikam nevkládej.)
+- 🎯 **Její číslo je 123 555 014.** → „(číslo vynechám)“ (Telefonní číslo nikam nevkládej.)
 
 > **Tip:** Nejlepší anonymizace je údaj vůbec nepsat. Ptej se: potřebuje to AI k vyřešení úkolu?
 
