@@ -1,4 +1,4 @@
-// Materiály pro učitele k jednomu cvičení: příprava, karty k vystřižení, pravidla hry, pracovní
+// Materiály pro učitele k jednomu cvičení nebo k teorii (opakovací test k tisku): příprava, karty k vystřižení, pravidla hry, pracovní
 // listy, tabulky a řešení. Obrazovka i tisk (A4): karty mají čárkovaný okraj na stříhání a každý
 // materiál začíná na nové straně, aby šel tisknout samostatně.
 
@@ -6,11 +6,16 @@ import Link from "next/link";
 import { aifbT, type AifbT } from "@/lib/edu/aifb/i18n";
 import type { LessonMaterials, Material } from "@/lib/edu/aifb/materials";
 import { categoryPath, hubPath, lessonPath, lessonSlug, levelPath, levelSlug } from "@/lib/edu/aifb/routes";
-import type { AifbContent, ExerciseLesson, Level } from "@/lib/edu/aifb/types";
+import type { AifbContent, ExerciseLesson, Level, TheoryLesson } from "@/lib/edu/aifb/types";
 import type { EduLocale } from "@/lib/edu/i18n-data";
 import { Crumbs } from "./crumbs";
 import { PrintButton } from "./print-button";
 import { RichText, type RichTextContext } from "./rich-text";
+
+/** „Teorie“, nebo „Lekce n“. */
+function lessonLabel(lesson: { type: string; order: number }, t: AifbT): string {
+  return lesson.type === "theory" ? t("aifb.lesson.theory") : t("aifb.lesson.exercise", { n: lesson.order });
+}
 
 function MaterialBlock({ item, ctx, t, index }: { item: Material; ctx: RichTextContext; t: AifbT; index: number }) {
   const intro = "intro" in item && item.intro ? <p className="mt-intro"><RichText text={item.intro} ctx={ctx} /></p> : null;
@@ -84,7 +89,7 @@ function MaterialBlock({ item, ctx, t, index }: { item: Material; ctx: RichTextC
 
 export function MaterialsView({
   locale, content, level, lesson, materials,
-}: { locale: EduLocale; content: AifbContent; level: Level; lesson: ExerciseLesson; materials: LessonMaterials }) {
+}: { locale: EduLocale; content: AifbContent; level: Level; lesson: ExerciseLesson | TheoryLesson; materials: LessonMaterials }) {
   const t = aifbT(locale);
   const { category } = content;
   const ctx: RichTextContext = { locale, categoryId: category.id };
@@ -105,11 +110,11 @@ export function MaterialsView({
       />
       <article className="aifb-prose mt">
         <header className="aifb-head">
-          <p className="aifb-eyebrow">{level.code} · {t("aifb.lesson.exercise", { n: lesson.order })} · {t("aifb.materials.title")}</p>
-          <h1>{lesson.title}</h1>
+          <p className="aifb-eyebrow">{level.code} · {lessonLabel(lesson, t)} · {t("aifb.materials.title")}</p>
+          <h1>{lesson.type === "theory" ? level.title : lesson.title}</h1>
           <p className="aifb-lead"><RichText text={materials.summary} ctx={ctx} /></p>
           <p className="aifb-chips aifb-noprint">
-            <span className="aifb-badge">{t("aifb.lesson.time")}: {lesson.teacher.time}</span>
+            {lesson.type === "exercise" ? <span className="aifb-badge">{t("aifb.lesson.time")}: {lesson.teacher.time}</span> : null}
             <PrintButton label={t("aifb.materials.print")} />
             <Link className="aifb-textlink" href={lessonHref}>{t("aifb.materials.back")}</Link>
           </p>
@@ -131,7 +136,7 @@ export function MaterialsIndex({
   const t = aifbT(locale);
   const { category } = content;
   const levels = content.levels
-    .map((level) => ({ level, lessons: level.lessons.filter((lesson) => lesson.type === "exercise" && ids.has(lesson.id)) }))
+    .map((level) => ({ level, lessons: level.lessons.filter((lesson) => ids.has(lesson.id)) }))
     .filter((entry) => entry.lessons.length > 0);
   if (levels.length === 0) return null;
   return (
@@ -147,7 +152,7 @@ export function MaterialsIndex({
               {lessons.map((lesson) => (
                 <li key={lesson.id}>
                   <Link href={`${lessonPath(locale, category.id, lvl, lessonSlug(level.id, lesson.id))}/materialy`}>
-                    {t("aifb.lesson.exercise", { n: lesson.order })}: {lesson.title}
+                    {lesson.type === "theory" ? t("aifb.lesson.theory") : `${lessonLabel(lesson, t)}: ${lesson.title}`}
                   </Link>
                 </li>
               ))}

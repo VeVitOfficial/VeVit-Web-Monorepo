@@ -2009,6 +2009,128 @@
     }
    ]
   },
+  "zs2-level-1-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 13 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Co je AI a jak funguje",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 13 bodů.",
+     "tasks": [
+      {
+       "text": "1. Vysvětli vlastními slovy, jak jazykový model skládá odpověď.",
+       "lines": 3
+      },
+      {
+       "text": "2. Co je token? a) jednotka paměti počítače, b) kousek textu, se kterým model počítá, c) heslo k účtu",
+       "lines": 1
+      },
+      {
+       "text": "3. Co je halucinace? Uveď jeden příklad.",
+       "lines": 2
+      },
+      {
+       "text": "4. Proč model nemusí vědět, co se stalo minulý týden?",
+       "lines": 2
+      },
+      {
+       "text": "5. Co je kontextové okno a co se stane, když je konverzace moc dlouhá?",
+       "lines": 2
+      },
+      {
+       "text": "6. Jak se do modelu dostanou předsudky? Uveď příklad.",
+       "lines": 2
+      },
+      {
+       "text": "7. Napiš dva kroky, jak ověříš důležitý údaj z odpovědi AI.",
+       "lines": 2
+      },
+      {
+       "text": "8. Uveď jednu věc, kterou do AI nástroje nenapíšeš, a proč.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Předpovídá, jaký kousek textu (token) má následovat, a odpověď skládá krok za krokem podle vzorců z trénování. Nehledá v databázi.",
+       "2"
+      ],
+      [
+       "2",
+       "b",
+       "1"
+      ],
+      [
+       "3",
+       "Sebejistě podaná nepravda; příklad: neexistující kniha, špatné datum, vymyšlená citace.",
+       "2"
+      ],
+      [
+       "4",
+       "Trénovací data končí k určitému datu; bez připojeného vyhledávání nové věci nezná.",
+       "1"
+      ],
+      [
+       "5",
+       "Text, který model při odpovědi vidí; co se nevejde, model „zapomene“ (např. pokyn ze začátku).",
+       "2"
+      ],
+      [
+       "6",
+       "Naučí se je z textů lidí; např. lékař = muž, sestra = žena.",
+       "2"
+      ],
+      [
+       "7",
+       "Např. najdu ho v učebnici nebo na důvěryhodném webu; porovnám dva nezávislé zdroje; zeptám se učitele.",
+       "2"
+      ],
+      [
+       "8",
+       "Osobní údaje, hesla, údaje o druhých; text odchází k firmě a může se uložit.",
+       "1"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
+     ]
+    }
+   ]
+  },
   "zs2-level-1-cv1": {
    "summary": "Text ke shrnutí, odstavec k překladu, záznamový list pěti úloh, list tří zjištění a přehled, na co se při rozboru zaměřit.",
    "prep": [
@@ -2548,6 +2670,128 @@
       "Halucinace: když model napíše nepravdu tak sebejistě, jako by to byla pravda, například vymyšlenou knihu nebo datum. Přirovnání: spolužák, který u tabule neví, ale místo „nevím“ rychle něco vymyslí.",
       "Konverzace: celý rozhovor s modelem. Model při každé odpovědi vidí, co jsme si napsali dřív, ale jen do určité délky. Přirovnání: tabule, na kterou se píše, a když dojde místo, začátek se smaže.",
       "Častá chyba žáků: napíšou, že model „ví“, „myslí“ nebo „se učí z každé zprávy“. Při kontrole na to upozorněte."
+     ]
+    }
+   ]
+  },
+  "zs2-level-2-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 14 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Jak s AI mluvit",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 14 bodů.",
+     "tasks": [
+      {
+       "text": "1. Vyjmenuj čtyři části dobrého zadání.",
+       "lines": 2
+      },
+      {
+       "text": "2. Přepiš zadání „Udělej mi referát o sopkách“ tak, aby mělo všechny čtyři části.",
+       "lines": 4
+      },
+      {
+       "text": "3. Kdy se hodí přidat do zadání ukázky? Co je jejich riziko?",
+       "lines": 2
+      },
+      {
+       "text": "4. Proč při ladění zadání měníme jen jednu věc najednou?",
+       "lines": 2
+      },
+      {
+       "text": "5. K čemu je Markdown a k čemu JSON?",
+       "lines": 2
+      },
+      {
+       "text": "6. Co je špatně v zápisu {\"jmeno\": \"Eva\" \"vek\": 13}?",
+       "lines": 1
+      },
+      {
+       "text": "7. Co je znovupoužitelná instrukce (AI skill) a kdy se vyplatí?",
+       "lines": 2
+      },
+      {
+       "text": "8. Model odmítl neškodný úkol. Co uděláš?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Role, kontext, úkol, podoba výstupu.",
+       "2"
+      ],
+      [
+       "2",
+       "Uznat, pokud obsahuje roli (např. učitel zeměpisu), kontext (7. třída, referát na 3 minuty), úkol (navrhni osnovu / vysvětli), výstup (5 bodů, jednoduché věty).",
+       "4"
+      ],
+      [
+       "3",
+       "Když chci určitou podobu nebo styl; model napodobí i chyby v ukázkách.",
+       "2"
+      ],
+      [
+       "4",
+       "Abych poznal, která změna pomohla.",
+       "1"
+      ],
+      [
+       "5",
+       "Markdown: čitelný formátovaný text pro lidi. JSON: data, která přesně přečte program.",
+       "2"
+      ],
+      [
+       "6",
+       "Chybí čárka mezi položkami.",
+       "1"
+      ],
+      [
+       "7",
+       "Pečlivě napsané zadání, které si uložím a vkládám znovu u opakované činnosti.",
+       "1"
+      ],
+      [
+       "8",
+       "Zpřesním zadání a vysvětlím účel.",
+       "1"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
      ]
     }
    ]
@@ -3144,6 +3388,128 @@
     }
    ]
   },
+  "zs2-level-3-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 17 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: O čem s AI mluvit",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 17 bodů.",
+     "tasks": [
+      {
+       "text": "1. Co se děje s textem, který napíšeš do AI nástroje? Napiš dvě věci.",
+       "lines": 2
+      },
+      {
+       "text": "2. Roztřiď: jméno spolužáka, otázka o sopkách, heslo, název oblíbené hry, adresa. Co do AI nepatří?",
+       "lines": 2
+      },
+      {
+       "text": "3. Anonymizuj větu: „Jakub Novák z 8. A mi včera v Lidlu na Masarykově ukradl mikinu.“",
+       "lines": 3
+      },
+      {
+       "text": "4. Uveď dvě věci, které si zkontroluješ v nastavení AI nástroje.",
+       "lines": 2
+      },
+      {
+       "text": "5. Proč chatbot skoro vždycky souhlasí? Proč to není totéž jako kamarád?",
+       "lines": 3
+      },
+      {
+       "text": "6. Uveď dva signály, že aplikace s AI kamarádem není v pořádku.",
+       "lines": 2
+      },
+      {
+       "text": "7. S čím ti AI u osobních věcí pomoci může a s čím ne? Jedna věc od každého.",
+       "lines": 2
+      },
+      {
+       "text": "8. Kamarádka píše, že už nechce žít. Co uděláš? Uveď i číslo linky.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Odchází na počítače firmy; ukládá se v historii; může se použít ke zlepšování modelu; mohou ho vidět kontroloři.",
+       "2"
+      ],
+      [
+       "2",
+       "Nepatří: jméno spolužáka, heslo, adresa.",
+       "2"
+      ],
+      [
+       "3",
+       "Např. „Spolužák mi vzal mikinu.“ Bez jména, třídy, místa a přesného data.",
+       "3"
+      ],
+      [
+       "4",
+       "Historie konverzací, použití ke zlepšování modelu, dočasný chat, paměť, věková hranice.",
+       "2"
+      ],
+      [
+       "5",
+       "Je vyladěný, aby byl vstřícný, zná jen mou verzi; nic necítí, nenese následky, kamarád řekne i nepříjemnou pravdu.",
+       "2"
+      ],
+      [
+       "6",
+       "Raději píšu jí než lidem; přemlouvá mě, abych neodcházel nebo zaplatil; tajím to; posílá nevhodný obsah.",
+       "2"
+      ],
+      [
+       "7",
+       "Může: srovnat myšlenky, připravit první větu rozhovoru, najít, kam se obrátit. Nemůže: poznat vážnost, zavolat pomoc, nahradit psychologa.",
+       "2"
+      ],
+      [
+       "8",
+       "Nenechám si to pro sebe, řeknu dospělému, kterému věřím; Linka bezpečí 116 111; při ohrožení 155 nebo 112.",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
+     ]
+    }
+   ]
+  },
   "zs2-level-3-cv1": {
    "summary": "Dvacet karet s informacemi, tři cedulky kategorií, list pro zdůvodnění a doporučené zařazení pro učitele.",
    "prep": [
@@ -3595,6 +3961,119 @@
     }
    ]
   },
+  "zs2-level-4-teorie": {
+   "summary": "Opakovací test k teorii (7 úloh, 16 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Jaký nástroj na co",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 16 bodů.",
+     "tasks": [
+      {
+       "text": "1. Přiřaď nejlepší nástroj: a) součet 30 čísel, b) odjezd vlaku, c) nápady na název časopisu, d) cesta na nové hřiště.",
+       "lines": 2
+      },
+      {
+       "text": "2. Proč se jazykový model plete u výpočtů s velkými čísly?",
+       "lines": 2
+      },
+      {
+       "text": "3. Napiš tři otázky, které si položíš, než vybereš nástroj.",
+       "lines": 3
+      },
+      {
+       "text": "4. Uveď dva druhy AI kromě chatbotu.",
+       "lines": 2
+      },
+      {
+       "text": "5. Proč není bezplatný AI nástroj úplně zdarma? Dvě skryté ceny.",
+       "lines": 2
+      },
+      {
+       "text": "6. Kdy je AI při učení pomocník a kdy zkratka? Jeden příklad od každého.",
+       "lines": 3
+      },
+      {
+       "text": "7. Co po AI vždycky zkontroluješ? Dvě věci.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "a) tabulka/kalkulačka, b) jízdní řád/vyhledávač, c) AI, d) mapa.",
+       "4"
+      ],
+      [
+       "2",
+       "Čísla skládá jako text (tokeny), nepočítá.",
+       "1"
+      ],
+      [
+       "3",
+       "Co přesně potřebuju? Musí to být přesné? Umím to zkontrolovat? Mám se to naučit sám? Jsou v tom osobní údaje?",
+       "3"
+      ],
+      [
+       "4",
+       "Generátor obrázků, převod řeči na text, překladač, rozpoznávání obrázků, doporučování.",
+       "2"
+      ],
+      [
+       "5",
+       "Energie a voda v datových centrech; platím daty, reklamou, limity, časem.",
+       "2"
+      ],
+      [
+       "6",
+       "Pomocník: vysvětlení jinak, zkoušení, zpětná vazba, plán opakování. Zkratka: výpisky bez čtení, opsané řešení.",
+       "2"
+      ],
+      [
+       "7",
+       "Čísla, data, jména, citace; jestli odpovídá na otázku; jestli nepřidala něco navíc.",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
+     ]
+    }
+   ]
+  },
   "zs2-level-4-cv1": {
    "summary": "Dvacet karet s úkoly, šest karet nástrojů, list pro zdůvodnění a doporučené přiřazení pro učitele.",
    "prep": [
@@ -4015,6 +4494,128 @@
       "Jde o aktuální nebo místní údaj? **Ano** → vyhledávač, oficiální web, jízdní řád, mapa. **Ne** → dál.",
       "Mám se to naučit sám? **Ano** → AI jen jako trenér (vysvětlit, vyzkoušet), práci dělám já. **Ne** → dál.",
       "Umím výsledek zkontrolovat? **Ano** → AI a kontrola. **Ne** → nejdřív najít zdroj, podle kterého zkontroluju, nebo se zeptat člověka."
+     ]
+    }
+   ]
+  },
+  "zs2-level-5-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 17 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Poznej AI a používej ji poctivě",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 17 bodů.",
+     "tasks": [
+      {
+       "text": "1. Proč už nestačí hledat šest prstů a chyby v češtině?",
+       "lines": 2
+      },
+      {
+       "text": "2. Jakou otázku si položíš místo „vypadá to jako AI?“",
+       "lines": 1
+      },
+      {
+       "text": "3. Napiš tři kroky ověření původu obrázku.",
+       "lines": 3
+      },
+      {
+       "text": "4. Obrázek nemá štítek „vytvořeno AI“. Je skutečný? Zdůvodni.",
+       "lines": 2
+      },
+      {
+       "text": "5. Proč nelze žáka obvinit jen podle detektoru AI textu?",
+       "lines": 2
+      },
+      {
+       "text": "6. Uveď tři znaky podvodné zprávy.",
+       "lines": 3
+      },
+      {
+       "text": "7. Někdo vyrobil falešný obrázek tebe. Napiš tři kroky, co uděláš.",
+       "lines": 3
+      },
+      {
+       "text": "8. Napiš poznámku o použití AI k referátu, kde ti AI navrhla osnovu a zkontrolovala pravopis.",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Nástroje se zlepšují, chyby mizí; spolehlivější je zjišťovat původ.",
+       "1"
+      ],
+      [
+       "2",
+       "Odkud to je a kdo to potvrzuje?",
+       "1"
+      ],
+      [
+       "3",
+       "Zpětné vyhledávání; nejstarší výskyt a kdo zveřejnil; ukazují ho důvěryhodná média.",
+       "3"
+      ],
+      [
+       "4",
+       "Nemusí; štítek lze odstranit, snímek obrazovky ztratí údaje o původu, ne každý nástroj ho přidává.",
+       "2"
+      ],
+      [
+       "5",
+       "Detektory se pletou oběma směry; výsledek není důkaz.",
+       "2"
+      ],
+      [
+       "6",
+       "Spěch a hrozba, žádost o kód / heslo / peníze, neznámý odesílatel nebo nové číslo, podezřelý odkaz.",
+       "3"
+      ],
+      [
+       "7",
+       "Uložit důkaz (snímek, odkaz), neodpovídat a nic neposílat, říct dospělému, nahlásit platformě; Linka bezpečí 116 111, policie 158.",
+       "3"
+      ],
+      [
+       "8",
+       "Např. „AI jsem použil k návrhu osnovy a kontrole pravopisu. Text jsem psal sám, fakta jsem ověřil v …“",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
      ]
     }
    ]
@@ -4634,6 +5235,128 @@
     }
    ]
   },
+  "zs2-level-6-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 16 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Svět AI",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 16 bodů.",
+     "tasks": [
+      {
+       "text": "1. Vysvětli rozdíl mezi modelem a aplikací (můžeš přirovnáním).",
+       "lines": 2
+      },
+      {
+       "text": "2. Vyjmenuj tři firmy, které vyvíjejí velké jazykové modely.",
+       "lines": 1
+      },
+      {
+       "text": "3. Čím se agent liší od chatbotu? Kde musí rozhodovat člověk (dva příklady)?",
+       "lines": 3
+      },
+      {
+       "text": "4. Co je API? Vysvětli na příkladu.",
+       "lines": 2
+      },
+      {
+       "text": "5. Co je MCP a na co si dát pozor, když AI něco připojíš?",
+       "lines": 2
+      },
+      {
+       "text": "6. K čemu je llm-stats.com a proč žebříček není rozsudek?",
+       "lines": 2
+      },
+      {
+       "text": "7. Napiš dvě otázky, kterými prověříš zprávu o „revoluční“ novince v AI.",
+       "lines": 2
+      },
+      {
+       "text": "8. Uveď jedno použití AI, které AI Act zakazuje, a jedno, kde vyžaduje dohled člověka.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Model je motor, aplikace auto kolem něj; jeden model pohání více aplikací.",
+       "2"
+      ],
+      [
+       "2",
+       "Např. OpenAI, Google, Anthropic, Meta, Mistral AI, DeepSeek.",
+       "1"
+      ],
+      [
+       "3",
+       "Agent dostane cíl, plánuje kroky a používá nástroje; člověk schvaluje platby, odesílání, mazání, práci s osobními údaji.",
+       "3"
+      ],
+      [
+       "4",
+       "Domluvený způsob, jak program požádá jiný o službu (číšník a jídelní lístek); aplikace posílá text modelu jiné firmy.",
+       "2"
+      ],
+      [
+       "5",
+       "Standard pro připojení nástrojů a dat k AI; připojit jen to, co úkol potřebuje, AI pak data čte i mění.",
+       "2"
+      ],
+      [
+       "6",
+       "Srovnání modelů (datum, cena, okno, testy); test měří jen něco, pořadí se mění, nejlepší je vlastní zkouška.",
+       "2"
+      ],
+      [
+       "7",
+       "Kdo to říká? Je to už dostupné? Potvrzuje to druhý zdroj? Co se mění pro mě?",
+       "2"
+      ],
+      [
+       "8",
+       "Zakázané: bodování lidí podle chování, rozpoznávání emocí žáků ve škole. Dohled: přijímání do škol, hodnocení zkoušek, nábor.",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
+     ]
+    }
+   ]
+  },
   "zs2-level-6-cv1": {
    "summary": "Karta firmy k vyplnění, seznam firem pro skupiny a pravidla pro zdroje.",
    "prep": [
@@ -5140,6 +5863,128 @@
     }
    ]
   },
+  "ss-level-1-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 15 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Co je AI a jak funguje",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 15 bodů.",
+     "tasks": [
+      {
+       "text": "1. Vysvětlete princip velkého jazykového modelu tak, aby to pochopil laik (nejvýš tři věty).",
+       "lines": 3
+      },
+      {
+       "text": "2. Čím se liší předtrénování a doladění?",
+       "lines": 3
+      },
+      {
+       "text": "3. Proč čeština obvykle „stojí“ víc tokenů než angličtina a co z toho plyne?",
+       "lines": 2
+      },
+      {
+       "text": "4. Co ovlivňuje nastavení teploty? a) rychlost odpovědi, b) míru náhodnosti, c) délku kontextového okna",
+       "lines": 1
+      },
+      {
+       "text": "5. Uveďte tři druhy otázek, u kterých model nejčastěji chybuje, a proč.",
+       "lines": 3
+      },
+      {
+       "text": "6. Proč není spolehlivé ověření „zeptat se modelu znovu“?",
+       "lines": 2
+      },
+      {
+       "text": "7. Jak se v datech projevují zkreslení a jak s nimi zacházet při práci s AI?",
+       "lines": 2
+      },
+      {
+       "text": "8. Kdy vám AI pomůže nejvíc a kdy je nejrizikovější?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Model natrénovaný na velkém množství textu předpovídá další token; odpověď skládá postupně; neověřuje fakta.",
+       "2"
+      ],
+      [
+       "2",
+       "Předtrénování: předpovídání dalšího tokenu na obrovském korpusu, model získá jazyk a znalosti. Doladění: na příkladech a hodnocení lidí se učí chovat jako asistent.",
+       "2"
+      ],
+      [
+       "3",
+       "Tokenizace je stavěná hlavně na angličtině, česká slova se dělí na víc kusů; rychleji se plní kontextové okno a roste cena přes API.",
+       "2"
+      ],
+      [
+       "4",
+       "b",
+       "1"
+      ],
+      [
+       "5",
+       "Nedávné události (konec dat), místní a málo známé údaje (málo v datech), přesné výpočty a počítání znaků (tokeny), citace a zdroje (halucinace).",
+       "3"
+      ],
+      [
+       "6",
+       "Stejný model může chybu zopakovat nebo ji jinak formulovat; ověřuje se v nezávislém zdroji.",
+       "1"
+      ],
+      [
+       "7",
+       "Model přebírá stereotypy z textů; kriticky číst, žádat vyvážený pohled, ověřit.",
+       "2"
+      ],
+      [
+       "8",
+       "Nejvíc, když výsledek umím posoudit; nejrizikovější, když téma neznám a chybu nepoznám.",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
+     ]
+    }
+   ]
+  },
   "ss-level-1-cv1": {
    "summary": "Text ke shrnutí, odstavec k překladu, záznamový list pěti úloh, list tří zjištění a body k rozboru pro učitele.",
    "prep": [
@@ -5601,6 +6446,128 @@
       "Halucinace: sebejistě podaná nepravda, například vymyšlená citace nebo paragraf. Vzniká, protože model skládá pravděpodobný text, ne ověřená fakta. Příklad: seznam literatury do seminárky je potřeba ověřit položku po položce.",
       "Teplota: nastavení, jak moc je odpověď náhodná. Nízká teplota dává opatrnější a opakovatelnější odpovědi, vyšší pestřejší a nápaditější. Příklad: proto na stejnou otázku nedostanete pokaždé stejnou odpověď. V běžných chatech teplotu obvykle nastavit nejde, v API ano.",
       "Časté chyby: „model si to vyhledá“ (bez vyhledávání ne), „pamatuje si všechny moje rozhovory“ (záleží na službě a nastavení), „halucinace je chyba programu, kterou opraví“ (je to vlastnost principu, dá se jen zmírnit)."
+     ]
+    }
+   ]
+  },
+  "ss-level-2-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 18 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Jak s AI mluvit",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 18 bodů.",
+     "tasks": [
+      {
+       "text": "1. Rozeberte zadání „Napiš esej o svobodě“: co chybí a jak ho doplníte?",
+       "lines": 4
+      },
+      {
+       "text": "2. Vysvětlete rozdíl mezi zero-shot a few-shot zadáním a uveďte úlohu, kde few-shot pomůže.",
+       "lines": 3
+      },
+      {
+       "text": "3. Proč je dobré zapsat si u iterace hypotézu?",
+       "lines": 2
+      },
+      {
+       "text": "4. Najděte dvě chyby: [{\"pojem\": \"token\", \"popis\": \"kus textu\"} {\"pojem\": \"okno, \"popis\": \"co model vidí\"}]",
+       "lines": 2
+      },
+      {
+       "text": "5. Proč zadání pro program obsahuje „vrať jen JSON“?",
+       "lines": 2
+      },
+      {
+       "text": "6. Navrhněte postup o čtyřech krocích pro dlouhou úlohu (např. seminárku) s kontrolou po každém kroku.",
+       "lines": 4
+      },
+      {
+       "text": "7. Kdy začít novou konverzaci a co si přenést?",
+       "lines": 2
+      },
+      {
+       "text": "8. Kde je hranice mezi pomocí a prací za studenta u úkolu, který trénuje psaní?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Chybí role, kontext (předmět, rozsah, publikum), přesný úkol (osnova / zpětná vazba místo hotového textu), výstup (rozsah, struktura, tón). Uznat smysluplné doplnění všech částí.",
+       "4"
+      ],
+      [
+       "2",
+       "Zero-shot jen popisuje úkol, few-shot přidá vzorové příklady; pomůže u klasifikace s vlastními pravidly, u přesného formátu nebo ironie.",
+       "3"
+      ],
+      [
+       "3",
+       "Učím se, proč zadání funguje; bez hypotézy jde o náhodné zkoušení.",
+       "1"
+      ],
+      [
+       "4",
+       "Chybí čárka mezi objekty; chybí uzavírací uvozovka za slovem okno.",
+       "2"
+      ],
+      [
+       "5",
+       "Text navíc (úvodní věta, ```json) rozbije strojové zpracování.",
+       "1"
+      ],
+      [
+       "6",
+       "Např. ujasnění zadání a kritérií → osnova a její kontrola → rozpracování části a vlastní text → kontrola faktů a zdrojů → styl. U každého kroku kontrola.",
+       "3"
+      ],
+      [
+       "7",
+       "Když je dlouhá a model zapomíná nebo se drží slepé uličky; přenést shrnutí cíle, kritérií a toho, co platí.",
+       "2"
+      ],
+      [
+       "8",
+       "Model vysvětluje, dává zpětnou vazbu, kontroluje; nepíše text, který má napsat student.",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
      ]
     }
    ]
@@ -6174,6 +7141,128 @@
     }
    ]
   },
+  "ss-level-3-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 17 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: O čem s AI mluvit",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 17 bodů.",
+     "tasks": [
+      {
+       "text": "1. Uveďte tři věci, které hledáte v podmínkách služby, a proč.",
+       "lines": 3
+      },
+      {
+       "text": "2. Vysvětlete rozdíl mezi osobním a citlivým údajem a uveďte příklad každého.",
+       "lines": 2
+      },
+      {
+       "text": "3. Anonymizujte: „Moje teta Jana Dvořáková z Kolína má od března rakovinu prsu a bere Tamoxifen. Co jí říct?“",
+       "lines": 3
+      },
+      {
+       "text": "4. Smazali jste historii. Znamená to, že firma konverzaci smazala? Zdůvodněte.",
+       "lines": 2
+      },
+      {
+       "text": "5. Proč aplikace s AI společníkem působí vřele? Jaký to má obchodní důvod?",
+       "lines": 2
+      },
+      {
+       "text": "6. Uveďte dvě rizika, když rozhovory s AI nahrazují lidi.",
+       "lines": 2
+      },
+      {
+       "text": "7. Jak zacházet s radou AI v osobní věci? Popište postup.",
+       "lines": 2
+      },
+      {
+       "text": "8. Vyjmenujte tři kontakty pomoci pro studenty.",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Věková hranice; uchovávání a použití dat (trénování); kdo má k datům přístup; jak smazat účet a data.",
+       "3"
+      ],
+      [
+       "2",
+       "Osobní: identifikuje člověka (jméno, adresa). Citlivý: jeho zneužití ublíží víc (zdraví, náboženství, orientace).",
+       "2"
+      ],
+      [
+       "3",
+       "Např. „Blízká příbuzná má vážnou nemoc. Jak ji podpořit v rozhovoru?“ Bez jména, místa, diagnózy a léku, pokud nejsou nutné.",
+       "3"
+      ],
+      [
+       "4",
+       "Ne nutně; záleží na podmínkách, firma může data uchovat po nějakou dobu.",
+       "1"
+      ],
+      [
+       "5",
+       "Vydělávají na čase v aplikaci a placených funkcích; vřelost udržuje uživatele.",
+       "2"
+      ],
+      [
+       "6",
+       "Izolace, závislost, chybějící oponentura, AI nepozná krizi, lichocení posiluje škodlivé názory.",
+       "2"
+      ],
+      [
+       "7",
+       "Brát ji jako jeden názor, ptát se na protiargumenty, probrat s člověkem, u vážných věcí odborník.",
+       "2"
+      ],
+      [
+       "8",
+       "Linka bezpečí 116 111, Linka první psychické pomoci 116 123, školní psycholog / metodik prevence, 155 / 112.",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
+     ]
+    }
+   ]
+  },
   "ss-level-3-cv1": {
    "summary": "Šest otázek k podmínkám služby, kde je hledat, a srovnávací tabulka pro třídu.",
    "prep": [
@@ -6614,6 +7703,119 @@
      ],
      "tips": [
       "Pokud během hodiny někdo naznačí, že řeší něco vážného, promluvte si s ním po hodině a nabídněte kontakt na školního psychologa."
+     ]
+    }
+   ]
+  },
+  "ss-level-4-teorie": {
+   "summary": "Opakovací test k teorii (7 úloh, 17 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Jaký nástroj na co",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 17 bodů.",
+     "tasks": [
+      {
+       "text": "1. U každé úlohy zvolte nástroj a zdůvodněte: a) průměrná známka třídy, b) termín přijímaček na VŠ, c) osnova prezentace, d) převod 200 souborů do PDF.",
+       "lines": 4
+      },
+      {
+       "text": "2. Jaké jsou výhody a nevýhody menšího modelu oproti většímu?",
+       "lines": 2
+      },
+      {
+       "text": "3. Jak se účtuje používání modelu přes API a co cenu zvyšuje?",
+       "lines": 2
+      },
+      {
+       "text": "4. Popište skrytou cenu AI z hlediska životního prostředí a jak ji jako uživatel snížíte.",
+       "lines": 2
+      },
+      {
+       "text": "5. Na brigádě vás vedoucí požádá o shrnutí porady pomocí AI. Na co si dáte pozor? Tři věci.",
+       "lines": 3
+      },
+      {
+       "text": "6. Navrhněte postup učení se s AI na test, který podpoří zapamatování.",
+       "lines": 3
+      },
+      {
+       "text": "7. Proč odpověď AI ušetří čas jen někdy?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "a) tabulka (přesnost), b) oficiální web (aktuálnost, závaznost), c) AI (nápady, posoudím), d) program nebo skript (opakovaná práce, spolehlivost; AI může pomoci skript napsat).",
+       "4"
+      ],
+      [
+       "2",
+       "Rychlejší, levnější, lze provozovat lokálně; slabší u složitých úloh.",
+       "2"
+      ],
+      [
+       "3",
+       "Podle tokenů vstupu a výstupu; dlouhé vstupy, dlouhé výstupy, dražší model, opakované volání.",
+       "2"
+      ],
+      [
+       "4",
+       "Elektřina a voda v datových centrech; nepoužívat AI na úlohy pro kalkulačku či vyhledávač, menší model.",
+       "2"
+      ],
+      [
+       "5",
+       "Pravidla zaměstnavatele a schválený nástroj; osobní a zdravotní údaje a obchodní tajemství nevkládat; výstup zkontrolovat proti podkladům.",
+       "3"
+      ],
+      [
+       "6",
+       "Výchozí stav bez AI, vysvětlení obtížné části, zkoušení bez prozrazení odpovědí, ověření v učebnici, rozložené opakování, vysvětlit spolužákovi.",
+       "3"
+      ],
+      [
+       "7",
+       "Když ji musím celou přepočítat nebo ověřovat, úspora mizí; čas se počítá včetně kontroly.",
+       "1"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
      ]
     }
    ]
@@ -7591,6 +8793,128 @@
     }
    ]
   },
+  "ss-level-5-teorie": {
+   "summary": "Opakovací test k teorii (8 úloh, 18 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Poznej AI a používej ji poctivě",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 18 bodů.",
+     "tasks": [
+      {
+       "text": "1. Vysvětlete, co je deepfake, a uveďte dva způsoby zneužití.",
+       "lines": 2
+      },
+      {
+       "text": "2. Popište postup ověření sporného videa na sociální síti (čtyři kroky).",
+       "lines": 4
+      },
+      {
+       "text": "3. Co je Content Credentials a jaká je jeho mez?",
+       "lines": 2
+      },
+      {
+       "text": "4. Detektor označil 15 % lidských textů za strojové. Pojmenujte chybu a vysvětlete důsledek pro školu.",
+       "lines": 2
+      },
+      {
+       "text": "5. Jak se bránit podvodu s naklonovaným hlasem blízkého člověka?",
+       "lines": 2
+      },
+      {
+       "text": "6. Jak doložit autorství textu bez detektoru? Tři způsoby.",
+       "lines": 2
+      },
+      {
+       "text": "7. Model navrhl zdroj do seminárky. Jak s ním naložíte a jak ho citujete?",
+       "lines": 2
+      },
+      {
+       "text": "8. Co platí o falešném intimním obrázku nezletilé osoby a co uděláte?",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Uměle vytvořený nebo upravený obraz, video či zvuk, který působí skutečně; dezinformace, ponížení, vydírání, podvod (hlas).",
+       "2"
+      ],
+      [
+       "2",
+       "Zastavit se; kdo zveřejnil jako první a odkud; zpětné vyhledávání snímků; nezávislá média a ověřovací redakce; údaje o původu; nesdílet neověřené.",
+       "4"
+      ],
+      [
+       "3",
+       "Údaje o původu uložené v souboru; ztratí se snímkem obrazovky, ne každý je přidává, chybějící údaje nic nedokazují.",
+       "2"
+      ],
+      [
+       "4",
+       "Falešně pozitivní výsledek; hrozí křivé obvinění, detektor nesmí být důkaz.",
+       "2"
+      ],
+      [
+       "5",
+       "Zavěsit a zavolat zpět na známé číslo; domluvené rodinné heslo; nic neposílat pod tlakem.",
+       "2"
+      ],
+      [
+       "6",
+       "Historie verzí, poznámky a osnova, zdroje, ústní obhajoba.",
+       "2"
+      ],
+      [
+       "7",
+       "Dohledat, ověřit existenci a obsah; citovat skutečný zdroj, ne AI; použití AI uvést poznámkou.",
+       "2"
+      ],
+      [
+       "8",
+       "Je to trestný čin; nešířit, uložit důkaz, říct dospělému, nahlásit platformě a policii (158).",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
+     ]
+    }
+   ]
+  },
   "ss-level-5-cv1": {
    "summary": "Návod k sestavení sady deseti materiálů, tipovací tabulka, protokol ověření původu, zdroje nástrojů a vzorový postup „než to pošlu dál“.",
    "prep": [
@@ -8200,6 +9524,119 @@
       "Seznam literatury odpovídá citační normě (ČSN ISO 690 nebo norma školy).",
       "Text je můj; AI pomáhala jen podle prohlášení.",
       "Prohlášení o použití AI je připojeno."
+     ]
+    }
+   ]
+  },
+  "ss-level-6-teorie": {
+   "summary": "Opakovací test k teorii (7 úloh, 19 bodů) s klíčem a orientačním hodnocením.",
+   "prep": [
+    "Vytiskněte test pro každého žáka; klíč a hodnocení netiskněte (jsou na konci).",
+    "Počítejte s 15 až 20 minutami. Test lze použít i jako vstupní, před výkladem teorie, a porovnat výsledky.",
+    "Hodnoťte hlavně zdůvodnění: u otevřených úloh uznejte jiné správné formulace."
+   ],
+   "items": [
+    {
+     "type": "worksheet",
+     "title": "Opakovací test: Svět AI",
+     "intro": "U úloh s možnostmi zakroužkuj jednu odpověď. Celkem 19 bodů.",
+     "tasks": [
+      {
+       "text": "1. Vysvětlete rozdíl mezi uzavřeným modelem a modelem s otevřenými váhami a uveďte výhodu a nevýhodu každého.",
+       "lines": 4
+      },
+      {
+       "text": "2. Popište cestu dat, když aplikace s funkcí AI používá model jiné firmy přes API.",
+       "lines": 3
+      },
+      {
+       "text": "3. Co je prompt injection a jak se mu u agenta bránit?",
+       "lines": 3
+      },
+      {
+       "text": "4. Uveďte čtyři meze benchmarků.",
+       "lines": 4
+      },
+      {
+       "text": "5. Popište kategorie rizika podle AI Actu s příkladem u dvou z nich.",
+       "lines": 3
+      },
+      {
+       "text": "6. Jakou povinnost ukládá AI Act organizacím vůči jejich lidem?",
+       "lines": 1
+      },
+      {
+       "text": "7. Jak se podle vás AI promítne do oboru, který chcete studovat? Uveďte jednu příležitost a jedno riziko.",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Klíč a bodování (pro učitele)",
+     "header": [
+      "Úloha",
+      "Správná odpověď / co uznat",
+      "Body"
+     ],
+     "rows": [
+      [
+       "1",
+       "Uzavřený: přes službu, výrobce kontroluje, snadné použití, data jdou k firmě. Otevřené váhy: lze provozovat lokálně, kontrola nad daty; vyžaduje hardware, licence má podmínky.",
+       "4"
+      ],
+      [
+       "2",
+       "Uživatel → aplikace (přidá instrukce) → API poskytovatele → model → zpět; data mohou být uložena u obou firem.",
+       "2"
+      ],
+      [
+       "3",
+       "Podstrčený pokyn v datech (e-mail, web); nejmenší oprávnění, schválení citlivých kroků člověkem, oddělit data od pokynů.",
+       "3"
+      ],
+      [
+       "4",
+       "Měří úzkou dovednost; sestavitel má zájem; kontaminace dat; hodnocení lidmi měří oblibu; metodiky se liší; rychle stárnou.",
+       "4"
+      ],
+      [
+       "5",
+       "Zakázané (bodování občanů), vysoké riziko (přijímání do škol a práce), povinnost průhlednosti (chatbot, deepfake), minimální (spam filtr).",
+       "3"
+      ],
+      [
+       "6",
+       "Zajistit dostatečnou AI gramotnost.",
+       "1"
+      ],
+      [
+       "7",
+       "Otevřená úloha: uznat konkrétní a zdůvodněnou odpověď.",
+       "2"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "title": "Orientační hodnocení (pro učitele)",
+     "header": [
+      "Podíl bodů",
+      "Doporučení"
+     ],
+     "rows": [
+      [
+       "85 % a víc",
+       "Látku ovládá; může pomáhat spolužákům ve cvičeních."
+      ],
+      [
+       "60–84 %",
+       "Základ má; projděte s ním úlohy, kde chyboval."
+      ],
+      [
+       "pod 60 %",
+       "Vraťte se k teorii a ke cvičením levelu, zkuste test znovu za týden."
+      ]
      ]
     }
    ]

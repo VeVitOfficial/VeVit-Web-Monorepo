@@ -173,8 +173,8 @@ export function validateAifb(dir = defaultDir, publicDir = join(repoRoot, "publi
   const levelsByCategory = Object.fromEntries(Object.entries(CATEGORY_FILES).map(([categoryId, fileName]) => [categoryId, read(fileName).levels]));
   const theorySections = (levelId) => resolveTheory(theoryFile, levelId)?.sections.map((section) => section.id) ?? [];
   errors.push(...validateVoice(read("aifb-guide-voice.json"), levelsByCategory, theorySections));
-  const exerciseIds = new Set([...lessonIndex.values()].filter((entry) => entry.lesson.type === "exercise").map((entry) => entry.lesson.id));
-  errors.push(...validateMaterials(read("aifb-materials.json"), exerciseIds));
+  const lessonIds = new Set([...lessonIndex.values()].map((entry) => entry.lesson.id));
+  errors.push(...validateMaterials(read("aifb-materials.json"), lessonIds));
 
   // Online kurz pro všechny (vlastní soubor aifb-kurz.json).
   errors.push(...validateCourse(read("aifb-kurz.json")));

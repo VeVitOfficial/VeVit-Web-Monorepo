@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { isStaff, lessonUnlocked, type AifbAccess } from "@/lib/edu/aifb/access";
-import { getGuideVoice, getPupilLayer } from "@/lib/edu/aifb/content";
+import { getGuideVoice, getMaterials, getPupilLayer } from "@/lib/edu/aifb/content";
 import { aifbT } from "@/lib/edu/aifb/i18n";
 import { motifOf, notesBySection } from "@/lib/edu/aifb/voice";
 import { categoryPath, hubPath, lessonPath, lessonSlug, levelPath, levelSlug } from "@/lib/edu/aifb/routes";
@@ -41,6 +41,7 @@ export function TheoryView({
   const guide = voice.category;
   const line = voice.lesson(lesson.id);
   const notes = notesBySection(line);
+  const materials = isStaff(viewer) ? getMaterials(lesson.id) : undefined;
 
   return (
     <>
@@ -64,6 +65,11 @@ export function TheoryView({
         <p className="aifb-chips">
           <span className="aifb-badge">{t("aifb.theory.read", { n: readingMinutes(theory) })}</span>
           <PrintButton label={t("aifb.print.theory")} />
+          {materials ? (
+            <Link className="aifb-badge aifb-badge--materials aifb-noprint" href={`${lessonPath(locale, category.id, lvl, lessonSlug(level.id, lesson.id))}/materialy`}>
+              {t("aifb.materials.open")}
+            </Link>
+          ) : null}
         </p>
       </header>
 

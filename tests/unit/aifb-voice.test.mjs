@@ -15,7 +15,7 @@ const categories = {
   ss: read("aifb-content-ss.json").levels,
 };
 const sections = (levelId) => resolveTheory(theory, levelId)?.sections.map((s) => s.id) ?? [];
-const exerciseIds = new Set(Object.values(categories).flat().flatMap((l) => l.lessons).filter((l) => l.type === "exercise").map((l) => l.id));
+const lessonIds = new Set(Object.values(categories).flat().flatMap((l) => l.lessons).map((l) => l.id));
 
 test("každý kurz má vlastní motiv", () => {
   assert.deepEqual(MOTIF_BY_CATEGORY, { zs1: "pirate", zs2: "space", ss: "agency" });
@@ -48,11 +48,11 @@ test("notesBySection seskupí poznámky podle sekce", () => {
   assert.deepEqual(notesBySection(undefined), {});
 });
 
-test("materiály patří k existujícím cvičením a mají platný tvar", () => {
-  assert.deepEqual(validateMaterials(materials, exerciseIds), []);
+test("materiály patří k existujícím lekcím a mají platný tvar", () => {
+  assert.deepEqual(validateMaterials(materials, lessonIds), []);
   assert.ok(Object.keys(materials.lessons).length >= 20);
-  const broken = { ...materials, lessons: { "zs1-blok-a-teorie": { summary: "", prep: [], items: [{ type: "table", title: "t", header: ["a", "b"], rows: [["1"]] }] } } };
-  const errors = validateMaterials(broken, exerciseIds);
+  const broken = { ...materials, lessons: { "zs1-blok-a-cv9": { summary: "", prep: [], items: [{ type: "table", title: "t", header: ["a", "b"], rows: [["1"]] }] } } };
+  const errors = validateMaterials(broken, lessonIds);
   assert.ok(errors.some((e) => e.includes("neexistuje")));
   assert.ok(errors.some((e) => e.includes("summary")));
   assert.ok(errors.some((e) => e.includes("2 buněk")));

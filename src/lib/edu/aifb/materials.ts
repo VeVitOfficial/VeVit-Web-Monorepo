@@ -28,12 +28,12 @@ export type MaterialsFile = {
 
 const TYPES = new Set(["cards", "rules", "worksheet", "table", "list"]);
 
-/** Kontrola souboru materiálů: klíče jsou existující cvičení, každý materiál má očekávaný tvar. */
-export function validateMaterials(file: MaterialsFile, exerciseIds: Set<string>): string[] {
+/** Kontrola souboru materiálů: klíče jsou existující lekce (cvičení nebo teorie), každý materiál má očekávaný tvar. */
+export function validateMaterials(file: MaterialsFile, lessonIds: Set<string>): string[] {
   const errors: string[] = [];
   for (const [lessonId, entry] of Object.entries(file.lessons)) {
     const where = `materials.${lessonId}`;
-    if (!exerciseIds.has(lessonId)) errors.push(`${where}: lekce (cvičení) neexistuje`);
+    if (!lessonIds.has(lessonId)) errors.push(`${where}: lekce neexistuje`);
     if (!entry.summary?.trim()) errors.push(`${where}.summary: chybí`);
     if (!Array.isArray(entry.prep) || entry.prep.length === 0) errors.push(`${where}.prep: chybí příprava`);
     if (!Array.isArray(entry.items) || entry.items.length === 0) errors.push(`${where}.items: prázdné`);

@@ -1,5 +1,5 @@
 // /edu/ai-gramotnost/aifb/[category]/[level]/[lesson]/materialy → materiály pro učitele k cvičení
-// (karty k vystřižení, pravidla her, pracovní listy). Jen učitel a admin.
+// nebo k teorii (karty k vystřižení, pravidla her, pracovní listy, testy). Jen učitel a admin.
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -19,7 +19,7 @@ async function resolve(params: Props["params"]) {
   const level = findLevel(content, levelSlug);
   const lesson = level ? findLesson(level, lessonSlug) : undefined;
   const materials = lesson ? getMaterials(lesson.id) : undefined;
-  if (!level || !lesson || lesson.type !== "exercise" || !materials) notFound();
+  if (!level || !lesson || !materials) notFound();
   return { content, level, lesson, materials };
 }
 
