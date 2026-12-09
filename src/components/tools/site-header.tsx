@@ -94,14 +94,14 @@ export function SiteHeader({ locale, strings }: Props) {
             <span data-vevit-session data-vv-session-locale={locale === "en" ? "en" : undefined}>
               <a className="et-btn et-login-btn" href={`/${locale}/account/login`} title={strings.login_title}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 21v-1a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /></svg>
-                {strings.login}
+                <span className="et-btn-t">{strings.login}</span>
               </a>
             </span>
             <a href={`${base}/#et-premium`} className="et-btn et-btn-dark">
               <span className="et-crown" aria-hidden="true">
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" /></svg>
               </span>
-              Premium
+              <span className="et-btn-t">Premium</span>
             </a>
           </div>
         </div>
