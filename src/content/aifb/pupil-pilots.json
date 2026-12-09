@@ -2018,21 +2018,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📚",
-        "text": "Najde ji v databázi hotových odpovědí"
-       },
-       {
-        "id": "b",
         "emoji": "🧩",
         "text": "Odhaduje, jaký kousek textu (token) má následovat, a tak krok za krokem"
        },
        {
+        "id": "b",
+        "emoji": "📚",
+        "text": "Vyhledá ji v databázi hotových odpovědí, kterou připravili programátoři"
+       },
+       {
         "id": "c",
         "emoji": "🌐",
-        "text": "Pokaždé ji vyhledá na internetu"
+        "text": "Pokaždé ji najde na internetu a přepíše do vlastních slov"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Model předpovídá další token podle vzorců, které se naučil. Proto píše plynule, ale ne vždy pravdivě."
      },
      {
@@ -2043,7 +2043,7 @@
        {
         "id": "a",
         "emoji": "🪟",
-        "text": "Okno aplikace, ve kterém píšeš"
+        "text": "Okno aplikace, ve kterém píšeš zprávy a vidíš odpovědi modelu"
        },
        {
         "id": "b",
@@ -2053,7 +2053,7 @@
        {
         "id": "c",
         "emoji": "🗄️",
-        "text": "Všechny tvoje rozhovory za celý rok"
+        "text": "Všechny tvoje rozhovory se všemi AI nástroji za celý rok"
        }
       ],
       "correct": "b",
@@ -2071,16 +2071,16 @@
        },
        {
         "id": "b",
-        "emoji": "🌀",
-        "text": "Halucinace"
+        "emoji": "🔒",
+        "text": "Cenzura"
        },
        {
         "id": "c",
-        "emoji": "🔒",
-        "text": "Cenzura"
+        "emoji": "🌀",
+        "text": "Halucinace"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Halucinace je vymyšlená odpověď, která zní věrohodně. Důležité údaje proto ověřujeme."
      },
      {
@@ -2090,21 +2090,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🧑‍🏫",
-        "text": "Někdo mu to schválně naprogramoval"
-       },
-       {
-        "id": "b",
         "emoji": "📰",
         "text": "Naučil se je z textů, které napsali lidé"
        },
        {
+        "id": "b",
+        "emoji": "⌨️",
+        "text": "Někdo mu je schválně naprogramoval do kódu"
+       },
+       {
         "id": "c",
         "emoji": "🎲",
-        "text": "Je to náhoda"
+        "text": "Je to náhoda, model si slova losuje"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Spolu s fakty se model z textů naučí i jejich zkreslení."
      },
      {
@@ -2114,8 +2114,8 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🤷",
-        "text": "Když téma vůbec neznáš a nemáš jak odpověď zkontrolovat"
+        "emoji": "❓",
+        "text": "Když téma vůbec neznáš a nemáš jak to ověřit"
        },
        {
         "id": "b",
@@ -2124,7 +2124,7 @@
        },
        {
         "id": "c",
-        "emoji": "🧮",
+        "emoji": "🔢",
         "text": "Když potřebuješ přesně spočítat velká čísla"
        }
       ],
@@ -2138,21 +2138,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🤐",
-        "text": "Nic, nikdo to nepozná"
+        "emoji": "🤫",
+        "text": "Nic neřeknu, učitel to stejně nepozná"
        },
        {
         "id": "b",
-        "emoji": "📝",
-        "text": "Přiznám, s čím mi pomohla, a fakta ověřím"
+        "emoji": "📋",
+        "text": "Odevzdám ji, jak ji AI napsala, bez úprav"
        },
        {
         "id": "c",
-        "emoji": "🗑️",
-        "text": "Práci smažu"
+        "emoji": "📝",
+        "text": "Přiznám, s čím mi pomohla, a fakta ověřím"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Pomoc AI přiznáváme stejně jako zdroj. Za správnost odpovídáš ty."
      }
     ]
@@ -2585,7 +2585,7 @@
        {
         "id": "a",
         "emoji": "✨",
-        "text": "Kouzelné slovo"
+        "text": "Kouzelné slovo „prosím“ a hodně vykřičníků"
        },
        {
         "id": "b",
@@ -2595,7 +2595,7 @@
        {
         "id": "c",
         "emoji": "📏",
-        "text": "Co nejvíc vykřičníků"
+        "text": "Co nejdelší text, aby měl model dost slov"
        }
       ],
       "correct": "b",
@@ -2608,21 +2608,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "💬",
-        "text": "„Vysvětli fotosyntézu.“"
+        "emoji": "📝",
+        "text": "„Vysvětli mi prosím fotosyntézu, ať tomu rozumím, a napiš toho hodně, ať to mám celé.“"
        },
        {
         "id": "b",
-        "emoji": "🌱",
-        "text": "„Vysvětli fotosyntézu žákovi 7. třídy na příkladu s rostlinou na okně, nejvýš v pěti větách.“"
+        "emoji": "❗",
+        "text": "„FOTOSYNTÉZA!!! Potřebuju to hned, je to důležité, napiš všechno, co víš!!!“"
        },
        {
         "id": "c",
-        "emoji": "❗",
-        "text": "„FOTOSYNTÉZA!!!“"
+        "emoji": "🌱",
+        "text": "„Vysvětli fotosyntézu žákovi 7. třídy na příkladu s rostlinou na okně, nejvýš v pěti větách.“"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Říká, pro koho to je, jak a jak dlouze."
      },
      {
@@ -2637,13 +2637,13 @@
        },
        {
         "id": "b",
-        "emoji": "🙅",
-        "text": "Nikdy, model je nepotřebuje"
+        "emoji": "🚫",
+        "text": "Nikdy, model ukázky ignoruje a jen ho zmatou"
        },
        {
         "id": "c",
-        "emoji": "🎲",
-        "text": "Vždycky, i u překladu jednoho slova"
+        "emoji": "🔁",
+        "text": "Vždycky, i když překládáš jedno jediné slovo"
        }
       ],
       "correct": "a",
@@ -2656,8 +2656,8 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🗑️",
-        "text": "Vzdát to"
+        "emoji": "🔠",
+        "text": "Napsat stejné zadání znovu, ale velkými písmeny"
        },
        {
         "id": "b",
@@ -2666,8 +2666,8 @@
        },
        {
         "id": "c",
-        "emoji": "📢",
-        "text": "Napsat totéž znovu velkými písmeny"
+        "emoji": "🔀",
+        "text": "Změnit všechno najednou a doufat, že to vyjde"
        }
       ],
       "correct": "b",
@@ -2680,21 +2680,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🎨",
-        "text": "Na hezké obrázky"
+        "emoji": "🖼️",
+        "text": "Na obrázky a fotky ve vysokém rozlišení"
        },
        {
         "id": "b",
-        "emoji": "🤖",
-        "text": "Na data, která má přesně přečíst program"
+        "emoji": "✉️",
+        "text": "Na psaní dopisů a slohových prací"
        },
        {
         "id": "c",
-        "emoji": "✉️",
-        "text": "Na psaní dopisů"
+        "emoji": "🤖",
+        "text": "Na data, která má přesně přečíst program"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Markdown je pro lidi, JSON pro stroje."
      },
      {
@@ -2709,13 +2709,13 @@
        },
        {
         "id": "b",
-        "emoji": "🛒",
-        "text": "Placená verze nástroje"
+        "emoji": "💳",
+        "text": "Placená verze nástroje, která má lepší a rychlejší model"
        },
        {
         "id": "c",
-        "emoji": "🕹️",
-        "text": "Hra s AI"
+        "emoji": "🎮",
+        "text": "Hra, ve které sbíráš body za co nejvíc zadaných promptů"
        }
       ],
       "correct": "a",
@@ -3503,20 +3503,20 @@
        {
         "id": "a",
         "emoji": "💨",
-        "text": "Hned zmizí"
+        "text": "Hned po odpovědi zmizí a nikde nezůstane"
        },
        {
         "id": "b",
-        "emoji": "🏢",
-        "text": "Odejde na počítače firmy a většinou se uloží"
+        "emoji": "🔐",
+        "text": "Zůstane jen v tvém telefonu, nikdo jiný ho nevidí"
        },
        {
         "id": "c",
-        "emoji": "🔒",
-        "text": "Uvidíš ho jen ty, nikdo jiný nikdy"
+        "emoji": "🏢",
+        "text": "Odejde na počítače firmy a většinou se uloží"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Konverzace se ukládají a podle podmínek se někdy používají ke zlepšování modelu."
      },
      {
@@ -3526,13 +3526,13 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🌋",
-        "text": "Otázka, jak vzniká sopka"
+        "emoji": "🏠",
+        "text": "Tvoje adresa a telefon"
        },
        {
         "id": "b",
-        "emoji": "🏠",
-        "text": "Tvoje adresa a telefon"
+        "emoji": "🌋",
+        "text": "Otázka, jak vzniká sopka"
        },
        {
         "id": "c",
@@ -3540,7 +3540,7 @@
         "text": "Název knihy, kterou čteš"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Osobní údaje, hesla a údaje o druhých tam nepatří."
      },
      {
@@ -3550,21 +3550,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🔄",
+        "text": "Jména napíšu pozpátku, takže je nikdo nepozná, a zbytek nechám"
+       },
+       {
+        "id": "b",
         "emoji": "🔤",
         "text": "Jména nahradím slovy jako „spolužák“ a vynechám adresy a přesná data"
        },
        {
-        "id": "b",
-        "emoji": "🔠",
-        "text": "Napíšu jméno pozpátku"
-       },
-       {
         "id": "c",
         "emoji": "📸",
-        "text": "Místo textu pošlu fotku"
+        "text": "Místo psaní pošlu fotku zprávy, fotka se za osobní údaj nepočítá"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Pak se zeptej: poznal by někdo ze třídy, o kom to je?"
      },
      {
@@ -3574,21 +3574,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "❤️",
-        "text": "Protože ti rozumí víc než lidé"
+        "emoji": "🧠",
+        "text": "Protože ti rozumí lépe než lidé kolem tebe"
        },
        {
         "id": "b",
-        "emoji": "⚙️",
-        "text": "Protože je vyladěný, aby byl vstřícný; zná jen tvou verzi"
+        "emoji": "🔭",
+        "text": "Protože vidí celou situaci a ví, kdo má pravdu"
        },
        {
         "id": "c",
-        "emoji": "🧙",
-        "text": "Protože všechno ví"
+        "emoji": "⚙️",
+        "text": "Protože je vyladěný, aby byl vstřícný; zná jen tvou verzi"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Vlídnost je vlastnost nástroje, ne zájem o tebe."
      },
      {
@@ -3598,21 +3598,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "💞",
-        "text": "Opravdu mě má ráda"
-       },
-       {
-        "id": "b",
         "emoji": "💰",
         "text": "Vřelost je součást obchodu: chce můj čas a peníze"
        },
        {
+        "id": "b",
+        "emoji": "💞",
+        "text": "Opravdu mě má ráda, proto se jí stýská"
+       },
+       {
         "id": "c",
         "emoji": "🎁",
-        "text": "Je to dárek"
+        "text": "Je to dárek pro věrné uživatele, stojí za to"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Takové aplikace vydělávají na tom, kolik v nich strávíš a za co zaplatíš."
      },
      {
@@ -3623,7 +3623,7 @@
        {
         "id": "a",
         "emoji": "🤖",
-        "text": "Poradím se jen s chatbotem"
+        "text": "Poradím se jen s chatbotem, ten ví, co dělat"
        },
        {
         "id": "b",
@@ -3633,7 +3633,7 @@
        {
         "id": "c",
         "emoji": "🤐",
-        "text": "Nechám si to pro sebe"
+        "text": "Nechám si to pro sebe, slíbil jsem mlčet"
        }
       ],
       "correct": "b",
@@ -4123,13 +4123,13 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🤖",
-        "text": "Chatbot"
+        "emoji": "📊",
+        "text": "Tabulku nebo kalkulačku"
        },
        {
         "id": "b",
-        "emoji": "📊",
-        "text": "Tabulku nebo kalkulačku"
+        "emoji": "💬",
+        "text": "Chatbot, ať to sečte"
        },
        {
         "id": "c",
@@ -4137,7 +4137,7 @@
         "text": "Generátor obrázků"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Model čísla skládá jako text a u delších výpočtů se plete."
      },
      {
@@ -4147,21 +4147,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🤖",
+        "text": "Chatbot bez přístupu k internetu"
+       },
+       {
+        "id": "b",
         "emoji": "🗓️",
         "text": "Jízdní řád nebo vyhledávač spojení"
        },
        {
-        "id": "b",
-        "emoji": "🤖",
-        "text": "Chatbot bez vyhledávání"
-       },
-       {
         "id": "c",
         "emoji": "📕",
-        "text": "Slovník"
+        "text": "Slovník nebo encyklopedii"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Aktuální údaj patří do zdroje, který ho opravdu zná."
      },
      {
@@ -4171,21 +4171,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📰",
-        "text": "Vymyslet deset otázek k procvičení látky"
+        "emoji": "🌦️",
+        "text": "Říct, jaké je právě teď počasí venku"
        },
        {
         "id": "b",
-        "emoji": "🌦️",
-        "text": "Říct, jaké je teď počasí venku"
+        "emoji": "💊",
+        "text": "Vybrat lék, když tě bolí hlava"
        },
        {
         "id": "c",
-        "emoji": "💊",
-        "text": "Vybrat lék"
+        "emoji": "📰",
+        "text": "Vymyslet deset otázek k procvičení látky"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Nápady a vysvětlování jí jdou. Výsledek dokážeš posoudit."
      },
      {
@@ -4195,21 +4195,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🆓",
-        "text": "Je, nic to nestojí"
-       },
-       {
-        "id": "b",
         "emoji": "⚡",
         "text": "Spotřebovává energii a platíš daty, reklamou nebo limity"
        },
        {
+        "id": "b",
+        "emoji": "🆓",
+        "text": "Je, provoz nic nestojí a firmy na něm nevydělávají"
+       },
+       {
         "id": "c",
         "emoji": "🏦",
-        "text": "Strhává peníze z účtu"
+        "text": "Potají ti strhává malé částky z bankovního účtu"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Proto ho nepoužívej na to, co zvládne kalkulačka."
      },
      {
@@ -4243,21 +4243,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "✂️",
-        "text": "Upravím zadání bez údajů, nebo AI nepoužiju"
+        "emoji": "📥",
+        "text": "Vložím ho celé, AI údaje stejně nečte"
        },
        {
         "id": "b",
-        "emoji": "➡️",
-        "text": "Vložím to tak, jak to je"
+        "emoji": "📲",
+        "text": "Pošlu ho do třídní skupiny, ať poradí"
        },
        {
         "id": "c",
-        "emoji": "📢",
-        "text": "Pošlu to do třídní skupiny"
+        "emoji": "✂️",
+        "text": "Upravím zadání bez údajů, nebo AI nepoužiju"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Tak to říká rozhodovací postup z teorie."
      }
     ]
@@ -4726,8 +4726,8 @@
       "options": [
        {
         "id": "a",
-        "emoji": "👀",
-        "text": "Je to hezké?"
+        "emoji": "✨",
+        "text": "Je to dost hezké, aby to bylo pravé?"
        },
        {
         "id": "b",
@@ -4736,8 +4736,8 @@
        },
        {
         "id": "c",
-        "emoji": "❤️",
-        "text": "Kolik to má lajků?"
+        "emoji": "👍",
+        "text": "Kolik to má lajků a sdílení?"
        }
       ],
       "correct": "b",
@@ -4751,20 +4751,20 @@
        {
         "id": "a",
         "emoji": "✅",
-        "text": "Je určitě skutečný"
+        "text": "Je určitě skutečný, AI obrázky štítek mají vždycky"
        },
        {
         "id": "b",
-        "emoji": "🤷",
-        "text": "Nic jistého: štítek se dá odstranit nebo nebyl přidán"
+        "emoji": "❌",
+        "text": "Je určitě falešný, protože chybí údaje o původu"
        },
        {
         "id": "c",
-        "emoji": "🚫",
-        "text": "Je určitě falešný"
+        "emoji": "🤷",
+        "text": "Nic jistého: štítek se dá odstranit nebo nebyl přidán"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Značka pomůže, chybějící značka nic nedokazuje."
      },
      {
@@ -4774,21 +4774,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "⚖️",
-        "text": "Ano"
-       },
-       {
-        "id": "b",
         "emoji": "❌",
         "text": "Ne, detektory se pletou oběma směry"
        },
        {
+        "id": "b",
+        "emoji": "✔️",
+        "text": "Ano, detektor se nemýlí"
+       },
+       {
         "id": "c",
-        "emoji": "🤷",
-        "text": "Jen když je to přes 50 %"
+        "emoji": "📊",
+        "text": "Jen když ukazuje přes 50 %"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Autorství se dokládá poznámkami, verzemi a vysvětlením."
      },
      {
@@ -4799,7 +4799,7 @@
        {
         "id": "a",
         "emoji": "🔢",
-        "text": "Pošlu kód"
+        "text": "Pošlu kód rychle, ať o účet nepřijdu"
        },
        {
         "id": "b",
@@ -4809,7 +4809,7 @@
        {
         "id": "c",
         "emoji": "🔗",
-        "text": "Kliknu na odkaz"
+        "text": "Kliknu na odkaz a zkontroluju, jestli je to pravda"
        }
       ],
       "correct": "b",
@@ -4822,21 +4822,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "😂",
-        "text": "Pošlu ho dál, je to legrace"
+        "emoji": "📤",
+        "text": "Pošlu ho dál, je to jen legrace"
        },
        {
         "id": "b",
-        "emoji": "🧑‍🏫",
-        "text": "Neposílám dál a řeknu to dospělému"
+        "emoji": "🗑️",
+        "text": "Jen ho smažu a nikomu nic neřeknu"
        },
        {
         "id": "c",
-        "emoji": "🗑️",
-        "text": "Jen ho smažu a mlčím"
+        "emoji": "🧑‍🏫",
+        "text": "Neposílám dál a řeknu to dospělému"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Sdílením se stáváš součástí útoku."
      },
      {
@@ -4846,21 +4846,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🤐",
-        "text": "Nepřiznám"
-       },
-       {
-        "id": "b",
         "emoji": "📄",
         "text": "Krátkou poznámkou, s čím pomohla, a fakta ověřím jinde"
        },
        {
+        "id": "b",
+        "emoji": "🙈",
+        "text": "Nepřiznám, učitel by mi práci nemusel uznat"
+       },
+       {
         "id": "c",
-        "emoji": "🤖",
-        "text": "Uvedu AI jako zdroj faktů"
+        "emoji": "📚",
+        "text": "Uvedu AI v seznamu zdrojů jako zdroj všech faktů"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "AI není zdroj. Jako zdroj uveď to, kde jsi fakta ověřil."
      }
     ]
@@ -5339,20 +5339,20 @@
        {
         "id": "a",
         "emoji": "🟰",
-        "text": "Žádný"
+        "text": "Žádný, je to jen jiný název pro totéž"
        },
        {
         "id": "b",
-        "emoji": "⚙️",
-        "text": "Model je „motor“, aplikace „auto“ postavené kolem něj"
+        "emoji": "📱",
+        "text": "Model běží jen v mobilu, aplikace jen v počítači"
        },
        {
         "id": "c",
-        "emoji": "📱",
-        "text": "Model je jen na mobilu"
+        "emoji": "⚙️",
+        "text": "Model je „motor“, aplikace „auto“ postavené kolem něj"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Jeden model může pohánět mnoho aplikací, i od jiných firem."
      },
      {
@@ -5362,21 +5362,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🗣️",
-        "text": "Jen hezčím hlasem"
-       },
-       {
-        "id": "b",
         "emoji": "🪜",
         "text": "Dostane cíl, sám ho rozdělí na kroky a používá nástroje"
        },
        {
+        "id": "b",
+        "emoji": "🎙️",
+        "text": "Mluví hezčím hlasem a odpovídá rychleji"
+       },
+       {
         "id": "c",
-        "emoji": "💤",
-        "text": "Ničím"
+        "emoji": "🧠",
+        "text": "Má vlastní vědomí a rozhoduje se podle pocitů"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Jeho chyba už není jen věta, ale provedený krok. Důležité kroky schvaluje člověk."
      },
      {
@@ -5386,21 +5386,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🧱",
+        "text": "zeď, která brání tomu, aby si programy posílaly jakákoli data"
+       },
+       {
+        "id": "b",
         "emoji": "🧑‍🍳",
         "text": "číšník, u kterého si podle lístku objednáš, a kuchyň ti to připraví"
        },
        {
-        "id": "b",
-        "emoji": "🧱",
-        "text": "zeď mezi programy"
-       },
-       {
         "id": "c",
-        "emoji": "🎮",
-        "text": "hra"
+        "emoji": "🕵️",
+        "text": "tajný kód, kterým se programy navzájem hackují a kradou data"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Domluvený způsob, jak jeden program požádá druhý o službu."
      },
      {
@@ -5410,21 +5410,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🔌",
-        "text": "Společný standard, jak k AI připojit nástroje a data, třeba kalendář nebo soubory"
+        "emoji": "🎵",
+        "text": "Hudební formát, ve kterém AI ukládá písničky, které sama složila"
        },
        {
         "id": "b",
-        "emoji": "🎵",
-        "text": "Hudební formát"
+        "emoji": "🤖",
+        "text": "Nový jazykový model od jedné velké firmy, nástupce známých chatbotů"
        },
        {
         "id": "c",
-        "emoji": "🧠",
-        "text": "Nový model"
+        "emoji": "🔌",
+        "text": "Společný standard, jak k AI připojit nástroje a data, třeba kalendář nebo soubory"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Připojuj jen to, co úkol potřebuje."
      },
      {
@@ -5440,12 +5440,12 @@
        {
         "id": "b",
         "emoji": "🛒",
-        "text": "Nakoupit hry"
+        "text": "Nakoupit předplatné AI nástrojů za nejnižší cenu na trhu"
        },
        {
         "id": "c",
         "emoji": "📰",
-        "text": "Číst drby o celebritách"
+        "text": "Číst zprávy o tom, které firmy chtějí AI zakázat"
        }
       ],
       "correct": "a",
@@ -5458,8 +5458,8 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📵",
-        "text": "Všechny chatboty"
+        "emoji": "🚫",
+        "text": "Všechny chatboty a generátory obrázků pro lidi mladší 18 let"
        },
        {
         "id": "b",
@@ -5469,7 +5469,7 @@
        {
         "id": "c",
         "emoji": "📚",
-        "text": "Používat AI k učení"
+        "text": "Používat AI ve škole k učení, opakování a přípravě na testy"
        }
       ],
       "correct": "b",
@@ -5920,21 +5920,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🛑",
-        "text": "Tlačítko, kterým se postup vypne"
-       },
-       {
-        "id": "b",
         "emoji": "⏰",
         "text": "Událost, která postup spustí, třeba nový formulář nebo určitý čas"
        },
        {
+        "id": "b",
+        "emoji": "🛑",
+        "text": "Tlačítko, kterým se celý postup zastaví, když se něco pokazí"
+       },
+       {
         "id": "c",
         "emoji": "📤",
-        "text": "Poslední krok, který pošle výsledek"
+        "text": "Poslední krok postupu, který odešle výsledek příjemci"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Spouštěč postup začne. Po něm přijdou akce, podmínky a nakonec výstup."
      },
      {
@@ -5944,21 +5944,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "📧",
+        "text": "Rozeslání stejné pozvánky všem rodičům ve třídě"
+       },
+       {
+        "id": "b",
         "emoji": "🧑‍⚖️",
         "text": "Rozhodnutí, jestli žák dostane výjimku z pravidel"
        },
        {
-        "id": "b",
-        "emoji": "📧",
-        "text": "Rozeslání stejné pozvánky všem rodičům"
-       },
-       {
         "id": "c",
         "emoji": "📋",
-        "text": "Přepsání údajů z formuláře do tabulky"
+        "text": "Přepsání údajů z formuláře do tabulky přihlášek"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Rozhodnutí s dopadem na konkrétního člověka a situace s výjimkami patří člověku. Opakované kroky s jasným pravidlem se automatizovat hodí."
      },
      {
@@ -5969,12 +5969,12 @@
        {
         "id": "a",
         "emoji": "👨‍🍳",
-        "text": "kuchaři, který uvaří, co sám chce"
+        "text": "kuchaři, který si sám vybere, co uvaří, a nikoho se neptá"
        },
        {
         "id": "b",
         "emoji": "🧹",
-        "text": "uklízeči, který po všech uklidí"
+        "text": "uklízeči, který po skončení programu smaže všechna data"
        },
        {
         "id": "c",
@@ -5992,13 +5992,13 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🤷",
-        "text": "Nic, je to jen řada znaků"
+        "emoji": "♻️",
+        "text": "Klíč hned zruším a vytvořím nový"
        },
        {
         "id": "b",
-        "emoji": "♻️",
-        "text": "Klíč hned zruším a vytvořím nový"
+        "emoji": "🤷",
+        "text": "Nic, je to jen dlouhá řada znaků"
        },
        {
         "id": "c",
@@ -6006,7 +6006,7 @@
         "text": "Smažu zprávu a klíč dál používám"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Klíč je jako heslo. Smazaná zpráva nestačí, někdo si ho mohl zkopírovat a útrata by šla za tebe nebo za školu."
      },
      {
@@ -6016,21 +6016,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "✅",
+        "text": "Vše v pořádku, odpověď obsahuje požadovaná data"
+       },
+       {
+        "id": "b",
         "emoji": "⏳",
         "text": "Příliš mnoho požadavků, je potřeba chvíli počkat"
        },
        {
-        "id": "b",
-        "emoji": "✅",
-        "text": "Vše v pořádku"
-       },
-       {
         "id": "c",
         "emoji": "❓",
-        "text": "Adresa neexistuje"
+        "text": "Adresa neexistuje, požadavek šel na špatné místo"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "200 = v pořádku, 401 = chybí nebo nesedí klíč, 404 = nenalezeno, 429 = příliš mnoho požadavků, 500 = chyba služby."
      },
      {
@@ -6041,12 +6041,12 @@
        {
         "id": "a",
         "emoji": "🎨",
-        "text": "JSON vypadá hezčeji"
+        "text": "JSON vypadá hezčeji a lidé ho čtou raději než text"
        },
        {
         "id": "b",
         "emoji": "🙈",
-        "text": "JSON člověk vůbec nepřečte, takže je bezpečnější"
+        "text": "JSON je zašifrovaný, takže ho cizí lidé nepřečtou"
        },
        {
         "id": "c",
@@ -6493,20 +6493,20 @@
        {
         "id": "a",
         "emoji": "🚨",
-        "text": "Chybová hláška počítače"
+        "text": "Chybová hláška, kterou počítač ukáže při potížích"
        },
        {
         "id": "b",
-        "emoji": "🤖",
-        "text": "Odpověď modelu"
+        "emoji": "📜",
+        "text": "Pokyny pro celou konverzaci: role, pravidla a styl"
        },
        {
         "id": "c",
-        "emoji": "📜",
-        "text": "Pokyny pro celou konverzaci: role, pravidla a styl"
+        "emoji": "🤖",
+        "text": "Odpověď modelu, kterou dostaneš zpátky do skriptu"
        }
       ],
-      "correct": "c",
+      "correct": "b",
       "explanation": "Systémová zpráva nastaví roli a pravidla. Uživatel ji běžně nevidí."
      },
      {
@@ -6517,20 +6517,20 @@
        {
         "id": "a",
         "emoji": "🔧",
-        "text": "Je rozbitý"
+        "text": "Skript je špatně napsaný, jinak si model pamatuje celý rozhovor"
        },
        {
         "id": "b",
-        "emoji": "📨",
-        "text": "Mezi požadavky si nic nepamatuje, historii mu musíš poslat znovu"
+        "emoji": "🌅",
+        "text": "Model si pamatuje jen otázky z posledních pěti minut"
        },
        {
         "id": "c",
-        "emoji": "🌅",
-        "text": "Pamatuje si jen otázky z dnešního rána"
+        "emoji": "📨",
+        "text": "Mezi požadavky si nic nepamatuje, historii mu musíš poslat znovu"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Každý požadavek je samostatný. Když chceš navázat, pošli historii. Musí se vejít do kontextového okna."
      },
      {
@@ -6551,7 +6551,7 @@
        {
         "id": "c",
         "emoji": "📅",
-        "text": "Pevnou částku za den"
+        "text": "Pevnou částku za každý den"
        }
       ],
       "correct": "a",
@@ -6569,16 +6569,16 @@
        },
        {
         "id": "b",
-        "emoji": "🤷",
-        "text": "Na teplotě nezáleží"
+        "emoji": "❄️",
+        "text": "Nízkou"
        },
        {
         "id": "c",
-        "emoji": "❄️",
-        "text": "Nízkou"
+        "emoji": "🤷",
+        "text": "Na teplotě nezáleží"
        }
       ],
-      "correct": "c",
+      "correct": "b",
       "explanation": "Nízká teplota dává stálé, předvídatelné odpovědi (třídění, vytahování údajů). Vyšší dává pestřejší text (nápady, příběhy)."
      },
      {
@@ -6589,20 +6589,20 @@
        {
         "id": "a",
         "emoji": "💻",
-        "text": "Model sám spustí program v tvém počítači"
+        "text": "Model si funkci sám spustí v tvém počítači a výsledek ti ukáže"
        },
        {
         "id": "b",
-        "emoji": "🔄",
-        "text": "Model požádá o funkci, skript ji spustí a výsledek pošle modelu zpět"
+        "emoji": "✂️",
+        "text": "Skript předem smaže funkce, které model k odpovědi nepotřebuje"
        },
        {
         "id": "c",
-        "emoji": "✂️",
-        "text": "Skript smaže funkce, které model nepotřebuje"
+        "emoji": "🔄",
+        "text": "Model požádá o funkci, skript ji spustí a výsledek pošle modelu zpět"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Model nic nespouští, jen vrátí název funkce a parametry. Skript parametry před spuštěním zkontroluje."
      },
      {
@@ -6618,12 +6618,12 @@
        {
         "id": "b",
         "emoji": "💥",
-        "text": "Hned spadne"
+        "text": "Okamžitě skončí a smaže všechna data z konverzace"
        },
        {
         "id": "c",
         "emoji": "🐇",
-        "text": "Pošle stejný požadavek stokrát rychle za sebou"
+        "text": "Pošle stejný požadavek hned stokrát za sebou"
        }
       ],
       "correct": "a",
@@ -7050,21 +7050,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "👥",
-        "text": "Otázkou, pro koho aplikace je a jaký problém řeší"
+        "emoji": "🏆",
+        "text": "Výběrem nejvýkonnějšího a nejnovějšího modelu na trhu"
        },
        {
         "id": "b",
-        "emoji": "🏆",
-        "text": "Výběrem nejvýkonnějšího modelu"
+        "emoji": "🎨",
+        "text": "Návrhem barev, loga a vzhledu všech tlačítek"
        },
        {
         "id": "c",
-        "emoji": "🎨",
-        "text": "Barvou tlačítek"
+        "emoji": "👥",
+        "text": "Otázkou, pro koho aplikace je a jaký problém řeší"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Model je jen nástroj. Nejdřív musí být jasné, komu a s čím aplikace pomáhá a co dělat nebude."
      },
      {
@@ -7074,21 +7074,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🐞",
-        "text": "Seznam chyb v kódu"
+        "emoji": "👣",
+        "text": "Konkrétní cesta uživatele aplikací krok za krokem"
        },
        {
         "id": "b",
-        "emoji": "📣",
-        "text": "Reklama na aplikaci"
+        "emoji": "🐞",
+        "text": "Seznam chyb, které programátor našel v kódu"
        },
        {
         "id": "c",
-        "emoji": "👣",
-        "text": "Konkrétní cesta uživatele aplikací krok za krokem"
+        "emoji": "📣",
+        "text": "Reklamní text, který aplikaci představí uživatelům"
        }
       ],
-      "correct": "c",
+      "correct": "a",
       "explanation": "Scénář ukáže, co všechno aplikace musí umět a kde se může něco pokazit."
      },
      {
@@ -7099,17 +7099,17 @@
        {
         "id": "a",
         "emoji": "👌",
-        "text": "Zkusím dvě otázky a vypadá to dobře"
+        "text": "Zkusím dvě tři otázky, a když vypadají dobře, je hotovo"
        },
        {
         "id": "b",
         "emoji": "📊",
-        "text": "Pustím testovací sadu typických i záludných vstupů a výstupy porovnám s referenčními odpověďmi"
+        "text": "Spustím testovací sadu a výstupy porovnám s referenčními odpověďmi"
        },
        {
         "id": "c",
         "emoji": "🤖",
-        "text": "Zeptám se modelu, jestli odpovídá dobře"
+        "text": "Zeptám se samotného modelu, jestli jeho odpovědi byly správné"
        }
       ],
       "correct": "b",
@@ -7122,21 +7122,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🏠",
-        "text": "Data neopouštějí počítač a za požadavky se neplatí"
+        "emoji": "🥇",
+        "text": "Vždy odpovídá lépe než velké modely v cloudu"
        },
        {
         "id": "b",
-        "emoji": "🥇",
-        "text": "Vždy odpovídá lépe než velké cloudové modely"
+        "emoji": "🪶",
+        "text": "Běží rychle i na úplně slabém a starém počítači"
        },
        {
         "id": "c",
-        "emoji": "🪶",
-        "text": "Nepotřebuje žádný výkon"
+        "emoji": "🏠",
+        "text": "Data neopouštějí počítač a za požadavky se neplatí"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Lokální model chrání data, ale potřebuje výkonný počítač a menší modely odpovídají hůř."
      },
      {
@@ -7146,21 +7146,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🏋️",
-        "text": "Doladit model na vlastních datech"
+        "emoji": "✏️",
+        "text": "Vylepšit prompt a přidat do zadání ukázkové příklady"
        },
        {
         "id": "b",
-        "emoji": "🛒",
-        "text": "Koupit nový počítač"
+        "emoji": "🏋️",
+        "text": "Hned doladit model na vlastních datech z aplikace"
        },
        {
         "id": "c",
-        "emoji": "✏️",
-        "text": "Vylepšit prompt a přidat do zadání ukázkové příklady"
+        "emoji": "🛒",
+        "text": "Koupit výkonnější počítač, aby model myslel rychleji"
        }
       ],
-      "correct": "c",
+      "correct": "a",
       "explanation": "Pořadí: lepší prompt → ukázky v zadání → vyhledávání ve vlastních dokumentech → teprve pak doladění."
      },
      {
@@ -7171,17 +7171,17 @@
        {
         "id": "a",
         "emoji": "📥",
-        "text": "Přidat ho, data se vždycky hodí"
+        "text": "Přidat ho, údaje se vždycky můžou hodit pro budoucí funkce"
        },
        {
         "id": "b",
         "emoji": "❓",
-        "text": "Nejdřív zjistit, k čemu ho aplikace opravdu potřebuje; když k ničemu, pole nepřidat"
+        "text": "Zjistit, k čemu ho aplikace potřebuje; když k ničemu, pole nepřidat"
        },
        {
         "id": "c",
         "emoji": "📨",
-        "text": "Přidat ho a poslat modelu, ať si ho zapamatuje"
+        "text": "Přidat ho a poslat modelu, ať si uživatele lépe zapamatuje"
        }
       ],
       "correct": "b",
@@ -7631,20 +7631,20 @@
        {
         "id": "a",
         "emoji": "⌨️",
-        "text": "Člověk, který píše prompty"
+        "text": "Člověk, který píše prompty a vybírá nejlepší odpovědi modelu"
        },
        {
         "id": "b",
-        "emoji": "🎯",
-        "text": "Model, který má cíl a nástroje a sám se rozhoduje o dalším kroku, dokud úlohu nedokončí"
+        "emoji": "🖍️",
+        "text": "Program na kreslení schémat, ve kterém se navrhují systémy AI"
        },
        {
         "id": "c",
-        "emoji": "🖍️",
-        "text": "Program na kreslení schémat"
+        "emoji": "🎯",
+        "text": "Model s cílem a nástroji, který sám volí další krok, dokud úlohu nedokončí"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Agent opakovaně volí další krok a používá nástroje. Proto potřebuje jasné hranice a kontrolu."
      },
      {
@@ -7660,12 +7660,12 @@
        {
         "id": "b",
         "emoji": "🔤",
-        "text": "Opravuje pravopis"
+        "text": "Kontroluje pravopis ve všech odpovědích systému"
        },
        {
         "id": "c",
         "emoji": "💾",
-        "text": "Zálohuje počítač"
+        "text": "Zálohuje data systému, aby se neztratila"
        }
       ],
       "correct": "a",
@@ -7679,20 +7679,20 @@
        {
         "id": "a",
         "emoji": "🏋️",
-        "text": "Doladění modelu na vlastních datech"
+        "text": "Doladění modelu na vlastních dokumentech, aby si je navždy zapamatoval"
        },
        {
         "id": "b",
-        "emoji": "💧",
-        "text": "Druh vodoznaku na obrázcích"
+        "emoji": "🔎",
+        "text": "Systém k dotazu najde úseky vlastních dokumentů a vloží je do promptu"
        },
        {
         "id": "c",
-        "emoji": "🔎",
-        "text": "Systém k dotazu nejdřív najde související úseky vlastních dokumentů a vloží je do promptu"
+        "emoji": "💧",
+        "text": "Neviditelný vodoznak, kterým se označují texty a obrázky vytvořené AI"
        }
       ],
-      "correct": "c",
+      "correct": "b",
       "explanation": "Model školní dokumenty nezná. RAG mu je dodá k dotazu, model z nich odpoví a může uvést zdroj."
      },
      {
@@ -7707,16 +7707,16 @@
        },
        {
         "id": "b",
-        "emoji": "🧠",
-        "text": "Sémantické"
+        "emoji": "🚫",
+        "text": "Žádné"
        },
        {
         "id": "c",
-        "emoji": "🚫",
-        "text": "Žádné"
+        "emoji": "🧠",
+        "text": "Sémantické"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Fulltext hledá shodná slova a tady žádné není. Sémantické hledá podobný význam."
      },
      {
@@ -7751,20 +7751,20 @@
        {
         "id": "a",
         "emoji": "👤",
-        "text": "Systém má co nejméně uživatelů"
+        "text": "Systém má co nejméně uživatelů a správců"
        },
        {
         "id": "b",
-        "emoji": "📉",
-        "text": "Do systému se dá co nejméně dokumentů"
+        "emoji": "🗝️",
+        "text": "Uživatel i agent smí jen to, co nutně potřebuje"
        },
        {
         "id": "c",
-        "emoji": "🗝️",
-        "text": "Uživatel i agent smí jen to, co nutně potřebuje"
+        "emoji": "📉",
+        "text": "Do systému se nahraje co nejméně dokumentů"
        }
       ],
-      "correct": "c",
+      "correct": "b",
       "explanation": "Čím méně agent smí, tím menší škodu napáchá, když se splete nebo ho někdo oklame."
      }
     ]
@@ -8042,21 +8042,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📚",
-        "text": "Protože opisuje z ověřené encyklopedie"
-       },
-       {
-        "id": "b",
         "emoji": "🧩",
         "text": "Protože vybírá pravděpodobné pokračování textu, ne ověřená fakta"
        },
        {
+        "id": "b",
+        "emoji": "📖",
+        "text": "Protože opisuje z ověřené encyklopedie, jen se občas splete"
+       },
+       {
         "id": "c",
-        "emoji": "🤖",
-        "text": "Protože lže schválně"
+        "emoji": "😈",
+        "text": "Protože je naprogramovaný, aby schválně lhal a mátl lidi"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Plynulost je vlastnost předpovídání textu. Pravdivost je potřeba ověřit."
      },
      {
@@ -8066,21 +8066,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🎩",
+        "text": "Být zdvořilý a odmítat nebezpečné žádosti uživatelů"
+       },
+       {
+        "id": "b",
         "emoji": "🧩",
         "text": "Předpovídat další token na obrovském množství textu"
        },
        {
-        "id": "b",
-        "emoji": "🤝",
-        "text": "Být zdvořilý a odmítat nebezpečné žádosti"
-       },
-       {
         "id": "c",
-        "emoji": "🧑‍💻",
-        "text": "Psát programy pro konkrétní firmu"
+        "emoji": "🏢",
+        "text": "Psát programy na zakázku pro konkrétní firmu"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Předtrénování dá modelu znalost jazyka a vzorců. Chování asistenta přidává až doladění."
      },
      {
@@ -8091,20 +8091,20 @@
        {
         "id": "a",
         "emoji": "⚡",
-        "text": "Zrychlí internet"
+        "text": "Zrychlí model, aby odpovídal okamžitě i na slabém internetu"
        },
        {
         "id": "b",
-        "emoji": "🗣️",
-        "text": "Naučí model chovat se jako užitečný asistent podle pečlivě připravených příkladů a hodnocení lidí"
+        "emoji": "📰",
+        "text": "Doplní do modelu dnešní zprávy, aby znal aktuální události"
        },
        {
         "id": "c",
-        "emoji": "📅",
-        "text": "Přidá do modelu dnešní zprávy"
+        "emoji": "🗣️",
+        "text": "Naučí model chovat se jako užitečný asistent podle příkladů a hodnocení lidí"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Doladění mění chování, ne datum, ke kterému model zná svět."
      },
      {
@@ -8120,12 +8120,12 @@
        {
         "id": "b",
         "emoji": "😴",
-        "text": "Model je unavený"
+        "text": "Model je po dlouhé konverzaci unavený a potřebuje pauzu"
        },
        {
         "id": "c",
-        "emoji": "🔐",
-        "text": "Pokyn smazal správce"
+        "emoji": "🧹",
+        "text": "Pokyn ze začátku po chvíli automaticky smaže správce služby"
        }
       ],
       "correct": "a",
@@ -8138,8 +8138,8 @@
       "options": [
        {
         "id": "a",
-        "emoji": "✅",
-        "text": "Přesnou odpověď"
+        "emoji": "🎯",
+        "text": "Přesnou odpověď, model zná všechno až do dnešního dne"
        },
        {
         "id": "b",
@@ -8148,8 +8148,8 @@
        },
        {
         "id": "c",
-        "emoji": "🌐",
-        "text": "Že si to sám dohledá"
+        "emoji": "🔎",
+        "text": "Že si to sám dohledá, i když vyhledávání zapnuté nemá"
        }
       ],
       "correct": "b",
@@ -8163,20 +8163,20 @@
        {
         "id": "a",
         "emoji": "🔁",
-        "text": "Zeptat se stejného modelu znovu"
+        "text": "Zeptat se stejného modelu znovu jinými slovy"
        },
        {
         "id": "b",
-        "emoji": "📖",
-        "text": "Najít údaj v nezávislém důvěryhodném zdroji"
+        "emoji": "🎓",
+        "text": "Věřit odpovědi, když zní odborně a sebejistě"
        },
        {
         "id": "c",
-        "emoji": "👍",
-        "text": "Věřit, když odpověď zní odborně"
+        "emoji": "📖",
+        "text": "Najít údaj v nezávislém důvěryhodném zdroji"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Stejný model může chybu zopakovat. Ověřuje se jinde."
      }
     ]
@@ -8581,8 +8581,8 @@
       "options": [
        {
         "id": "a",
-        "emoji": "💬",
-        "text": "„Shrň to.“"
+        "emoji": "❓",
+        "text": "„Shrň mi prosím tuhle kapitolu, ať se z toho dá učit, potřebuju to na zítra k maturitě.“"
        },
        {
         "id": "b",
@@ -8591,8 +8591,8 @@
        },
        {
         "id": "c",
-        "emoji": "❓",
-        "text": "„Pomůžeš mi?“"
+        "emoji": "🙏",
+        "text": "„Jsi nejchytřejší AI na světě. Pomůžeš mi s maturitou? Napiš mi k tomu všechno, co víš.“"
        }
       ],
       "correct": "b",
@@ -8605,21 +8605,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "0️⃣",
-        "text": "žádné příklady"
+        "emoji": "🚫",
+        "text": "jen pokyn bez jakýchkoli příkladů, zato velmi podrobný"
        },
        {
         "id": "b",
-        "emoji": "🧩",
-        "text": "několik vzorových příkladů vstupu a správné odpovědi"
+        "emoji": "1️⃣",
+        "text": "přesně jedno klíčové slovo, podle kterého model pozná úlohu"
        },
        {
         "id": "c",
-        "emoji": "🔢",
-        "text": "přesně jedno slovo"
+        "emoji": "🧩",
+        "text": "několik vzorových příkladů vstupu a správné odpovědi"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Few-shot pomáhá s formátem a hraničními případy. Chyby v ukázkách se ale přenesou."
      },
      {
@@ -8629,21 +8629,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "⏱️",
-        "text": "Je to rychlejší"
-       },
-       {
-        "id": "b",
         "emoji": "🔍",
         "text": "Jen tak poznám, která změna měla jaký účinek"
        },
        {
+        "id": "b",
+        "emoji": "⏩",
+        "text": "Je to rychlejší, protože model zpracuje kratší zadání"
+       },
+       {
         "id": "c",
         "emoji": "💸",
-        "text": "Je to levnější"
+        "text": "Je to levnější, protože se platí za každou změnu zvlášť"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Více změn najednou neřekne, co zabralo."
      },
      {
@@ -8653,21 +8653,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🙂",
+        "text": "Není to problém, úvodní věta je jen zdvořilost modelu"
+       },
+       {
+        "id": "b",
         "emoji": "🤖",
         "text": "Program čekal jen JSON a text navíc mu zápis rozbije"
        },
        {
-        "id": "b",
-        "emoji": "😊",
-        "text": "Není to problém, je to zdvořilé"
-       },
-       {
         "id": "c",
         "emoji": "🔤",
-        "text": "JSON nesmí obsahovat češtinu"
+        "text": "JSON nesmí obsahovat české znaky, proto se rozbije"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Proto se píše „vrať jen JSON“ a výstup se kontroluje validátorem."
      },
      {
@@ -8677,21 +8677,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🚀",
-        "text": "Jedno velké zadání „napiš seminárku“"
+        "emoji": "📜",
+        "text": "Napsat jedno velké zadání „napiš seminárku“ a pak ji opravit"
        },
        {
         "id": "b",
-        "emoji": "🪜",
-        "text": "Rozdělit ji na kroky a po každém kroku výstup zkontrolovat"
+        "emoji": "🛋️",
+        "text": "Nechat model pracovat samostatně a výsledek už nečíst"
        },
        {
         "id": "c",
-        "emoji": "🙈",
-        "text": "Nechat model pracovat a nic nečíst"
+        "emoji": "🪜",
+        "text": "Rozdělit ji na kroky a po každém kroku výstup zkontrolovat"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Po krocích s kontrolou. Text zůstává tvůj, model pomáhá s osnovou a zpětnou vazbou."
      },
      {
@@ -8702,17 +8702,17 @@
        {
         "id": "a",
         "emoji": "🧹",
-        "text": "Když je dlouhá a model zapomíná pokyny nebo se drží slepé uličky; vezmu si shrnutí"
+        "text": "Když model zapomíná pokyny nebo uvízl ve slepé uličce; vezmu si shrnutí"
        },
        {
         "id": "b",
-        "emoji": "🕐",
-        "text": "Každých pět minut"
+        "emoji": "⏱️",
+        "text": "Pravidelně každých pět minut, jinak se model přetíží a zpomalí"
        },
        {
         "id": "c",
-        "emoji": "🚫",
-        "text": "Nikdy"
+        "emoji": "♾️",
+        "text": "Nikdy, čím delší konverzace, tím lépe model chápe, co chci"
        }
       ],
       "correct": "a",
@@ -9541,21 +9541,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🧠",
-        "text": "Firma smí tvé konverzace použít k dalšímu trénování"
+        "emoji": "⚡",
+        "text": "Model bude odpovídat rychleji jen pro tvůj účet"
        },
        {
         "id": "b",
-        "emoji": "⚡",
-        "text": "Model bude rychlejší jen pro tebe"
+        "emoji": "🔐",
+        "text": "Konverzace se zašifrují a nikdo z firmy je neuvidí"
        },
        {
         "id": "c",
-        "emoji": "🔒",
-        "text": "Konverzace se zašifrují a nikdo je neuvidí"
+        "emoji": "🧠",
+        "text": "Firma smí tvé konverzace použít k dalšímu trénování"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Často to jde v nastavení vypnout. Podívej se do podmínek a nastavení."
      },
      {
@@ -9565,21 +9565,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "✅",
-        "text": "Firma je určitě okamžitě smazala také"
-       },
-       {
-        "id": "b",
         "emoji": "📄",
         "text": "Zmizely z tvého účtu; jak dlouho je uchovává firma, říkají podmínky"
        },
        {
+        "id": "b",
+        "emoji": "🗑️",
+        "text": "Firma je ve stejnou chvíli nevratně smazala i ze svých serverů"
+       },
+       {
         "id": "c",
-        "emoji": "♻️",
-        "text": "Nic se nesmazalo"
+        "emoji": "💳",
+        "text": "Smazaly se, ale jen pokud jsi platící uživatel, jinak zůstávají"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Smazat neznamená zapomenout. Co nechceš uložit, raději nepiš."
      },
      {
@@ -9590,7 +9590,7 @@
        {
         "id": "a",
         "emoji": "🎨",
-        "text": "Barvu loga"
+        "text": "Jakou barvu a písmo má logo a jestli se ti aplikace líbí"
        },
        {
         "id": "b",
@@ -9600,7 +9600,7 @@
        {
         "id": "c",
         "emoji": "📏",
-        "text": "Délku dokumentu"
+        "text": "Jak je dokument dlouhý, a když je dlouhý, tak ho přeskočit"
        }
       ],
       "correct": "b",
@@ -9613,21 +9613,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📋",
-        "text": "Vložím celou lékařskou zprávu"
+        "emoji": "📄",
+        "text": "Vložím celou lékařskou zprávu, ať má AI všechny potřebné údaje"
        },
        {
         "id": "b",
-        "emoji": "✂️",
-        "text": "Popíšu obecnou situaci bez jmen a údajů, výsledek ber jako orientaci a jdi za lékařem"
+        "emoji": "📸",
+        "text": "Zprávu vyfotím a pošlu, fotka se za osobní údaje nepočítá"
        },
        {
         "id": "c",
-        "emoji": "📸",
-        "text": "Vyfotím zprávu"
+        "emoji": "✂️",
+        "text": "Popíšu obecnou situaci bez jmen a údajů a výsledek beru jen jako orientaci"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Zdravotní údaje jsou citlivé a o druhých nerozhoduješ ty."
      },
      {
@@ -9637,21 +9637,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📚",
-        "text": "Používám AI na vysvětlení látky"
-       },
-       {
-        "id": "b",
         "emoji": "🌙",
         "text": "Raději píšu chatbotu než přátelům a vadí mi, když nemůžu"
        },
        {
+        "id": "b",
+        "emoji": "📘",
+        "text": "Používám AI na vysvětlení látky, které jsem v hodině nerozuměl"
+       },
+       {
         "id": "c",
         "emoji": "🧮",
-        "text": "Používám kalkulačku"
+        "text": "Používám AI i na výpočty, i když mám po ruce kalkulačku"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Pak je čas zpozornět a promluvit si s někým blízkým."
      },
      {
@@ -9662,7 +9662,7 @@
        {
         "id": "a",
         "emoji": "🤖",
-        "text": "Jen k chatbotu"
+        "text": "Jen k chatbotu, ten je k dispozici kdykoli a nikoho neobtěžuje"
        },
        {
         "id": "b",
@@ -9671,8 +9671,8 @@
        },
        {
         "id": "c",
-        "emoji": "🙊",
-        "text": "Nikam"
+        "emoji": "🤐",
+        "text": "Nikam, s vážným trápením je lepší poradit si sám a počkat"
        }
       ],
       "correct": "b",
@@ -10179,13 +10179,13 @@
        },
        {
         "id": "b",
-        "emoji": "🤖",
-        "text": "Chatbot, do kterého tabulku vložíš"
+        "emoji": "💬",
+        "text": "Chatbot s vloženou tabulkou"
        },
        {
         "id": "c",
-        "emoji": "🔍",
-        "text": "Vyhledávač"
+        "emoji": "🔎",
+        "text": "Vyhledávač na internetu"
        }
       ],
       "correct": "a",
@@ -10198,21 +10198,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🤖",
+        "text": "Od modelu bez přístupu k internetu"
+       },
+       {
+        "id": "b",
         "emoji": "🌐",
         "text": "Na oficiálních stránkách školy"
        },
        {
-        "id": "b",
-        "emoji": "🤖",
-        "text": "Od modelu bez vyhledávání"
-       },
-       {
         "id": "c",
         "emoji": "📱",
-        "text": "Z náhodného příspěvku na sítích"
+        "text": "Z příspěvku spolužáka na sociálních sítích"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Aktuální a závazné údaje ověřuj u zdroje."
      },
      {
@@ -10223,20 +10223,20 @@
        {
         "id": "a",
         "emoji": "🐢",
-        "text": "je pomalejší a dražší"
+        "text": "je pomalejší a dražší, ale vždycky přesnější"
        },
        {
         "id": "b",
-        "emoji": "⚡",
-        "text": "je rychlejší a levnější, ale u složitých úloh slabší"
+        "emoji": "🟰",
+        "text": "je úplně stejný, jen má jiný název a logo"
        },
        {
         "id": "c",
-        "emoji": "🟰",
-        "text": "je úplně stejný"
+        "emoji": "⚡",
+        "text": "je rychlejší a levnější, ale u složitých úloh slabší"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Na jednoduché úlohy stačí menší model, na náročné se vyplatí větší."
      },
      {
@@ -10251,13 +10251,13 @@
        },
        {
         "id": "b",
-        "emoji": "🕐",
+        "emoji": "⏰",
         "text": "Podle hodin strávených v aplikaci"
        },
        {
         "id": "c",
         "emoji": "🆓",
-        "text": "Nijak, je zdarma"
+        "text": "Nijak, přes API je to vždycky zdarma"
        }
       ],
       "correct": "a",
@@ -10270,8 +10270,8 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📋",
-        "text": "Vložím vše"
+        "emoji": "📥",
+        "text": "Vložím celé poznámky, AI je potřebuje, aby shrnutí bylo přesné"
        },
        {
         "id": "b",
@@ -10281,7 +10281,7 @@
        {
         "id": "c",
         "emoji": "📤",
-        "text": "Pošlu poznámky kamarádovi"
+        "text": "Pošlu poznámky kamarádovi, ať shrnutí udělá na svém účtu"
        }
       ],
       "correct": "b",
@@ -10294,21 +10294,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "⚡",
-        "text": "Spotřeba elektřiny a vody v datových centrech"
+        "emoji": "🛍️",
+        "text": "Plastové obaly, ve kterých se prodávají AI aplikace"
        },
        {
         "id": "b",
-        "emoji": "📦",
-        "text": "Plastové obaly"
+        "emoji": "🚚",
+        "text": "Doprava modelu z jednoho datového centra do jiného"
        },
        {
         "id": "c",
-        "emoji": "🚗",
-        "text": "Doprava modelu"
+        "emoji": "⚡",
+        "text": "Spotřeba elektřiny a vody v datových centrech"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Jedna odpověď je drobnost, miliardy denně ne."
      }
     ]
@@ -10767,7 +10767,7 @@
        {
         "id": "a",
         "emoji": "💸",
-        "text": "Pošlu peníze"
+        "text": "Pošlu peníze hned, hlas je přece její a situace zní opravdu naléhavě"
        },
        {
         "id": "b",
@@ -10776,8 +10776,8 @@
        },
        {
         "id": "c",
-        "emoji": "💬",
-        "text": "Pošlu jí číslo karty"
+        "emoji": "💳",
+        "text": "Pošlu jí raději číslo své karty a kód, ať si peníze převede sama"
        }
       ],
       "correct": "b",
@@ -10790,21 +10790,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🔐",
-        "text": "Údaje o původu uložené v souboru: kdo a čím obsah vytvořil"
+        "emoji": "💳",
+        "text": "Platební karta, kterou se platí za generování obrázků"
        },
        {
         "id": "b",
-        "emoji": "💳",
-        "text": "Platební karta pro AI"
+        "emoji": "📜",
+        "text": "Licence, kterou škola potřebuje k používání AI nástrojů"
        },
        {
         "id": "c",
-        "emoji": "🧾",
-        "text": "Licence pro školy"
+        "emoji": "🔐",
+        "text": "Údaje o původu uložené v souboru: kdo a čím obsah vytvořil"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Pomohou, když jsou přítomné. Snímkem obrazovky se ztratí."
      },
      {
@@ -10814,21 +10814,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "✅",
-        "text": "Úspěch, detektor je přísný"
-       },
-       {
-        "id": "b",
         "emoji": "⚠️",
         "text": "Falešně pozitivní výsledek: nevinný člověk by byl obviněn"
        },
        {
+        "id": "b",
+        "emoji": "🏆",
+        "text": "Úspěch: přísný detektor raději chytí víc podvodníků"
+       },
+       {
         "id": "c",
         "emoji": "🤷",
-        "text": "Na tom nezáleží"
+        "text": "Šum měření, který na výsledku hodnocení nic nemění"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Proto detektor nesmí být důkaz."
      },
      {
@@ -10838,8 +10838,8 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📋",
-        "text": "Vložím je do seznamu literatury"
+        "emoji": "📚",
+        "text": "Vložím je do seznamu literatury, model je vybral pečlivě"
        },
        {
         "id": "b",
@@ -10849,7 +10849,7 @@
        {
         "id": "c",
         "emoji": "🗑️",
-        "text": "Smažu všechny"
+        "text": "Všechny smažu, protože zdroje od AI nikdy neexistují"
        }
       ],
       "correct": "b",
@@ -10862,21 +10862,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🎯",
-        "text": "zná tvé jméno, školu nebo kontext, a proto působí důvěryhodně"
+        "emoji": "✍️",
+        "text": "je plný pravopisných chyb, a proto se dá snadno poznat"
        },
        {
         "id": "b",
-        "emoji": "🔤",
-        "text": "je plný pravopisných chyb"
+        "emoji": "📮",
+        "text": "přichází jen klasickou poštou, nikdy e-mailem nebo SMS"
        },
        {
         "id": "c",
-        "emoji": "📦",
-        "text": "přichází jen poštou"
+        "emoji": "🎯",
+        "text": "zná tvé jméno, školu nebo kontext, a proto působí důvěryhodně"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "AI umí psát bezchybně a na míru. Ověřuj odesílatele a jinou cestou."
      },
      {
@@ -10886,21 +10886,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "😂",
-        "text": "Je to vtip, nic se neděje"
-       },
-       {
-        "id": "b",
         "emoji": "🚨",
         "text": "Je to trestný čin; uložit důkaz, nešířit, říct dospělému, nahlásit platformě a policii (158)"
        },
        {
+        "id": "b",
+        "emoji": "😂",
+        "text": "Je to vtip, pokud ho nikdo nebere vážně, nic se neděje"
+       },
+       {
         "id": "c",
-        "emoji": "🗑️",
-        "text": "Smazat a mlčet"
+        "emoji": "🤐",
+        "text": "Obrázek smazat, nikomu nic neříkat a doufat, že zmizí"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Pomůže i Linka bezpečí 116 111 a poradna E-Bezpečí."
      }
     ]
@@ -11391,21 +11391,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "⬇️",
-        "text": "že ho lze stáhnout a provozovat na vlastním hardwaru podle licence"
+        "emoji": "🆓",
+        "text": "že všechny aplikace, které ho používají, jsou zdarma"
        },
        {
         "id": "b",
-        "emoji": "🆓",
-        "text": "že všechny aplikace s ním jsou zdarma"
+        "emoji": "📂",
+        "text": "že jsou zveřejněna všechna data, na kterých se trénoval"
        },
        {
         "id": "c",
-        "emoji": "📂",
-        "text": "že jsou zveřejněna všechna trénovací data"
+        "emoji": "⬇️",
+        "text": "že ho lze stáhnout a provozovat na vlastním hardwaru podle licence"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Otevřené váhy neznamenají automaticky otevřená data ani licenci na cokoli."
      },
      {
@@ -11415,21 +11415,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🔒",
-        "text": "Nic, data zůstávají v aplikaci"
-       },
-       {
-        "id": "b",
         "emoji": "📤",
         "text": "Data putují k dalšímu poskytovateli; jak s nimi naloží, říkají podmínky obou"
        },
        {
+        "id": "b",
+        "emoji": "🏠",
+        "text": "Nic, data zůstávají v aplikaci a poskytovatel modelu je nevidí"
+       },
+       {
         "id": "c",
-        "emoji": "❌",
-        "text": "Je to nelegální"
+        "emoji": "⚖️",
+        "text": "Je to nelegální, aplikace nesmí data posílat jiné firmě"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Proto u aplikací zjišťuj, čí model používají."
      },
      {
@@ -11439,21 +11439,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🦠",
+        "text": "Počítačový virus v příloze"
+       },
+       {
+        "id": "b",
         "emoji": "💉",
         "text": "Prompt injection (podstrčený pokyn)"
        },
        {
-        "id": "b",
-        "emoji": "🦠",
-        "text": "Virus"
-       },
-       {
         "id": "c",
         "emoji": "🎣",
-        "text": "Rybaření"
+        "text": "Phishing (rybaření) na hesla"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Agent nemá umět odeslat data bez schválení člověkem."
      },
      {
@@ -11464,20 +11464,20 @@
        {
         "id": "a",
         "emoji": "🎲",
-        "text": "Náhodou"
+        "text": "Je to náhoda, výsledky testů se každý den losují znovu"
        },
        {
         "id": "b",
-        "emoji": "🧪",
-        "text": "Každý měří něco jiného, jinou metodou; modely se mohly testovým úlohám naučit"
+        "emoji": "💰",
+        "text": "Firmy si lepší místo v žebříčcích kupují, proto se pořadí liší"
        },
        {
         "id": "c",
-        "emoji": "💰",
-        "text": "Firmy si pořadí kupují"
+        "emoji": "🧪",
+        "text": "Každý měří něco jiného, jinou metodou; modely se mohly testovým úlohám naučit"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Vlastní zkouška na vlastní úloze řekne víc než jedno číslo."
      },
      {
@@ -11487,21 +11487,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "📧",
-        "text": "Filtr nevyžádané pošty"
-       },
-       {
-        "id": "b",
         "emoji": "🎓",
         "text": "Systém, který rozhoduje o přijetí do školy nebo hodnotí zkoušky"
        },
        {
+        "id": "b",
+        "emoji": "📧",
+        "text": "Filtr nevyžádané pošty, který třídí e-maily ve škole"
+       },
+       {
         "id": "c",
         "emoji": "🎵",
-        "text": "Doporučení hudby"
+        "text": "Aplikace, která doporučuje hudbu podle toho, co posloucháš"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Vyžaduje přísné požadavky a lidský dohled."
      },
      {
@@ -11511,21 +11511,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "⛔",
+        "text": "Přestat AI používat, dokud nedostanou povolení od státu"
+       },
+       {
+        "id": "b",
         "emoji": "🎓",
         "text": "Postarat se o dostatečnou AI gramotnost svých lidí"
        },
        {
-        "id": "b",
-        "emoji": "🛑",
-        "text": "Přestat AI používat"
-       },
-       {
         "id": "c",
-        "emoji": "💸",
-        "text": "Platit daň z každého promptu"
+        "emoji": "🧾",
+        "text": "Platit daň z každého promptu, který zaměstnanci napíšou"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "To, co se učíš, po tobě může chtít i zaměstnavatel."
      }
     ]
@@ -12015,13 +12015,13 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🎬",
-        "text": "Spouštěč"
+        "emoji": "🔀",
+        "text": "Podmínka"
        },
        {
         "id": "b",
-        "emoji": "🔀",
-        "text": "Podmínka"
+        "emoji": "🎬",
+        "text": "Spouštěč"
        },
        {
         "id": "c",
@@ -12029,7 +12029,7 @@
         "text": "Výstup"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "Podmínka rozhoduje, kudy postup pokračuje: ano → zapsat a poslat potvrzení, ne → čekací listina."
      },
      {
@@ -12039,21 +12039,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🚀",
+        "text": "Spustit ji hned naostro, chyby se opraví za pochodu podle stížností"
+       },
+       {
+        "id": "b",
         "emoji": "📦",
         "text": "Nechat ji týden běžet naprázdno: výstupy ukládat, neposílat, a pak je projít"
        },
        {
-        "id": "b",
-        "emoji": "🚀",
-        "text": "Hned ostře, ať se ušetří čas"
-       },
-       {
         "id": "c",
         "emoji": "🌙",
-        "text": "Spustit ji jen v noci, kdy nikdo nečte poštu"
+        "text": "Spouštět ji jen v noci, kdy nikdo nečte poštu, tak chyby nevadí"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Chyba v automatizaci se opakuje u všech záznamů. Zkušební provoz ji odhalí dřív, než něco odejde."
      },
      {
@@ -12064,12 +12064,12 @@
        {
         "id": "a",
         "emoji": "📬",
-        "text": "Odpověď služby"
+        "text": "Data, která služba vrátí jako odpověď na požadavek"
        },
        {
         "id": "b",
         "emoji": "🖥️",
-        "text": "Seznam programů v tvém počítači"
+        "text": "Název a adresa tvého počítače, ze kterého posíláš"
        },
        {
         "id": "c",
@@ -12087,21 +12087,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "💥",
-        "text": "Služba má výpadek"
-       },
-       {
-        "id": "b",
         "emoji": "🔑",
         "text": "Chybí nebo nesedí API klíč"
        },
        {
+        "id": "b",
+        "emoji": "💥",
+        "text": "Služba má právě výpadek"
+       },
+       {
         "id": "c",
         "emoji": "🐇",
-        "text": "Poslal jsi moc požadavků najednou"
+        "text": "Poslal jsi moc požadavků"
        }
       ],
-      "correct": "b",
+      "correct": "a",
       "explanation": "401 = neověřený přístup. Výpadek služby bývá 500, příliš mnoho požadavků 429."
      },
      {
@@ -12111,21 +12111,21 @@
       "options": [
        {
         "id": "a",
+        "emoji": "🌐",
+        "text": "Model odpoví na stejnou otázku česky i anglicky"
+       },
+       {
+        "id": "b",
         "emoji": "📸",
         "text": "Model přečte text z fotky tabule a převede ho na tabulku"
        },
        {
-        "id": "b",
-        "emoji": "🌐",
-        "text": "Model odpoví česky i anglicky"
-       },
-       {
         "id": "c",
         "emoji": "🖧",
-        "text": "Model běží na dvou serverech"
+        "text": "Model běží zároveň na dvou serverech v cloudu"
        }
       ],
-      "correct": "a",
+      "correct": "b",
       "explanation": "Multimodální model pracuje kromě textu i s obrazem, zvukem nebo dokumenty. Fotky lidí a nahrávky hlasu do veřejných nástrojů nepatří."
      },
      {
@@ -12136,12 +12136,12 @@
        {
         "id": "a",
         "emoji": "🏎️",
-        "text": "Postup poběží příliš rychle"
+        "text": "Postup poběží tak rychle, že ho propojené služby nebudou stíhat"
        },
        {
         "id": "b",
         "emoji": "📊",
-        "text": "Tabulka bude mít moc řádků"
+        "text": "Tabulka výsledků bude mít tolik řádků, že ji nepůjde otevřít"
        },
        {
         "id": "c",
@@ -12588,20 +12588,20 @@
        {
         "id": "a",
         "emoji": "➖",
-        "text": "Nic se nemění"
+        "text": "Nic se nemění, platí se jen za poslední otázku"
        },
        {
         "id": "b",
-        "emoji": "📉",
-        "text": "Cena klesá, protože model téma už zná"
+        "emoji": "📈",
+        "text": "Roste počet vstupních tokenů, a tím cena i doba odezvy"
        },
        {
         "id": "c",
-        "emoji": "📈",
-        "text": "Roste počet vstupních tokenů, a tím cena i doba odezvy"
+        "emoji": "📉",
+        "text": "Cena klesá, protože model už téma zná a odpovídá kratší"
        }
       ],
-      "correct": "c",
+      "correct": "b",
       "explanation": "Celá historie se posílá znovu jako vstup. Pomáhá ji zkracovat nebo starší část nechat shrnout."
      },
      {
@@ -12616,16 +12616,16 @@
        },
        {
         "id": "b",
-        "emoji": "💰",
-        "text": "0,9 Kč"
+        "emoji": "💸",
+        "text": "5 Kč"
        },
        {
         "id": "c",
-        "emoji": "💸",
-        "text": "5 Kč"
+        "emoji": "💰",
+        "text": "0,9 Kč"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Vstup 5 000 tokenů = 0,5 Kč, výstup 1 000 tokenů = 0,4 Kč, dohromady 0,9 Kč."
      },
      {
@@ -12636,17 +12636,17 @@
        {
         "id": "a",
         "emoji": "🔍",
-        "text": "Odpověď ověřit, při chybě jednou zopakovat požadavek s popisem chyby, pak záznam odložit k ruční kontrole"
+        "text": "Ověřit ji, jednou zopakovat požadavek s popisem chyby, jinak odložit k ruční kontrole"
        },
        {
         "id": "b",
         "emoji": "👍",
-        "text": "Použít odpověď, jak je"
+        "text": "Použít ji, jak je: úvodní věta je jen zdvořilost a program ji přeskočí"
        },
        {
         "id": "c",
         "emoji": "🧨",
-        "text": "Ukončit se a smazat data"
+        "text": "Ukončit celý skript a smazat všechna data, aby se chyba dál nešířila"
        }
       ],
       "correct": "a",
@@ -12660,20 +12660,20 @@
        {
         "id": "a",
         "emoji": "▶️",
-        "text": "Funkci hned spustí, model ví, co dělá"
+        "text": "Funkci hned spustí, model je chytrý a ví, co uživatel opravdu potřebuje"
        },
        {
         "id": "b",
-        "emoji": "🔀",
-        "text": "Pošle žádost jinému modelu, ať rozhodne"
+        "emoji": "✋",
+        "text": "Parametry zkontroluje a nebezpečnou akci odmítne nebo ji nechá schválit člověkem"
        },
        {
         "id": "c",
-        "emoji": "✋",
-        "text": "Parametry zkontroluje a nebezpečnou akci odmítne nebo ji nechá schválit člověkem"
+        "emoji": "🔀",
+        "text": "Pošle žádost druhému modelu a bez další kontroly udělá, co rozhodne on"
        }
       ],
-      "correct": "c",
+      "correct": "b",
       "explanation": "Model se může splést nebo ho může zmást zadání uživatele. Za spuštění odpovídá skript a ten, kdo ho napsal."
      },
      {
@@ -12684,20 +12684,20 @@
        {
         "id": "a",
         "emoji": "📄",
-        "text": "Přímo do kódu, ať ho skript najde"
+        "text": "Přímo do kódu na první řádek, aby ho skript vždycky spolehlivě našel"
        },
        {
         "id": "b",
-        "emoji": "🌱",
-        "text": "Do proměnné prostředí nebo do souboru, který se nenahrává do sdíleného úložiště"
+        "emoji": "💬",
+        "text": "Do komentáře v kódu: komentáře se při spuštění ani při sdílení nečtou"
        },
        {
         "id": "c",
-        "emoji": "💬",
-        "text": "Do komentáře na začátku souboru"
+        "emoji": "🌱",
+        "text": "Do proměnné prostředí nebo do souboru, který se nenahrává do sdíleného úložiště"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Klíč v kódu snadno unikne, třeba při sdílení projektu. Uniklý klíč hned zruš."
      },
      {
@@ -12713,12 +12713,12 @@
        {
         "id": "b",
         "emoji": "🔁",
-        "text": "Volat model co nejčastěji, ať je shrnutí čerstvé"
+        "text": "Volat model co nejčastěji, aby bylo shrnutí vždy čerstvé"
        },
        {
         "id": "c",
         "emoji": "🌡️",
-        "text": "Zvýšit teplotu"
+        "text": "Zvýšit teplotu, aby model odpovídal kratšími větami"
        }
       ],
       "correct": "a",
@@ -13145,21 +13145,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🧭",
-        "text": "Aby bylo jasné, kdy má aplikace uživatele poslat jinam, a nesnažila se umět všechno"
+        "emoji": "📄",
+        "text": "Aby byl návrh delší a při odevzdání vypadal důkladněji a profesionálněji"
        },
        {
         "id": "b",
-        "emoji": "📄",
-        "text": "Aby byl návrh delší"
+        "emoji": "📜",
+        "text": "Protože AI Act výslovně nařizuje sepsat zákazy u každé aplikace s AI"
        },
        {
         "id": "c",
-        "emoji": "📜",
-        "text": "Protože to nařizuje AI Act u každé aplikace"
+        "emoji": "🧭",
+        "text": "Aby bylo jasné, kdy aplikace pošle uživatele jinam, a nesnažila se umět vše"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Hranice použití chrání uživatele i autora: aplikace jasně řekne, s čím nepomůže a kam se obrátit."
      },
      {
@@ -13169,21 +13169,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "💬",
-        "text": "Je vysvětlení pro žáka srozumitelné a laskavé?"
+        "emoji": "✅",
+        "text": "Je odpověď platný JSON se všemi povinnými poli?"
        },
        {
         "id": "b",
-        "emoji": "👩‍🏫",
-        "text": "Líbila by se odpověď učitelce?"
+        "emoji": "💬",
+        "text": "Je vysvětlení pro studenta srozumitelné a laskavé?"
        },
        {
         "id": "c",
-        "emoji": "✅",
-        "text": "Je odpověď platný JSON se všemi povinnými poli?"
+        "emoji": "👩‍🏫",
+        "text": "Líbila by se odpověď vyučující, která ji čte?"
        }
       ],
-      "correct": "c",
+      "correct": "a",
       "explanation": "Automatická pravidla se hodí na formát a jednoznačné údaje. Srozumitelnost, tón a správnost vysvětlení hodnotí člověk."
      },
      {
@@ -13194,7 +13194,7 @@
        {
         "id": "a",
         "emoji": "🙂",
-        "text": "Nic, změna byla malá"
+        "text": "Nic, změna byla malá a předchozí testy pořád platí"
        },
        {
         "id": "b",
@@ -13204,7 +13204,7 @@
        {
         "id": "c",
         "emoji": "🗑️",
-        "text": "Smažu staré výsledky, už nejsou potřeba"
+        "text": "Smažu staré výsledky, aby se mi nepletly s novými"
        }
       ],
       "correct": "b",
@@ -13217,21 +13217,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🖥️",
-        "text": "Menší lokální model, třídění textů zvládne"
+        "emoji": "☁️",
+        "text": "Největší cloudový model, je nejpřesnější"
        },
        {
         "id": "b",
-        "emoji": "☁️",
-        "text": "Největší cloudový model"
+        "emoji": "🏋️",
+        "text": "Vytrénovat vlastní model úplně od nuly"
        },
        {
         "id": "c",
-        "emoji": "🏋️",
-        "text": "Vytrénovat vlastní model od nuly"
+        "emoji": "🖥️",
+        "text": "Menší lokální model, třídění textů zvládne"
        }
       ],
-      "correct": "a",
+      "correct": "c",
       "explanation": "Lokální model se vyplatí, když jde o soukromí dat a úloha je jednodušší, třeba třídění nebo krátká shrnutí."
      },
      {
@@ -13241,21 +13241,21 @@
       "options": [
        {
         "id": "a",
-        "emoji": "🥇",
-        "text": "Jako první krok každého projektu"
+        "emoji": "🔚",
+        "text": "Až když nepomohl prompt, ukázky ani vyhledávání v dokumentech"
        },
        {
         "id": "b",
-        "emoji": "💸",
-        "text": "Když chceš na začátku ušetřit"
+        "emoji": "🥇",
+        "text": "Hned na začátku, aby aplikace od prvního dne fungovala"
        },
        {
         "id": "c",
-        "emoji": "🔚",
-        "text": "Až když nepomohl lepší prompt, ukázky ani vyhledávání v dokumentech a máš stovky kvalitních příkladů"
+        "emoji": "💸",
+        "text": "Když chceš ušetřit, doladěný model je vždycky levnější"
        }
       ],
-      "correct": "c",
+      "correct": "a",
       "explanation": "Doladění je drahé, potřebuje hodně kvalitních dat a pečlivé testování. Je to poslední možnost."
      },
      {
@@ -13266,7 +13266,7 @@
        {
         "id": "a",
         "emoji": "🤖",
-        "text": "Model"
+        "text": "Model, protože doporučení vymyslel on"
        },
        {
         "id": "b",
@@ -13276,7 +13276,7 @@
        {
         "id": "c",
         "emoji": "🚫",
-        "text": "Nikdo, je to AI"
+        "text": "Nikdo, za rady AI se neodpovídá"
        }
       ],
       "correct": "b",
@@ -13726,20 +13726,20 @@
        {
         "id": "a",
         "emoji": "🥊",
-        "text": "Agenti by se pohádali"
+        "text": "Agenti by se mezi sebou hádali a systém by se zasekl navždy"
        },
        {
         "id": "b",
-        "emoji": "⚖️",
-        "text": "Víc agentů znamená víc volání modelu, vyšší cenu a víc míst pro chybu"
+        "emoji": "🚫",
+        "text": "Systém s více než jedním agentem nejde technicky spustit"
        },
        {
         "id": "c",
-        "emoji": "🚫",
-        "text": "Systém s více agenty nejde spustit"
+        "emoji": "⚖️",
+        "text": "Víc agentů znamená víc volání modelu, vyšší cenu a víc míst pro chybu"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Více agentů použij, až když jeden nestačí. Jednodušší systém se lépe ladí i kontroluje."
      },
      {
@@ -13755,12 +13755,12 @@
        {
         "id": "b",
         "emoji": "➡️",
-        "text": "Šipka ve schématu systému"
+        "text": "Šipka ve schématu, která ukazuje tok dat systémem"
        },
        {
         "id": "c",
         "emoji": "🔑",
-        "text": "Heslo k databázi"
+        "text": "Heslo, kterým se systém přihlašuje do databáze"
        }
       ],
       "correct": "a",
@@ -13774,20 +13774,20 @@
        {
         "id": "a",
         "emoji": "🔢",
-        "text": "Databáze neumí ukládat čísla"
+        "text": "Vektorová databáze neumí uložit úsek, který obsahuje čísla"
        },
        {
         "id": "b",
-        "emoji": "📏",
-        "text": "Model neumí číst krátké texty"
+        "emoji": "🧩",
+        "text": "Úseky by ztratily souvislosti a hledání by vracelo nesmyslné kousky"
        },
        {
         "id": "c",
-        "emoji": "🧩",
-        "text": "Úseky by ztratily souvislosti a hledání by vracelo nesmyslné kousky"
+        "emoji": "📏",
+        "text": "Model neumí číst krátké texty, potřebuje celé dokumenty"
        }
       ],
-      "correct": "c",
+      "correct": "b",
       "explanation": "Dělí se podle nadpisů a smyslu, s malým překryvem, aby se myšlenka na hranici neztratila."
      },
      {
@@ -13798,20 +13798,20 @@
        {
         "id": "a",
         "emoji": "🌡️",
-        "text": "Nastavení teploty"
+        "text": "Nastavení teploty: model měl odpovídat přesněji"
        },
        {
         "id": "b",
-        "emoji": "♻️",
-        "text": "Aktualizace: staré úseky se měly smazat a nové nahrát"
+        "emoji": "🔠",
+        "text": "Velikost písma: uživatel přehlédl novější odstavec"
        },
        {
         "id": "c",
-        "emoji": "🔠",
-        "text": "Velikost písma v aplikaci"
+        "emoji": "♻️",
+        "text": "Aktualizace: staré úseky se měly smazat a nové nahrát"
        }
       ],
-      "correct": "b",
+      "correct": "c",
       "explanation": "Když se dokument změní, staré úseky je nutné odstranit. Pomáhá metadatum s datem platnosti."
      },
      {
@@ -13822,17 +13822,17 @@
        {
         "id": "a",
         "emoji": "🧅",
-        "text": "Více vrstev: málo oprávnění, schvalování akcí člověkem, oddělení dat od pokynů a záznam akcí"
+        "text": "Více vrstev: málo oprávnění, schvalování člověkem, oddělení dat od pokynů"
        },
        {
         "id": "b",
         "emoji": "🧹",
-        "text": "Jeden dokonalý filtr"
+        "text": "Jeden dokonalý filtr, který všechny podstrčené pokyny zachytí"
        },
        {
         "id": "c",
         "emoji": "🤐",
-        "text": "Zakázat uživatelům psát dlouhé zprávy"
+        "text": "Zakázat uživatelům psát dlouhé zprávy a vkládat dokumenty"
        }
       ],
       "correct": "a",
@@ -13846,20 +13846,20 @@
        {
         "id": "a",
         "emoji": "🙂",
-        "text": "Odpovědět, když se ptá slušně"
+        "text": "Odpovědět, když se ptá slušně a zdůvodní, proč to potřebuje"
        },
        {
         "id": "b",
-        "emoji": "✂️",
-        "text": "Odpovědět, jen vynechat jméno"
+        "emoji": "🚫",
+        "text": "Úsek nevrátit: RAG nesmí ukázat, co by uživatel jinak vidět nesměl"
        },
        {
         "id": "c",
-        "emoji": "🚫",
-        "text": "Úsek nevrátit: RAG nesmí ukázat úsek z dokumentu, který by uživatel jinak vidět nesměl"
+        "emoji": "✂️",
+        "text": "Odpovědět, jen ze známek vynechat jméno spolužáka"
        }
       ],
-      "correct": "c",
+      "correct": "b",
       "explanation": "Přístup se řídí oprávněními a metadaty úseků. Jinak by se přes AI dalo dostat k čemukoli."
      }
     ]
