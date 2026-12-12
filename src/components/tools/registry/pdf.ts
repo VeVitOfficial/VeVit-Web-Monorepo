@@ -39,6 +39,8 @@ const PdfForms = dynamic(() => import("@/components/tools/tools/pdf-forms"), { l
 const PdfRepair = dynamic(() => import("@/components/tools/tools/pdf-repair"), { loading: ToolBodySkeleton });
 const ScanToPdf = dynamic(() => import("@/components/tools/tools/scan-to-pdf"), { loading: ToolBodySkeleton });
 const PdfCompare = dynamic(() => import("@/components/tools/tools/pdf-compare"), { loading: ToolBodySkeleton });
+const ZfoViewer = dynamic(() => import("@/components/tools/tools/zfo-viewer"), { loading: ToolBodySkeleton });
+const ZfoToPdf = dynamic(() => import("@/components/tools/tools/zfo-to-pdf"), { loading: ToolBodySkeleton });
 const PdfToMarkdown = dynamic(() => import("@/components/tools/tools/pdf-to-markdown"), { loading: ToolBodySkeleton });
 const WordToPdf = dynamic(() => import("@/components/tools/tools/word-to-pdf"), { loading: ToolBodySkeleton });
 const ExcelToPdf = dynamic(() => import("@/components/tools/tools/excel-to-pdf"), { loading: ToolBodySkeleton });
@@ -74,6 +76,8 @@ const PDF: Record<string, ToolComponent | undefined> = {
   "scan-to-pdf": ScanToPdf,
   "pdf-compare": PdfCompare,
   "pdf-to-markdown": PdfToMarkdown,
+  "zfo-viewer": ZfoViewer,
+  "zfo-to-pdf": ZfoToPdf,
   "word-to-pdf": WordToPdf,
   "excel-to-pdf": ExcelToPdf,
   "pdf-to-excel": PdfToExcel,

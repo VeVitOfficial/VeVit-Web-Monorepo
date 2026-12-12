@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<q:MessageDownloadResponse xmlns:q="http://isds.czechpoint.cz/v20/message" xmlns:p="http://isds.czechpoint.cz/v20" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <q:dmReturnedMessage dmType="V">
+    <p:dmDm>
+      <p:dmID>1234567890</p:dmID>
+      <p:dbIDSender>abc1234</p:dbIDSender>
+      <p:dmSender>Finanční úřad pro Středočeský kraj</p:dmSender>
+      <p:dmSenderAddress>Na Pankráci 1685/17, 140 21 Praha 4</p:dmSenderAddress>
+      <p:dmSenderType>10</p:dmSenderType>
+      <p:dmRecipient>Jan Novák</p:dmRecipient>
+      <p:dmRecipientAddress>Dlouhá 1, 110 00 Praha 1</p:dmRecipientAddress>
+      <p:dmAmbiguousRecipient xsi:nil="true"/>
+      <p:dbIDRecipient>xyz9876</p:dbIDRecipient>
+      <p:dmToHands/>
+      <p:dmAnnotation>Výzva k podání daňového přiznání &amp; přílohy &lt;2024&gt;</p:dmAnnotation>
+      <p:dmSenderRefNumber>FÚ-123/2024</p:dmSenderRefNumber>
+      <p:dmLegalTitleLaw>280</p:dmLegalTitleLaw>
+      <p:dmLegalTitleYear>2009</p:dmLegalTitleYear>
+      <p:dmLegalTitleSect>47</p:dmLegalTitleSect>
+      <p:dmPersonalDelivery>true</p:dmPersonalDelivery>
+      <p:dmAllowSubstDelivery>true</p:dmAllowSubstDelivery>
+      <p:dmFiles>
+        <p:dmFile dmMimeType="application/pdf" dmFileMetaType="main" dmFileDescr="výzva.pdf">
+          <p:dmEncodedContent>JVBERi0xLjcKJYGBgYEKCjYgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGVEZWNvZGUKL0xlbmd0aCAx
+MTIKPj4Kc3RyZWFtCnicHcq9CsJAEEXh/j7F1II4s7u5swvBwmCwsBHmBUSiGLRQxOf3hwNfdR7Y
+BFR+PS9Y7abbe3pdT8ela6ulqtcmViXOSEViD/uvJvmLqsQdfVfYefbC0UljZkvq6omNA0dW2lpi
+RiywDRzwAdciGP4KZW5kc3RyZWFtCmVuZG9iagoKNyAwIG9iago8PAovRmlsdGVyIC9GbGF0ZURl
+Y29kZQovVHlwZSAvT2JqU3RtCi9OIDUKL0ZpcnN0IDI2Ci9MZW5ndGggMzYxCj4+CnN0cmVhbQp4
+nNVSTUvDQBC976+Yox5kP5LmQ0qhbRIFKUorKIqHbbKUSNmVZCP13zuTpJYexLOEx+7MvNl9m3kS
+BCgIQwggTiCESaBgArGUMJ0y/vj1YYA/6J1pGb+rqxZekSNgDW+ML11nPUg2m7ETd6m93rsdG5pA
+EvnIeGhc1ZWmgWmRF4UQsRAiChGRECrDdYlIEQpjrKkE94g4HIG5OBAimGOtGBDFQw/Ve+5k7M9x
+RW5EnGzghskQ/9xLd+XDGeovPemM8ZWrMu0NXGTXSqhIKilVoNJAvFzi72iM9u7/Pq7XXzv76wvP
+5kzjpSE3hjzQT5mvTeu6psSxE69wWKHNrdl/Gl+X+ioWaYI64yRFj43G4M/323dT9lQK84O/2XjS
+MCQotzJVrRfugO4T+OHLAVWTB+fWOk+u7P1oPaqhKBo9eiaZBDG+6ba+DykpGV/o1vRSTzpRhC1d
+Vdsd8Kfazm1bHxN04jcJPsXOCmVuZHN0cmVhbQplbmRvYmoKCjggMCBvYmoKPDwKL1NpemUgOQov
+Um9vdCAyIDAgUgovSW5mbyAzIDAgUgovRmlsdGVyIC9GbGF0ZURlY29kZQovVHlwZSAvWFJlZgov
+TGVuZ3RoIDQwCi9XIFsgMSAyIDIgXQovSW5kZXggWyAwIDkgXQo+PgpzdHJlYW0KeJwVxLERACAM
+A7G3wx0t47MSUyVYhYBusyEpOVVa4oB4P18YYbIDrAplbmRzdHJlYW0KZW5kb2JqCgpzdGFydHhy
+ZWYKNjY0CiUlRU9G</p:dmEncodedContent>
+        </p:dmFile>
+        <p:dmFile dmMimeType="" dmFileMetaType="enclosure" dmFileDescr="foto > náhled.png">
+          <p:dmEncodedContent>iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAEElEQVR4nGP8z8Dwn4GBgQEACyoC
+AdlkB/gAAAAASUVORK5CYII=</p:dmEncodedContent>
+        </p:dmFile>
+        <p:dmFile dmMimeType="text/plain" dmFileMetaType="enclosure" dmFileDescr="../poznámka.txt">
+          <p:dmEncodedContent>UMWZw61sacWhIMW+bHXFpW91xI1rw70ga8WvxYguCg==</p:dmEncodedContent>
+        </p:dmFile>
+      </p:dmFiles>
+    </p:dmDm>
+    <q:dmHash algorithm="SHA-256">q83vEjRWeJA=</q:dmHash>
+    <q:dmDeliveryTime>2024-03-05T10:15:30.123+01:00</q:dmDeliveryTime>
+    <q:dmAcceptanceTime>2024-03-06T08:00:00.000+01:00</q:dmAcceptanceTime>
+    <q:dmMessageStatus>6</q:dmMessageStatus>
+    <q:dmAttachmentSize>12</q:dmAttachmentSize>
+  </q:dmReturnedMessage>
+</q:MessageDownloadResponse>

@@ -135,6 +135,8 @@ const RAW_TOOLS: RawTool[] = [
   ["pdf-repair", "Oprava PDF", "Best-effort oprava poškozeného PDF.", "pdf", "client", "Wrench", true],
   ["scan-to-pdf", "Sken → PDF", "Vytvořte PDF z obrázků/snímů (kamera, soubory).", "pdf", "client", "ScanLine", true],
   ["pdf-compare", "Porovnání PDF", "Porovnejte text dvou PDF a zvýrazněte rozdíly.", "pdf", "client", "FileDiff", true],
+  ["zfo-viewer", "Prohlížeč ZFO", "Otevře zprávu nebo doručenku z datové schránky (.zfo): obálka, přílohy k náhledu a stažení, kontrola podpisu. Bez instalace, přímo v prohlížeči.", "pdf", "client", "Mail", true],
+  ["zfo-to-pdf", "ZFO → PDF", "Převede zprávy a doručenky z datové schránky (.zfo) na PDF: souhrn obálky a podpisu, přílohy PDF a obrázky jako stránky, ostatní vložené. I více souborů najednou.", "pdf", "client", "FileOutput", true],
   ["pdf-to-markdown", "PDF → Markdown", "Převeďte PDF na Markdown včetně tabulek.", "pdf", "client", "Hash", true],
   ["word-to-pdf", "Word → PDF", "Převede dokument Word (.docx) na PDF se zachovaným vzhledem, fonty a tabulkami, volitelně PDF/A. Přímo v prohlížeči.", "pdf", "client", "FileType", true],
   ["excel-to-pdf", "Excel → PDF", "Převeďte tabulku .xlsx/.csv na PDF.", "pdf", "client", "Table", true],
@@ -336,17 +338,26 @@ function canonicalize(raw: RawTool): Tool {
   };
 }
 
-export const TOOLS: readonly Tool[] = RAW_TOOLS.map(canonicalize).map((tool) =>
+// Hledané výrazy, které nejsou v názvu ani ve slugu (vyhledávání na hubu).
+const EXTRA_ALIASES: Record<string, string[]> = {
+  "zfo-viewer": ["datovka", "datová schránka", "datova schranka", "isds", "doručenka", "datová zpráva", "602"],
+  "zfo-to-pdf": ["datovka", "datová schránka", "datova schranka", "isds", "doručenka", "datová zpráva"],
+};
+
+export const TOOLS: readonly Tool[] = RAW_TOOLS.map(canonicalize).map((tool) => {
   // HTML → PDF umí obojí: vykreslení v Chromiu na serveru i lokálně v prohlížeči
   // (u nástroje se přepíná) — proto dva štítky místa zpracování.
-  tool.slug === "html-to-pdf" ? { ...tool, also_location: "client" } : tool,
-);
+  const t = tool.slug === "html-to-pdf" ? { ...tool, also_location: "client" as const } : tool;
+  return EXTRA_ALIASES[t.slug] ? { ...t, aliases: EXTRA_ALIASES[t.slug] } : t;
+});
 
 // ── Překlady názvů/descriptions (override nad cs v TOOLS) ───────────────
 // Klíč = slug, hodnota = { name?, desc? } pro daný jazyk. Chybějící fallback na cs.
 // Zdroj: tools/lang/<lang>.php (tool.<slug>.name / .desc).
 export const TOOL_I18N: Partial<Record<Locale, Record<string, { name?: string; desc?: string }>>> = {
   en: {
+    "zfo-viewer": { name: "ZFO viewer", desc: "Open a Czech data box (ISDS) message or delivery receipt (.zfo): envelope, attachments to preview and download, signature check. In your browser." },
+    "zfo-to-pdf": { name: "ZFO → PDF", desc: "Convert Czech data box messages and delivery receipts (.zfo) to PDF: envelope and signature summary, PDF and image attachments as pages, others embedded. Multiple files at once." },
     "pdf-merge": { name: "Merge PDF", desc: "Merge multiple PDF files into one." },
     "pdf-split": { name: "Split PDF", desc: "Split a PDF into individual pages." },
     "pdf-compress": { name: "Compress PDF", desc: "Reduce the size of a PDF file." },
@@ -524,22 +535,32 @@ export const TOOL_I18N: Partial<Record<Locale, Record<string, { name?: string; d
   // Převodníky Word ⇄ PDF jsou plně lokalizované (src/lib/converter/i18n.ts); ostatní nástroje
   // v těchto jazycích zatím padají zpět na češtinu.
   de: {
+    "zfo-viewer": { name: "ZFO-Viewer", desc: "Öffnet eine Nachricht oder Zustellbestätigung aus dem tschechischen Datenfach (.zfo): Umschlag, Anhänge, Signaturprüfung. Direkt im Browser." },
+    "zfo-to-pdf": { name: "ZFO → PDF", desc: "Wandelt Nachrichten und Zustellbestätigungen aus dem tschechischen Datenfach (.zfo) in PDF um, inklusive Anhängen. Direkt im Browser." },
     "pdf-to-word": { name: "PDF → Word", desc: "PDF in ein bearbeitbares Word-Dokument umwandeln: Absätze, Tabellen, Bilder, Kopfzeilen und OCR für Scans. Direkt im Browser." },
     "word-to-pdf": { name: "Word → PDF", desc: "Word-Dokument (.docx) in PDF umwandeln, mit Layout, Schriften und Tabellen; optional PDF/A. Direkt im Browser." },
   },
   es: {
+    "zfo-viewer": { name: "Visor ZFO", desc: "Abre un mensaje o acuse de entrega del buzón de datos checo (.zfo): sobre, adjuntos y verificación de firma. En su navegador." },
+    "zfo-to-pdf": { name: "ZFO → PDF", desc: "Convierte mensajes y acuses de entrega del buzón de datos checo (.zfo) a PDF, con los adjuntos. En su navegador." },
     "pdf-to-word": { name: "PDF → Word", desc: "Convierta un PDF en un documento de Word editable: párrafos, tablas, imágenes, encabezados y OCR de escaneos. En su navegador." },
     "word-to-pdf": { name: "Word → PDF", desc: "Convierta un documento de Word (.docx) a PDF conservando diseño, fuentes y tablas; PDF/A opcional. En su navegador." },
   },
   uk: {
+    "zfo-viewer": { name: "Переглядач ZFO", desc: "Відкриває повідомлення або підтвердження доставки з чеської датової скриньки (.zfo): конверт, вкладення, перевірка підпису. Прямо в браузері." },
+    "zfo-to-pdf": { name: "ZFO → PDF", desc: "Перетворює повідомлення та підтвердження доставки з чеської датової скриньки (.zfo) на PDF разом із вкладеннями. Прямо в браузері." },
     "pdf-to-word": { name: "PDF → Word", desc: "Перетворіть PDF на редагований документ Word: абзаци, таблиці, зображення, колонтитули й OCR сканів. Прямо в браузері." },
     "word-to-pdf": { name: "Word → PDF", desc: "Перетворіть документ Word (.docx) на PDF зі збереженням вигляду, шрифтів і таблиць; за бажанням PDF/A. Прямо в браузері." },
   },
   fr: {
+    "zfo-viewer": { name: "Visionneuse ZFO", desc: "Ouvre un message ou un accusé de remise de la boîte de données tchèque (.zfo) : enveloppe, pièces jointes, vérification de la signature. Dans votre navigateur." },
+    "zfo-to-pdf": { name: "ZFO → PDF", desc: "Convertit les messages et accusés de remise de la boîte de données tchèque (.zfo) en PDF, pièces jointes comprises. Dans votre navigateur." },
     "pdf-to-word": { name: "PDF → Word", desc: "Convertissez un PDF en document Word modifiable : paragraphes, tableaux, images, en-têtes et OCR des numérisations. Dans votre navigateur." },
     "word-to-pdf": { name: "Word → PDF", desc: "Convertissez un document Word (.docx) en PDF en conservant mise en page, polices et tableaux ; PDF/A en option. Dans votre navigateur." },
   },
   sk: {
+    "zfo-viewer": { name: "Prehliadač ZFO", desc: "Otvorí správu alebo doručenku z českej dátovej schránky (.zfo): obálka, prílohy na náhľad a stiahnutie, kontrola podpisu. Priamo v prehliadači." },
+    "zfo-to-pdf": { name: "ZFO → PDF", desc: "Prevedie správy a doručenky z českej dátovej schránky (.zfo) na PDF vrátane príloh. Priamo v prehliadači." },
     "pdf-to-word": { name: "PDF → Word", desc: "Prevedie PDF na upraviteľný dokument Word: odseky, tabuľky, obrázky, hlavičky aj OCR skenov. Priamo v prehliadači." },
     "word-to-pdf": { name: "Word → PDF", desc: "Prevedie dokument Word (.docx) na PDF so zachovaným vzhľadom, písmami a tabuľkami, voliteľne PDF/A. Priamo v prehliadači." },
   },
