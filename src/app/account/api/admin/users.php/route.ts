@@ -38,7 +38,7 @@ export async function GET(request: Request) {
       const tier = await sb.rpc("user_effective_tier", { p_user_id: id });
       return Response.json(
         {
-          user: { ...user.data, effective_tier: tier.data ?? "free", ranks: ranks.data ?? [] },
+          user: { ...(user.data as unknown as Record<string, unknown>), effective_tier: tier.data ?? "free", ranks: ranks.data ?? [] },
           grants: grants.data ?? [],
           ledger: ledger.data ?? [],
         },
