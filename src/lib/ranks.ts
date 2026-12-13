@@ -1,6 +1,6 @@
 /**
  * Level curve and rank catalog shared by server and client. The database
- * (`level_thresholds`, `ranks`, migrations 015/016) is the source of truth;
+ * (`level_thresholds`, `ranks`, migrations 015/016/034) is the source of truth;
  * these constants mirror it for display only — permissions are always decided
  * server-side by `user_permissions()`.
  */
@@ -41,19 +41,16 @@ export type RankKind = "level" | "membership" | "program" | "staff";
 
 export type RankMeta = { key: string; kind: RankKind; color: string; minLevel?: number };
 
+// Z levelových ranků zbyla jen legenda (migrace 034).
 export const LEVEL_RANKS: readonly RankMeta[] = [
-  { key: "novacek", kind: "level", color: "#9aa4b2", minLevel: 1 },
-  { key: "ucen", kind: "level", color: "#7cc4a4", minLevel: 5 },
-  { key: "pruzkumnik", kind: "level", color: "#4fb3d9", minLevel: 10 },
-  { key: "tvurce", kind: "level", color: "#7a8cf0", minLevel: 20 },
-  { key: "expert", kind: "level", color: "#b57cf0", minLevel: 35 },
-  { key: "mistr", kind: "level", color: "#f0a44f", minLevel: 50 },
   { key: "legenda", kind: "level", color: "#f05f5f", minLevel: 75 },
 ];
 
 export const RANKS: Record<string, RankMeta> = Object.fromEntries(
   [
     ...LEVEL_RANKS,
+    // Nováček: prvních 14 dní po registraci (migrace 034).
+    { key: "novacek", kind: "program", color: "#9aa4b2" },
     { key: "bronze", kind: "membership", color: "#cd7f32" },
     { key: "silver", kind: "membership", color: "#c0c0c0" },
     { key: "gold", kind: "membership", color: "#ffd700" },
@@ -71,8 +68,9 @@ export const RANKS: Record<string, RankMeta> = Object.fromEntries(
   ].map((rank) => [rank.key, rank as RankMeta]),
 );
 
-export function rankForLevel(level: number): RankMeta {
-  let current = LEVEL_RANKS[0];
+/** Levelový rank pro daný level, nebo null (pod levelem 75 žádný není). */
+export function rankForLevel(level: number): RankMeta | null {
+  let current: RankMeta | null = null;
   for (const rank of LEVEL_RANKS) {
     if ((rank.minLevel ?? 1) <= level) current = rank;
   }

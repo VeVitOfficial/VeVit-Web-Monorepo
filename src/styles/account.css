@@ -992,6 +992,25 @@ button { color: inherit; }
 .admin-actions .input { flex: 1 1 140px; height: 34px; font-size: 12px; }
 .admin-subhead { margin: 18px 0 8px; font-size: 13px; font-weight: 600; }
 .admin-mono { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); word-break: break-all; }
+.admin-caret { display: inline-block; width: 1em; color: var(--text-3); }
+.admin-table--click tbody tr.admin-row-detail { cursor: default; background: transparent; }
+.admin-row-detail > td { padding: 0 0 14px; }
+.admin-row-detail .admin-detail { margin-top: 6px; }
+.admin-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 16px; margin: 14px 0 4px; }
+.admin-fact { min-width: 0; }
+.admin-fact dt { color: var(--text-3); font-size: 11px; }
+.admin-fact dd { margin: 2px 0 0; font-size: 12px; overflow-wrap: anywhere; }
+.perm-picker { position: relative; }
+.perm-picker > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 28px 4px 8px; border: 1px solid var(--card-border); border-radius: 8px; position: relative; }
+.perm-picker > summary::-webkit-details-marker { display: none; }
+.perm-picker > summary::after { content: "▾"; position: absolute; right: 9px; top: 50%; transform: translateY(-50%); color: var(--text-3); }
+.perm-picker[open] > summary::after { content: "▴"; }
+.perm-picker__summary { display: flex; flex-wrap: wrap; gap: 4px; }
+.perm-pill { padding: 1px 7px; border-radius: 999px; background: #ffffff0d; font-size: 11px; white-space: nowrap; }
+.perm-picker__menu { position: absolute; z-index: 20; left: 0; top: calc(100% + 4px); width: max(100%, 320px); max-height: 320px; overflow: auto; padding: 6px; border: 1px solid var(--card-border); border-radius: 10px; background: var(--card); box-shadow: 0 12px 30px -10px #0006; }
+.perm-picker__item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+.perm-picker__item:hover { background: #ffffff08; }
+.perm-picker__item code { color: var(--text-3); font-size: 10.5px; }
 .input--narrow { max-width: 110px; }
 .overflow-x { overflow-x: auto; }
 

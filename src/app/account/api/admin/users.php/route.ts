@@ -10,6 +10,8 @@ export const dynamic = "force-dynamic";
 // their latest XP ledger rows and rank grants.
 
 const COLUMNS = "id,email,nickname,full_name,status,tier,tier_expires,level,xp,created_at,avatar_url";
+// Detail navíc: kontakty, fakturace a stav účtu (nikdy heslo ani reset tokeny).
+const DETAIL_COLUMNS = `${COLUMNS},bio,phone,phone_e164,phone_verified_at,location,birth_date,language,email_verified_at,two_factor_enabled,company_name,ico,dic,billing_address,tier_billing,tier_cancel_at,status_changed_at,status_reason`;
 
 /** PostgREST `or()` syntax has no escaping; drop its separators and wildcards. */
 function likePattern(q: string): string {
@@ -26,7 +28,7 @@ export async function GET(request: Request) {
 
     if (id) {
       const [user, ranks, grants, ledger] = await Promise.all([
-        sb.from("users").select(COLUMNS).eq("id", id).limit(1).maybeSingle(),
+        sb.from("users").select(DETAIL_COLUMNS).eq("id", id).limit(1).maybeSingle(),
         sb.rpc("user_rank_keys", { p_user_id: id }),
         sb.from("user_ranks").select("rank_key,source,granted_by,granted_at,expires_at,revoked_at").eq("user_id", id).order("granted_at", { ascending: false }),
         sb.from("xp_ledger").select("source,ref_key,base_amount,bonus_amount,created_at").eq("user_id", id).order("created_at", { ascending: false }).limit(30),

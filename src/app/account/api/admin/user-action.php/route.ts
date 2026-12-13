@@ -2,17 +2,18 @@ import { handleAccountRequest } from "@/lib/account-route";
 import { accountSupabase } from "@/lib/account-auth";
 import { forgetCachedSessions } from "@/lib/account-session";
 import { audit, consoleForbidden, consoleWriteActor, int, readJson, str } from "@/lib/admin";
+import { MAX_LEVEL, xpForLevel } from "@/lib/ranks";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Console actions on one user. Rules:
 // - owner / admin ranks: only an owner grants or revokes them;
-// - other program / staff ranks, XP, tier: needs `*` (admin or owner);
+// - other program / staff ranks, XP, level, tier: needs `*` (admin or owner);
 // - block / unblock and ending sessions: any console user, never on an owner
 //   unless the actor is an owner, never on yourself.
 
-const GRANTABLE = new Set(["betatester", "partner", "student", "teacher", "artist", "moderator", "admin", "owner"]);
+const GRANTABLE = new Set(["novacek", "betatester", "partner", "student", "teacher", "artist", "moderator", "admin", "owner"]);
 const OWNER_ONLY = new Set(["admin", "owner"]);
 const MANUAL_TIERS = new Set(["free", "everytool", "bronze", "silver", "gold"]);
 
@@ -103,6 +104,24 @@ export async function POST(request: Request) {
             p_user_id: userId, p_delta: delta, p_reason: str(body.reason), p_actor_id: actor.id,
           });
           if (error) return Response.json({ error: "XP se nepodařilo upravit." }, { status: 500 });
+          return Response.json({ ok: true, result: data });
+        }
+
+        case "set_level": {
+          // Level plyne z XP: nastaví XP na začátek zvoleného levelu přes admin_adjust_xp
+          // (zápis do xp_ledger i auditu).
+          if (!actor.isAdmin) return consoleForbidden();
+          const level = int(body.level);
+          if (level === null || level < 1 || level > MAX_LEVEL) {
+            return Response.json({ error: `Level musí být 1–${MAX_LEVEL}.` }, { status: 400 });
+          }
+          const { data: current } = await sb.from("users").select("xp").eq("id", userId).limit(1).maybeSingle();
+          const delta = xpForLevel(level) - (current?.xp ?? 0);
+          if (delta === 0) return Response.json({ ok: true, note: "Level se nezměnil." });
+          const { data, error } = await sb.rpc("admin_adjust_xp", {
+            p_user_id: userId, p_delta: delta, p_reason: `Nastaven level ${level}`, p_actor_id: actor.id,
+          });
+          if (error) return Response.json({ error: "Level se nepodařilo nastavit." }, { status: 500 });
           return Response.json({ ok: true, result: data });
         }
 

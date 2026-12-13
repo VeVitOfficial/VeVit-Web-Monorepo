@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { RANKS } from "@/lib/ranks";
+import { Fragment, useCallback, useEffect, useState } from "react";
+import { MAX_LEVEL, RANKS } from "@/lib/ranks";
 import { AccountApiError, useAccountApi } from "../api";
 import { useSession } from "../session";
 import { SectionSkeleton, StateError } from "../ui";
@@ -55,8 +55,26 @@ type ConsoleUser = {
 };
 
 type UserDetail = {
-  user: ConsoleUser;
-  grants: { rank_key: string; granted_at: string; expires_at: string | null; revoked_at: string | null }[];
+  user: ConsoleUser & {
+    bio?: string | null;
+    phone?: string | null;
+    phone_e164?: string | null;
+    phone_verified_at?: string | null;
+    location?: string | null;
+    birth_date?: string | null;
+    language?: string | null;
+    email_verified_at?: string | null;
+    two_factor_enabled?: boolean | null;
+    company_name?: string | null;
+    ico?: string | null;
+    dic?: string | null;
+    billing_address?: string | null;
+    tier_billing?: string | null;
+    tier_cancel_at?: string | null;
+    status_changed_at?: string | null;
+    status_reason?: string | null;
+  };
+  grants: { rank_key: string; source: string; granted_at: string; expires_at: string | null; revoked_at: string | null }[];
   ledger: { source: string; ref_key: string; base_amount: number; bonus_amount: number; created_at: string }[];
 };
 
@@ -82,7 +100,49 @@ type Org = {
 
 type AuditEntry = { id: number; action: string; actor: string | null; target: string | null; detail: Record<string, unknown>; created_at: string };
 
-const GRANTABLE_RANKS = ["betatester", "partner", "student", "teacher", "artist", "moderator", "admin", "owner"];
+const GRANTABLE_RANKS = ["novacek", "betatester", "partner", "student", "teacher", "artist", "moderator", "admin", "owner"];
+
+/** Známá práva s popisem pro výběr u ranků; neznámá z DB se ukážou pod svým klíčem. */
+const PERMISSIONS: [string, string][] = [
+  ["*", "Vše (plný přístup)"],
+  ["admin.console", "Konzole"],
+  ["users.view", "Zobrazit uživatele"],
+  ["comments.post", "Psát komentáře"],
+  ["comments.moderate", "Moderovat komentáře"],
+  ["beta.access", "Beta funkce"],
+  ["beta.early", "Novinky dřív"],
+  ["feedback.priority", "Přednostní zpětná vazba"],
+  ["support.priority", "Přednostní podpora"],
+  ["ads.hidden", "Bez reklam"],
+  ["ai.daily_50", "AI 50× denně"],
+  ["ai.daily_200", "AI 200× denně"],
+  ["ai.unlimited", "AI bez limitu"],
+  ["tools.premium", "Prémiové nástroje"],
+  ["edu.premium_basic", "Edu prémium (základ)"],
+  ["edu.premium_all", "Edu prémium (vše)"],
+  ["edu.offline", "Edu offline"],
+  ["edu.certificate", "Edu certifikáty"],
+  ["edu.aifb.student", "AI gramotnost – žák"],
+  ["edu.aifb.teacher", "AI gramotnost – učitel"],
+  ["edu.school.admin", "Správce školy"],
+  ["store.discount_5", "Store sleva 5 %"],
+  ["store.discount_10", "Store sleva 10 %"],
+  ["store.discount_20", "Store sleva 20 %"],
+  ["xp.bonus_10", "XP bonus 10 %"],
+  ["xp.bonus_25", "XP bonus 25 %"],
+  ["xp.bonus_50", "XP bonus 50 %"],
+  ["org.member", "Člen organizace"],
+  ["art.profile", "VeVit Art profil"],
+];
+const PERMISSION_LABEL = Object.fromEntries(PERMISSIONS);
+
+const RANK_SOURCE: Record<string, string> = {
+  manual: "ručně",
+  signup: "registrace",
+  class: "třída",
+  school: "škola",
+  migration: "migrace",
+};
 
 function fmtDate(value: string | null | undefined): string {
   if (!value) return ", ";
@@ -168,11 +228,21 @@ function OverviewTab({ data }: { data: Overview }) {
 
 /* ── Uživatelé ───────────────────────────────────────────────────────── */
 
+function Fact({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="admin-fact">
+      <dt>{label}</dt>
+      <dd>{value === null || value === undefined || value === "" ? "–" : value}</dd>
+    </div>
+  );
+}
+
 function UserDetailPanel({ id, actor, onChanged }: { id: string; actor: Actor; onChanged: () => void }) {
   const { data, failed, load } = useLoad<UserDetail>(`admin/users.php?id=${encodeURIComponent(id)}`);
   const act = useConsoleAction();
   const [rank, setRank] = useState("betatester");
   const [rankExpires, setRankExpires] = useState("");
+  const [level, setLevel] = useState("");
   const [delta, setDelta] = useState("");
   const [reason, setReason] = useState("");
   const [tier, setTier] = useState("gold");
@@ -190,37 +260,89 @@ function UserDetailPanel({ id, actor, onChanged }: { id: string; actor: Actor; o
   }
 
   const canGrant = (key: string) => (key === "owner" || key === "admin" ? actor.is_owner : actor.is_admin);
+  // Platnost (neodebrán, nevypršel) rozhodl server: platné granty jsou mezi u.ranks.
+  const activeGrants = data.grants.filter((g) => !g.revoked_at && u.ranks.includes(g.rank_key));
+  const pastGrants = data.grants.filter((g) => !activeGrants.includes(g));
+  const yesNo = (v: unknown) => (v ? "ano" : "ne");
 
   return (
     <div className="admin-detail">
       <div className="admin-detail__head">
         <div>
-          <strong>{u.nickname ?? "(bez přezdívky)"}</strong> · {u.full_name ?? ", "}
+          <strong>{u.nickname ?? "(bez přezdívky)"}</strong> · {u.full_name ?? "–"}
           <div className="metric-label">{u.email ?? "bez e-mailu"} · {u.id}</div>
         </div>
         <div className="rank-chips">{u.ranks.map((r) => <RankChip key={r} rank={r} />)}</div>
       </div>
-      <p className="overview-detail">
-        Stav <b>{u.status}</b> · level {u.level} · {u.xp.toLocaleString("cs-CZ")} XP · tarif {u.effective_tier ?? u.tier}
-        {u.tier_expires ? ` do ${fmtDate(u.tier_expires)}` : ""} · registrace {fmtDate(u.created_at)}
-      </p>
+
+      <dl className="admin-facts">
+        <Fact label="Stav" value={u.status + (u.status_reason ? ` (${u.status_reason})` : "")} />
+        <Fact label="Level" value={`${u.level} · ${u.xp.toLocaleString("cs-CZ")} XP`} />
+        <Fact label="Tarif" value={`${u.effective_tier ?? u.tier}${u.tier_billing ? ` (${u.tier_billing})` : ""}${u.tier_expires ? ` do ${fmtDate(u.tier_expires)}` : ""}`} />
+        <Fact label="Registrace" value={fmtDate(u.created_at)} />
+        <Fact label="E-mail ověřen" value={u.email_verified_at ? fmtDate(u.email_verified_at) : "ne"} />
+        <Fact label="2FA" value={yesNo(u.two_factor_enabled)} />
+        <Fact label="Telefon" value={(u.phone_e164 ?? u.phone ?? "") + (u.phone_verified_at ? " ✓" : "")} />
+        <Fact label="Jazyk" value={u.language} />
+        <Fact label="Lokalita" value={u.location} />
+        <Fact label="Narození" value={u.birth_date} />
+        <Fact label="Firma" value={[u.company_name, u.ico && `IČO ${u.ico}`, u.dic && `DIČ ${u.dic}`].filter(Boolean).join(" · ")} />
+        <Fact label="Fakturační adresa" value={u.billing_address} />
+        {u.bio && <Fact label="Bio" value={u.bio} />}
+      </dl>
+
+      <h3 className="admin-subhead">Přidělené ranky</h3>
+      <table className="admin-table">
+        <thead><tr><th>Rank</th><th>Zdroj</th><th>Od</th><th>Platí do</th><th /></tr></thead>
+        <tbody>
+          {activeGrants.length === 0 && <tr><td colSpan={5}>Žádné ručně přidělené ranky.</td></tr>}
+          {activeGrants.map((g) => (
+            <tr key={g.rank_key}>
+              <td><RankChip rank={g.rank_key} /></td>
+              <td>{RANK_SOURCE[g.source] ?? g.source}</td>
+              <td>{fmtDate(g.granted_at)}</td>
+              <td>{g.expires_at ? fmtDate(g.expires_at) : "natrvalo"}</td>
+              <td>
+                {GRANTABLE_RANKS.includes(g.rank_key) && canGrant(g.rank_key) && (
+                  <button className="btn btn--ghost btn--sm" type="button"
+                    onClick={() => run({ action: "revoke_rank", rank_key: g.rank_key }, "Rank odebrán.")}>
+                    Odebrat
+                  </button>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {pastGrants.length > 0 && (
+        <p className="overview-detail">
+          Dřív: {pastGrants.map((g) => `${g.rank_key} (${g.revoked_at ? `odebrán ${fmtDate(g.revoked_at)}` : `vypršel ${fmtDate(g.expires_at)}`})`).join(", ")}
+        </p>
+      )}
 
       <div className="admin-actions">
         <fieldset>
-          <legend>Ranky</legend>
+          <legend>Přidat / prodloužit rank</legend>
           <select className="input" value={rank} onChange={(e) => setRank(e.target.value)}>
             {GRANTABLE_RANKS.filter(canGrant).map((key) => <option key={key} value={key}>{key}</option>)}
           </select>
-          <input className="input" type="date" value={rankExpires} onChange={(e) => setRankExpires(e.target.value)} aria-label="Platnost do (volitelné)" />
+          <input className="input" type="date" value={rankExpires} onChange={(e) => setRankExpires(e.target.value)} aria-label="Platnost do (volitelné)" title="Platnost do (prázdné = natrvalo)" />
           <button className="btn btn--primary btn--sm" type="button" disabled={!canGrant(rank)}
             onClick={() => run({ action: "grant_rank", rank_key: rank, expires_at: rankExpires || null }, "Rank přidělen.")}>
             Přidělit
           </button>
-          <button className="btn btn--ghost btn--sm" type="button" disabled={!canGrant(rank) || !u.ranks.includes(rank)}
-            onClick={() => run({ action: "revoke_rank", rank_key: rank }, "Rank odebrán.")}>
-            Odebrat
-          </button>
         </fieldset>
+
+        {actor.is_admin && (
+          <fieldset>
+            <legend>Level</legend>
+            <input className="input" type="number" min={1} max={MAX_LEVEL} placeholder={`1–${MAX_LEVEL} (teď ${u.level})`} value={level} onChange={(e) => setLevel(e.target.value)} />
+            <button className="btn btn--primary btn--sm" type="button" disabled={!level}
+              onClick={() => run({ action: "set_level", level: Number(level) }, "Level nastaven.").then(() => setLevel(""))}>
+              Nastavit level
+            </button>
+          </fieldset>
+        )}
 
         {actor.is_admin && (
           <fieldset>
@@ -319,48 +441,97 @@ function UsersTab({ actor }: { actor: Actor }) {
           <tbody>
             {users.length === 0 && <tr><td colSpan={5}>Nic nenalezeno.</td></tr>}
             {users.map((u) => (
-              <tr key={u.id} className={selected === u.id ? "is-selected" : ""} onClick={() => setSelected(selected === u.id ? null : u.id)}>
-                <td><strong>{u.nickname ?? ", "}</strong><div className="metric-label">{u.email ?? u.id}</div></td>
-                <td>{u.status}</td>
-                <td>{u.level} <span className="metric-label">({u.xp} XP)</span></td>
-                <td>{u.tier}</td>
-                <td><div className="rank-chips">{u.ranks.map((r) => <RankChip key={r} rank={r} />)}</div></td>
-              </tr>
+              <Fragment key={u.id}>
+                <tr className={selected === u.id ? "is-selected" : ""} aria-expanded={selected === u.id}
+                  tabIndex={0} title="Kliknutím otevřete detail"
+                  onClick={() => setSelected(selected === u.id ? null : u.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelected(selected === u.id ? null : u.id);
+                    }
+                  }}>
+                  <td><span className="admin-caret" aria-hidden="true">{selected === u.id ? "▾" : "▸"}</span> <strong>{u.nickname ?? "–"}</strong><div className="metric-label">{u.email ?? u.id}</div></td>
+                  <td>{u.status}</td>
+                  <td>{u.level} <span className="metric-label">({u.xp} XP)</span></td>
+                  <td>{u.tier}</td>
+                  <td><div className="rank-chips">{u.ranks.map((r) => <RankChip key={r} rank={r} />)}</div></td>
+                </tr>
+                {selected === u.id && (
+                  <tr className="admin-row-detail">
+                    <td colSpan={5}>
+                      <UserDetailPanel id={u.id} actor={actor} onChanged={() => search(query)} />
+                    </td>
+                  </tr>
+                )}
+              </Fragment>
             ))}
           </tbody>
         </table>
       )}
-      {selected && <UserDetailPanel key={selected} id={selected} actor={actor} onChanged={() => search(query)} />}
     </>
   );
 }
 
 /* ── Ranky, XP pravidla, tarify ──────────────────────────────────────── */
 
+function PermissionPicker({ value, options, disabled, canStar, onChange }: {
+  value: string[];
+  options: string[];
+  disabled: boolean;
+  canStar: boolean;
+  onChange: (next: string[]) => void;
+}) {
+  const toggle = (key: string, on: boolean) =>
+    onChange(on ? [...value, key].sort() : value.filter((p) => p !== key));
+  return (
+    <details className="perm-picker">
+      <summary>
+        {value.length === 0 ? <span className="metric-label">žádná práva</span> : (
+          <span className="perm-picker__summary">
+            {value.map((p) => <span key={p} className="perm-pill" title={p}>{PERMISSION_LABEL[p] ?? p}</span>)}
+          </span>
+        )}
+      </summary>
+      <div className="perm-picker__menu">
+        {options.map((key) => (
+          <label key={key} className="perm-picker__item">
+            <input type="checkbox" checked={value.includes(key)} disabled={disabled || (key === "*" && !canStar)}
+              onChange={(e) => toggle(key, e.target.checked)} />
+            <span>{PERMISSION_LABEL[key] ?? key}</span>
+            <code>{key}</code>
+          </label>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function RanksTab({ config, actor, reload }: { config: Config; actor: Actor; reload: () => void }) {
   const act = useConsoleAction();
-  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [drafts, setDrafts] = useState<Record<string, string[]>>({});
+  const known = PERMISSIONS.map(([key]) => key);
+  const options = [...known, ...[...new Set(config.ranks.flatMap((r) => r.permissions))].filter((p) => !known.includes(p)).sort()];
   return (
     <table className="admin-table">
-      <thead><tr><th>Rank</th><th>Druh</th><th>Od levelu</th><th>Práva (oddělená čárkou)</th><th /></tr></thead>
+      <thead><tr><th>Rank</th><th>Druh</th><th>Od levelu</th><th>Práva</th><th /></tr></thead>
       <tbody>
         {config.ranks.map((rank) => {
           const editable = actor.is_admin && (rank.kind !== "staff" || actor.is_owner);
-          const value = drafts[rank.key] ?? rank.permissions.join(", ");
+          const value = drafts[rank.key] ?? rank.permissions;
           return (
             <tr key={rank.key}>
               <td><RankChip rank={rank.key} /></td>
               <td>{rank.kind}</td>
               <td>{rank.min_level ?? ""}</td>
               <td>
-                <input className="input" value={value} disabled={!editable}
-                  onChange={(e) => setDrafts({ ...drafts, [rank.key]: e.target.value })} />
+                <PermissionPicker value={value} options={options} disabled={!editable} canStar={actor.is_owner}
+                  onChange={(next) => setDrafts({ ...drafts, [rank.key]: next })} />
               </td>
               <td>
                 <button className="btn btn--ghost btn--sm" type="button" disabled={!editable || drafts[rank.key] === undefined}
                   onClick={async () => {
-                    const permissions = value.split(",").map((p) => p.trim()).filter(Boolean);
-                    if (await act("admin/config.php", { kind: "rank", key: rank.key, permissions }, "Práva uložena.")) {
+                    if (await act("admin/config.php", { kind: "rank", key: rank.key, permissions: value }, "Práva uložena.")) {
                       setDrafts((current) => {
                         const next = { ...current };
                         delete next[rank.key];

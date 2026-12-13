@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { accountT as t } from "@/lib/account-i18n";
-import { RANKS, rankForLevel, type LevelProgress } from "@/lib/ranks";
+import { RANKS, type LevelProgress } from "@/lib/ranks";
 import { useAccountLocale } from "../use-account-locale";
 import { useAccountApi } from "../api";
 import { SectionSkeleton, StateError } from "../ui";
@@ -39,9 +39,8 @@ export function XpCard() {
   }, [load]);
 
   const progress = data?.progress;
-  const levelRank = progress ? rankForLevel(progress.level) : null;
-  // Level rank first (always shown next to the level), then the rest by priority.
-  const otherRanks = (data?.access.ranks ?? []).filter((key) => RANKS[key]?.kind !== "level");
+  // Ranky v pořadí od serveru (podle priority); nováček je jen prvních 14 dní.
+  const ranks = data?.access.ranks ?? [];
 
   return (
     <article className="card overview-card overview-card--wide xp-card" aria-labelledby="overviewXpTitle">
@@ -54,22 +53,21 @@ export function XpCard() {
       </div>
       {failed ? (
         <StateError message={t("overview.xp.loadFailed", locale)} onRetry={load} retryLabel={t("action.retry", locale)} />
-      ) : data && progress && levelRank ? (
+      ) : data && progress ? (
         <div className="state-host" data-state="success" aria-live="polite">
           <div className="metric-row">
             <strong className="metric-value">{t("overview.xp.level", locale, { level: progress.level })}</strong>
             <span className="metric-label">{t("overview.xp.total", locale, { n: progress.xp.toLocaleString(locale) })}</span>
           </div>
+          {ranks.length > 0 && (
           <div className="rank-chips">
-            <span className="rank-chip" style={{ "--rank-color": levelRank.color } as React.CSSProperties}>
-              {t(`rank.${levelRank.key}`, locale)}
-            </span>
-            {otherRanks.map((key) => (
+            {ranks.map((key) => (
               <span key={key} className="rank-chip" style={{ "--rank-color": RANKS[key]?.color ?? "#9aa4b2" } as React.CSSProperties}>
                 {t(`rank.${key}`, locale)}
               </span>
             ))}
           </div>
+          )}
           <div
             className="progress-track"
             role="progressbar"
