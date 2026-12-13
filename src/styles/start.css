@@ -660,7 +660,29 @@ html[data-theme="light"] .vv-xmas-snow i { background: #9fc3dc; }
   background: var(--st-pill);
 }
 .vv-advent .vv-start__label { margin-bottom: 0.5rem; }
-.vv-advent__wreath { width: min(100%, 20rem); height: auto; overflow: visible; }
+.vv-advent__stage { position: relative; width: min(100%, 20rem); }
+.vv-advent__wreath { display: block; width: 100%; height: auto; overflow: visible; }
+.vv-advent__candle { cursor: help; outline: none; }
+.vv-advent__candle:focus-visible .vv-advent__body { stroke: var(--st-brand); stroke-width: 2.5; }
+.vv-advent__candle.is-christ .vv-advent__body { stroke: rgb(0 0 0 / 0.14); stroke-width: 1; }
+.vv-advent__tip {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: 15rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--st-line);
+  border-radius: 0.75rem;
+  background: var(--st-bar);
+  box-shadow: var(--st-tile-shadow);
+  color: var(--st-text);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: left;
+  pointer-events: none;
+  transform: translate(var(--ax, -50%), -100%);
+}
+.vv-advent__tip b { display: block; margin-bottom: 0.125rem; color: var(--st-text-hi); }
 .vv-advent__green { fill: none; stroke: #1d5c37; stroke-width: 26; stroke-linecap: round; }
 .vv-advent__needles { fill: none; stroke: #2f8a52; stroke-width: 14; stroke-dasharray: 3 5; stroke-linecap: round; }
 .vv-advent__until { margin: 0.75rem 0 0.875rem; color: var(--st-muted); font-size: 0.9375rem; }
