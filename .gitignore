@@ -11,6 +11,8 @@
 !/store/config.php
 !/store/lib/config.php
 !/tools/includes/config.php
+# Next.js route /account/api/admin/config.php (složka, ne PHP konfig)
+!/src/app/account/api/admin/config.php/
 
 # Dependencies and generated caches
 **/node_modules/
