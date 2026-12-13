@@ -63,6 +63,8 @@ export const RANKS: Record<string, RankMeta> = Object.fromEntries(
     // VeVit Edu pro školy (migrace 025); barvy převzaté z ranků učeň a tvůrce.
     { key: "student", kind: "program", color: "#7cc4a4" },
     { key: "teacher", kind: "program", color: "#7a8cf0" },
+    // VeVit Art: přijatí umělci (migrace 033).
+    { key: "artist", kind: "program", color: "#6cc99c" },
     { key: "moderator", kind: "staff", color: "#3a86ff" },
     { key: "admin", kind: "staff", color: "#e63946" },
     { key: "owner", kind: "staff", color: "#ffb703" },

@@ -38,6 +38,7 @@ export default async function AccountLayout({ children }: Readonly<{ children: R
   let user: AccountUser;
   let csrfToken: string;
   let showConsole = false;
+  let showArt = false;
   try {
     const session = await loadSessionFromCookies();
     if (!session) redirect("/account/login");
@@ -46,7 +47,10 @@ export default async function AccountLayout({ children }: Readonly<{ children: R
     const fullName = String(user.full_name ?? "").trim();
     const nickname = String(user.nickname ?? "").trim();
     if (!fullName || !nickname) redirect("/account/onboarding");
-    showConsole = hasPermission(await getUserAccess(session.user.id), "admin.console");
+    const access = await getUserAccess(session.user.id);
+    showConsole = hasPermission(access, "admin.console");
+    // VeVit Art jen pro rank artist (ne pro každého admina s „*“).
+    showArt = access.ranks.includes("artist");
   } catch (error) {
     if (error instanceof AccountBackendUnavailableError) {
       return (
@@ -72,7 +76,7 @@ export default async function AccountLayout({ children }: Readonly<{ children: R
     <AccountI18n dicts={accountDictFor(locale)}>
       <AccountLocaleProvider locale={locale}>
         <SessionProvider user={user} csrfToken={csrfToken}>
-          <AccountShell showConsole={showConsole}>{children}</AccountShell>
+          <AccountShell showConsole={showConsole} showArt={showArt}>{children}</AccountShell>
         </SessionProvider>
       </AccountLocaleProvider>
     </AccountI18n>
