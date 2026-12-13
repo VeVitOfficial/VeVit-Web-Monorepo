@@ -1,5 +1,6 @@
--- 033: VeVit Art – rank „artist“ pro přijaté umělce.
--- Rank přiděluje admin ručně v konzoli (/account/admin) po přijetí přihlášky z vevit.art.
+-- 033: VeVit Art – rank „artist“ pro uchazeče a umělce VeVit Art.
+-- Rank dostane účet hned po odeslání přihlášky na vevit.art (/account/api/art-rank, source signup);
+-- zamítnutému uchazeči ho admin odebere v konzoli (/account/admin).
 -- Sekci /account/art (úprava uměleckého profilu a nabídky spolupráce) vidí jen platný rank
 -- artist; kód kontroluje rank, ne oprávnění, aby ji neviděl každý admin s „*“. Oprávnění
 -- art.profile je jen popisné. Data profilu a nabídek leží v Supabase projektu vevit-art.

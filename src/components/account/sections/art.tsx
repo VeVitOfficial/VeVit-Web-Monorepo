@@ -74,6 +74,21 @@ export function ArtSection({
   );
 }
 
+// Rank artist účet dostane hned po odeslání přihlášky, proto sekci vidí i ti, o kom se teprve rozhoduje.
+const STATUS: Record<ArtProfileView["status"], { label: string; badge: string; detail: (date: string) => string }> = {
+  pending: {
+    label: "Posuzujeme",
+    badge: "badge",
+    detail: (date) => `Přihlášku jste poslali ${date}. Ozveme se vám na e-mail.`,
+  },
+  accepted: { label: "Umělec", badge: "badge badge--ok", detail: (date) => `Člen VeVit Art od ${date}.` },
+  rejected: {
+    label: "Nepřijato",
+    badge: "badge",
+    detail: () => "Přihlášku jsme tentokrát nepřijali. Podrobnosti máte v e-mailu.",
+  },
+};
+
 function StatusCard({ profile }: { profile: ArtProfileView }) {
   const tag = artBioTag(profile.data.typy);
   const [copied, setCopied] = useState(false);
@@ -94,9 +109,9 @@ function StatusCard({ profile }: { profile: ArtProfileView }) {
       <div className="card-heading card-heading--split">
         <div>
           <h2 id="artStatusTitle">{profile.data.nick}</h2>
-          <p>Člen VeVit Art od {dateFmt.format(new Date(profile.createdAt))}.</p>
+          <p>{STATUS[profile.status].detail(dateFmt.format(new Date(profile.createdAt)))}</p>
         </div>
-        <span className="badge badge--ok">Umělec</span>
+        <span className={STATUS[profile.status].badge}>{STATUS[profile.status].label}</span>
       </div>
       <div className="rows">
         <div className="row">
