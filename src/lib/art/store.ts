@@ -29,6 +29,10 @@ const LINK_DAYS = 30;
 export class ArtUnavailableError extends Error {}
 
 let cached: SupabaseClient | null = null;
+/** Klient projektu vevit-art (jen server). Používá ho i src/lib/art/portfolio.ts. */
+export function artClient(): SupabaseClient {
+  return art();
+}
 function art(): SupabaseClient {
   if (cached) return cached;
   const url = process.env.ART_SUPABASE_URL?.trim();
