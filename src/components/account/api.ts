@@ -22,7 +22,7 @@ export class AccountApiError extends Error {
 
 export type AccountApiClient = <T = Record<string, unknown>>(
   path: string,
-  options?: { method?: string; body?: unknown; signal?: AbortSignal },
+  options?: { method?: string; body?: unknown; signal?: AbortSignal; timeoutMs?: number },
 ) => Promise<T>;
 
 export function useAccountApi(): AccountApiClient {
@@ -38,10 +38,10 @@ export function useAccountApi(): AccountApiClient {
 function createAccountApiClient(csrfToken: string): AccountApiClient {
   return async <T,>(
     path: string,
-    { method = "GET", body, signal }: { method?: string; body?: unknown; signal?: AbortSignal } = {},
+    { method = "GET", body, signal, timeoutMs = 12000 }: { method?: string; body?: unknown; signal?: AbortSignal; timeoutMs?: number } = {},
   ): Promise<T> => {
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 12000);
+    const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
     const relayAbort = () => controller.abort();
     if (signal) {
       if (signal.aborted) controller.abort();

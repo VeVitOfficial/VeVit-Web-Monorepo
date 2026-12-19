@@ -34,12 +34,12 @@ export const PORTFOLIO_PROCESS_DOWN = "Obrázek se teď nepodařilo zpracovat. Z
 
 /** Chyba pro uživatele: route ji vrátí jako { error, field } se stavem `status`. */
 export class PortfolioError extends Error {
-  constructor(
-    message: string,
-    readonly status: 404 | 409 | 422 | 503,
-    readonly field?: string,
-  ) {
+  readonly status: 404 | 409 | 422 | 503;
+  readonly field?: string;
+  constructor(message: string, status: 404 | 409 | 422 | 503, field?: string) {
     super(message);
+    this.status = status;
+    this.field = field;
   }
 }
 

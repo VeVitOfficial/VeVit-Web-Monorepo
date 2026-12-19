@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useAccountApi } from "../api";
 import { useSession } from "../session";
 import { StateEmpty } from "../ui";
+import { PortfolioEditor } from "./art-portfolio";
+import type { OwnedPortfolio } from "@/lib/art/portfolio";
 import {
   ART_ALLOWED_MIME,
   ART_DISCORD_URL,
@@ -30,10 +32,12 @@ const MB = 1024 * 1024;
 export function ArtSection({
   profile,
   offers,
+  portfolio,
   unavailable,
 }: {
   profile: ArtProfileView | null;
   offers: ArtOffer[];
+  portfolio: OwnedPortfolio | null;
   unavailable: boolean;
 }) {
   const router = useRouter();
@@ -69,6 +73,7 @@ export function ArtSection({
     <>
       <StatusCard profile={profile} />
       <OffersCard profile={profile} offers={offers} />
+      {portfolio && <PortfolioEditor key={portfolio.updatedAt} portfolio={portfolio} />}
       <ProfileForm profile={profile} />
     </>
   );
