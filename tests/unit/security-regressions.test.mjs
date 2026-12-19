@@ -23,12 +23,19 @@ test("účtové mutace mají CSRF/origin ochranu nebo jsou záměrně veřejné"
     "login.php", "register.php", "forgot-password.php", "reset-password.php", "nickname-availability.php",
     "csp-report.php", "2fa/login-verify.php", "2fa/recovery-verify.php",
   ]);
+  // Volá je jen server vevit.art (ne prohlížeč): místo CSRF musí ověřit podpis HMAC.
+  const signedByVevitArt = new Set(["art-access", "art-rank"]);
   const guarded = /handleAccountRequest|csrfValid|consoleWriteActor/;
   for (const file of routes("src/app/account/api")) {
     const src = read(file);
     if (!mutating(src)) continue;
     const key = file.replace("src/app/account/api/", "").replace("/route.ts", "");
     if (publicByDesign.has(key)) continue;
+    if (signedByVevitArt.has(key)) {
+      assert.match(src, /x-art-signature/i, `${file} nečte podpis X-Art-Signature`);
+      assert.match(src, /timingSafeEqual/, `${file} neporovnává podpis v konstantním čase`);
+      continue;
+    }
     assert.match(src, guarded, `${file} je mutace bez CSRF/origin ochrany`);
   }
   assert.match(read("src/lib/account-route.ts"), /isCrossSiteRequest/);
