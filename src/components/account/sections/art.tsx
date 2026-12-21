@@ -71,7 +71,7 @@ export function ArtSection({
 
   return (
     <>
-      <StatusCard profile={profile} />
+      <StatusCard profile={profile} portfolioNick={portfolio?.nick ?? null} />
       <OffersCard profile={profile} offers={offers} />
       {portfolio && <PortfolioEditor key={portfolio.updatedAt} portfolio={portfolio} />}
       <ProfileForm profile={profile} />
@@ -94,16 +94,18 @@ const STATUS: Record<ArtProfileView["status"], { label: string; badge: string; d
   },
 };
 
-function StatusCard({ profile }: { profile: ArtProfileView }) {
+/** `portfolioNick`: portfolio z databáze, které umělec upravuje; jeho veřejná adresa je vevit.art/<nick>. */
+function StatusCard({ profile, portfolioNick }: { profile: ArtProfileView; portfolioNick: string | null }) {
   const tag = artBioTag(profile.data.typy);
-  const [copied, setCopied] = useState(false);
+  const portfolioUrl = portfolioNick ? `${ART_SITE_URL}/${portfolioNick}` : null;
+  const [copied, setCopied] = useState<"tag" | "link" | null>(null);
   const { showToast } = useSession();
 
-  async function copy() {
+  async function copy(text: string, which: "tag" | "link") {
     try {
-      await navigator.clipboard.writeText(tag);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      await navigator.clipboard.writeText(text);
+      setCopied(which);
+      window.setTimeout(() => setCopied(null), 2500);
     } catch {
       showToast("Text se nepodařilo zkopírovat.", "error");
     }
@@ -123,7 +125,9 @@ function StatusCard({ profile }: { profile: ArtProfileView }) {
           <div>
             <div className="row-title">Portfolio</div>
             <div className="row-sub">
-              {profile.publicNick ? (
+              {portfolioUrl ? (
+                <a className="link-quiet" href={portfolioUrl}>{`vevit.art/${portfolioNick}`}</a>
+              ) : profile.publicNick ? (
                 <a className="link-quiet" href={`${ART_SITE_URL}/artist?nick=${encodeURIComponent(profile.publicNick)}`}>
                   {`vevit.art/artist?nick=${profile.publicNick}`}
                 </a>
@@ -148,9 +152,37 @@ function StatusCard({ profile }: { profile: ArtProfileView }) {
             <div className="row-sub">Přidejte si ho na svůj umělecký profil (Instagram, TikTok, Spotify…).</div>
             <code className="art-bio">{tag}</code>
           </div>
-          <button className="btn btn--ghost btn--sm" type="button" onClick={copy} aria-live="polite">
-            {copied ? "Zkopírováno" : "Zkopírovat"}
+          <button className="btn btn--ghost btn--sm" type="button" onClick={() => copy(tag, "tag")} aria-live="polite">
+            {copied === "tag" ? "Zkopírováno" : "Zkopírovat"}
           </button>
+        </div>
+        <div className="row">
+          <div>
+            <div className="row-title">Odkaz na portfolio</div>
+            {portfolioUrl ? (
+              <>
+                <div className="row-sub">
+                  Dejte si ho jako odkaz na svém uměleckém profilu (odkaz v biu na Instagramu, TikToku, Spotify…).
+                </div>
+                <code className="art-bio">{`vevit.art/${portfolioNick}`}</code>
+              </>
+            ) : (
+              <div className="row-sub">
+                Až bude vaše portfolio hotové, dejte si odkaz na něj jako odkaz na svém uměleckém profilu (Instagram,
+                TikTok, Spotify…). Adresa se objeví tady.
+              </div>
+            )}
+          </div>
+          {portfolioUrl && (
+            <button
+              className="btn btn--ghost btn--sm"
+              type="button"
+              onClick={() => copy(portfolioUrl, "link")}
+              aria-live="polite"
+            >
+              {copied === "link" ? "Zkopírováno" : "Zkopírovat"}
+            </button>
+          )}
         </div>
       </div>
     </section>
