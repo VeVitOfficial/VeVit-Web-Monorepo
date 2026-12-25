@@ -1615,12 +1615,32 @@
   "totalXP": 500,
   "totalLessons": 13,
   "language": "C++",
-  "chapterCount": 1,
+  "chapterCount": 5,
   "chapters": [
    {
     "id": "cpp-ch1",
-    "slug": "cpp-kurz",
-    "title": "Kompletní kurz C++"
+    "slug": "cpp-kapitola-1",
+    "title": "Základy"
+   },
+   {
+    "id": "cpp-ch2",
+    "slug": "cpp-kapitola-2",
+    "title": "Objekty"
+   },
+   {
+    "id": "cpp-ch3",
+    "slug": "cpp-kapitola-3",
+    "title": "Šablony a knihovna"
+   },
+   {
+    "id": "cpp-ch4",
+    "slug": "cpp-kapitola-4",
+    "title": "Moderní C++"
+   },
+   {
+    "id": "cpp-ch5",
+    "slug": "cpp-kapitola-5",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [
