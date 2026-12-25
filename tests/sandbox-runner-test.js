@@ -38,7 +38,18 @@ assert.doesNotMatch(frameSource, /window\.parent\.postMessage\([^;]+,\s*["']\*["
 
 const exerciseSource = fs.readFileSync(path.join(__dirname, '../src/components/edu/blocks/exercise.tsx'), 'utf8');
 assert.doesNotMatch(exerciseSource, /new Function|eval\s*\(/);
-assert.match(exerciseSource, /VeVitSandboxRunner/);
-assert.match(exerciseSource, /runner\?\.run/);
+
+// Kurzy programování: kód žáka běží jen v izolovaném iframe, nikdy na stránce.
+const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const exerciseCode = read('src/components/edu/blocks/exercise-code.tsx');
+assert.doesNotMatch(exerciseCode, /new Function|eval\s*\(|allow-same-origin/);
+assert.match(exerciseCode, /sandbox="allow-scripts"/);
+const codeRunner = read('src/lib/edu/code-runner.ts');
+assert.match(codeRunner, /setAttribute\("sandbox", "allow-scripts"\)/);
+assert.match(codeRunner, /e\.source !== frame\.contentWindow \|\| e\.data\?\.nonce !== nonce/);
+assert.doesNotMatch(codeRunner, /allow-same-origin/);
+const runnerFrame = read('public/edu/assets/runner/frame.js');
+assert.match(runnerFrame, /event\.source !== window\.parent \|\| event\.origin !== parentOrigin/);
+assert.match(read('public/edu/code-runner.html'), /default-src 'none'.*connect-src 'self'/);
 
 process.stdout.write('sandbox-runner-test: PASS\n');
