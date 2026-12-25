@@ -29,4 +29,12 @@ for (const slug of allCourses()) {
   console.log(`${slug}: ${lessons.length} lekcí, ${lessons.reduce((n, l) => n + l.exercises.length, 0)} cvičení`);
 }
 write(indexPath, index);
+
+// Cizojazyčný rejstřík: kapitoly musí odpovídat kurzu, který se opravdu načte (bez vlastního překladu český).
+const enPath = OUT + "en/index.json";
+const en = JSON.parse(fs.readFileSync(enPath, "utf8")).map((c) => {
+  const cs = index.find((x) => x.slug === c.slug);
+  return !cs || fs.existsSync(`${OUT}en/${c.slug}.json`) ? c : { ...c, chapterCount: cs.chapterCount, chapters: cs.chapters };
+});
+write(enPath, en);
 process.exit(failed ? 1 : 0);

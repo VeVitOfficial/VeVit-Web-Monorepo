@@ -1911,12 +1911,27 @@
   "totalXP": 420,
   "totalLessons": 12,
   "language": "Kotlin",
-  "chapterCount": 1,
+  "chapterCount": 4,
   "chapters": [
    {
     "id": "kotlin-ch1",
-    "slug": "kotlin-kurz",
-    "title": "Kompletní kurz Kotlin"
+    "slug": "kotlin-kapitola-1",
+    "title": "Základy"
+   },
+   {
+    "id": "kotlin-ch2",
+    "slug": "kotlin-kapitola-2",
+    "title": "Objekty"
+   },
+   {
+    "id": "kotlin-ch3",
+    "slug": "kotlin-kapitola-3",
+    "title": "Kotlin naplno"
+   },
+   {
+    "id": "kotlin-ch4",
+    "slug": "kotlin-kapitola-4",
+    "title": "Server a projekt"
    }
   ],
   "lessons": [
@@ -1983,12 +1998,22 @@
   "totalXP": 405,
   "totalLessons": 12,
   "language": "Swift",
-  "chapterCount": 1,
+  "chapterCount": 3,
   "chapters": [
    {
     "id": "swift-ch1",
-    "slug": "swift-kurz",
-    "title": "Kompletní kurz Swift"
+    "slug": "swift-kapitola-1",
+    "title": "Základy"
+   },
+   {
+    "id": "swift-ch2",
+    "slug": "swift-kapitola-2",
+    "title": "Funkce a typy"
+   },
+   {
+    "id": "swift-ch3",
+    "slug": "swift-kapitola-3",
+    "title": "Chyby a aplikace"
    }
   ],
   "lessons": [
@@ -2055,12 +2080,27 @@
   "totalXP": 410,
   "totalLessons": 12,
   "language": "Ruby",
-  "chapterCount": 1,
+  "chapterCount": 4,
   "chapters": [
    {
     "id": "ruby-ch1",
-    "slug": "ruby-kurz",
-    "title": "Kompletní kurz Ruby"
+    "slug": "ruby-kapitola-1",
+    "title": "Základy"
+   },
+   {
+    "id": "ruby-ch2",
+    "slug": "ruby-kapitola-2",
+    "title": "Objekty"
+   },
+   {
+    "id": "ruby-ch3",
+    "slug": "ruby-kapitola-3",
+    "title": "Soubory a chyby"
+   },
+   {
+    "id": "ruby-ch4",
+    "slug": "ruby-kapitola-4",
+    "title": "Web a projekt"
    }
   ],
   "lessons": [

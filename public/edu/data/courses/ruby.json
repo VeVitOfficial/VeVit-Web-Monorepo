@@ -1,1235 +1,1911 @@
 {
-  "id": "prog-ruby",
-  "slug": "ruby",
-  "title": "Ruby",
-  "description": "Elegantní dynamický jazyk — metaprogramování, Rails a konvence na předpis.",
-  "longDescription": "Ruby je elegantní, dynamický jazyk známý svou čitelností.",
-  "category": "programovani",
-  "color": "#cc342d",
-  "icon": "Gem",
-  "difficulty": "advanced",
-  "totalXP": 410,
-  "totalLessons": 12,
-  "language": "Ruby",
-  "chapters": [
+ "id": "prog-ruby",
+ "slug": "ruby",
+ "title": "Ruby",
+ "description": "Elegantní dynamický jazyk — metaprogramování, Rails a konvence na předpis.",
+ "longDescription": "Ruby je elegantní, dynamický jazyk známý svou čitelností.",
+ "category": "programovani",
+ "color": "#cc342d",
+ "icon": "Gem",
+ "difficulty": "advanced",
+ "totalXP": 410,
+ "totalLessons": 12,
+ "language": "Ruby",
+ "chapters": [
+  {
+   "id": "ruby-ch1",
+   "slug": "ruby-kapitola-1",
+   "title": "Základy",
+   "lessons": [
     {
-      "id": "ruby-ch1",
-      "slug": "ruby-kurz",
-      "title": "Kompletní kurz Ruby",
-      "lessons": [
-        {
-          "id": "ruby-lesson-01",
-          "slug": "ruby-01-úvod-do-ruby",
-          "title": "Úvod do Ruby",
-          "description": "Elegantní syntaxe, irb, první skript",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do Ruby"
-            },
-            {
-              "type": "paragraph",
-              "text": "Elegantní syntaxe, irb, první skript"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do Ruby'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Úvod do Ruby\n# Zde bude váš kód...\nprint('Začínáme s Úvod do Ruby!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do Ruby",
-              "type": "code",
-              "task": "Script co generuje básničku.",
-              "description": "Ruby je elegantní a čitelný jazyk.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do Ruby\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do Ruby'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do ruby.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do Ruby' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-02",
-          "slug": "ruby-02-proměnné-a-typy",
-          "title": "Proměnné a typy",
-          "description": "Lokální, instance, třída, globální, symboly",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proměnné a typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Lokální, instance, třída, globální, symboly"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proměnné a typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Proměnné a typy\n# Zde bude váš kód...\nprint('Začínáme s Proměnné a typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-02-ex-01",
-              "title": "Cvičení: Proměnné a typy",
-              "type": "code",
-              "task": "Evidence knih s různými scope.",
-              "description": "Ruby má flexibilní systém proměnných.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proměnné a typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proměnné a typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proměnné a typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proměnné a typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-03",
-          "slug": "ruby-03-metody-a-bloky",
-          "title": "Metody a bloky",
-          "description": "Definice, yield, procs, lambdas",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Metody a bloky"
-            },
-            {
-              "type": "paragraph",
-              "text": "Definice, yield, procs, lambdas"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Metody a bloky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Metody a bloky\n# Zde bude váš kód...\nprint('Začínáme s Metody a bloky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-03-ex-01",
-              "title": "Cvičení: Metody a bloky",
-              "type": "code",
-              "task": "Iterator přes vlastní kolekci.",
-              "description": "Bloky jsou základním konceptem Ruby.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Metody a bloky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Metody a bloky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti metody a bloky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Metody a bloky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-04",
-          "slug": "ruby-04-řetězce-a-regex",
-          "title": "Řetězce a regex",
-          "description": "Interpolace, heredoc, pattern matching",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Řetězce a regex"
-            },
-            {
-              "type": "paragraph",
-              "text": "Interpolace, heredoc, pattern matching"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Řetězce a regex'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Řetězce a regex\n# Zde bude váš kód...\nprint('Začínáme s Řetězce a regex!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-04-ex-01",
-              "title": "Cvičení: Řetězce a regex",
-              "type": "code",
-              "task": "Log parser s regex.",
-              "description": "Ruby má výkonné textové nástroje.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Řetězce a regex\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Řetězce a regex'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti řetězce a regex.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Řetězce a regex' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-05",
-          "slug": "ruby-05-pole-a-hashe",
-          "title": "Pole a hashe",
-          "description": "Array, Hash, ranges, enumerables",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Pole a hashe"
-            },
-            {
-              "type": "paragraph",
-              "text": "Array, Hash, ranges, enumerables"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Pole a hashe'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Pole a hashe\n# Zde bude váš kód...\nprint('Začínáme s Pole a hashe!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-05-ex-01",
-              "title": "Cvičení: Pole a hashe",
-              "type": "code",
-              "task": "Analýza anketních výsledků.",
-              "description": "Pole a hashe jsou centrální kolekce.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Pole a hashe\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Pole a hashe'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti pole a hashe.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Pole a hashe' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-06",
-          "slug": "ruby-06-oop-třídy",
-          "title": "OOP — třídy",
-          "description": "class, initialize, attr_accessor, self",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — třídy"
-            },
-            {
-              "type": "paragraph",
-              "text": "class, initialize, attr_accessor, self"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — třídy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: OOP — třídy\n# Zde bude váš kód...\nprint('Začínáme s OOP — třídy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-06-ex-01",
-              "title": "Cvičení: OOP — třídy",
-              "type": "code",
-              "task": "Model e-shopu s přístupovými metodami.",
-              "description": "Vše v Ruby je objekt.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — třídy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — třídy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — třídy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — třídy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-07",
-          "slug": "ruby-07-oop-pokročilé",
-          "title": "OOP — pokročilé",
-          "description": "Modules, mixins, singleton, private",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — pokročilé"
-            },
-            {
-              "type": "paragraph",
-              "text": "Modules, mixins, singleton, private"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — pokročilé'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: OOP — pokročilé\n# Zde bude váš kód...\nprint('Začínáme s OOP — pokročilé!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-07-ex-01",
-              "title": "Cvičení: OOP — pokročilé",
-              "type": "code",
-              "task": "Composable behavior s moduly.",
-              "description": "Moduly umožňují sdílení kódu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — pokročilé\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — pokročilé'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — pokročilé.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — pokročilé' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-08",
-          "slug": "ruby-08-metaprogramování",
-          "title": "Metaprogramování",
-          "description": "define_method, method_missing, send",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Metaprogramování"
-            },
-            {
-              "type": "paragraph",
-              "text": "define_method, method_missing, send"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Metaprogramování'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Metaprogramování\n# Zde bude váš kód...\nprint('Začínáme s Metaprogramování!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-08-ex-01",
-              "title": "Cvičení: Metaprogramování",
-              "type": "code",
-              "task": "DSL pro konfiguraci.",
-              "description": "Metaprogramování otevírá nové možnosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Metaprogramování\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Metaprogramování'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti metaprogramování.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Metaprogramování' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-09",
-          "slug": "ruby-09-error-handling",
-          "title": "Error handling",
-          "description": "begin/rescue/ensure, raise, custom",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Error handling"
-            },
-            {
-              "type": "paragraph",
-              "text": "begin/rescue/ensure, raise, custom"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Error handling'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Error handling\n# Zde bude váš kód...\nprint('Začínáme s Error handling!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-09-ex-01",
-              "title": "Cvičení: Error handling",
-              "type": "code",
-              "task": "Retry wrapper s exp. backoff.",
-              "description": "Ruby elegantně řeší chyby.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Error handling\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Error handling'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti error handling.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Error handling' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-10",
-          "slug": "ruby-10-file-io",
-          "title": "File I/O",
-          "description": "File class, CSV, JSON, YAML",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "File I/O"
-            },
-            {
-              "type": "paragraph",
-              "text": "File class, CSV, JSON, YAML"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'File I/O'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: File I/O\n# Zde bude váš kód...\nprint('Začínáme s File I/O!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-10-ex-01",
-              "title": "Cvičení: File I/O",
-              "type": "code",
-              "task": "Data migrátor mezi formáty.",
-              "description": "Ruby zjednodušuje práci se soubory.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: File I/O\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'File I/O'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti file i/o.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'File I/O' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-11",
-          "slug": "ruby-11-rails-základy",
-          "title": "Rails základy",
-          "description": "MVC, scaffolding, routing, ActiveRecord",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Rails základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "MVC, scaffolding, routing, ActiveRecord"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Rails základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 45 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Rails základy\n# Zde bude váš kód...\nprint('Začínáme s Rails základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-11-ex-01",
-              "title": "Cvičení: Rails základy",
-              "type": "code",
-              "task": "Jednoduchý blog s Rails.",
-              "description": "Rails revolučně změnil webový vývoj.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Rails základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 45,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Rails základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti rails základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Rails základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 45,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "ruby-lesson-12",
-          "slug": "ruby-12-malý-projekt",
-          "title": "Malý projekt",
-          "description": "URL bookmark manager",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "URL bookmark manager"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "ruby",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "ruby-lesson-12-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Kompletní Rails app s autentizací.",
-              "description": "Projekt integruje všechny Ruby dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-ruby-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "ruby-lesson-01",
+     "slug": "ruby-01-úvod-do-ruby",
+     "title": "Úvod do Ruby",
+     "description": "Elegantní syntaxe, irb, první skript",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Ruby vymyslel Jukihiro Macumoto s jediným cílem: aby programátora těšilo psát. Kód se čte skoro jako věta. Nejznámější je díky frameworku Rails, na kterém vznikl GitHub i Shopify."
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "puts \"Ahoj, světe!\"\njmeno = \"Eva\"\nputs \"Jmenuji se #{jmeno} a 6 × 7 = #{6 * 7}\"\n3.times { print \"Ruby \" }",
+       "output": "Ahoj, světe!\nJmenuji se Eva a 6 × 7 = 42\nRuby Ruby Ruby"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`puts` vypíše řádek, `print` nepřejde na nový",
+        "`#{ }` vloží hodnotu do textu ve **dvojitých** uvozovkách",
+        "středníky ani typy se nepíšou",
+        "závorky u volání jsou nepovinné"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Spuštění"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na Macu a Linuxu nainstaluj Ruby přes `mise` nebo `rbenv`, na Windows přes rubyinstaller.org."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "ruby pozdrav.rb\nirb"
+      },
+      {
+       "type": "paragraph",
+       "text": "**irb** je zkušební konzole. Napíšeš výraz a hned vidíš výsledek. Skvělá na zkoušení čehokoli z tohoto kurzu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vše je objekt"
+      },
+      {
+       "type": "paragraph",
+       "text": "I číslo má metody:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "puts 5.even?\nputs -7.abs\nputs \"ruby\".upcase.reverse\nputs 10.between?(1, 20)\nputs nil.to_a.inspect",
+       "output": "false\n7\nYBUR\ntrue\n[]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Metody s otazníkem vracejí ano nebo ne. Metody s vykřičníkem jsou „nebezpečné“, obvykle mění původní objekt."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Výpis při ladění"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "puts [1, \"a\", nil].inspect\np \"text\", 5",
+       "output": "[1, \"a\", nil]\n\"text\"\n5"
+      },
+      {
+       "type": "paragraph",
+       "text": "`p` ukáže hodnotu tak, jak vypadá v kódu, i s uvozovkami."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-01-ex-01",
+       "title": "První program",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Vypiš tři řádky: `Učím se Ruby`, `12 * 12 = 144` (výsledek spočítej uvnitř textu) a `Hotovo`.",
+       "xp": 10,
+       "hint": "`puts \"12 * 12 = #{12 * 12}\"`",
+       "starter": "puts \"Učím se Ruby\"",
+       "modelSolution": "puts \"Učím se Ruby\"\nputs \"12 * 12 = #{12 * 12}\"\nputs \"Hotovo\"",
+       "expectedOutput": "Učím se Ruby\n12 * 12 = 144\nHotovo"
+      },
+      {
+       "id": "ruby-lesson-01-ex-02",
+       "title": "Odpočet",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Vypiš čísla 5 až 1 na jeden řádek oddělená mezerou a na druhý `Start!`.",
+       "xp": 10,
+       "hint": "`5.downto(1) { |i| print i, \" \" }`",
+       "starter": "puts \"Start!\"",
+       "modelSolution": "5.downto(1) { |i| print i, \" \" }\nputs\nputs \"Start!\"",
+       "expectedOutput": "5 4 3 2 1 \nStart!"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-01-q-1",
+       "question": "Kde funguje `#{…}`?",
+       "options": [
+        "V jednoduchých uvozovkách",
+        "Ve dvojitých uvozovkách",
+        "Všude"
+       ],
+       "explanation": "Jednoduché vypíšou znaky doslova.",
+       "correctIndex": 1
+      },
+      {
+       "id": "ruby-lesson-01-q-2",
+       "question": "Co je `irb`?",
+       "options": [
+        "Překladač",
+        "Knihovna pro web",
+        "Konzole, kde výraz hned vyhodnotíš"
+       ],
+       "explanation": "Hodí se na rychlé pokusy.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-01-q-3",
+       "question": "Co naznačuje otazník v `empty?`?",
+       "options": [
+        "Může chybět",
+        "Vrací ano nebo ne",
+        "Metoda je nejistá"
+       ],
+       "explanation": "Je to součást jména metody.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 10
+    },
+    {
+     "id": "ruby-lesson-02",
+     "slug": "ruby-02-proměnné-a-typy",
+     "title": "Proměnné a typy",
+     "description": "Lokální, instance, třída, globální, symboly",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "vek = 16\ncena = 99.5\naktivni = true\nnic = nil\nputs vek.class, cena.class, aktivni.class, nic.class\nvek = \"šestnáct\"\nputs vek.class",
+       "output": "Integer\nFloat\nTrueClass\nNilClass\nString"
+      },
+      {
+       "type": "paragraph",
+       "text": "Typ patří hodnotě, ne proměnné. Prázdná hodnota je `nil`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čísla a převody"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "puts 7 / 2, 7 / 2.0, 7 % 2, 2**10\nputs \"42\".to_i + 1, \"abc\".to_i, \"3.7\".to_f, 5.to_s + \"!\"\nputs 1_000_000, 3.14159.round(2), 9.99.to_i\nputs Integer(\"42\", exception: false).inspect, Integer(\"abc\", exception: false).inspect",
+       "output": "3\n3.5\n1\n1024\n43\n0\n3.7\n5!\n1000000\n3.14\n9\n42\nnil"
+      },
+      {
+       "type": "paragraph",
+       "text": "`to_i` z nesmyslu udělá potichu nulu. Když na tom záleží, použij `Integer(…)`, který chybu ohlásí."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Ruby text a číslo samo nespojí, `\"věk \" + 5` skončí chybou `TypeError`. Použij `#{ }` nebo `to_s`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kde proměnná platí"
+      },
+      {
+       "type": "paragraph",
+       "text": "První znak jména říká, odkud je vidět:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`jmeno` lokální, jen v metodě nebo bloku",
+        "`@jmeno` proměnná objektu",
+        "`@@pocet` proměnná třídy, společná všem objektům",
+        "`$ladeni` globální, vidí ji celý program. Vyhni se jí.",
+        "`DPH` konstanta, začíná velkým písmenem"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "DPH = 21\nclass Hrac\n  @@pocet = 0\n  def initialize(jmeno)\n    @jmeno = jmeno\n    @@pocet += 1\n  end\n  def info = \"#{@jmeno}, hráčů: #{@@pocet}, DPH #{DPH}\"\nend\nHrac.new(\"Eva\")\nputs Hrac.new(\"Jan\").info",
+       "output": "Jan, hráčů: 2, DPH 21"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Symboly"
+      },
+      {
+       "type": "paragraph",
+       "text": "Symbol `:nazev` je neměnné jméno. Stejný symbol je v paměti vždy jen jednou, proto se používá pro klíče a názvy:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "puts :stav.equal?(:stav)\nputs \"stav\".dup.equal?(\"stav\".dup)\nosoba = { jmeno: \"Eva\", vek: 16 }\nputs osoba[:jmeno]",
+       "output": "true\nfalse\nEva"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Co je nepravda"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nepravdivé jsou **jen** `false` a `nil`. Nula i prázdný text jsou pravda:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "puts \"nula platí\" if 0\nputs \"prázdný text platí\" if \"\"\nprezdivka = nil\nputs prezdivka || \"žádná\"\nprezdivka ||= \"Evka\"\nputs prezdivka\nputs nil&.length.inspect",
+       "output": "nula platí\nprázdný text platí\nžádná\nEvka\nnil"
+      },
+      {
+       "type": "paragraph",
+       "text": "`||=` doplní hodnotu, když chybí. `&.` volání na `nil` bezpečně přeskočí."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-02-ex-01",
+       "title": "Účtenka",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Proměnné: název `Káva`, cena 45.5, kusů 3. Vypiš `Káva: 136.50 Kč`.",
+       "xp": 10,
+       "hint": "`format(\"%.2f\", cena * kusu)`",
+       "starter": "nazev = \"Káva\"\nputs nazev",
+       "modelSolution": "nazev = \"Káva\"\ncena = 45.5\nkusu = 3\nputs \"#{nazev}: #{format(\"%.2f\", cena * kusu)} Kč\"",
+       "expectedOutput": "Káva: 136.50 Kč"
+      },
+      {
+       "id": "ruby-lesson-02-ex-02",
+       "title": "Bezpečný převod",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Pro texty `\"15\"`, `\"abc\"` a `\"0\"` vypiš dvojnásobek, nebo `není číslo`.",
+       "xp": 10,
+       "hint": "`n = Integer(t, exception: false)`, nula je v podmínce pravda, takže stačí `if n`.",
+       "starter": "[\"15\", \"abc\", \"0\"].each do |t|\n  puts t.to_i * 2\nend",
+       "modelSolution": "[\"15\", \"abc\", \"0\"].each do |t|\n  n = Integer(t, exception: false)\n  puts n ? n * 2 : \"není číslo\"\nend",
+       "expectedOutput": "30\nnení číslo\n0"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-02-q-1",
+       "question": "Které hodnoty jsou v podmínce nepravda?",
+       "options": [
+        "`false`, `nil` a 0",
+        "Jen `false` a `nil`",
+        "`false` a prázdný text"
+       ],
+       "explanation": "Nula i `\"\"` platí jako pravda.",
+       "correctIndex": 1
+      },
+      {
+       "id": "ruby-lesson-02-q-2",
+       "question": "Co je `@jmeno`?",
+       "options": [
+        "Globální proměnná",
+        "Proměnná objektu",
+        "Symbol"
+       ],
+       "explanation": "Každý objekt má svou.",
+       "correctIndex": 1
+      },
+      {
+       "id": "ruby-lesson-02-q-3",
+       "question": "K čemu se hodí symboly?",
+       "options": [
+        "K výpočtům",
+        "K psaní emoji",
+        "Na klíče a názvy, které se nemění"
+       ],
+       "explanation": "Například `osoba[:jmeno]`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "ruby-lesson-03",
+     "slug": "ruby-03-metody-a-bloky",
+     "title": "Metody a bloky",
+     "description": "Definice, yield, procs, lambdas",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "def secti(a, b)\n  a + b\nend\n\ndef pozdrav(jmeno, osloveni: \"Ahoj\")\n  \"#{osloveni}, #{jmeno}!\"\nend\n\ndef soucet(*cisla) = cisla.sum\n\nputs secti(2, 3)\nputs pozdrav(\"Evo\"), pozdrav(\"Jane\", osloveni: \"Dobrý den\")\nputs soucet(1, 2, 3)",
+       "output": "5\nAhoj, Evo!\nDobrý den, Jane!\n6"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "vrací se **poslední výraz**, `return` je jen na předčasný odchod",
+        "`osloveni:` je pojmenovaný parametr",
+        "`*cisla` nasbírá libovolný počet",
+        "jednořádkovou metodu zapíšeš přes `=`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Podmínky a smyčky"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "body = 76\nputs \"prošel\" if body >= 60\nputs \"neprošel\" unless body >= 60\n\nznamka = case body\n         when 90.. then 1\n         when 75...90 then 2\n         else 3\n         end\nputs znamka\n\nn = 100\nn /= 2 while n > 10\nputs n",
+       "output": "prošel\n2\n6"
+      },
+      {
+       "type": "paragraph",
+       "text": "`unless` je opak `if`. Rozsah `75...90` konec nezahrnuje, `75..90` ano."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Bloky"
+      },
+      {
+       "type": "paragraph",
+       "text": "Blok je kus kódu předaný metodě. Krátký ve složených závorkách, delší mezi `do` a `end`. Vlastní metoda ho spustí přes `yield`:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "def s_oznamenim(co)\n  puts \"začínám #{co}\"\n  vysledek = yield 10\n  puts \"končím\"\n  vysledek\nend\n\nputs s_oznamenim(\"výpočet\") { |x| x * 5 }\n\ndef mozna\n  block_given? ? yield : \"bez bloku\"\nend\nputs mozna, mozna { \"s blokem\" }",
+       "output": "začínám výpočet\nkončím\n50\nbez bloku\ns blokem"
+      },
+      {
+       "type": "paragraph",
+       "text": "Takhle fungují `each`, `times` i `File.open`, které po bloku soubor samo zavře."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proc a lambda"
+      },
+      {
+       "type": "paragraph",
+       "text": "Blok uložený do proměnné:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "dvakrat = ->(x) { x * 2 }\npricti = proc { |x, y| x + (y || 0) }\nputs dvakrat.call(5), dvakrat.(6), pricti.call(1)\nputs [1, 2].map(&dvakrat).inspect, %w[a b].map(&:upcase).inspect\n\nbegin\n  dvakrat.call\nrescue ArgumentError => e\n  puts e.message\nend",
+       "output": "10\n12\n1\n[2, 4]\n[\"A\", \"B\"]\nwrong number of arguments (given 0, expected 1)"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "lambda hlídá počet argumentů, proc ne",
+        "`return` v lambdě ukončí jen ji, v procu celou okolní metodu",
+        "`&:upcase` je zkratka za `{ |x| x.upcase }`"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Dej přednost lambdám, chovají se předvídatelně."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-03-ex-01",
+       "title": "Vlastní filtr",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš metodu `vyber(pole)`, která přes `yield` vybere prvky vyhovující bloku. Nepoužívej `select`.",
+       "xp": 10,
+       "hint": "`pole.each { |x| vysledek << x if yield(x) }`",
+       "starter": "def vyber(pole)\n  pole\nend\n\np vyber([3, 8, 12, 5]) { |x| x > 4 }",
+       "modelSolution": "def vyber(pole)\n  vysledek = []\n  pole.each { |x| vysledek << x if yield(x) }\n  vysledek\nend\n\np vyber([3, 8, 12, 5]) { |x| x > 4 }",
+       "expectedOutput": "[8, 12, 5]"
+      },
+      {
+       "id": "ruby-lesson-03-ex-02",
+       "title": "Skládání",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš metodu `sloz(f, g)`, která vrátí lambdu volající nejdřív `f`, pak `g`.",
+       "xp": 15,
+       "hint": "`->(x) { g.call(f.call(x)) }`",
+       "starter": "pricti = ->(x) { x + 1 }\nkrat = ->(x) { x * 10 }\nputs pricti.call(4)",
+       "modelSolution": "def sloz(f, g)\n  ->(x) { g.call(f.call(x)) }\nend\n\npricti = ->(x) { x + 1 }\nkrat = ->(x) { x * 10 }\nputs sloz(pricti, krat).call(4)\nputs sloz(krat, pricti).call(4)",
+       "expectedOutput": "50\n41"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-03-q-1",
+       "question": "Co vrátí metoda bez `return`?",
+       "options": [
+        "`nil`",
+        "`true`",
+        "Hodnotu posledního výrazu"
+       ],
+       "explanation": "`return` potřebuješ jen na odchod uprostřed.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-03-q-2",
+       "question": "Co udělá `yield`?",
+       "options": [
+        "Ukončí metodu",
+        "Vytvoří vlákno",
+        "Spustí blok předaný metodě"
+       ],
+       "explanation": "Bez bloku skončí chybou, ověř ho přes `block_given?`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-03-q-3",
+       "question": "Čím se liší lambda a proc?",
+       "options": [
+        "Proc je rychlejší",
+        "Lambda hlídá počet argumentů a `return` ukončí jen ji",
+        "Ničím"
+       ],
+       "explanation": "Lambda se chová jako běžná metoda.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "ruby-lesson-04",
+     "slug": "ruby-04-řetězce-a-regex",
+     "title": "Řetězce a regex",
+     "description": "Interpolace, heredoc, pattern matching",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "s = \"Učím se Ruby\"\nputs s.length, s[0], s[0, 4], s[-4..]\nputs s.include?(\"Ruby\"), s.sub(\"Ruby\", \"Rails\"), s.split.inspect\nputs \"  text \".strip + \"|\", \"ab\" * 3, \"ruby\".capitalize, \"a-b-c\".tr(\"-\", \"_\")\nputs \"žába\".reverse, \"ahoj\".chars.first(2).inspect",
+       "output": "12\nU\nUčím\nRuby\ntrue\nUčím se Rails\n[\"Učím\", \"se\", \"Ruby\"]\ntext|\nababab\nRuby\na_b_c\nabáž\n[\"a\", \"h\"]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`length` počítá znaky, i diakritika je jeden."
+      },
+      {
+       "type": "paragraph",
+       "text": "Texty jdou měnit na místě:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "a = +\"ahoj\"\nb = a\nb << \" světe\"\nputs a\nc = \"Ruby\".upcase\nputs c, \"x\".frozen?",
+       "output": "ahoj světe\nRUBY\nfalse"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`b = a` text nekopíruje, obě proměnné ukazují na tentýž. Kopii vytvoří `a.dup`. Text přímo v kódu ber jako neměnný, `+\"…\"` si řekne o měnitelný."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Víc řádků"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "jmeno = \"Eva\"\ndopis = <<~TEXT\n  Ahoj #{jmeno},\n    zítra v 8.\nTEXT\nputs dopis\nputs format(\"%-6s|%5.1f|%03d\", \"pero\", 45.55, 7)",
+       "output": "Ahoj Eva,\n  zítra v 8.\npero  | 45.6|007"
+      },
+      {
+       "type": "paragraph",
+       "text": "`<<~` (heredoc) odstraní společné odsazení."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Regulární výrazy"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "text = \"Objednávka 2027-01-20, tel. 777 123 456\"\nputs text.match?(/\\d{4}/)\nputs text[/\\d{4}-\\d{2}-\\d{2}/]\nputs text.scan(/\\d+/).inspect\nputs text.gsub(/\\d/, \"#\")\n\nif (m = text.match(/(?<rok>\\d{4})-(?<mesic>\\d{2})/))\n  puts m[:rok], m[:mesic]\nend",
+       "output": "true\n2027-01-20\n[\"2027\", \"01\", \"20\", \"777\", \"123\", \"456\"]\nObjednávka ####-##-##, tel. ### ### ###\n2027\n01"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`match?` jen ano nebo ne",
+        "`[/vzor/]` první shoda, `scan` všechny",
+        "`gsub` nahradí všechny, `sub` první",
+        "`(?<rok>…)` pojmenuje část"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Začátek a konec **celého textu** jsou `\\A` a `\\z`. Znaky `^` a `$` znamenají začátek a konec řádku. Při kontrole vstupu by jimi prošel text s druhým, škodlivým řádkem."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pattern matching"
+      },
+      {
+       "type": "paragraph",
+       "text": "`case … in` porovná celý tvar dat a rovnou z něj vytáhne hodnoty:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "[{ typ: \"karta\", konec: \"4242\" }, { typ: \"hotově\" }, [1, 2, 3], 7].each do |data|\n  popis = case data\n          in { typ: \"karta\", konec: } then \"karta *#{konec}\"\n          in { typ: } then typ\n          in [prvni, *zbytek] then \"seznam od #{prvni}, dál #{zbytek.size}\"\n          in Integer | Float => n then \"číslo #{n}\"\n          end\n  puts popis\nend",
+       "output": "karta *4242\nhotově\nseznam od 1, dál 2\nčíslo 7"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-04-ex-01",
+       "title": "Adresa do odkazu",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš `odkaz(nadpis)`, která z `\"Ruby: první kroky!\"` udělá `\"ruby-prvni-kroky\"`. Diakritiku nahraď znaky bez ní.",
+       "xp": 10,
+       "hint": "`unicode_normalize(:nfd).gsub(/\\p{Mn}/, \"\")` odstraní háčky, `gsub(/[^a-z0-9]+/, \"-\")` nahradí zbytek.",
+       "starter": "def odkaz(nadpis)\n  nadpis.downcase\nend\n\nputs odkaz(\"Ruby: první kroky!\")\nputs odkaz(\"Příliš žluťoučký kůň\")",
+       "modelSolution": "def odkaz(nadpis)\n  nadpis.downcase\n    .unicode_normalize(:nfd)\n    .gsub(/\\p{Mn}/, \"\")\n    .gsub(/[^a-z0-9]+/, \"-\")\n    .gsub(/\\A-|-\\z/, \"\")\nend\n\nputs odkaz(\"Ruby: první kroky!\")\nputs odkaz(\"Příliš žluťoučký kůň\")",
+       "expectedOutput": "ruby-prvni-kroky\nprilis-zlutoucky-kun"
+      },
+      {
+       "id": "ruby-lesson-04-ex-02",
+       "title": "Kontrola PSČ",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš `psc?(t)`: platí přesně pět číslic, po třetí může být mezera.",
+       "xp": 15,
+       "hint": "`t.match?(/\\A\\d{3} ?\\d{2}\\z/)`",
+       "starter": "def psc?(t)\n  t.match?(/\\d/)\nend\n\n[\"602 00\", \"60200\", \"6020\", \"602 00 Brno\"].each { |t| puts \"#{t}: #{psc?(t)}\" }",
+       "modelSolution": "def psc?(t)\n  t.match?(/\\A\\d{3} ?\\d{2}\\z/)\nend\n\n[\"602 00\", \"60200\", \"6020\", \"602 00 Brno\"].each { |t| puts \"#{t}: #{psc?(t)}\" }",
+       "expectedOutput": "602 00: true\n60200: true\n6020: false\n602 00 Brno: false"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-04-q-1",
+       "question": "Proč při kontrole vstupu psát `\\A` a `\\z`?",
+       "options": [
+        "Jsou rychlejší",
+        "`^` v Ruby neexistuje",
+        "`^` a `$` platí pro řádek, ne pro celý text"
+       ],
+       "explanation": "Víceřádkový text by jinak kontrolou prošel.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-04-q-2",
+       "question": "Co vrátí `text.scan(/\\d+/)`?",
+       "options": [
+        "`true`",
+        "Pole všech shod",
+        "První číslo"
+       ],
+       "explanation": "První shodu dá `text[/\\d+/]`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "ruby-lesson-04-q-3",
+       "question": "Co dělá `<<~TEXT`?",
+       "options": [
+        "Čte soubor",
+        "Zapíše víceřádkový text a odstraní společné odsazení",
+        "Přidá text na konec"
+       ],
+       "explanation": "Uvnitř funguje i `#{ }`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "ruby-lesson-05",
+     "slug": "ruby-05-pole-a-hashe",
+     "title": "Pole a hashe",
+     "description": "Array, Hash, ranges, enumerables",
+     "xp": 25,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pole"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "u = [\"nákup\", \"úklid\"]\nu << \"běh\"\nu.unshift(\"snídaně\")\nu.delete(\"nákup\")\np u, u.size, u.first, u[-1], u[99], u.include?(\"běh\")\np (1..5).to_a, %w[a b c], [3, 1, 2].sort, [1, [2, [3]]].flatten",
+       "output": "[\"snídaně\", \"úklid\", \"běh\"]\n3\n\"snídaně\"\n\"běh\"\nnil\ntrue\n[1, 2, 3, 4, 5]\n[\"a\", \"b\", \"c\"]\n[1, 2, 3]\n[1, 2, 3]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Index mimo rozsah vrátí `nil`. Rozsah `(1..5)` je samostatný objekt a na pole ho změní `to_a`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hash"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "sklad = { \"pero\" => 10, \"sešit\" => 4 }\nsklad[\"pero\"] += 2\nsklad.delete(\"sešit\")\np sklad[\"pero\"], sklad[\"guma\"], sklad.fetch(\"guma\", 0), sklad.key?(\"pero\")\n\nosoba = { jmeno: \"Eva\", vek: 16 }\nosoba.each { |klic, hodnota| puts \"#{klic}: #{hodnota}\" }\np osoba.merge(vek: 17), osoba.keys\n\npocty = Hash.new(0)\n\"abrakadabra\".each_char { |c| pocty[c] += 1 }\np pocty",
+       "output": "12\nnil\n0\ntrue\njmeno: Eva\nvek: 16\n{jmeno: \"Eva\", vek: 17}\n[:jmeno, :vek]\n{\"a\" => 5, \"b\" => 2, \"r\" => 2, \"k\" => 1, \"d\" => 1}"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Hash.new(0)` vrátí pro chybějící klíč nulu, ideální na počítání."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "U polí nepiš `Hash.new([])`, všechny klíče by sdílely **jedno** pole. Správně: `Hash.new { |h, k| h[k] = [] }`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Enumerable"
+      },
+      {
+       "type": "paragraph",
+       "text": "Společné metody polí, hashů i rozsahů:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "c = [5, 2, 8, 1, 9, 4]\np c.select(&:even?).map { |x| x * 10 }.sort\np c.reject(&:even?), c.find { |x| x > 5 }, c.sum, c.minmax\np c.partition { |x| x > 4 }, c.each_slice(4).to_a\np c.reduce { |a, b| a * b }, c.sort_by { |x| -x }.first(2)\np %w[pes kos kočka].group_by(&:length), %w[a b a].tally\np %w[Eva Jan].each_with_index.map { |j, i| \"#{i + 1}. #{j}\" }, %w[a b].zip([1, 2]).to_h",
+       "output": "[20, 40, 80]\n[5, 1, 9]\n8\n29\n[1, 9]\n[[5, 8, 9], [2, 1, 4]]\n[[5, 2, 8, 1], [9, 4]]\n2880\n[9, 8]\n{3 => [\"pes\", \"kos\"], 5 => [\"kočka\"]}\n{\"a\" => 2, \"b\" => 1}\n[\"1. Eva\", \"2. Jan\"]\n{\"a\" => 1, \"b\" => 2}"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`select` vybere, `reject` vyřadí, `find` vrátí první",
+        "`map` změní, `reduce` složí do jedné hodnoty",
+        "`group_by` seskupí, `tally` spočítá výskyty"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Verze s vykřičníkem (`map!`, `sort!`) mění původní pole."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nad daty"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "nakupy = [\n  { druh: \"jídlo\", cena: 120 }, { druh: \"kino\", cena: 200 }, { druh: \"jídlo\", cena: 85 }\n]\nsoucty = nakupy.group_by { _1[:druh] }.transform_values { |n| n.sum { it[:cena] } }\np soucty, nakupy.max_by { it[:cena] }[:druh]",
+       "output": "{\"jídlo\" => 205, \"kino\" => 200}\n\"kino\""
+      },
+      {
+       "type": "paragraph",
+       "text": "`it` a `_1` jsou zkratky za jediný parametr bloku."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-05-ex-01",
+       "title": "Počet slov",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Spočítej výskyty slov ve větě a vypiš je podle abecedy jako `slovo: počet`.",
+       "xp": 10,
+       "hint": "`veta.split.tally.sort.each { |slovo, pocet| … }`",
+       "starter": "veta = \"pes a kocka a pes\"\nputs veta",
+       "modelSolution": "veta = \"pes a kocka a pes\"\nveta.split.tally.sort.each { |slovo, pocet| puts \"#{slovo}: #{pocet}\" }",
+       "expectedOutput": "a: 2\nkocka: 1\npes: 2"
+      },
+      {
+       "id": "ruby-lesson-05-ex-02",
+       "title": "Třídy a žáci",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Z pole dvojic `[jméno, třída]` vytvoř hash třída → jména a vypiš ho řádek po řádku jako `1.A: Eva, Jan`.",
+       "xp": 15,
+       "hint": "`group_by { |_, trida| trida }`, potom `transform_values { |d| d.map(&:first) }`.",
+       "starter": "zaci = [[\"Eva\", \"1.A\"], [\"Iva\", \"1.B\"], [\"Jan\", \"1.A\"]]\np zaci",
+       "modelSolution": "zaci = [[\"Eva\", \"1.A\"], [\"Iva\", \"1.B\"], [\"Jan\", \"1.A\"]]\nzaci.group_by { |_, trida| trida }\n    .transform_values { |dvojice| dvojice.map(&:first) }\n    .each { |trida, jmena| puts \"#{trida}: #{jmena.join(\", \")}\" }",
+       "expectedOutput": "1.A: Eva, Jan\n1.B: Iva"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-05-q-1",
+       "question": "Co vrátí `[1, 2][10]`?",
+       "options": [
+        "`nil`",
+        "Chybu",
+        "0"
+       ],
+       "explanation": "Chybu by vyhodilo `fetch(10)`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "ruby-lesson-05-q-2",
+       "question": "K čemu je `Hash.new(0)`?",
+       "options": [
+        "Vytvoří hash bez místa",
+        "Smaže hash",
+        "Chybějící klíč vrátí nulu"
+       ],
+       "explanation": "Díky tomu funguje `pocty[c] += 1` hned napoprvé.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-05-q-3",
+       "question": "Čím se liší `sort` a `sort!`?",
+       "options": [
+        "`sort!` mění původní pole",
+        "`sort!` je sestupné",
+        "Ničím"
+       ],
+       "explanation": "`sort` vrátí nové pole.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
     }
-  ]
+   ]
+  },
+  {
+   "id": "ruby-ch2",
+   "slug": "ruby-kapitola-2",
+   "title": "Objekty",
+   "lessons": [
+    {
+     "id": "ruby-lesson-06",
+     "slug": "ruby-06-oop-třídy",
+     "title": "OOP — třídy",
+     "description": "class, initialize, attr_accessor, self",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Ucet\n  attr_reader :majitel, :zustatek\n  attr_accessor :poznamka\n\n  def initialize(majitel, zustatek = 0)\n    @majitel = majitel\n    @zustatek = zustatek\n  end\n\n  def vloz(kc)\n    raise ArgumentError, \"Vklad musí být kladný\" unless kc.positive?\n\n    @zustatek += kc\n    self\n  end\n\n  def to_s\n    \"#{majitel}: #{zustatek} Kč\"\n  end\nend\n\nu = Ucet.new(\"Eva\", 100)\nu.vloz(50).vloz(25)\nu.poznamka = \"spoření\"\nputs u, u.poznamka",
+       "output": "Eva: 175 Kč\nspoření"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`initialize` proběhne při `new`",
+        "`@zustatek` patří objektu a zvenku není vidět",
+        "`attr_reader` vytvoří čtení, `attr_writer` zápis, `attr_accessor` obojí",
+        "metoda vracející `self` dovolí řetězit volání",
+        "`to_s` určuje výpis přes `puts`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "self a metody třídy"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Teplota\n  attr_reader :stupne\n\n  def self.z_fahrenheita(f)\n    new(((f - 32) * 5.0 / 9).round(1))\n  end\n\n  def initialize(stupne)\n    self.stupne = stupne\n  end\n\n  def stupne=(hodnota)\n    raise ArgumentError, \"pod absolutní nulou\" if hodnota < -273.15\n\n    @stupne = hodnota\n  end\nend\n\nputs Teplota.z_fahrenheita(212).stupne\nbegin\n  Teplota.new(-300)\nrescue ArgumentError => e\n  puts e.message\nend",
+       "output": "100.0\npod absolutní nulou"
+      },
+      {
+       "type": "paragraph",
+       "text": "`def self.…` je metoda třídy. `def stupne=(…)` se zavolá při přiřazení a může hodnotu ohlídat."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`stupne = 5` uvnitř metody vytvoří **lokální proměnnou**. Vlastní zápis zavoláš jen přes `self.stupne = 5`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dědičnost"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Zvire\n  def initialize(jmeno) = @jmeno = jmeno\n  def zvuk = \"...\"\n  def predstav = \"#{@jmeno} dělá #{zvuk}\"\nend\n\nclass Pes < Zvire\n  def initialize(jmeno, rasa)\n    super(jmeno)\n    @rasa = rasa\n  end\n\n  def zvuk = \"haf\"\n  def predstav = \"#{super} (#{@rasa})\"\nend\n\nputs Zvire.new(\"Něco\").predstav, Pes.new(\"Rek\", \"jezevčík\").predstav",
+       "output": "Něco dělá ...\nRek dělá haf (jezevčík)"
+      },
+      {
+       "type": "paragraph",
+       "text": "`super` zavolá stejnou metodu rodiče."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Data"
+      },
+      {
+       "type": "paragraph",
+       "text": "Neměnný objekt na hodnoty jedním řádkem:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "Bod = Data.define(:x, :y) do\n  def +(jiny) = with(x: x + jiny.x, y: y + jiny.y)\nend\na = Bod.new(x: 1, y: 2)\np a + Bod.new(3, 4), a == Bod.new(1, 2)",
+       "output": "#<data Bod x=4, y=6>\ntrue"
+      },
+      {
+       "type": "paragraph",
+       "text": "Měnitelná obdoba je `Struct`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-06-ex-01",
+       "title": "Obdélník",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš třídu `Obdelnik` s čtením `a`, `b` a metodami `obsah` a `ctverec?`.",
+       "xp": 15,
+       "hint": "`attr_reader :a, :b` a `def ctverec? = a == b`",
+       "starter": "class Obdelnik\nend\n\no = Obdelnik.new(3, 4)\nputs o.a, o.obsah, o.ctverec?, Obdelnik.new(5, 5).ctverec?",
+       "modelSolution": "class Obdelnik\n  attr_reader :a, :b\n\n  def initialize(a, b)\n    @a = a\n    @b = b\n  end\n\n  def obsah = a * b\n  def ctverec? = a == b\nend\n\no = Obdelnik.new(3, 4)\nputs o.a, o.obsah, o.ctverec?, Obdelnik.new(5, 5).ctverec?",
+       "expectedOutput": "3\n12\nfalse\ntrue"
+      },
+      {
+       "id": "ruby-lesson-06-ex-02",
+       "title": "Zaměstnanci",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Od třídy `Zamestnanec` odvoď `Vedouci` s prémií. Metoda `plat` vrátí plat rodiče plus prémii.",
+       "xp": 15,
+       "hint": "`super(jmeno, zaklad)` v `initialize`, `def plat = super + @premie`",
+       "starter": "class Zamestnanec\n  attr_reader :jmeno\n\n  def initialize(jmeno, zaklad)\n    @jmeno = jmeno\n    @zaklad = zaklad\n  end\n\n  def plat = @zaklad\nend\n\n[Zamestnanec.new(\"Jan\", 30000), Vedouci.new(\"Eva\", 40000, 5000)].each { |z| puts \"#{z.jmeno} #{z.plat}\" }",
+       "modelSolution": "class Zamestnanec\n  attr_reader :jmeno\n\n  def initialize(jmeno, zaklad)\n    @jmeno = jmeno\n    @zaklad = zaklad\n  end\n\n  def plat = @zaklad\nend\n\nclass Vedouci < Zamestnanec\n  def initialize(jmeno, zaklad, premie)\n    super(jmeno, zaklad)\n    @premie = premie\n  end\n\n  def plat = super + @premie\nend\n\n[Zamestnanec.new(\"Jan\", 30000), Vedouci.new(\"Eva\", 40000, 5000)].each { |z| puts \"#{z.jmeno} #{z.plat}\" }",
+       "expectedOutput": "Jan 30000\nEva 45000"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-06-q-1",
+       "question": "Co vytvoří `attr_accessor :jmeno`?",
+       "options": [
+        "Čtení i zápis",
+        "Jen čtení",
+        "Konstantu"
+       ],
+       "explanation": "Jen čtení vytvoří `attr_reader`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "ruby-lesson-06-q-2",
+       "question": "Co je `def self.vytvor`?",
+       "options": [
+        "Metoda třídy",
+        "Konstruktor",
+        "Soukromá metoda"
+       ],
+       "explanation": "Volá se `Trida.vytvor`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "ruby-lesson-06-q-3",
+       "question": "Co udělá `jmeno = \"Eva\"` uvnitř metody?",
+       "options": [
+        "Vytvoří lokální proměnnou",
+        "Změní vlastnost objektu",
+        "Skončí chybou"
+       ],
+       "explanation": "Použij `@jmeno` nebo `self.jmeno =`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "ruby-lesson-07",
+     "slug": "ruby-07-oop-pokročilé",
+     "title": "OOP — pokročilé",
+     "description": "Modules, mixins, singleton, private",
+     "xp": 30,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Moduly jako příměs"
+      },
+      {
+       "type": "paragraph",
+       "text": "Třída má jen jednoho rodiče, modulů může přimíchat, kolik chce:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "module Zaznam\n  def zaznamenej(co)\n    puts \"[#{self.class}] #{co}\"\n  end\nend\n\nmodule Plave\n  def plav = \"#{jmeno} plave\"\nend\n\nclass Pes\n  include Zaznam\n  include Plave\n  attr_reader :jmeno\n\n  def initialize(jmeno) = @jmeno = jmeno\nend\n\npes = Pes.new(\"Rek\")\npes.zaznamenej(pes.plav)\np Pes.include?(Plave), Pes.ancestors.first(3)",
+       "output": "[Pes] Rek plave\ntrue\n[Pes, Plave, Zaznam]"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`include` přidá metody objektům",
+        "`extend` přidá metody třídě samotné",
+        "`prepend` vloží modul před třídu, může tak její metody obalit"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Comparable a Enumerable"
+      },
+      {
+       "type": "paragraph",
+       "text": "Napíšeš jednu metodu a zbytek dostaneš zadarmo:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Verze\n  include Comparable\n  attr_reader :cisla\n\n  def initialize(t) = @cisla = t.split(\".\").map(&:to_i)\n  def <=>(jina) = cisla <=> jina.cisla\n  def to_s = cisla.join(\".\")\nend\n\nclass Kosik\n  include Enumerable\n  def initialize(*veci) = @veci = veci\n  def each(&) = @veci.each(&)\nend\n\nputs Verze.new(\"1.10\") > Verze.new(\"1.9\"), [Verze.new(\"2.0\"), Verze.new(\"1.5\")].min\np Kosik.new(3, 1, 2).sort, Kosik.new(3, 1).include?(3), Kosik.new(1, 2).map { it * 2 }",
+       "output": "true\n1.5\n[1, 2, 3]\ntrue\n[2, 4]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`<=>` vrátí -1, 0 nebo 1."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jmenný prostor"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "module Obchod\n  SAZBA = 21\n  class Produkt\n    def dan(cena) = cena * SAZBA / 100\n  end\n  def self.verze = \"1.0\"\nend\nputs Obchod::Produkt.new.dan(200), Obchod.verze, Obchod::SAZBA",
+       "output": "42\n1.0\n21"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "private a protected"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Clovek\n  def initialize(plat) = @plat = plat\n  def vic_nez?(jiny) = plat > jiny.plat\n\n  protected\n\n  attr_reader :plat\n\n  private\n\n  def tajne = \"tajné\"\nend\n\na = Clovek.new(100)\nputs a.vic_nez?(Clovek.new(50))\nbegin\n  a.tajne\nrescue NoMethodError => e\n  puts e.message\nend",
+       "output": "true\nprivate method 'tajne' called for an instance of Clovek"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`private` jen uvnitř objektu",
+        "`protected` i jiné objekty téže třídy"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Singleton"
+      },
+      {
+       "type": "paragraph",
+       "text": "Metoda jediného objektu a třída s jedinou instancí:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "require \"singleton\"\n\nclass Nastaveni\n  include Singleton\n  attr_accessor :jazyk\nend\nNastaveni.instance.jazyk = \"cs\"\nputs Nastaveni.instance.jazyk\n\nkocka = \"Mína\"\ndef kocka.zvuk = \"mňau\"\nputs kocka.zvuk, kocka.singleton_methods.inspect",
+       "output": "cs\nmňau\n[:zvuk]"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-07-ex-01",
+       "title": "Sleva jako modul",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš modul `SeSlevou` s metodou `se_slevou(procent)`, která počítá z metody `cena`. Přimíchej ho do tříd `Kniha` a `Hra`.",
+       "xp": 15,
+       "hint": "`def se_slevou(procent) = cena * (100 - procent) / 100`",
+       "starter": "class Kniha\n  def cena = 300\nend\n\nclass Hra\n  def cena = 1200\nend\n\nputs Kniha.new.se_slevou(10), Hra.new.se_slevou(50)",
+       "modelSolution": "module SeSlevou\n  def se_slevou(procent) = cena * (100 - procent) / 100\nend\n\nclass Kniha\n  include SeSlevou\n  def cena = 300\nend\n\nclass Hra\n  include SeSlevou\n  def cena = 1200\nend\n\nputs Kniha.new.se_slevou(10), Hra.new.se_slevou(50)",
+       "expectedOutput": "270\n600"
+      },
+      {
+       "id": "ruby-lesson-07-ex-02",
+       "title": "Porovnatelná karta",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Třída `Karta` má `hodnota` a `nazev`. Přidej `Comparable`, aby šlo použít `max` a `between?`.",
+       "xp": 15,
+       "hint": "`def <=>(jina) = hodnota <=> jina.hodnota`",
+       "starter": "class Karta\n  attr_reader :nazev, :hodnota\n\n  def initialize(nazev, hodnota)\n    @nazev = nazev\n    @hodnota = hodnota\n  end\nend\n\nsedm, kral, eso = Karta.new(\"7\", 7), Karta.new(\"K\", 13), Karta.new(\"A\", 14)\nputs [sedm, eso, kral].max.nazev, kral.between?(sedm, eso)",
+       "modelSolution": "class Karta\n  include Comparable\n  attr_reader :nazev, :hodnota\n\n  def initialize(nazev, hodnota)\n    @nazev = nazev\n    @hodnota = hodnota\n  end\n\n  def <=>(jina) = hodnota <=> jina.hodnota\nend\n\nsedm, kral, eso = Karta.new(\"7\", 7), Karta.new(\"K\", 13), Karta.new(\"A\", 14)\nputs [sedm, eso, kral].max.nazev, kral.between?(sedm, eso)",
+       "expectedOutput": "A\ntrue"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-07-q-1",
+       "question": "Kolik modulů může třída přimíchat?",
+       "options": [
+        "Libovolně mnoho",
+        "Jeden",
+        "Dva"
+       ],
+       "explanation": "Rodičovskou třídu má jen jednu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "ruby-lesson-07-q-2",
+       "question": "Co potřebuje `Comparable`?",
+       "options": [
+        "Metodu `<=>`",
+        "Metodu `each`",
+        "Vlastnost `id`"
+       ],
+       "explanation": "`each` potřebuje `Enumerable`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "ruby-lesson-07-q-3",
+       "question": "Čím se liší `include` a `extend`?",
+       "options": [
+        "Ničím",
+        "`include` přidá metody objektům, `extend` třídě samotné",
+        "`extend` je rychlejší"
+       ],
+       "explanation": "Po `extend` voláš `Trida.metoda`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "ruby-lesson-08",
+     "slug": "ruby-08-metaprogramování",
+     "title": "Metaprogramování",
+     "description": "define_method, method_missing, send",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Program v Ruby může za běhu zkoumat a měnit sám sebe. Rails na tom stojí. Když napíšeš `has_many :clanky`, vzniknou metody, které nikdo ručně nenapsal."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zkoumání"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Osoba\n  attr_accessor :jmeno\n  def pozdrav = \"Ahoj, #{jmeno}\"\nend\n\no = Osoba.new\no.jmeno = \"Eva\"\np o.respond_to?(:pozdrav), o.instance_variables, Osoba.instance_methods(false).sort",
+       "output": "true\n[:@jmeno]\n[:jmeno, :jmeno=, :pozdrav]"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "send: jméno metody v proměnné"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "puts 5.send(:+, 3), \"ruby\".public_send(\"upcase\")\n%i[min max sum].each { |m| print [4, 1, 7].public_send(m), \" \" }",
+       "output": "8\nRUBY\n1 7 12"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`send` zavolá i **soukromé** metody. Nikdy mu nedávej jméno od uživatele. Použij `public_send` a seznam povolených jmen."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "define_method: metody ve smyčce"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Objednavka\n  STAVY = %i[nova zaplacena odeslana].freeze\n\n  def initialize = @stav = :nova\n\n  STAVY.each do |s|\n    define_method(\"#{s}?\") { @stav == s }\n    define_method(\"oznac_#{s}\") { @stav = s }\n  end\nend\n\no = Objednavka.new\no.oznac_zaplacena\nputs o.nova?, o.zaplacena?",
+       "output": "false\ntrue"
+      },
+      {
+       "type": "paragraph",
+       "text": "Šest metod z pěti řádků. Přidáš stav a jeho metody vzniknou samy."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní „klíčové slovo“"
+      },
+      {
+       "type": "paragraph",
+       "text": "Metoda třídy, která vytvoří další metody. Přesně tak funguje `attr_accessor`:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "module Hlidane\n  def cislo(nazev, max:)\n    define_method(nazev) { instance_variable_get(\"@#{nazev}\") }\n    define_method(\"#{nazev}=\") do |x|\n      raise ArgumentError, \"#{nazev} nejvýš #{max}\" if x > max\n\n      instance_variable_set(\"@#{nazev}\", x)\n    end\n  end\nend\n\nclass Hra\n  extend Hlidane\n  cislo :zivoty, max: 3\nend\n\nh = Hra.new\nh.zivoty = 2\nputs h.zivoty\nbegin\n  h.zivoty = 9\nrescue ArgumentError => e\n  puts e.message\nend",
+       "output": "2\nzivoty nejvýš 3"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "method_missing: metoda, která není"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zavolá se, když objekt metodu nezná:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Nastaveni\n  def initialize(data) = @data = data\n\n  def method_missing(jmeno, *args)\n    @data.key?(jmeno) ? @data[jmeno] : super\n  end\n\n  def respond_to_missing?(jmeno, soukrome = false) = @data.key?(jmeno) || super\nend\n\nn = Nastaveni.new(jazyk: \"cs\")\nputs n.jazyk, n.respond_to?(:jazyk)\nbegin\n  n.barva\nrescue NoMethodError\n  puts \"barva není\"\nend",
+       "output": "cs\ntrue\nbarva není"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "V `method_missing` vždy zavolej `super` pro neznámá jména, jinak schováš překlepy. A napiš i `respond_to_missing?`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Metaprogramování šetří psaní, ale hůř se čte a hledají se v něm chyby. Když stačí obyčejná metoda, napiš obyčejnou metodu."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-08-ex-01",
+       "title": "Vlastní attr",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš v modulu `Predvolby` metodu `volba(nazev, vychozi)`, která vytvoří čtení (vrací výchozí hodnotu, dokud není nastavená) i zápis.",
+       "xp": 20,
+       "hint": "Čtení: `instance_variable_defined?(\"@#{nazev}\") ? instance_variable_get(…) : vychozi`",
+       "starter": "module Predvolby\nend\n\nclass Aplikace\n  extend Predvolby\n  volba :jazyk, \"cs\"\n  volba :zvuk, true\nend\n\na = Aplikace.new\nputs a.jazyk\na.jazyk = \"en\"\na.zvuk = false\nputs a.jazyk, a.zvuk",
+       "modelSolution": "module Predvolby\n  def volba(nazev, vychozi)\n    promenna = \"@#{nazev}\"\n    define_method(nazev) do\n      instance_variable_defined?(promenna) ? instance_variable_get(promenna) : vychozi\n    end\n    define_method(\"#{nazev}=\") { |x| instance_variable_set(promenna, x) }\n  end\nend\n\nclass Aplikace\n  extend Predvolby\n  volba :jazyk, \"cs\"\n  volba :zvuk, true\nend\n\na = Aplikace.new\nputs a.jazyk\na.jazyk = \"en\"\na.zvuk = false\nputs a.jazyk, a.zvuk",
+       "expectedOutput": "cs\nen\nfalse"
+      },
+      {
+       "id": "ruby-lesson-08-ex-02",
+       "title": "Bezpečný příkaz",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš `proved(text, prikaz)`, která na textu zavolá metodu podle jména, ale jen z povolených `upcase`, `reverse`, `length`. Jinak vrátí `nepovoleno`.",
+       "xp": 20,
+       "hint": "`POVOLENE.include?(prikaz) ? text.public_send(prikaz) : \"nepovoleno\"`",
+       "starter": "def proved(text, prikaz)\n  text.send(prikaz)\nend\n\n%w[upcase length clear].each { |c| puts proved(\"ruby\", c) }",
+       "modelSolution": "POVOLENE = %w[upcase reverse length].freeze\n\ndef proved(text, prikaz)\n  POVOLENE.include?(prikaz) ? text.public_send(prikaz) : \"nepovoleno\"\nend\n\n%w[upcase length clear].each { |c| puts proved(\"ruby\", c) }",
+       "expectedOutput": "RUBY\n4\nnepovoleno"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-08-q-1",
+       "question": "Čím se liší `send` a `public_send`?",
+       "options": [
+        "`send` zavolá i soukromé metody",
+        "`public_send` je pomalejší",
+        "Ničím"
+       ],
+       "explanation": "Bezpečnější je `public_send`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "ruby-lesson-08-q-2",
+       "question": "Co musí `method_missing` udělat s neznámým jménem?",
+       "options": [
+        "Zavolat `super`",
+        "Vrátit `nil`",
+        "Ukončit program"
+       ],
+       "explanation": "Jinak zmizí i chyby z překlepů.",
+       "correctIndex": 0
+      },
+      {
+       "id": "ruby-lesson-08-q-3",
+       "question": "Co dělá `define_method`?",
+       "options": [
+        "Vytvoří metodu za běhu",
+        "Vypíše seznam metod",
+        "Smaže metodu"
+       ],
+       "explanation": "Tak vznikají metody v Rails.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 15
+    }
+   ]
+  },
+  {
+   "id": "ruby-ch3",
+   "slug": "ruby-kapitola-3",
+   "title": "Soubory a chyby",
+   "lessons": [
+    {
+     "id": "ruby-lesson-09",
+     "slug": "ruby-09-error-handling",
+     "title": "Error handling",
+     "description": "begin/rescue/ensure, raise, custom",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "def vydel(a, b)\n  a / b\nrescue ZeroDivisionError => e\n  puts \"chyba: #{e.message}\"\n  nil\nelse\n  puts \"v pořádku\"\nensure\n  puts \"vždy\"\nend\n\nvydel(6, 2)\nvydel(1, 0)",
+       "output": "v pořádku\nvždy\nchyba: divided by 0\nvždy"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`rescue` chybu zachytí",
+        "`else` proběhne, když žádná nebyla",
+        "`ensure` proběhne vždy, patří do něj úklid"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "V metodě stačí psát `rescue` rovnou. Jinde kód ohranič `begin … end`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vyhození"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "def over(vek)\n  raise ArgumentError, \"Neplatný věk: #{vek}\" unless (0..130).cover?(vek)\n\n  vek\nend\n\n[20, -5].each do |v|\n  puts over(v)\nrescue ArgumentError => e\n  puts \"#{e.class}: #{e.message}\"\nend",
+       "output": "20\nArgumentError: Neplatný věk: -5"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní chyby"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class ChybaObchodu < StandardError; end\n\nclass NedostatekError < ChybaObchodu\n  attr_reader :chybi\n\n  def initialize(chybi)\n    @chybi = chybi\n    super(\"Chybí #{chybi} Kč\")\n  end\nend\n\nbegin\n  raise NedostatekError.new(150)\nrescue ChybaObchodu => e\n  puts e.message, e.chybi\nend",
+       "output": "Chybí 150 Kč\n150"
+      },
+      {
+       "type": "paragraph",
+       "text": "Společný předek `ChybaObchodu` dovolí zachytit všechny chyby obchodu najednou."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nikdy nepiš `rescue Exception`. Zachytí i Ctrl+C a program nepůjde ukončit. Samotné `rescue` bere `StandardError`, což je správně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "retry"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "pokus = 0\nbegin\n  pokus += 1\n  raise IOError, \"výpadek\" if pokus < 3\n\n  puts \"povedlo se na #{pokus}. pokus\"\nrescue IOError\n  retry if pokus < 5\n  puts \"vzdávám to\"\nend",
+       "output": "povedlo se na 3. pokus"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vždy omez počet pokusů, jinak smyčka nikdy neskončí."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Jednořádkové `hodnota = Integer(t) rescue 0` vypadá pěkně, ale schová i chyby, o kterých nevíš. Použij ho výjimečně."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-09-ex-01",
+       "title": "Sečti, co jde",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Sečti platná čísla z pole textů. U neplatných vypiš `přeskakuji: TEXT`. Nakonec vypiš součet.",
+       "xp": 10,
+       "hint": "`Integer(t)` a uvnitř bloku `do … end` rovnou `rescue ArgumentError`.",
+       "starter": "soucet = 0\n[\"10\", \"abc\", \"5\"].each do |t|\n  soucet += t.to_i\nend\nputs soucet",
+       "modelSolution": "soucet = 0\n[\"10\", \"abc\", \"5\"].each do |t|\n  soucet += Integer(t)\nrescue ArgumentError\n  puts \"přeskakuji: #{t}\"\nend\nputs soucet",
+       "expectedOutput": "přeskakuji: abc\n15"
+      },
+      {
+       "id": "ruby-lesson-09-ex-02",
+       "title": "Opakování",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš metodu `opakuj(pokusu)`, která spustí blok, při chybě ho zkusí znovu a po posledním pokusu chybu pustí dál.",
+       "xp": 15,
+       "hint": "`rescue StandardError` → `retry if (i += 1) < pokusu`, jinak samotné `raise`.",
+       "starter": "def opakuj(pokusu)\n  yield\nend\n\nn = 0\nputs opakuj(3) { (n += 1) < 3 ? raise(\"výpadek\") : \"hotovo na #{n}.\" }\nbegin\n  opakuj(2) { raise \"trvalý výpadek\" }\nrescue => e\n  puts e.message\nend",
+       "modelSolution": "def opakuj(pokusu)\n  i = 0\n  begin\n    yield\n  rescue StandardError\n    i += 1\n    retry if i < pokusu\n    raise\n  end\nend\n\nn = 0\nputs opakuj(3) { (n += 1) < 3 ? raise(\"výpadek\") : \"hotovo na #{n}.\" }\nbegin\n  opakuj(2) { raise \"trvalý výpadek\" }\nrescue => e\n  puts e.message\nend",
+       "expectedOutput": "hotovo na 3.\ntrvalý výpadek"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-09-q-1",
+       "question": "Kdy proběhne `ensure`?",
+       "options": [
+        "Jen po chybě",
+        "Jen bez chyby",
+        "Vždy"
+       ],
+       "explanation": "Proto patří úklid sem.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-09-q-2",
+       "question": "Proč nepsat `rescue Exception`?",
+       "options": [
+        "Neexistuje",
+        "Je to pomalé",
+        "Zachytí i ukončení programu"
+       ],
+       "explanation": "Samotné `rescue` bere jen `StandardError`, a to stačí.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-09-q-3",
+       "question": "Co udělá samotné `raise` uvnitř `rescue`?",
+       "options": [
+        "Vyhodí prázdnou chybu",
+        "Nic",
+        "Pošle zachycenou chybu dál"
+       ],
+       "explanation": "Zachová se i místo, kde vznikla.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "ruby-lesson-10",
+     "slug": "ruby-10-file-io",
+     "title": "File I/O",
+     "description": "File class, CSV, JSON, YAML",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "File.write(\"poznamky.txt\", \"první\\ndruhá\\n\")\nFile.open(\"poznamky.txt\", \"a\") { |f| f.puts \"třetí\" }\n\nputs File.read(\"poznamky.txt\").length\nFile.foreach(\"poznamky.txt\", chomp: true).with_index(1) { |r, i| puts \"#{i}: #{r}\" }\np File.exist?(\"poznamky.txt\"), File.exist?(\"nic.txt\"), File.extname(\"foto.jpg\")\nFile.delete(\"poznamky.txt\")",
+       "output": "18\n1: první\n2: druhá\n3: třetí\ntrue\nfalse\n\".jpg\""
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`File.write` soubor **přepíše**, režim `\"a\"` přidává na konec",
+        "s blokem se soubor sám zavře, i po chybě",
+        "`foreach` čte po řádcích, zvládne i obří soubor"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Práci se složkami řeší `Dir.glob(\"*.txt\")`, `Dir.mkdir` a `FileUtils`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "JSON"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "require \"json\"\n\ndata = { jmeno: \"Eva\", body: [90, 85] }\ntext = JSON.generate(data)\nputs text\nzpet = JSON.parse(text, symbolize_names: true)\nputs zpet[:body].sum\nputs JSON.pretty_generate({ a: 1 })\n\nbegin\n  JSON.parse(\"{špatně\")\nrescue JSON::ParserError\n  puts \"neplatný JSON\"\nend",
+       "output": "{\"jmeno\":\"Eva\",\"body\":[90,85]}\n175\n{\n  \"a\": 1\n}\nneplatný JSON"
+      },
+      {
+       "type": "paragraph",
+       "text": "Bez `symbolize_names` budou klíče texty: `zpet[\"body\"]`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "YAML"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přehledný formát pro nastavení. Rails v něm má celou konfiguraci:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "require \"yaml\"\n\nnastaveni = YAML.safe_load(<<~YML)\n  jazyk: cs\n  porty: [80, 443]\n  databaze:\n    jmeno: kurzy\nYML\np nastaveni[\"porty\"], nastaveni.dig(\"databaze\", \"jmeno\")\nputs({ \"a\" => 1, \"b\" => [2, 3] }.to_yaml)",
+       "output": "[80, 443]\n\"kurzy\"\n---\na: 1\nb:\n- 2\n- 3"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Na cizí data používej `safe_load`. Obyčejné `YAML.unsafe_load` umí vytvořit libovolný objekt a spustit tak útočníkův kód."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CSV"
+      },
+      {
+       "type": "paragraph",
+       "text": "Tabulky z Excelu. Od Ruby 3.4 je potřeba knihovnu doinstalovat: `gem install csv`."
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "require \"csv\"\n\nCSV.foreach(\"zaci.csv\", headers: true) do |radek|\n  puts \"#{radek[\"jmeno\"]}: #{radek[\"body\"].to_i}\"\nend\n\nCSV.open(\"vystup.csv\", \"w\") do |csv|\n  csv << %w[jmeno body]\n  csv << [\"Eva\", 95]\nend"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nerozděluj řádky ručně přes `split(\",\")`. Rozbije se to na první hodnotě s čárkou v uvozovkách."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-10-ex-01",
+       "title": "Souhrn záznamu",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Ulož text do souboru `log.txt`, přečti ho po řádcích a vypiš, kolik řádků začíná každou úrovní (`INFO: 2`). Soubor na konci smaž.",
+       "xp": 10,
+       "hint": "`File.foreach(\"log.txt\").map { |r| r.split.first }.tally`",
+       "starter": "text = \"INFO start\\nCHYBA disk\\nINFO konec\\n\"\nputs text",
+       "modelSolution": "text = \"INFO start\\nCHYBA disk\\nINFO konec\\n\"\nFile.write(\"log.txt\", text)\nFile.foreach(\"log.txt\").map { |r| r.split.first }.tally.each { |u, n| puts \"#{u}: #{n}\" }\nFile.delete(\"log.txt\")",
+       "expectedOutput": "INFO: 2\nCHYBA: 1"
+      },
+      {
+       "id": "ruby-lesson-10-ex-02",
+       "title": "Úprava JSON",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Z JSON textu vyber hotové úkoly a vypiš je znovu jako JSON obsahující jen pole jejich názvů.",
+       "xp": 15,
+       "hint": "`JSON.parse(vstup).select { |u| u[\"hotovo\"] }.map { |u| u[\"text\"] }.to_json`",
+       "starter": "require \"json\"\n\nvstup = '[{\"text\": \"Nákup\", \"hotovo\": true}, {\"text\": \"Běh\", \"hotovo\": false}, {\"text\": \"Úklid\", \"hotovo\": true}]'\nputs vstup.length",
+       "modelSolution": "require \"json\"\n\nvstup = '[{\"text\": \"Nákup\", \"hotovo\": true}, {\"text\": \"Běh\", \"hotovo\": false}, {\"text\": \"Úklid\", \"hotovo\": true}]'\nputs JSON.parse(vstup).select { |u| u[\"hotovo\"] }.map { |u| u[\"text\"] }.to_json",
+       "expectedOutput": "[\"Nákup\",\"Úklid\"]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-10-q-1",
+       "question": "Co udělá `File.write` s existujícím souborem?",
+       "options": [
+        "Přidá na konec",
+        "Přepíše ho",
+        "Skončí chybou"
+       ],
+       "explanation": "Přidávání zapneš režimem `\"a\"`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "ruby-lesson-10-q-2",
+       "question": "Výhoda `File.open` s blokem?",
+       "options": [
+        "Soubor se zamkne",
+        "Čte rychleji",
+        "Soubor se sám zavře"
+       ],
+       "explanation": "Zavře se i tehdy, když nastane chyba.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-10-q-3",
+       "question": "Proč `YAML.safe_load`?",
+       "options": [
+        "Umí češtinu",
+        "Z cizích dat nevytvoří nebezpečné objekty",
+        "Je kratší"
+       ],
+       "explanation": "Data od uživatele jinak mohou spustit kód.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "ruby-ch4",
+   "slug": "ruby-kapitola-4",
+   "title": "Web a projekt",
+   "lessons": [
+    {
+     "id": "ruby-lesson-11",
+     "slug": "ruby-11-rails-základy",
+     "title": "Rails základy",
+     "description": "MVC, scaffolding, routing, ActiveRecord",
+     "xp": 45,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Ruby on Rails** je framework na celé webové aplikace: databáze, stránky, formuláře i e-maily. Drží se hesla „konvence místo nastavování“. Když věci pojmenuješ podle zvyku, samy do sebe zapadnou."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "gem install rails\nrails new kurzy\ncd kurzy\nbin/rails server"
+      },
+      {
+       "type": "paragraph",
+       "text": "Web běží na `http://localhost:3000`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "MVC"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Model** data a pravidla, `app/models`",
+        "**View** šablony stránek, `app/views`",
+        "**Controller** přijme požadavek, zeptá se modelu a vybere šablonu, `app/controllers`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Scaffolding"
+      },
+      {
+       "type": "paragraph",
+       "text": "Jeden příkaz vytvoří tabulku, model, stránky, formuláře i testy:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "bin/rails generate scaffold Lekce nazev:string minut:integer hotovo:boolean\nbin/rails db:migrate"
+      },
+      {
+       "type": "paragraph",
+       "text": "Skvělý začátek na učení. Projdi si, co vzniklo, a co nepotřebuješ, smaž."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Adresy"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "# config/routes.rb\nRails.application.routes.draw do\n  root \"kurzy#index\"\n  resources :kurzy do\n    resources :lekce, only: [:show, :create]\n  end\nend"
+      },
+      {
+       "type": "paragraph",
+       "text": "`resources :kurzy` vytvoří sedm adres najednou:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`GET /kurzy` → `index`, `GET /kurzy/5` → `show`",
+        "`GET /kurzy/new` → `new`, `POST /kurzy` → `create`",
+        "`GET /kurzy/5/edit` → `edit`, `PATCH /kurzy/5` → `update`",
+        "`DELETE /kurzy/5` → `destroy`"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Seznam všech ukáže `bin/rails routes`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Rails tvoří množné číslo anglicky. Česká jména tříd ho zmatou, proto se modely obvykle pojmenovávají anglicky: `Course`, tabulka `courses`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "ActiveRecord"
+      },
+      {
+       "type": "paragraph",
+       "text": "Třída odpovídá tabulce, objekt řádku. SQL většinou nepíšeš:"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class Course < ApplicationRecord\n  has_many :lessons, dependent: :destroy\n  validates :title, presence: true, length: { maximum: 80 }\n  scope :published, -> { where(published: true) }\nend\n\nCourse.create!(title: \"Ruby\")\nCourse.published.where(\"minutes > ?\", 30).order(:title).limit(10)\nkurz = Course.find(5)\nkurz.update(title: \"Ruby naplno\")\nkurz.lessons.count"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Hodnoty od uživatele nevkládej do SQL přes `#{ }`. Použij otazník jako v ukázce, jinak hrozí SQL injection."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Controller a šablona"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "class CoursesController < ApplicationController\n  def index\n    @courses = Course.published.includes(:lessons)\n  end\n\n  def create\n    @course = Course.new(course_params)\n    if @course.save\n      redirect_to @course, notice: \"Kurz vytvořen\"\n    else\n      render :new, status: :unprocessable_entity\n    end\n  end\n\n  private\n\n  def course_params = params.expect(course: [:title, :minutes])\nend"
+      },
+      {
+       "type": "code",
+       "language": "html",
+       "code": "<% @courses.each do |c| %>\n  <h2><%= link_to c.title, c %></h2>\n  <p><%= c.lessons.size %> lekcí</p>\n<% end %>"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`@courses` je dostupné v šabloně",
+        "`params.expect` pustí dál jen vyjmenovaná pole",
+        "`includes` načte lekce jedním dotazem místo jednoho pro každý kurz",
+        "`<%= %>` text bezpečně ošetří proti vloženému HTML"
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-11-ex-01",
+       "title": "Dotaz na data",
+       "type": "code",
+       "language": "ruby",
+       "run": "fill",
+       "task": "Napiš řádek, který z modelu `Course` vybere kurzy s `published` rovno `true` seřazené podle `title`.",
+       "xp": 20,
+       "hint": "`where(…)` a `order(:title)`",
+       "modelSolution": "Course.where(published: true).order(:title)",
+       "accept": [
+        "/Course\\.where\\(published: true\\)\\.order\\((:title|title: :asc|\"title\")\\)/",
+        "/Course\\.order\\((:title|title: :asc|\"title\")\\)\\.where\\(published: true\\)/"
+       ]
+      },
+      {
+       "id": "ruby-lesson-11-ex-02",
+       "title": "Jak funguje validates",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Postav zmenšeninu z Rails. Modul `Validace` má metodu třídy `povinne(*pole)` a objektům dá `platny?` a `chyby` (pole textů `title chybí`).",
+       "xp": 25,
+       "hint": "Pravidla ulož do proměnné třídy: `(@povinna ||= []).concat(pole)`. Prázdnotu zjistí `public_send(p).to_s.strip.empty?`.",
+       "starter": "module Validace\nend\n\nclass Course\n  extend Validace::Trida\n  include Validace\n  attr_accessor :title, :author\n  povinne :title, :author\nend\n\nc = Course.new\nc.title = \"Ruby\"\np c.platny?, c.chyby\nc.author = \"Eva\"\np c.platny?",
+       "modelSolution": "module Validace\n  module Trida\n    def povinne(*pole) = povinna.concat(pole)\n    def povinna = @povinna ||= []\n  end\n\n  def chyby\n    self.class.povinna\n        .select { |p| public_send(p).to_s.strip.empty? }\n        .map { |p| \"#{p} chybí\" }\n  end\n\n  def platny? = chyby.empty?\nend\n\nclass Course\n  extend Validace::Trida\n  include Validace\n  attr_accessor :title, :author\n  povinne :title, :author\nend\n\nc = Course.new\nc.title = \"Ruby\"\np c.platny?, c.chyby\nc.author = \"Eva\"\np c.platny?",
+       "expectedOutput": "false\n[\"author chybí\"]\ntrue"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-11-q-1",
+       "question": "Kam v Rails patří pravidla dat?",
+       "options": [
+        "Do modelu",
+        "Do `routes.rb`",
+        "Do šablony"
+       ],
+       "explanation": "Platí pak všude, odkud se data ukládají.",
+       "correctIndex": 0
+      },
+      {
+       "id": "ruby-lesson-11-q-2",
+       "question": "Která adresa vede na akci `create`?",
+       "options": [
+        "`GET /kurzy/new`",
+        "`PATCH /kurzy/5`",
+        "`POST /kurzy`"
+       ],
+       "explanation": "`new` jen ukáže prázdný formulář.",
+       "correctIndex": 2
+      },
+      {
+       "id": "ruby-lesson-11-q-3",
+       "question": "K čemu je `includes(:lessons)`?",
+       "options": [
+        "Ověří lekce",
+        "Načte lekce předem, místo dotazu pro každý kurz zvlášť",
+        "Přidá lekce do databáze"
+       ],
+       "explanation": "Potíži, kterou řeší, se říká N+1 dotazů.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "ruby-lesson-12",
+     "slug": "ruby-12-malý-projekt",
+     "title": "Malý projekt",
+     "description": "URL bookmark manager",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš správce záložek: uložíš adresu, přidáš štítky a hledáš. Nejdřív jako program do terminálu, potom ho můžeš převést do Rails."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "ruby zalozky.rb pridej https://ruby-lang.org ruby jazyk\nruby zalozky.rb hledej ruby"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návrh"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Zalozka` adresa, název, štítky",
+        "`Sbirka` přidání, hledání, pravidla",
+        "`Uloziste` čtení a zápis JSON souboru",
+        "`zalozky.rb` jen argumenty a výpis"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kontrola adresy"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "require \"uri\"\n\ndef platna?(adresa)\n  u = URI.parse(adresa)\n  u.is_a?(URI::HTTP) && !u.host.to_s.empty?\nrescue URI::InvalidURIError\n  false\nend\n\n[\"https://vevit.cz/edu\", \"vevit.cz\", \"javascript:alert(1)\", \"http://a b\"].each { |a| puts \"#{a} #{platna?(a)}\" }",
+       "output": "https://vevit.cz/edu true\nvevit.cz false\njavascript:alert(1) false\nhttp://a b false"
+      },
+      {
+       "type": "paragraph",
+       "text": "`URI::HTTP` pokryje i `https`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ukládání"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "require \"json\"\n\nclass Uloziste\n  def initialize(soubor) = @soubor = soubor\n\n  def nacti\n    File.exist?(@soubor) ? JSON.parse(File.read(@soubor), symbolize_names: true) : []\n  end\n\n  def uloz(data)\n    File.write(\"#{@soubor}.tmp\", JSON.pretty_generate(data))\n    File.rename(\"#{@soubor}.tmp\", @soubor)\n  end\nend\n\nu = Uloziste.new(\"zalozky.json\")\np u.nacti\nu.uloz([{ adresa: \"https://ruby-lang.org\", stitky: [\"ruby\"] }])\np u.nacti\nFile.delete(\"zalozky.json\")",
+       "output": "[]\n[{adresa: \"https://ruby-lang.org\", stitky: [\"ruby\"]}]"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Zápis nejdřív do dočasného souboru chrání data. Kdyby program spadl uprostřed, původní soubor zůstane celý."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Příkazy"
+      },
+      {
+       "type": "code",
+       "language": "ruby",
+       "code": "case ARGV\nin [\"pridej\", adresa, *stitky]\n  sbirka.pridej(adresa, stitky)\nin [\"hledej\", dotaz]\n  sbirka.hledej(dotaz).each { puts it }\nelse\n  warn \"Použití: zalozky.rb pridej ADRESA [ŠTÍTKY] | hledej TEXT\"\n  exit 1\nend"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Sbírka (první cvičení) a přehled štítků (druhé).",
+        "Spojení s `Uloziste` a příkazy.",
+        "Testy v Minitestu: `class SbirkaTest < Minitest::Test`.",
+        "Verze v Rails: `bin/rails generate scaffold Bookmark url:string title:string`.",
+        "Přihlášení: `bin/rails generate authentication`."
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "ruby-lesson-12-ex-01",
+       "title": "1. Sbírka",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Napiš třídu `Sbirka`. `pridej(adresa, stitky)` vrátí `true`, duplicitní adresu odmítne a vrátí `false`. Štítky ukládá malými písmeny bez opakování. `hledej(text)` vrátí adresy, kde se text vyskytuje v adrese nebo je přesně štítkem.",
+       "xp": 50,
+       "hint": "`@zalozky.select { |z| z.adresa.include?(t) || z.stitky.include?(t) }.map(&:adresa)`",
+       "starter": "Zalozka = Data.define(:adresa, :stitky)\n\nclass Sbirka\n  def initialize = @zalozky = []\nend\n\ns = Sbirka.new\np s.pridej(\"https://ruby-lang.org\", %w[Jazyk jazyk])\np s.pridej(\"https://ruby-lang.org\", [])\np s.pridej(\"https://go.dev\", %w[jazyk])\np s.hledej(\"RUBY\"), s.hledej(\"jazyk\"), s.hledej(\"jaz\")",
+       "modelSolution": "Zalozka = Data.define(:adresa, :stitky)\n\nclass Sbirka\n  def initialize = @zalozky = []\n\n  def pridej(adresa, stitky)\n    return false if @zalozky.any? { |z| z.adresa == adresa }\n\n    @zalozky << Zalozka.new(adresa, stitky.map(&:downcase).uniq)\n    true\n  end\n\n  def hledej(text)\n    t = text.downcase\n    @zalozky.select { |z| z.adresa.include?(t) || z.stitky.include?(t) }.map(&:adresa)\n  end\nend\n\ns = Sbirka.new\np s.pridej(\"https://ruby-lang.org\", %w[Jazyk jazyk])\np s.pridej(\"https://ruby-lang.org\", [])\np s.pridej(\"https://go.dev\", %w[jazyk])\np s.hledej(\"RUBY\"), s.hledej(\"jazyk\"), s.hledej(\"jaz\")",
+       "expectedOutput": "true\nfalse\ntrue\n[\"https://ruby-lang.org\"]\n[\"https://ruby-lang.org\", \"https://go.dev\"]\n[]"
+      },
+      {
+       "id": "ruby-lesson-12-ex-02",
+       "title": "2. Přehled štítků",
+       "type": "code",
+       "language": "ruby",
+       "run": "local",
+       "task": "Ze seznamu štítků jednotlivých záložek vypiš `štítek (počet)` od nejčastějšího, při shodě podle abecedy.",
+       "xp": 50,
+       "hint": "`flatten.tally.sort_by { |s, n| [-n, s] }`",
+       "starter": "stitky = [%w[ruby web], %w[ruby], %w[api web], %w[ruby]]\np stitky",
+       "modelSolution": "stitky = [%w[ruby web], %w[ruby], %w[api web], %w[ruby]]\nstitky.flatten.tally.sort_by { |s, n| [-n, s] }.each { |s, n| puts \"#{s} (#{n})\" }",
+       "expectedOutput": "ruby (3)\nweb (2)\napi (1)"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "ruby-lesson-12-q-1",
+       "question": "Proč zapisovat nejdřív do dočasného souboru?",
+       "options": [
+        "JSON to vyžaduje",
+        "Při pádu uprostřed zůstane původní soubor celý",
+        "Zápis je rychlejší"
+       ],
+       "explanation": "Přejmenování proběhne celé, nebo vůbec.",
+       "correctIndex": 1
+      },
+      {
+       "id": "ruby-lesson-12-q-2",
+       "question": "Proč oddělit `Sbirka` od čtení argumentů?",
+       "options": [
+        "Kvůli rychlosti",
+        "Stejná pravidla použiješ i ve webové verzi a v testech",
+        "Ruby to vyžaduje"
+       ],
+       "explanation": "Terminál i Rails jsou jen různé vstupy.",
+       "correctIndex": 1
+      },
+      {
+       "id": "ruby-lesson-12-q-3",
+       "question": "Co udělá `in [\"pridej\", adresa, *stitky]`?",
+       "options": [
+        "Ověří tvar argumentů a rozdělí je do proměnných",
+        "Přidá prvky do pole",
+        "Vypíše nápovědu"
+       ],
+       "explanation": "Zbylé argumenty skončí v poli `stitky`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }
