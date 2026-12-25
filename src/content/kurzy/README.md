@@ -19,3 +19,4 @@ npm run build:kurzy              # vygeneruje public/edu/data/courses
   - Testy dělí komentář `# test: Název` (Python), `// test:` (JS, TS, HTML), `-- test:` nebo `-- poradi:` (SQL, porovná s řešením). TypeScript umí i `// chybatypu:` a `// oktypu:`.
   - Python v testech: `vystup`, `kod`, `await spust("vstup", …)`. JS: `assert`, `eq`, `throws`, `logs`, `await cekej(ms)`. HTML navíc `$`, `$$`, `styl(sel, vlastnost)`, `pravidla()`.
 - `?? Otázka`, `* správně`, `- špatně`, `= vysvětlení`. Pořadí možností se zamíchá.
+- Každý JS test má vlastní rozsah. Co potřebuje víc testů, ulož do `globalThis.x`.

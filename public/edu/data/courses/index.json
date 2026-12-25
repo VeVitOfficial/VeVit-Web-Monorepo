@@ -269,12 +269,37 @@
   "totalXP": 1920,
   "totalLessons": 51,
   "language": "JavaScript",
-  "chapterCount": 1,
+  "chapterCount": 6,
   "chapters": [
    {
-    "id": "js-ch1",
-    "slug": "javascript-kurz",
-    "title": "Kompletní kurz JavaScriptu"
+    "id": "javascript-ch1",
+    "slug": "javascript-kapitola-1",
+    "title": "Základy jazyka"
+   },
+   {
+    "id": "javascript-ch2",
+    "slug": "javascript-kapitola-2",
+    "title": "Funkce a kolekce"
+   },
+   {
+    "id": "javascript-ch3",
+    "slug": "javascript-kapitola-3",
+    "title": "JavaScript na stránce"
+   },
+   {
+    "id": "javascript-ch4",
+    "slug": "javascript-kapitola-4",
+    "title": "Moderní a asynchronní JavaScript"
+   },
+   {
+    "id": "javascript-ch5",
+    "slug": "javascript-kapitola-5",
+    "title": "Pokročilé nástroje jazyka"
+   },
+   {
+    "id": "javascript-ch6",
+    "slug": "javascript-kapitola-6",
+    "title": "Návrh, kvalita a projekty"
    }
   ],
   "lessons": [
