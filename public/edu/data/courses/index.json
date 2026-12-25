@@ -1711,12 +1711,32 @@
   "totalXP": 540,
   "totalLessons": 14,
   "language": "Rust",
-  "chapterCount": 1,
+  "chapterCount": 5,
   "chapters": [
    {
     "id": "rust-ch1",
-    "slug": "rust-kurz",
-    "title": "Kompletní kurz Rust"
+    "slug": "rust-kapitola-1",
+    "title": "Základy a vlastnictví"
+   },
+   {
+    "id": "rust-ch2",
+    "slug": "rust-kapitola-2",
+    "title": "Vlastní typy"
+   },
+   {
+    "id": "rust-ch3",
+    "slug": "rust-kapitola-3",
+    "title": "Obecný kód"
+   },
+   {
+    "id": "rust-ch4",
+    "slug": "rust-kapitola-4",
+    "title": "Pokročilý Rust"
+   },
+   {
+    "id": "rust-ch5",
+    "slug": "rust-kapitola-5",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [

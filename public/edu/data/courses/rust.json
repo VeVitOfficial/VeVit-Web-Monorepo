@@ -1,1437 +1,2125 @@
 {
-  "id": "prog-rust",
-  "slug": "rust",
-  "title": "Rust",
-  "description": "Systémový jazyk s paměť bezpečností — ownership, traits, async a Tauri.",
-  "longDescription": "Rust nabízí výkon C++ bez bezpečnostních děr.",
-  "category": "programovani",
-  "color": "#dea584",
-  "icon": "Cog",
-  "difficulty": "expert",
-  "totalXP": 540,
-  "totalLessons": 14,
-  "language": "Rust",
-  "chapters": [
+ "id": "prog-rust",
+ "slug": "rust",
+ "title": "Rust",
+ "description": "Systémový jazyk s paměť bezpečností — ownership, traits, async a Tauri.",
+ "longDescription": "Rust nabízí výkon C++ bez bezpečnostních děr.",
+ "category": "programovani",
+ "color": "#dea584",
+ "icon": "Cog",
+ "difficulty": "expert",
+ "totalXP": 540,
+ "totalLessons": 14,
+ "language": "Rust",
+ "chapters": [
+  {
+   "id": "rust-ch1",
+   "slug": "rust-kapitola-1",
+   "title": "Základy a vlastnictví",
+   "lessons": [
     {
-      "id": "rust-ch1",
-      "slug": "rust-kurz",
-      "title": "Kompletní kurz Rust",
-      "lessons": [
-        {
-          "id": "rust-lesson-01",
-          "slug": "rust-01-úvod-do-rustu",
-          "title": "Úvod do Rustu",
-          "description": "Proč Rust, cargo, první program",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do Rustu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Proč Rust, cargo, první program"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do Rustu'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Úvod do Rustu\n# Zde bude váš kód...\nprint('Začínáme s Úvod do Rustu!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do Rustu",
-              "type": "code",
-              "task": "Cargo projekt s více binárkami.",
-              "description": "Rust nabízí výkon C++ bez bezpečnostních děr.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do Rustu\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do Rustu'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do rustu.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do Rustu' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-02",
-          "slug": "rust-02-ownership",
-          "title": "Ownership",
-          "description": "Vlastnictví, move, copy trait",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Ownership"
-            },
-            {
-              "type": "paragraph",
-              "text": "Vlastnictví, move, copy trait"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Ownership'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Ownership\n# Zde bude váš kód...\nprint('Začínáme s Ownership!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-02-ex-01",
-              "title": "Cvičení: Ownership",
-              "type": "code",
-              "task": "Vlastní string reverse bez clone.",
-              "description": "Ownership je unikátní koncept Rustu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Ownership\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Ownership'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti ownership.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Ownership' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-03",
-          "slug": "rust-03-borrowing",
-          "title": "Borrowing",
-          "description": "References, mutable refs, dangling refs",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Borrowing"
-            },
-            {
-              "type": "paragraph",
-              "text": "References, mutable refs, dangling refs"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Borrowing'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Borrowing\n# Zde bude váš kód...\nprint('Začínáme s Borrowing!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-03-ex-01",
-              "title": "Cvičení: Borrowing",
-              "type": "code",
-              "task": "API wrapper s borrowing.",
-              "description": "Borrowing umožňuje bezpečný přístup k datům.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Borrowing\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Borrowing'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti borrowing.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Borrowing' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-04",
-          "slug": "rust-04-slices",
-          "title": "Slices",
-          "description": "String slices, array slices, range",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Slices"
-            },
-            {
-              "type": "paragraph",
-              "text": "String slices, array slices, range"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Slices'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Slices\n# Zde bude váš kód...\nprint('Začínáme s Slices!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-04-ex-01",
-              "title": "Cvičení: Slices",
-              "type": "code",
-              "task": "Word counter pomocí slices.",
-              "description": "Slices poskytují pohled na data.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Slices\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Slices'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti slices.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Slices' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-05",
-          "slug": "rust-05-structs-a-metody",
-          "title": "Structs a metody",
-          "description": "Definice, impl, associated functions",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Structs a metody"
-            },
-            {
-              "type": "paragraph",
-              "text": "Definice, impl, associated functions"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Structs a metody'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Structs a metody\n# Zde bude váš kód...\nprint('Začínáme s Structs a metody!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-05-ex-01",
-              "title": "Cvičení: Structs a metody",
-              "type": "code",
-              "task": "Geometrické tvar struktury.",
-              "description": "Structs definují vlastní typy.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Structs a metody\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Structs a metody'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti structs a metody.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Structs a metody' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-06",
-          "slug": "rust-06-enums-a-pattern-matching",
-          "title": "Enums a pattern matching",
-          "description": "enum, match, Option, Result",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Enums a pattern matching"
-            },
-            {
-              "type": "paragraph",
-              "text": "enum, match, Option, Result"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Enums a pattern matching'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Enums a pattern matching\n# Zde bude váš kód...\nprint('Začínáme s Enums a pattern matching!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-06-ex-01",
-              "title": "Cvičení: Enums a pattern matching",
-              "type": "code",
-              "task": "State machine pro parser.",
-              "description": "Pattern matching je mocný nástroj Rustu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Enums a pattern matching\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Enums a pattern matching'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti enums a pattern matching.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Enums a pattern matching' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-07",
-          "slug": "rust-07-collections",
-          "title": "Collections",
-          "description": "Vec, HashMap, String, iterators",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Collections"
-            },
-            {
-              "type": "paragraph",
-              "text": "Vec, HashMap, String, iterators"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Collections'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Collections\n# Zde bude váš kód...\nprint('Začínáme s Collections!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-07-ex-01",
-              "title": "Cvičení: Collections",
-              "type": "code",
-              "task": "Frequency analyzer textu.",
-              "description": "Collections ukládají a manipulují s daty.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Collections\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Collections'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti collections.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Collections' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-08",
-          "slug": "rust-08-error-handling",
-          "title": "Error handling",
-          "description": "Result, ?, unwrap_or, custom errors",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Error handling"
-            },
-            {
-              "type": "paragraph",
-              "text": "Result, ?, unwrap_or, custom errors"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Error handling'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Error handling\n# Zde bude váš kód...\nprint('Začínáme s Error handling!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-08-ex-01",
-              "title": "Cvičení: Error handling",
-              "type": "code",
-              "task": "Robustní file reader s ?.",
-              "description": "Rust řeší chyby explicitně přes Result.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Error handling\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Error handling'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti error handling.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Error handling' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-09",
-          "slug": "rust-09-generics-a-traits",
-          "title": "Generics a traits",
-          "description": "Generic funkce, trait bounds, where",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Generics a traits"
-            },
-            {
-              "type": "paragraph",
-              "text": "Generic funkce, trait bounds, where"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Generics a traits'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Generics a traits\n# Zde bude váš kód...\nprint('Začínáme s Generics a traits!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-09-ex-01",
-              "title": "Cvičení: Generics a traits",
-              "type": "code",
-              "task": "Comparable struct s traits.",
-              "description": "Generika a traits umožňují abstrakci.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Generics a traits\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Generics a traits'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti generics a traits.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Generics a traits' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-10",
-          "slug": "rust-10-lifetimes",
-          "title": "Lifetimes",
-          "description": "'a, lifetime elision, explicit",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Lifetimes"
-            },
-            {
-              "type": "paragraph",
-              "text": "'a, lifetime elision, explicit"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Lifetimes'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 45 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Lifetimes\n# Zde bude váš kód...\nprint('Začínáme s Lifetimes!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-10-ex-01",
-              "title": "Cvičení: Lifetimes",
-              "type": "code",
-              "task": "Parser s explicitními lifetimes.",
-              "description": "Lifetimes zajišťují bezpečnost referencí.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Lifetimes\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 45,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Lifetimes'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti lifetimes.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Lifetimes' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 45,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-11",
-          "slug": "rust-11-closures-a-iterátory",
-          "title": "Closures a iterátory",
-          "description": "Fn, map, filter, fold",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Closures a iterátory"
-            },
-            {
-              "type": "paragraph",
-              "text": "Fn, map, filter, fold"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Closures a iterátory'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Closures a iterátory\n# Zde bude váš kód...\nprint('Začínáme s Closures a iterátory!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-11-ex-01",
-              "title": "Cvičení: Closures a iterátory",
-              "type": "code",
-              "task": "Data processing pipeline.",
-              "description": "Closures a iterátory jsou funkcionální nástroje.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Closures a iterátory\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Closures a iterátory'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti closures a iterátory.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Closures a iterátory' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-12",
-          "slug": "rust-12-smart-pointers",
-          "title": "Smart pointers",
-          "description": "Box, Rc, RefCell, Arc, Mutex",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Smart pointers"
-            },
-            {
-              "type": "paragraph",
-              "text": "Box, Rc, RefCell, Arc, Mutex"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Smart pointers'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Smart pointers\n# Zde bude váš kód...\nprint('Začínáme s Smart pointers!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-12-ex-01",
-              "title": "Cvičení: Smart pointers",
-              "type": "code",
-              "task": "Thread-safe counter.",
-              "description": "Smart pointers spravují paměť na haldě.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Smart pointers\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Smart pointers'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti smart pointers.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Smart pointers' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-13",
-          "slug": "rust-13-asyncawait",
-          "title": "Async/await",
-          "description": "async, await, tokio, futures",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Async/await"
-            },
-            {
-              "type": "paragraph",
-              "text": "async, await, tokio, futures"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Async/await'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 45 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Async/await\n# Zde bude váš kód...\nprint('Začínáme s Async/await!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-13-ex-01",
-              "title": "Cvičení: Async/await",
-              "type": "code",
-              "task": "Async web scraper.",
-              "description": "Asynchronní Rust je rychlý a bezpečný.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Async/await\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 45,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Async/await'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti async/await.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Async/await' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 45,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "rust-lesson-14",
-          "slug": "rust-14-malý-projekt",
-          "title": "Malý projekt",
-          "description": "CLI nástroj",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "CLI nástroj"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "rust",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "rust-lesson-14-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "File organizer s async I/O.",
-              "description": "Projekt integruje všechny Rust dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-rust-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "rust-lesson-01",
+     "slug": "rust-01-úvod-do-rustu",
+     "title": "Úvod do Rustu",
+     "description": "Proč Rust, cargo, první program",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Rust je stejně rychlý jako C++, ale překladač ti nedovolí většinu chyb s pamětí. Používá se v prohlížečích, operačních systémech, na serverech i v nástrojích pro příkazovou řádku."
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn main() {\n    println!(\"Ahoj, světe!\");\n}",
+       "output": "Ahoj, světe!"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`fn main()` je začátek programu",
+        "`println!` vypíše řádek. Vykřičník znamená **makro**, ne funkci."
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Cargo"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nainstaluj Rust z rustup.rs. Dostaneš i **cargo**, které zakládá projekty, stahuje knihovny, překládá a testuje:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "cargo new pozdrav\ncd pozdrav\ncargo run"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`cargo check` rychle ověří, že kód jde přeložit",
+        "`cargo test` spustí testy",
+        "`cargo build --release` vytvoří rychlou verzi pro vydání",
+        "`cargo add serde` přidá knihovnu (v Rustu **crate**)"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Nastavení projektu je v `Cargo.toml`, kód v `src/main.rs`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proměnné"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let jmeno = \"Eva\";\nlet mut vek = 16;\nvek += 1;\nprintln!(\"{jmeno} má {vek} let, za deset {}\", vek + 10);",
+       "output": "Eva má 17 let, za deset 27"
+      },
+      {
+       "type": "paragraph",
+       "text": "Proměnné jsou **neměnné**. Změnu povolí `mut`. Typ se odvodí, nebo ho napíšeš: `let vek: i32 = 16;`."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`i32`, `i64` celá čísla, `u32` jen nezáporná, `usize` pro indexy",
+        "`f64` desetinná, `bool`, `char`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Podmínky, smyčky a funkce"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn popis(n: i32) -> &'static str {\n    if n % 2 == 0 { \"sudé\" } else { \"liché\" }\n}\n\nfn main() {\n    for i in 1..=3 {\n        println!(\"{i} je {}\", popis(i));\n    }\n    let mut n = 100;\n    while n > 10 {\n        n /= 2;\n    }\n    println!(\"{n}\");\n}",
+       "output": "1 je liché\n2 je sudé\n3 je liché\n6"
+      },
+      {
+       "type": "paragraph",
+       "text": "`1..=3` je rozsah včetně trojky, `1..3` bez ní. Poslední výraz **bez středníku** je výsledek funkce."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Chybové hlášky Rustu jsou dlouhé, ale výborné. Často obsahují i hotovou opravu. Čti je celé."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-01-ex-01",
+       "title": "První program",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš funkci `obsah(a: u32, b: u32) -> u32` a vypiš `Obsah 3 × 4 = 12`.",
+       "xp": 10,
+       "hint": "Poslední výraz bez středníku: `a * b`.",
+       "starter": "fn main() {\n    println!(\"Obsah 3 × 4 = ?\");\n}",
+       "modelSolution": "fn obsah(a: u32, b: u32) -> u32 {\n    a * b\n}\n\nfn main() {\n    println!(\"Obsah 3 × 4 = {}\", obsah(3, 4));\n}",
+       "expectedOutput": "Obsah 3 × 4 = 12"
+      },
+      {
+       "id": "rust-lesson-01-ex-02",
+       "title": "FizzBuzz",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Pro čísla 1 až 15 vypiš `Fizz` u násobků tří, `Buzz` u násobků pěti, `FizzBuzz` u obou, jinak číslo. Vše na jeden řádek, za každým mezera.",
+       "xp": 10,
+       "hint": "Nejdřív testuj násobek 15. Bez přechodu na nový řádek vypisuje `print!`.",
+       "starter": "fn main() {\n    for i in 1..=15 {\n        print!(\"{i} \");\n    }\n}",
+       "modelSolution": "fn main() {\n    for i in 1..=15 {\n        if i % 15 == 0 {\n            print!(\"FizzBuzz \");\n        } else if i % 3 == 0 {\n            print!(\"Fizz \");\n        } else if i % 5 == 0 {\n            print!(\"Buzz \");\n        } else {\n            print!(\"{i} \");\n        }\n    }\n    println!();\n}",
+       "expectedOutput": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-01-q-1",
+       "question": "Jak povolíš změnu proměnné?",
+       "options": [
+        "`let mut x`",
+        "`var x`",
+        "`const x`"
+       ],
+       "explanation": "Bez `mut` překladač změnu odmítne.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-01-q-2",
+       "question": "Co znamená vykřičník v `println!`?",
+       "options": [
+        "Funkce může selhat",
+        "Zvýrazněný text",
+        "Je to makro"
+       ],
+       "explanation": "Makro se rozbalí na kód už při překladu.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-01-q-3",
+       "question": "Co udělá `cargo check`?",
+       "options": [
+        "Ověří kód bez vytvoření programu",
+        "Stáhne Rust",
+        "Spustí testy"
+       ],
+       "explanation": "Je rychlejší než úplný překlad.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "rust-lesson-02",
+     "slug": "rust-02-ownership",
+     "title": "Ownership",
+     "description": "Vlastnictví, move, copy trait",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Vlastnictví je hlavní nápad Rustu. Díky němu nepotřebuje `delete` ani úklidového pomocníka na pozadí."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "každá hodnota má **jednoho vlastníka**",
+        "když vlastník zanikne, hodnota se uvolní",
+        "přiřazení nebo předání vlastnictví **přesune**"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let a = String::from(\"ahoj\");\nlet b = a;\nprintln!(\"{b}\");\n// println!(\"{a}\"); // chyba: a už nic nevlastní",
+       "output": "ahoj"
+      },
+      {
+       "type": "paragraph",
+       "text": "Po `let b = a` text vlastní `b`. Kdyby ho vlastnily obě proměnné, uvolnil by se dvakrát."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kopie na požádání"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let a = String::from(\"ahoj\");\nlet b = a.clone();\nprintln!(\"{a} {b}\");",
+       "output": "ahoj ahoj"
+      },
+      {
+       "type": "paragraph",
+       "text": "`clone` zkopíruje i data. Stojí to čas, proto je to v kódu vidět."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Copy: jednoduché typy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Čísla, `bool` a `char` jsou malé a kopírují se samy:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let x = 5;\nlet y = x;\nprintln!(\"{x} {y}\");",
+       "output": "5 5"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Funkce také přebírají"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn delka(s: String) -> usize {\n    s.len()\n} // tady s zaniká\n\nfn pridej(mut s: String) -> String {\n    s.push('!');\n    s\n}\n\nfn main() {\n    let a = String::from(\"ahoj\");\n    let a = pridej(a);\n    println!(\"{a}\");\n    println!(\"{}\", delka(a));\n    // a už nejde použít, převzala ho funkce delka\n}",
+       "output": "ahoj!\n5"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vracet vše zpět by bylo otravné. Od toho je půjčování v další lekci."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kdy se uvolní"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "struct Stopa(&'static str);\n\nimpl Drop for Stopa {\n    fn drop(&mut self) {\n        println!(\"uvolňuji {}\", self.0);\n    }\n}\n\nfn main() {\n    let _a = Stopa(\"první\");\n    {\n        let _b = Stopa(\"vnitřní\");\n    }\n    println!(\"konec\");\n}",
+       "output": "uvolňuji vnitřní\nkonec\nuvolňuji první"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Chyba `borrow of moved value` znamená, že hodnotu používáš po přesunu. Většinou stačí předat `&hodnota`. `clone` je až druhá možnost."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-02-ex-01",
+       "title": "Oprav přesun",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Program nejde přeložit. Uprav ho pomocí `clone` tak, aby vypsal oba řádky.",
+       "xp": 15,
+       "hint": "`uloz(jmeno.clone());`",
+       "starter": "fn uloz(s: String) {\n    println!(\"ukládám {s}\");\n}\n\nfn main() {\n    let jmeno = String::from(\"Eva\");\n    uloz(jmeno);\n    println!(\"hotovo, {jmeno}\");\n}",
+       "modelSolution": "fn uloz(s: String) {\n    println!(\"ukládám {s}\");\n}\n\nfn main() {\n    let jmeno = String::from(\"Eva\");\n    uloz(jmeno.clone());\n    println!(\"hotovo, {jmeno}\");\n}",
+       "expectedOutput": "ukládám Eva\nhotovo, Eva"
+      },
+      {
+       "id": "rust-lesson-02-ex-02",
+       "title": "Převezmi a vrať",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš funkci `podepis(text: String, jmeno: &str) -> String`, která text převezme, připojí `, ` a jméno a vrátí ho.",
+       "xp": 20,
+       "hint": "`let mut text = text; text.push_str(jmeno);` nebo `mut` přímo u parametru.",
+       "starter": "fn main() {\n    let dopis = String::from(\"S pozdravem\");\n    println!(\"{dopis}\");\n}",
+       "modelSolution": "fn podepis(mut text: String, jmeno: &str) -> String {\n    text.push_str(\", \");\n    text.push_str(jmeno);\n    text\n}\n\nfn main() {\n    let dopis = String::from(\"S pozdravem\");\n    let dopis = podepis(dopis, \"Eva\");\n    println!(\"{dopis}\");\n}",
+       "expectedOutput": "S pozdravem, Eva"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-02-q-1",
+       "question": "Co se stane s `a` po `let b = a;`, když je `a` typu `String`?",
+       "options": [
+        "`a` už nejde použít",
+        "Obě proměnné sdílejí text",
+        "Text se zkopíruje"
+       ],
+       "explanation": "Vlastnictví se přesunulo do `b`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-02-q-2",
+       "question": "Proč po `let y = x;` u čísla `x` dál funguje?",
+       "options": [
+        "Překladač to přehlédne",
+        "Čísla nemají vlastníka",
+        "Čísla jsou `Copy`, vytvoří se kopie"
+       ],
+       "explanation": "Totéž platí pro `bool` a `char`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-02-q-3",
+       "question": "Kdy se uvolní paměť hodnoty?",
+       "options": [
+        "Až na konci programu",
+        "Po zavolání `delete`",
+        "Když zanikne její vlastník"
+       ],
+       "explanation": "Obvykle na konci bloku.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "rust-lesson-03",
+     "slug": "rust-03-borrowing",
+     "title": "Borrowing",
+     "description": "References, mutable refs, dangling refs",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Místo předání vlastnictví můžeš hodnotu **půjčit** referencí `&`:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn delka(s: &String) -> usize {\n    s.len()\n}\n\nfn main() {\n    let a = String::from(\"ahoj\");\n    println!(\"{} {}\", delka(&a), a);\n}",
+       "output": "4 ahoj"
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce se jen podívá, vlastníkem zůstává `a`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Půjčení ke změně"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn zakric(s: &mut String) {\n    s.push('!');\n}\n\nfn main() {\n    let mut a = String::from(\"ahoj\");\n    zakric(&mut a);\n    zakric(&mut a);\n    println!(\"{a}\");\n\n    let mut cislo = 5;\n    let r = &mut cislo;\n    *r += 1;\n    println!(\"{cislo}\");\n}",
+       "output": "ahoj!!\n6"
+      },
+      {
+       "type": "paragraph",
+       "text": "`mut` musí být u proměnné i u reference. Hvězdička sáhne na samotnou hodnotu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pravidlo"
+      },
+      {
+       "type": "paragraph",
+       "text": "V jednu chvíli smíš mít **buď**:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "libovolně mnoho referencí ke čtení, **nebo**",
+        "jednu jedinou ke změně"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Nikdo tak nemění data, která právě čte někdo jiný. Reference platí do svého **posledního použití**:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let mut v = vec![1, 2, 3];\nlet prvni = &v[0];\nprintln!(\"{prvni}\"); // tady výpůjčka končí\nv.push(4);\nprintln!(\"{v:?}\");",
+       "output": "1\n[1, 2, 3, 4]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Kdybys `prvni` vypsal až po `push`, překlad selže. Přidání mohlo seznam v paměti přestěhovat a reference by ukazovala do prázdna."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Chyba `cannot borrow as mutable because it is also borrowed as immutable`: posuň poslední použití první reference před změnu, nebo si hodnotu zkopíruj."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Visící reference"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn vytvor() -> &String {   // nejde přeložit\n    let s = String::from(\"ahoj\");\n    &s\n}                          // s tady zaniká"
+      },
+      {
+       "type": "paragraph",
+       "text": "Reference by přežila svá data. Vrať přímo `String` a vlastnictví se přesune ven."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-03-ex-01",
+       "title": "Půjč místo přesunu",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Uprav funkci `soucet` tak, aby si seznam jen půjčila a program šel přeložit.",
+       "xp": 15,
+       "hint": "Parametr `&Vec<i32>`, volání `soucet(&cisla)`.",
+       "starter": "fn soucet(cisla: Vec<i32>) -> i32 {\n    let mut s = 0;\n    for c in cisla {\n        s += c;\n    }\n    s\n}\n\nfn main() {\n    let cisla = vec![3, 4, 5];\n    println!(\"{}\", soucet(cisla));\n    println!(\"{cisla:?}\");\n}",
+       "modelSolution": "fn soucet(cisla: &Vec<i32>) -> i32 {\n    let mut s = 0;\n    for c in cisla {\n        s += c;\n    }\n    s\n}\n\nfn main() {\n    let cisla = vec![3, 4, 5];\n    println!(\"{}\", soucet(&cisla));\n    println!(\"{cisla:?}\");\n}",
+       "expectedOutput": "12\n[3, 4, 5]"
+      },
+      {
+       "id": "rust-lesson-03-ex-02",
+       "title": "Uprav na místě",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš funkci `zdvojnasob(cisla: &mut Vec<i32>)`, která každé číslo vynásobí dvěma přímo v seznamu.",
+       "xp": 15,
+       "hint": "`for c in cisla.iter_mut() { *c *= 2; }`",
+       "starter": "fn main() {\n    let mut cisla = vec![1, 5, 10];\n    println!(\"{cisla:?}\");\n}",
+       "modelSolution": "fn zdvojnasob(cisla: &mut Vec<i32>) {\n    for c in cisla.iter_mut() {\n        *c *= 2;\n    }\n}\n\nfn main() {\n    let mut cisla = vec![1, 5, 10];\n    zdvojnasob(&mut cisla);\n    println!(\"{cisla:?}\");\n}",
+       "expectedOutput": "[2, 10, 20]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-03-q-1",
+       "question": "Kolik může být zároveň referencí `&mut` na jednu hodnotu?",
+       "options": [
+        "Libovolně mnoho",
+        "Jedna",
+        "Dvě"
+       ],
+       "explanation": "A po tu dobu ani žádná ke čtení.",
+       "correctIndex": 1
+      },
+      {
+       "id": "rust-lesson-03-q-2",
+       "question": "Jak dlouho výpůjčka trvá?",
+       "options": [
+        "Do konce programu",
+        "Do posledního použití reference",
+        "Do konce funkce"
+       ],
+       "explanation": "Proto často stačí přehodit řádky.",
+       "correctIndex": 1
+      },
+      {
+       "id": "rust-lesson-03-q-3",
+       "question": "Proč nejde vrátit referenci na místní proměnnou?",
+       "options": [
+        "Reference jsou jen pro čísla",
+        "Proměnná na konci funkce zanikne",
+        "Je to pomalé"
+       ],
+       "explanation": "Vrať samotnou hodnotu.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "rust-lesson-04",
+     "slug": "rust-04-slices",
+     "title": "Slices",
+     "description": "String slices, array slices, range",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Slice** (řez) je půjčený pohled na část dat. Nic nekopíruje."
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let cisla = [10, 20, 30, 40, 50];\nlet cast = &cisla[1..4];\nprintln!(\"{cast:?} {} {}\", cast.len(), cast[0]);\nprintln!(\"{:?} {:?}\", &cisla[..2], &cisla[3..]);",
+       "output": "[20, 30, 40] 3 20\n[10, 20] [40, 50]"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`[1..4]` od indexu 1 do 3",
+        "`[1..=4]` včetně 4",
+        "`[..2]` od začátku, `[3..]` do konce"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Přístup mimo rozsah program bezpečně zastaví (`panic`), cizí paměť nepřečte."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Slice jako parametr"
+      },
+      {
+       "type": "paragraph",
+       "text": "`&[i32]` přijme pole, vektor i jejich část. Je lepší než `&Vec<i32>`:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn nejvetsi(c: &[i32]) -> i32 {\n    let mut max = c[0];\n    for &x in c {\n        if x > max {\n            max = x;\n        }\n    }\n    max\n}\n\nfn main() {\n    let v = vec![3, 9, 4];\n    println!(\"{} {}\", nejvetsi(&v), nejvetsi(&[1, 2, 3][..2]));\n}",
+       "output": "9 2"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Text: String a &str"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`String` vlastní text a může růst",
+        "`&str` je řez textu, jen ke čtení. Je to i každý text v uvozovkách."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Parametry proto piš jako `&str`. Přijmou obojí:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn prvni_slovo(s: &str) -> &str {\n    match s.find(' ') {\n        Some(i) => &s[..i],\n        None => s,\n    }\n}\n\nfn main() {\n    let veta = String::from(\"Rust je rychlý\");\n    println!(\"{} {}\", prvni_slovo(&veta), prvni_slovo(\"jedno\"));\n}",
+       "output": "Rust jedno"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Rozsahy v textu jsou v **bajtech**. Písmeno `ž` má dva a řez uprostřed něj program shodí. Na znaky použij `chars()`."
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let s = \"žába\";\nprintln!(\"{} {}\", s.len(), s.chars().count());\nprintln!(\"{}\", s.chars().take(2).collect::<String>());\nprintln!(\"{}\", s.chars().rev().collect::<String>());",
+       "output": "6 4\nžá\nabáž"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-04-ex-01",
+       "title": "Průměr úseku",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš funkci `prumer(c: &[f64]) -> f64` a vypiš průměr celého pole a jeho posledních dvou prvků.",
+       "xp": 10,
+       "hint": "`c.iter().sum::<f64>() / c.len() as f64`",
+       "starter": "fn main() {\n    let c = [1.0, 2.0, 4.0, 5.0];\n    println!(\"{c:?}\");\n}",
+       "modelSolution": "fn prumer(c: &[f64]) -> f64 {\n    c.iter().sum::<f64>() / c.len() as f64\n}\n\nfn main() {\n    let c = [1.0, 2.0, 4.0, 5.0];\n    println!(\"{}\", prumer(&c));\n    println!(\"{}\", prumer(&c[2..]));\n}",
+       "expectedOutput": "3\n4.5"
+      },
+      {
+       "id": "rust-lesson-04-ex-02",
+       "title": "Přípona souboru",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš funkci `pripona(nazev: &str) -> &str`, která vrátí text za poslední tečkou, nebo prázdný text.",
+       "xp": 15,
+       "hint": "`rfind('.')` vrátí pozici poslední tečky.",
+       "starter": "fn pripona(nazev: &str) -> &str {\n    nazev\n}\n\nfn main() {\n    for n in [\"foto.jpg\", \"archiv.tar.gz\", \"README\"] {\n        println!(\"[{}]\", pripona(n));\n    }\n}",
+       "modelSolution": "fn pripona(nazev: &str) -> &str {\n    match nazev.rfind('.') {\n        Some(i) => &nazev[i + 1..],\n        None => \"\",\n    }\n}\n\nfn main() {\n    for n in [\"foto.jpg\", \"archiv.tar.gz\", \"README\"] {\n        println!(\"[{}]\", pripona(n));\n    }\n}",
+       "expectedOutput": "[jpg]\n[gz]\n[]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-04-q-1",
+       "question": "Které prvky vybere `&c[1..3]`?",
+       "options": [
+        "S indexy 1 a 2",
+        "První tři",
+        "S indexy 1, 2 a 3"
+       ],
+       "explanation": "Konec rozsahu se nepočítá.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-04-q-2",
+       "question": "Jaký typ zvolit pro textový parametr jen ke čtení?",
+       "options": [
+        "`String`",
+        "`&String`",
+        "`&str`"
+       ],
+       "explanation": "Přijme `String` i text v uvozovkách.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-04-q-3",
+       "question": "Proč může `&s[0..1]` program shodit?",
+       "options": [
+        "Text je prázdný vždy",
+        "Rozsah je v bajtech a může rozříznout písmeno",
+        "Řez textu není povolený"
+       ],
+       "explanation": "Písmena s diakritikou mají víc bajtů.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
     }
-  ]
+   ]
+  },
+  {
+   "id": "rust-ch2",
+   "slug": "rust-kapitola-2",
+   "title": "Vlastní typy",
+   "lessons": [
+    {
+     "id": "rust-lesson-05",
+     "slug": "rust-05-structs-a-metody",
+     "title": "Structs a metody",
+     "description": "Definice, impl, associated functions",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "#[derive(Debug, Clone, PartialEq)]\nstruct Kniha {\n    nazev: String,\n    stran: u32,\n}\n\nimpl Kniha {\n    fn nova(nazev: &str, stran: u32) -> Self {\n        Self { nazev: nazev.to_string(), stran }\n    }\n\n    fn je_dlouha(&self) -> bool {\n        self.stran > 300\n    }\n\n    fn pridej_strany(&mut self, kolik: u32) {\n        self.stran += kolik;\n    }\n}\n\nfn main() {\n    let mut k = Kniha::nova(\"Babička\", 280);\n    println!(\"{} {}\", k.nazev, k.je_dlouha());\n    k.pridej_strany(50);\n    println!(\"{} {k:?}\", k.je_dlouha());\n}",
+       "output": "Babička false\ntrue Kniha { nazev: \"Babička\", stran: 330 }"
+      },
+      {
+       "type": "paragraph",
+       "text": "Data popisuje `struct`, chování patří do bloku `impl`."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`&self` metoda jen čte",
+        "`&mut self` metoda mění",
+        "`self` metoda objekt spotřebuje",
+        "bez `self` je to **přidružená funkce**, volá se `Kniha::nova(…)`. Tak se píšou konstruktory."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "`Self` je zkratka za jméno typu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "derive"
+      },
+      {
+       "type": "paragraph",
+       "text": "Překladač doplní běžné schopnosti za tebe:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Debug` výpis přes `{:?}`, přehledněji `{:#?}`",
+        "`Clone` metoda `clone`",
+        "`PartialEq` porovnání `==`",
+        "`Default` výchozí hodnoty"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Úprava kopie"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "#[derive(Debug, Default, Clone)]\nstruct Nastaveni {\n    hlasitost: u8,\n    titulky: bool,\n    jazyk: String,\n}\n\nfn main() {\n    let zaklad = Nastaveni { jazyk: \"cs\".into(), ..Default::default() };\n    let tiche = Nastaveni { titulky: true, ..zaklad.clone() };\n    println!(\"{zaklad:?}\");\n    println!(\"{tiche:?}\");\n}",
+       "output": "Nastaveni { hlasitost: 0, titulky: false, jazyk: \"cs\" }\nNastaveni { hlasitost: 0, titulky: true, jazyk: \"cs\" }"
+      },
+      {
+       "type": "paragraph",
+       "text": "`..zaklad` doplní zbylé vlastnosti."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tuple struct"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "struct Metry(f64);\nstruct Bod(i32, i32);\n\nlet d = Metry(3.5);\nlet b = Bod(1, 2);\nprintln!(\"{} {} {}\", d.0, b.0, b.1);",
+       "output": "3.5 1 2"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Metry` a obyčejné `f64` pak nejde splést."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Vlastnosti jsou mimo svůj modul soukromé. Zpřístupní je `pub`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-05-ex-01",
+       "title": "Obdélník",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Doplň struktuře `Obdelnik` konstruktor `novy`, metody `obsah` a `vejde_se(&self, jiny: &Obdelnik) -> bool` (jiný je v obou rozměrech menší).",
+       "xp": 15,
+       "hint": "`self.sirka > jiny.sirka && self.vyska > jiny.vyska`",
+       "starter": "struct Obdelnik {\n    sirka: u32,\n    vyska: u32,\n}\n\nfn main() {\n    let a = Obdelnik::novy(8, 7);\n    let b = Obdelnik::novy(5, 1);\n    println!(\"{} {} {}\", a.obsah(), a.vejde_se(&b), b.vejde_se(&a));\n}",
+       "modelSolution": "struct Obdelnik {\n    sirka: u32,\n    vyska: u32,\n}\n\nimpl Obdelnik {\n    fn novy(sirka: u32, vyska: u32) -> Self {\n        Self { sirka, vyska }\n    }\n\n    fn obsah(&self) -> u32 {\n        self.sirka * self.vyska\n    }\n\n    fn vejde_se(&self, jiny: &Obdelnik) -> bool {\n        self.sirka > jiny.sirka && self.vyska > jiny.vyska\n    }\n}\n\nfn main() {\n    let a = Obdelnik::novy(8, 7);\n    let b = Obdelnik::novy(5, 1);\n    println!(\"{} {} {}\", a.obsah(), a.vejde_se(&b), b.vejde_se(&a));\n}",
+       "expectedOutput": "56 true false"
+      },
+      {
+       "id": "rust-lesson-05-ex-02",
+       "title": "Počítadlo",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Vytvoř `Pocitadlo` s `Default` a `Debug`. Metoda `zvys` přičte 1, `konec(self) -> u32` objekt spotřebuje a vrátí hodnotu. Nakonec vypiš výsledek po třech zvýšeních.",
+       "xp": 15,
+       "hint": "`#[derive(Debug, Default)]` a `Pocitadlo::default()`.",
+       "starter": "struct Pocitadlo {\n    hodnota: u32,\n}\n\nfn main() {\n    let mut p = Pocitadlo::default();\n    println!(\"{p:?}\");\n}",
+       "modelSolution": "#[derive(Debug, Default)]\nstruct Pocitadlo {\n    hodnota: u32,\n}\n\nimpl Pocitadlo {\n    fn zvys(&mut self) {\n        self.hodnota += 1;\n    }\n\n    fn konec(self) -> u32 {\n        self.hodnota\n    }\n}\n\nfn main() {\n    let mut p = Pocitadlo::default();\n    println!(\"{p:?}\");\n    for _ in 0..3 {\n        p.zvys();\n    }\n    println!(\"{}\", p.konec());\n}",
+       "expectedOutput": "Pocitadlo { hodnota: 0 }\n3"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-05-q-1",
+       "question": "Co potřebuje metoda, která mění vlastnosti?",
+       "options": [
+        "`&self`",
+        "`self`",
+        "`&mut self`"
+       ],
+       "explanation": "A proměnná s objektem musí být `mut`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-05-q-2",
+       "question": "Jak se volá přidružená funkce `nova`?",
+       "options": [
+        "`new Kniha(…)`",
+        "`Kniha::nova(…)`",
+        "`kniha.nova(…)`"
+       ],
+       "explanation": "Nemá parametr `self`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "rust-lesson-05-q-3",
+       "question": "Co umožní `#[derive(Debug)]`?",
+       "options": [
+        "Rychlejší překlad",
+        "Výpis přes `{:?}`",
+        "Krokování programu"
+       ],
+       "explanation": "Pro výpis přes `{}` bys musel napsat vlastní `Display`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "rust-lesson-06",
+     "slug": "rust-06-enums-a-pattern-matching",
+     "title": "Enums a pattern matching",
+     "description": "enum, match, Option, Result",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "`enum` je hodnota, která má jednu z několika podob. Každá může nést vlastní data:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "enum Platba {\n    Hotove,\n    Karta(String),\n    Prevod { ucet: String, symbol: u32 },\n}\n\nfn popis(p: &Platba) -> String {\n    match p {\n        Platba::Hotove => \"hotově\".to_string(),\n        Platba::Karta(cislo) => format!(\"karta končící {cislo}\"),\n        Platba::Prevod { ucet, symbol } => format!(\"převod {ucet}, VS {symbol}\"),\n    }\n}\n\nfn main() {\n    for p in [\n        Platba::Hotove,\n        Platba::Karta(\"4242\".into()),\n        Platba::Prevod { ucet: \"123/0100\".into(), symbol: 77 },\n    ] {\n        println!(\"{}\", popis(&p));\n    }\n}",
+       "output": "hotově\nkarta končící 4242\npřevod 123/0100, VS 77"
+      },
+      {
+       "type": "paragraph",
+       "text": "`match` musí pokrýt **všechny** podoby. Přidáš-li novou, překladač ukáže každé místo, které ji ještě neřeší."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vzory"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "for n in [0, 7, 15, 200, -3] {\n    let popis = match n {\n        0 => \"nula\",\n        1..=9 => \"jednociferné\",\n        x if x < 0 => \"záporné\",\n        10 | 15 | 20 => \"oblíbené\",\n        _ => \"jiné\",\n    };\n    print!(\"{popis}, \");\n}",
+       "output": "nula, jednociferné, oblíbené, jiné, záporné,"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Option: hodnota, nebo nic"
+      },
+      {
+       "type": "paragraph",
+       "text": "Rust nemá `null`. Místo něj je enum `Option` s podobami `Some(hodnota)` a `None`:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let jmena = [\"Eva\", \"Jan\"];\nfor i in [1, 5] {\n    match jmena.get(i) {\n        Some(j) => println!(\"{j}\"),\n        None => println!(\"nikdo\"),\n    }\n}\nprintln!(\"{}\", jmena.first().unwrap_or(&\"nikdo\"));",
+       "output": "Jan\nnikdo\nEva"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dokud prázdný případ nevyřešíš, k hodnotě se nedostaneš. Na něj proto nejde zapomenout."
+      },
+      {
+       "type": "paragraph",
+       "text": "Podobný je `Result` s `Ok(hodnota)` a `Err(chyba)`, má vlastní lekci."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "if let a let else"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když tě zajímá jen jedna podoba:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn dvojnasobek(t: &str) -> i32 {\n    let Ok(n) = t.parse::<i32>() else {\n        return -1;\n    };\n    n * 2\n}\n\nfn main() {\n    let v: Option<i32> = Some(7);\n    if let Some(x) = v {\n        println!(\"mám {x}\");\n    }\n    println!(\"{} {}\", dvojnasobek(\"21\"), dvojnasobek(\"abc\"));\n}",
+       "output": "mám 7\n42 -1"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`unwrap()` na `None` program shodí. V hotovém kódu použij `match`, `unwrap_or` nebo `?`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-06-ex-01",
+       "title": "Tvary",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Vytvoř enum `Tvar` s podobami `Ctverec(f64)` a `Obdelnik { a: f64, b: f64 }` a metodou `obsah`.",
+       "xp": 15,
+       "hint": "`impl Tvar { fn obsah(&self) -> f64 { match self { … } } }`",
+       "starter": "fn main() {\n    let tvary = [Tvar::Ctverec(3.0), Tvar::Obdelnik { a: 2.0, b: 5.5 }];\n    for t in &tvary {\n        println!(\"{}\", t.obsah());\n    }\n}",
+       "modelSolution": "enum Tvar {\n    Ctverec(f64),\n    Obdelnik { a: f64, b: f64 },\n}\n\nimpl Tvar {\n    fn obsah(&self) -> f64 {\n        match self {\n            Tvar::Ctverec(a) => a * a,\n            Tvar::Obdelnik { a, b } => a * b,\n        }\n    }\n}\n\nfn main() {\n    let tvary = [Tvar::Ctverec(3.0), Tvar::Obdelnik { a: 2.0, b: 5.5 }];\n    for t in &tvary {\n        println!(\"{}\", t.obsah());\n    }\n}",
+       "expectedOutput": "9\n11"
+      },
+      {
+       "id": "rust-lesson-06-ex-02",
+       "title": "Bezpečné dělení",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš `vydel(a: i32, b: i32) -> Option<i32>`, která pro nulu vrátí `None`. Výsledky pro (10, 2) a (1, 0) vypiš jako číslo, nebo `nejde`.",
+       "xp": 20,
+       "hint": "`if b == 0 { None } else { Some(a / b) }`",
+       "starter": "fn main() {\n    for (a, b) in [(10, 2), (1, 0)] {\n        println!(\"{}\", a + b);\n    }\n}",
+       "modelSolution": "fn vydel(a: i32, b: i32) -> Option<i32> {\n    if b == 0 { None } else { Some(a / b) }\n}\n\nfn main() {\n    for (a, b) in [(10, 2), (1, 0)] {\n        match vydel(a, b) {\n            Some(v) => println!(\"{v}\"),\n            None => println!(\"nejde\"),\n        }\n    }\n}",
+       "expectedOutput": "5\nnejde"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-06-q-1",
+       "question": "Co používá Rust místo `null`?",
+       "options": [
+        "Nulu",
+        "`nil`",
+        "`Option` s hodnotou `None`"
+       ],
+       "explanation": "Prázdný případ musíš vždy vyřešit.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-06-q-2",
+       "question": "Co se stane, když v `match` chybí jedna podoba enumu?",
+       "options": [
+        "Program nejde přeložit",
+        "Vrátí se `None`",
+        "Podoba se přeskočí"
+       ],
+       "explanation": "Všechny zbylé pokryje `_`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-06-q-3",
+       "question": "Co udělá `unwrap()` na `None`?",
+       "options": [
+        "Nic",
+        "Shodí program",
+        "Vrátí nulu"
+       ],
+       "explanation": "Bezpečnější je `unwrap_or(výchozí)`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "rust-lesson-07",
+     "slug": "rust-07-collections",
+     "title": "Collections",
+     "description": "Vec, HashMap, String, iterators",
+     "xp": 30,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vec"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let mut v = vec![5, 2, 8];\nv.push(1);\nv.sort();\nprintln!(\"{v:?} {} {:?}\", v.len(), v.pop());\nv.retain(|x| x % 2 == 0 || *x == 1);\nprintln!(\"{v:?} {:?} {}\", v.get(9), v.contains(&2));",
+       "output": "[1, 2, 5] 4 Some(8)\n[1, 2] None true"
+      },
+      {
+       "type": "paragraph",
+       "text": "`v[9]` by program shodilo, `v.get(9)` vrátí `None`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Procházení"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let mut jmena = vec![String::from(\"eva\"), String::from(\"jan\")];\nfor j in &jmena {\n    print!(\"{j} \");\n}\nfor j in &mut jmena {\n    j.push('!');\n}\nfor (i, j) in jmena.iter().enumerate() {\n    print!(\"{i}:{j} \");\n}\nfor j in jmena {\n    print!(\"{} \", j.len());\n} // jmena jsou spotřebovaná",
+       "output": "eva jan 0:eva! 1:jan! 4 4"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`&jmena` jen čte",
+        "`&mut jmena` mění na místě",
+        "`jmena` seznam spotřebuje"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "HashMap"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::collections::HashMap;\n\nlet mut sklad: HashMap<&str, i32> = HashMap::new();\nsklad.insert(\"pero\", 10);\nsklad.insert(\"sešit\", 4);\n*sklad.entry(\"pero\").or_insert(0) += 2;\n*sklad.entry(\"guma\").or_insert(0) += 1;\n\nprintln!(\"{:?} {:?}\", sklad.get(\"pero\"), sklad.get(\"křída\"));\nlet mut klice: Vec<_> = sklad.iter().collect();\nklice.sort();\nprintln!(\"{klice:?}\");",
+       "output": "Some(12) None\n[(\"guma\", 1), (\"pero\", 12), (\"sešit\", 4)]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`entry(…).or_insert(0)` vrátí odkaz na hodnotu, a když klíč chybí, nejdřív ho vytvoří."
+      },
+      {
+       "type": "paragraph",
+       "text": "`HashMap` nemá pořadí. Klíče seřazené drží `BTreeMap`. Hodnoty bez opakování ukládá `HashSet`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "String"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let mut s = String::from(\"Rust\");\ns.push_str(\" je\");\nlet s = format!(\"{s} fajn\");\nprintln!(\"{} {}\", s.to_uppercase(), s.replace(\"fajn\", \"rychlý\"));\nlet casti: Vec<&str> = s.split(' ').collect();\nprintln!(\"{casti:?} {}\", casti.join(\"-\"));",
+       "output": "RUST JE FAJN Rust je rychlý\n[\"Rust\", \"je\", \"fajn\"] Rust-je-fajn"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`s[0]` u textu nejde. Rust neví, jestli chceš bajt, nebo písmeno. Řekni to: `s.chars().nth(0)`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-07-ex-01",
+       "title": "Počet slov",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Spočítej výskyty slov ve větě a vypiš je podle abecedy jako `slovo: počet`.",
+       "xp": 15,
+       "hint": "`BTreeMap` klíče řadí sám. `*pocty.entry(slovo).or_insert(0) += 1;`",
+       "starter": "use std::collections::BTreeMap;\n\nfn main() {\n    let veta = \"pes a kočka a pes\";\n    let mut pocty: BTreeMap<&str, i32> = BTreeMap::new();\n}",
+       "modelSolution": "use std::collections::BTreeMap;\n\nfn main() {\n    let veta = \"pes a kočka a pes\";\n    let mut pocty: BTreeMap<&str, i32> = BTreeMap::new();\n    for slovo in veta.split_whitespace() {\n        *pocty.entry(slovo).or_insert(0) += 1;\n    }\n    for (slovo, pocet) in &pocty {\n        println!(\"{slovo}: {pocet}\");\n    }\n}",
+       "expectedOutput": "a: 2\nkočka: 1\npes: 2"
+      },
+      {
+       "id": "rust-lesson-07-ex-02",
+       "title": "Bez opakování",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš funkci `unikatni(v: &[i32]) -> Vec<i32>`, která vrátí čísla bez opakování v původním pořadí.",
+       "xp": 15,
+       "hint": "`HashSet::insert` vrátí `false`, když už hodnotu má.",
+       "starter": "fn unikatni(v: &[i32]) -> Vec<i32> {\n    v.to_vec()\n}\n\nfn main() {\n    println!(\"{:?}\", unikatni(&[3, 1, 3, 2, 1]));\n}",
+       "modelSolution": "use std::collections::HashSet;\n\nfn unikatni(v: &[i32]) -> Vec<i32> {\n    let mut videno = HashSet::new();\n    let mut vysledek = Vec::new();\n    for &x in v {\n        if videno.insert(x) {\n            vysledek.push(x);\n        }\n    }\n    vysledek\n}\n\nfn main() {\n    println!(\"{:?}\", unikatni(&[3, 1, 3, 2, 1]));\n}",
+       "expectedOutput": "[3, 1, 2]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-07-q-1",
+       "question": "Co vrátí `v.get(100)` u krátkého vektoru?",
+       "options": [
+        "`None`",
+        "0",
+        "Spadne"
+       ],
+       "explanation": "Hranaté závorky by program shodily.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-07-q-2",
+       "question": "Co udělá `for x in v` bez `&`?",
+       "options": [
+        "Zkopíruje vektor",
+        "Nejde přeložit",
+        "Vektor spotřebuje, potom už nejde použít"
+       ],
+       "explanation": "Na pouhé čtení použij `&v`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-07-q-3",
+       "question": "Která mapa drží klíče seřazené?",
+       "options": [
+        "`BTreeMap`",
+        "`HashMap`",
+        "`HashSet`"
+       ],
+       "explanation": "Je o něco pomalejší, zato má pořadí.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "rust-lesson-08",
+     "slug": "rust-08-error-handling",
+     "title": "Error handling",
+     "description": "Result, ?, unwrap_or, custom errors",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Rust nemá výjimky. Funkce, která může selhat, vrátí `Result`:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn vek(text: &str) -> Result<u8, std::num::ParseIntError> {\n    text.trim().parse::<u8>()\n}\n\nfn main() {\n    for t in [\"16\", \"abc\", \"300\"] {\n        match vek(t) {\n            Ok(v) => println!(\"věk {v}\"),\n            Err(e) => println!(\"chyba: {e}\"),\n        }\n    }\n}",
+       "output": "věk 16\nchyba: invalid digit found in string\nchyba: number too large to fit in target type"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na možné selhání upozorní už typ funkce. Přehlédnutý `Result` navíc překladač ohlásí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Otazník"
+      },
+      {
+       "type": "paragraph",
+       "text": "`?` rozbalí `Ok`, a při `Err` z funkce hned vrátí chybu volajícímu:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::num::ParseIntError;\n\nfn soucet(a: &str, b: &str) -> Result<i32, ParseIntError> {\n    let a: i32 = a.parse()?;\n    let b: i32 = b.parse()?;\n    Ok(a + b)\n}\n\nfn main() {\n    println!(\"{:?}\", soucet(\"2\", \"3\"));\n    println!(\"{}\", soucet(\"2\", \"x\").is_err());\n}",
+       "output": "Ok(5)\ntrue"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Náhradní hodnota"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let a = \"x\".parse::<i32>().unwrap_or(0);\nlet b = \"x\".parse::<i32>().unwrap_or_else(|e| e.to_string().len() as i32);\nlet c = \"5\".parse::<i32>().map(|n| n * 2).unwrap_or_default();\nprintln!(\"{a} {b} {c}\");",
+       "output": "0 29 10"
+      },
+      {
+       "type": "paragraph",
+       "text": "`unwrap()` a `expect(\"proč\")` při chybě program shodí. Patří do testů a pokusů."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní chyba"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::fmt;\n\n#[derive(Debug, PartialEq)]\nenum ChybaUctu {\n    Nedostatek { chybi: u32 },\n    NeplatnaCastka,\n}\n\nimpl fmt::Display for ChybaUctu {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        match self {\n            Self::Nedostatek { chybi } => write!(f, \"chybí {chybi} Kč\"),\n            Self::NeplatnaCastka => write!(f, \"neplatná částka\"),\n        }\n    }\n}\n\nimpl std::error::Error for ChybaUctu {}\n\nfn vyber(zustatek: u32, kc: u32) -> Result<u32, ChybaUctu> {\n    if kc == 0 {\n        return Err(ChybaUctu::NeplatnaCastka);\n    }\n    zustatek.checked_sub(kc).ok_or(ChybaUctu::Nedostatek { chybi: kc.saturating_sub(zustatek) })\n}\n\nfn main() {\n    println!(\"{:?}\", vyber(100, 30));\n    println!(\"{}\", vyber(100, 250).unwrap_err());\n}",
+       "output": "Ok(70)\nchybí 150 Kč"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když se ve funkci potká víc druhů chyb, vrať `Result<T, Box<dyn std::error::Error>>`. Otazník je převede sám. V praxi pomáhají knihovny `thiserror` a `anyhow`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`panic!` je pro chyby programátora, `Result` pro situace, které nastat mohou: chybějící soubor, špatný vstup, výpadek sítě."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-08-ex-01",
+       "title": "Rozměry",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš `rozmer(t: &str) -> Result<(u32, u32), String>`, která z `\"3x4\"` vrátí `(3, 4)`. Chybí-li `x`, vrátí `Err(\"chybí x\")`, u špatného čísla `Err(\"špatné číslo\")`.",
+       "xp": 15,
+       "hint": "`t.split_once('x').ok_or(\"chybí x\")?` a `.map_err(|_| \"špatné číslo\")?`",
+       "starter": "fn rozmer(t: &str) -> Result<(u32, u32), String> {\n    Ok((0, 0))\n}\n\nfn main() {\n    for t in [\"3x4\", \"34\", \"3xa\"] {\n        println!(\"{:?}\", rozmer(t));\n    }\n}",
+       "modelSolution": "fn rozmer(t: &str) -> Result<(u32, u32), String> {\n    let (a, b) = t.split_once('x').ok_or(\"chybí x\")?;\n    let a = a.parse().map_err(|_| \"špatné číslo\")?;\n    let b = b.parse().map_err(|_| \"špatné číslo\")?;\n    Ok((a, b))\n}\n\nfn main() {\n    for t in [\"3x4\", \"34\", \"3xa\"] {\n        println!(\"{:?}\", rozmer(t));\n    }\n}",
+       "expectedOutput": "Ok((3, 4))\nErr(\"chybí x\")\nErr(\"špatné číslo\")"
+      },
+      {
+       "id": "rust-lesson-08-ex-02",
+       "title": "Sečti, co jde",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Sečti všechna platná čísla ze seznamu textů a spočítej neplatná. Vypiš `součet 15, chyb 2`.",
+       "xp": 20,
+       "hint": "`match t.parse::<i32>() { Ok(n) => soucet += n, Err(_) => chyb += 1 }`",
+       "starter": "fn main() {\n    let vstupy = [\"10\", \"abc\", \"5\", \"\"];\n    let mut soucet = 0;\n    let mut chyb = 0;\n    println!(\"součet {soucet}, chyb {chyb}\");\n}",
+       "modelSolution": "fn main() {\n    let vstupy = [\"10\", \"abc\", \"5\", \"\"];\n    let mut soucet = 0;\n    let mut chyb = 0;\n    for t in vstupy {\n        match t.parse::<i32>() {\n            Ok(n) => soucet += n,\n            Err(_) => chyb += 1,\n        }\n    }\n    println!(\"součet {soucet}, chyb {chyb}\");\n}",
+       "expectedOutput": "součet 15, chyb 2"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-08-q-1",
+       "question": "Co udělá `?` u hodnoty `Err`?",
+       "options": [
+        "Shodí program",
+        "Vrátí chybu z funkce volajícímu",
+        "Chybu zahodí"
+       ],
+       "explanation": "Funkce proto musí sama vracet `Result`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "rust-lesson-08-q-2",
+       "question": "Kdy použít `panic!`?",
+       "options": [
+        "Když uživatel zadá špatné číslo",
+        "Když jde o chybu v programu, ze které se nedá pokračovat",
+        "Když chybí soubor"
+       ],
+       "explanation": "Očekávané potíže patří do `Result`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "rust-lesson-08-q-3",
+       "question": "Co vrátí `\"x\".parse::<i32>().unwrap_or(0)`?",
+       "options": [
+        "Chybu",
+        "0",
+        "`None`"
+       ],
+       "explanation": "`unwrap_or` dodá náhradní hodnotu.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "rust-ch3",
+   "slug": "rust-kapitola-3",
+   "title": "Obecný kód",
+   "lessons": [
+    {
+     "id": "rust-lesson-09",
+     "slug": "rust-09-generics-a-traits",
+     "title": "Generics a traits",
+     "description": "Generic funkce, trait bounds, where",
+     "xp": 40,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Generika"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn posledni<T>(v: &[T]) -> Option<&T> {\n    v.last()\n}\n\n#[derive(Debug)]\nstruct Dvojice<A, B> {\n    a: A,\n    b: B,\n}\n\nfn main() {\n    println!(\"{:?} {:?}\", posledni(&[1, 2, 3]), posledni(&[\"x\"]));\n    println!(\"{:?}\", Dvojice { a: 1, b: \"dva\" });\n}",
+       "output": "Some(3) Some(\"x\")\nDvojice { a: 1, b: \"dva\" }"
+      },
+      {
+       "type": "paragraph",
+       "text": "Překladač vytvoří pro každý typ vlastní verzi, za běhu to nestojí nic."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Traits"
+      },
+      {
+       "type": "paragraph",
+       "text": "**Trait** popisuje schopnost. Je to obdoba rozhraní z jiných jazyků:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "trait Popis {\n    fn nazev(&self) -> String;\n\n    fn popis(&self) -> String {\n        format!(\"<{}>\", self.nazev())\n    }\n}\n\nstruct Pes;\nstruct Auto { znacka: String }\n\nimpl Popis for Pes {\n    fn nazev(&self) -> String { \"pes\".into() }\n}\nimpl Popis for Auto {\n    fn nazev(&self) -> String { self.znacka.clone() }\n    fn popis(&self) -> String { format!(\"auto {}\", self.znacka) }\n}\n\nfn main() {\n    println!(\"{} {}\", Pes.popis(), Auto { znacka: \"Škoda\".into() }.popis());\n}",
+       "output": "<pes> auto Škoda"
+      },
+      {
+       "type": "paragraph",
+       "text": "Metoda s tělem je výchozí a typ ji může přepsat."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Omezení"
+      },
+      {
+       "type": "paragraph",
+       "text": "Obecná funkce smí s hodnotou jen to, co jí slíbíš:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::fmt::{Debug, Display};\n\nfn nejvetsi<T: PartialOrd + Copy>(v: &[T]) -> T {\n    let mut max = v[0];\n    for &x in v {\n        if x > max { max = x; }\n    }\n    max\n}\n\nfn vypis<T, U>(t: T, u: U) -> String\nwhere\n    T: Display,\n    U: Debug,\n{\n    format!(\"{t} {u:?}\")\n}\n\nfn main() {\n    println!(\"{} {}\", nejvetsi(&[3, 9, 4]), nejvetsi(&[1.5, 0.5]));\n    println!(\"{}\", vypis(\"text\", vec![1]));\n}",
+       "output": "9 1.5\ntext [1]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Krátce jde psát `fn f(x: &impl Popis)`. `where` je přehlednější, když je podmínek víc."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Různé typy v jednom seznamu"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "trait Tvar { fn obsah(&self) -> f64; }\nstruct Ctverec(f64);\nstruct Kruh(f64);\nimpl Tvar for Ctverec { fn obsah(&self) -> f64 { self.0 * self.0 } }\nimpl Tvar for Kruh { fn obsah(&self) -> f64 { 3.0 * self.0 * self.0 } }\n\nfn main() {\n    let tvary: Vec<Box<dyn Tvar>> = vec![Box::new(Ctverec(2.0)), Box::new(Kruh(1.0))];\n    println!(\"{}\", tvary.iter().map(|t| t.obsah()).sum::<f64>());\n}",
+       "output": "7"
+      },
+      {
+       "type": "paragraph",
+       "text": "`dyn Tvar` rozhodne až za běhu, která metoda se zavolá."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Cizí trait na cizí typ napojit nejde (třeba `Display` pro `Vec`). Jedno z toho musí být tvoje. Pomůže obalit typ vlastní strukturou."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-09-ex-01",
+       "title": "Vlastní výpis",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš `Display` pro `Cas { h: u32, m: u32 }`, aby se vypsal jako `08:05`.",
+       "xp": 20,
+       "hint": "`write!(f, \"{:02}:{:02}\", self.h, self.m)`",
+       "starter": "use std::fmt;\n\nstruct Cas {\n    h: u32,\n    m: u32,\n}\n\nfn main() {\n    println!(\"{}\", Cas { h: 8, m: 5 });\n}",
+       "modelSolution": "use std::fmt;\n\nstruct Cas {\n    h: u32,\n    m: u32,\n}\n\nimpl fmt::Display for Cas {\n    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {\n        write!(f, \"{:02}:{:02}\", self.h, self.m)\n    }\n}\n\nfn main() {\n    println!(\"{}\", Cas { h: 8, m: 5 });\n}",
+       "expectedOutput": "08:05"
+      },
+      {
+       "id": "rust-lesson-09-ex-02",
+       "title": "Upozornění",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Vytvoř trait `Odesilatel` s metodou `posli(&self, text: &str) -> String` pro `Email` (`E-mail: …`) a `Sms` (`SMS: …`, prvních 5 znaků). Pošli text oběma ze seznamu `Vec<Box<dyn Odesilatel>>`.",
+       "xp": 20,
+       "hint": "`text.chars().take(5).collect::<String>()`",
+       "starter": "struct Email;\nstruct Sms;\n\nfn main() {\n    let kanaly: Vec<Box<dyn Odesilatel>> = vec![Box::new(Email), Box::new(Sms)];\n    for k in &kanaly {\n        println!(\"{}\", k.posli(\"Hotovo, vše běží\"));\n    }\n}",
+       "modelSolution": "trait Odesilatel {\n    fn posli(&self, text: &str) -> String;\n}\n\nstruct Email;\nstruct Sms;\n\nimpl Odesilatel for Email {\n    fn posli(&self, text: &str) -> String {\n        format!(\"E-mail: {text}\")\n    }\n}\n\nimpl Odesilatel for Sms {\n    fn posli(&self, text: &str) -> String {\n        format!(\"SMS: {}\", text.chars().take(5).collect::<String>())\n    }\n}\n\nfn main() {\n    let kanaly: Vec<Box<dyn Odesilatel>> = vec![Box::new(Email), Box::new(Sms)];\n    for k in &kanaly {\n        println!(\"{}\", k.posli(\"Hotovo, vše běží\"));\n    }\n}",
+       "expectedOutput": "E-mail: Hotovo, vše běží\nSMS: Hotov"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-09-q-1",
+       "question": "Co znamená `T: PartialOrd`?",
+       "options": [
+        "`T` je seřazený seznam",
+        "`T` je číslo",
+        "Typ `T` musí jít porovnávat"
+       ],
+       "explanation": "Bez toho by `x > max` nešlo přeložit.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-09-q-2",
+       "question": "K čemu je `dyn Tvar`?",
+       "options": [
+        "K uložení různých typů se stejnou schopností vedle sebe",
+        "K rychlejšímu běhu",
+        "K dědičnosti"
+       ],
+       "explanation": "O metodě se rozhodne až za běhu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-09-q-3",
+       "question": "Co je výchozí metoda traitu?",
+       "options": [
+        "Metoda s tělem, kterou typ může přepsat",
+        "Metoda, kterou nejde změnit",
+        "První metoda v traitu"
+       ],
+       "explanation": "Typ ji dostane zadarmo.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "rust-lesson-10",
+     "slug": "rust-10-lifetimes",
+     "title": "Lifetimes",
+     "description": "'a, lifetime elision, explicit",
+     "xp": 45,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Lifetime** (doba života) je úsek programu, po který reference platí. Většinou ji překladač zjistí sám. Někdy potřebuje pomoc."
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn delsi<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() >= b.len() { a } else { b }\n}\n\nfn main() {\n    let x = String::from(\"dlouhý text\");\n    let vysledek;\n    {\n        let y = String::from(\"krátký\");\n        vysledek = delsi(&x, &y).to_string();\n    }\n    println!(\"{vysledek}\");\n}",
+       "output": "dlouhý text"
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce vrací referenci na `a` nebo `b`, ale na kterou? `'a` říká: výsledek platí jen tak dlouho, dokud platí **oba** vstupy."
+      },
+      {
+       "type": "paragraph",
+       "text": "Bez `to_string()` by se program nepřeložil. Výsledek by mohl ukazovat na `y`, které zaniklo."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Zápis `'a` nic neprodlouží. Jen popisuje, jak spolu reference souvisejí, aby to překladač mohl zkontrolovat."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kdy ho psát nemusíš"
+      },
+      {
+       "type": "paragraph",
+       "text": "Překladač má pravidla, kterým se říká **elision**:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "jeden vstup s referencí: výsledek patří k němu",
+        "metoda s `&self`: výsledek patří k `self`"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn prvni_slovo(s: &str) -> &str {\n    s.split(' ').next().unwrap_or(\"\")\n}\n// totéž celé: fn prvni_slovo<'a>(s: &'a str) -> &'a str\n\nfn main() {\n    println!(\"{}\", prvni_slovo(\"Ahoj světe\"));\n}",
+       "output": "Ahoj"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Struktura s referencí"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "struct Vynatek<'a> {\n    cast: &'a str,\n}\n\nimpl<'a> Vynatek<'a> {\n    fn text(&self) -> &'a str {\n        self.cast\n    }\n}\n\nfn main() {\n    let kniha = String::from(\"Byl jednou jeden král. A měl tři syny.\");\n    let v = Vynatek { cast: kniha.split('.').next().unwrap() };\n    println!(\"{}\", v.text());\n}",
+       "output": "Byl jednou jeden král"
+      },
+      {
+       "type": "paragraph",
+       "text": "Výňatek nesmí přežít knihu, ze které je."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "'static"
+      },
+      {
+       "type": "paragraph",
+       "text": "`&'static str` platí po celý běh programu. Jsou to všechny texty zapsané přímo v kódu."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Bojuješ s dobami života? Ulož do struktury `String` místo `&str`. Kopie krátkého textu skoro nic nestojí a kód se zjednoduší."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-10-ex-01",
+       "title": "Doplň dobu života",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Funkce `kratsi` nejde přeložit. Doplň lifetime.",
+       "xp": 20,
+       "hint": "`fn kratsi<'a>(a: &'a str, b: &'a str) -> &'a str`",
+       "starter": "fn kratsi(a: &str, b: &str) -> &str {\n    if a.len() <= b.len() { a } else { b }\n}\n\nfn main() {\n    println!(\"{}\", kratsi(\"jablko\", \"hruška\"));\n    println!(\"{}\", kratsi(\"Rust\", \"C\"));\n}",
+       "modelSolution": "fn kratsi<'a>(a: &'a str, b: &'a str) -> &'a str {\n    if a.len() <= b.len() { a } else { b }\n}\n\nfn main() {\n    println!(\"{}\", kratsi(\"jablko\", \"hruška\"));\n    println!(\"{}\", kratsi(\"Rust\", \"C\"));\n}",
+       "expectedOutput": "jablko\nC"
+      },
+      {
+       "id": "rust-lesson-10-ex-02",
+       "title": "Čtečka slov",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Struktura `Ctecka` drží referenci na text a metoda `dalsi` vrací postupně jeho slova. Doplň lifetimes a tělo metody.",
+       "xp": 25,
+       "hint": "`struct Ctecka<'a> { zbytek: &'a str }`. Rozděl přes `split_once(' ')`.",
+       "starter": "struct Ctecka {\n    zbytek: &str,\n}\n\nfn main() {\n    let mut c = Ctecka { zbytek: \"jedna dvě tři\" };\n    while let Some(slovo) = c.dalsi() {\n        println!(\"{slovo}\");\n    }\n}",
+       "modelSolution": "struct Ctecka<'a> {\n    zbytek: &'a str,\n}\n\nimpl<'a> Ctecka<'a> {\n    fn dalsi(&mut self) -> Option<&'a str> {\n        if self.zbytek.is_empty() {\n            return None;\n        }\n        match self.zbytek.split_once(' ') {\n            Some((slovo, zbytek)) => {\n                self.zbytek = zbytek;\n                Some(slovo)\n            }\n            None => {\n                let slovo = self.zbytek;\n                self.zbytek = \"\";\n                Some(slovo)\n            }\n        }\n    }\n}\n\nfn main() {\n    let mut c = Ctecka { zbytek: \"jedna dvě tři\" };\n    while let Some(slovo) = c.dalsi() {\n        println!(\"{slovo}\");\n    }\n}",
+       "expectedOutput": "jedna\ndvě\ntři"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-10-q-1",
+       "question": "Prodlouží `'a` život hodnoty?",
+       "options": [
+        "Jen u textů",
+        "Ano",
+        "Ne, jen popisuje vztah mezi referencemi"
+       ],
+       "explanation": "Kontroluje ho překladač, za běhu neexistuje.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-10-q-2",
+       "question": "Kdy lifetime psát nemusíš?",
+       "options": [
+        "Když má funkce jediný vstup s referencí",
+        "Když funkce nic nevrací a má dva vstupy s různou dobou",
+        "Nikdy"
+       ],
+       "explanation": "Výsledek se přiřadí k tomu jedinému vstupu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-10-q-3",
+       "question": "Co je `&'static str`?",
+       "options": [
+        "Text platný po celý běh programu",
+        "Text ve statické třídě",
+        "Text, který nejde vypsat"
+       ],
+       "explanation": "Například každý text zapsaný v kódu.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "rust-lesson-11",
+     "slug": "rust-11-closures-a-iterátory",
+     "title": "Closures a iterátory",
+     "description": "Fn, map, filter, fold",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Closure** je funkce bez jména, která vidí proměnné kolem sebe:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let sleva = 20;\nlet po_sleve = |cena: i32| cena * (100 - sleva) / 100;\nprintln!(\"{} {}\", po_sleve(500), po_sleve(50));\n\nlet mut pocet = 0;\nlet mut zvys = || pocet += 1;\nzvys();\nzvys();\nprintln!(\"{pocet}\");",
+       "output": "400 40\n2"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Druhy"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Fn` okolí jen čte",
+        "`FnMut` okolí mění",
+        "`FnOnce` něco spotřebuje, jde zavolat jen jednou"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "fn dvakrat(f: impl Fn(i32) -> i32, x: i32) -> i32 {\n    f(f(x))\n}\n\nfn nasobic(n: i32) -> impl Fn(i32) -> i32 {\n    move |x| x * n\n}\n\nfn main() {\n    println!(\"{} {}\", dvakrat(|x| x + 3, 10), nasobic(5)(4));\n}",
+       "output": "16 20"
+      },
+      {
+       "type": "paragraph",
+       "text": "`move` přesune proměnné dovnitř. Je potřeba, když closure přežije funkci, ve které vznikla, nebo běží v jiném vlákně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Iterátory"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let c = vec![5, 2, 8, 1, 9, 4];\nlet v: Vec<i32> = c.iter().filter(|x| **x % 2 == 0).map(|x| x * 10).collect();\nprintln!(\"{v:?}\");\nprintln!(\"{} {:?} {}\", c.iter().sum::<i32>(), c.iter().max(), c.iter().any(|&x| x > 8));\nprintln!(\"{}\", c.iter().fold(String::new(), |t, x| t + &x.to_string()));",
+       "output": "[20, 80, 40]\n29 Some(9) true\n528194"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`filter` vybere, `map` změní",
+        "`fold` skládá vše do jedné hodnoty",
+        "`collect` uloží do kolekce, jejíž typ určíš"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Iterátory jsou **líné**. Bez `collect`, `sum`, `for` nebo jiného ukončení se neprovede nic. Překladač na to upozorní."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Další užitečné"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let jmena = [\"Eva\", \"Jan\", \"Iva\"];\nlet body = [90, 70, 85];\nlet nejlepsi = jmena.iter().zip(body).filter(|(_, b)| *b > 80).map(|(j, _)| *j).collect::<Vec<_>>();\nprintln!(\"{nejlepsi:?}\");\nprintln!(\"{:?}\", (1..=10).step_by(3).collect::<Vec<_>>());\nprintln!(\"{:?}\", [\"1\", \"x\", \"3\"].iter().filter_map(|t| t.parse::<i32>().ok()).collect::<Vec<_>>());\nprintln!(\"{:?}\", [\"1\", \"x\"].iter().map(|t| t.parse::<i32>().ok()).collect::<Option<Vec<_>>>());",
+       "output": "[\"Eva\", \"Iva\"]\n[1, 4, 7, 10]\n[1, 3]\nNone"
+      },
+      {
+       "type": "paragraph",
+       "text": "Řetěz iterátorů bývá stejně rychlý jako ručně psaná smyčka."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-11-ex-01",
+       "title": "Součet druhých mocnin",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Jedním řetězem spočítej součet druhých mocnin lichých čísel od 1 do 10.",
+       "xp": 15,
+       "hint": "`(1..=10).filter(|n| n % 2 == 1).map(|n| n * n).sum()`",
+       "starter": "fn main() {\n    let vysledek: i32 = 0;\n    println!(\"{vysledek}\");\n}",
+       "modelSolution": "fn main() {\n    let vysledek: i32 = (1..=10).filter(|n| n % 2 == 1).map(|n| n * n).sum();\n    println!(\"{vysledek}\");\n}",
+       "expectedOutput": "165"
+      },
+      {
+       "id": "rust-lesson-11-ex-02",
+       "title": "Vlastní filtr",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš funkci `vyber(v: &[i32], f: impl Fn(i32) -> bool) -> Vec<i32>` a použij ji na čísla větší než proměnná `hranice`.",
+       "xp": 20,
+       "hint": "`v.iter().copied().filter(|x| f(*x)).collect()`",
+       "starter": "fn main() {\n    let v = [3, 8, 12, 5];\n    let hranice = 4;\n    println!(\"{v:?} {hranice}\");\n}",
+       "modelSolution": "fn vyber(v: &[i32], f: impl Fn(i32) -> bool) -> Vec<i32> {\n    v.iter().copied().filter(|x| f(*x)).collect()\n}\n\nfn main() {\n    let v = [3, 8, 12, 5];\n    let hranice = 4;\n    println!(\"{:?}\", vyber(&v, |x| x > hranice));\n}",
+       "expectedOutput": "[8, 12, 5]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-11-q-1",
+       "question": "Co udělá samotné `v.iter().map(|x| x + 1);`?",
+       "options": [
+        "Vypíše čísla",
+        "Zvýší čísla ve vektoru",
+        "Nic, chybí ukončení"
+       ],
+       "explanation": "Iterátory pracují, až když výsledek někdo chce.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-11-q-2",
+       "question": "K čemu je `move` před closure?",
+       "options": [
+        "Přesune použité proměnné dovnitř",
+        "Spustí ji v jiném vlákně",
+        "Zrychlí ji"
+       ],
+       "explanation": "Closure pak může přežít funkci, kde vznikla.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-11-q-3",
+       "question": "Která closure jde zavolat jen jednou?",
+       "options": [
+        "`FnMut`",
+        "`Fn`",
+        "`FnOnce`"
+       ],
+       "explanation": "Při volání něco spotřebuje.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "rust-ch4",
+   "slug": "rust-kapitola-4",
+   "title": "Pokročilý Rust",
+   "lessons": [
+    {
+     "id": "rust-lesson-12",
+     "slug": "rust-12-smart-pointers",
+     "title": "Smart pointers",
+     "description": "Box, Rc, RefCell, Arc, Mutex",
+     "xp": 35,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Box: hodnota na haldě"
+      },
+      {
+       "type": "paragraph",
+       "text": "Potřebuješ ho, když typ obsahuje sám sebe, nebo pro `dyn Trait`:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "enum Seznam {\n    Prvek(i32, Box<Seznam>),\n    Konec,\n}\nuse Seznam::*;\n\nfn soucet(s: &Seznam) -> i32 {\n    match s {\n        Prvek(x, dalsi) => x + soucet(dalsi),\n        Konec => 0,\n    }\n}\n\nfn main() {\n    let s = Prvek(1, Box::new(Prvek(2, Box::new(Prvek(3, Box::new(Konec))))));\n    println!(\"{}\", soucet(&s));\n}",
+       "output": "6"
+      },
+      {
+       "type": "paragraph",
+       "text": "Bez `Box` by měl typ nekonečnou velikost."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rc: víc vlastníků"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::rc::Rc;\n\nlet a = Rc::new(String::from(\"společné\"));\nlet b = Rc::clone(&a);\nprintln!(\"{} {} {}\", a, b.len(), Rc::strong_count(&a));\ndrop(b);\nprintln!(\"{}\", Rc::strong_count(&a));",
+       "output": "společné 10 2\n1"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Rc::clone` data nekopíruje, jen zvýší počet vlastníků. Obsah jde jen číst."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "RefCell: kontrola za běhu"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dovolí měnit obsah i přes obyčejnou referenci. Pravidla půjčování hlídá až při běhu:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::cell::RefCell;\nuse std::rc::Rc;\n\nlet ucet = Rc::new(RefCell::new(100));\nlet karta = Rc::clone(&ucet);\n*karta.borrow_mut() -= 30;\nprintln!(\"{}\", ucet.borrow());",
+       "output": "70"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Dvě současná `borrow_mut()` program shodí. `RefCell` ber, až když to s běžnými referencemi nejde."
+      },
+      {
+       "type": "paragraph",
+       "text": "Dva objekty, které se drží přes `Rc` navzájem, se nikdy neuvolní. Jeden směr udělej `Weak`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Arc a Mutex: mezi vlákny"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Arc` je `Rc` bezpečné pro vlákna. `Mutex` pustí k datům jen jedno najednou:"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::sync::{Arc, Mutex};\nuse std::thread;\n\nlet pocet = Arc::new(Mutex::new(0));\nlet vlakna: Vec<_> = (0..4)\n    .map(|_| {\n        let pocet = Arc::clone(&pocet);\n        thread::spawn(move || {\n            for _ in 0..1000 {\n                *pocet.lock().unwrap() += 1;\n            }\n        })\n    })\n    .collect();\nfor v in vlakna {\n    v.join().unwrap();\n}\nprintln!(\"{}\", *pocet.lock().unwrap());",
+       "output": "4000"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zámek se odemkne sám, když jeho strážce zanikne. S `Rc` by se program nepřeložil. Souboj vláken o data tak Rust zachytí ještě před spuštěním."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-12-ex-01",
+       "title": "Sdílený deník",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Dva zapisovatelé sdílejí jeden seznam zpráv. Doplň typy `Rc<RefCell<Vec<String>>>` a metodu `zapis`.",
+       "xp": 15,
+       "hint": "`self.denik.borrow_mut().push(format!(\"{}: {text}\", self.jmeno));`",
+       "starter": "use std::cell::RefCell;\nuse std::rc::Rc;\n\nstruct Zapisovatel {\n    jmeno: String,\n}\n\nfn main() {\n    let denik = Rc::new(RefCell::new(Vec::new()));\n    let a = Zapisovatel { jmeno: \"Eva\".into(), denik: Rc::clone(&denik) };\n    let b = Zapisovatel { jmeno: \"Jan\".into(), denik: Rc::clone(&denik) };\n    a.zapis(\"začínám\");\n    b.zapis(\"taky\");\n    println!(\"{:?}\", denik.borrow());\n}",
+       "modelSolution": "use std::cell::RefCell;\nuse std::rc::Rc;\n\nstruct Zapisovatel {\n    jmeno: String,\n    denik: Rc<RefCell<Vec<String>>>,\n}\n\nimpl Zapisovatel {\n    fn zapis(&self, text: &str) {\n        self.denik.borrow_mut().push(format!(\"{}: {text}\", self.jmeno));\n    }\n}\n\nfn main() {\n    let denik = Rc::new(RefCell::new(Vec::new()));\n    let a = Zapisovatel { jmeno: \"Eva\".into(), denik: Rc::clone(&denik) };\n    let b = Zapisovatel { jmeno: \"Jan\".into(), denik: Rc::clone(&denik) };\n    a.zapis(\"začínám\");\n    b.zapis(\"taky\");\n    println!(\"{:?}\", denik.borrow());\n}",
+       "expectedOutput": "[\"Eva: začínám\", \"Jan: taky\"]"
+      },
+      {
+       "id": "rust-lesson-12-ex-02",
+       "title": "Součet ve vláknech",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Čtyři vlákna mají do společného součtu přičíst čísla 1 až 4 vynásobená stem. Použij `Arc<Mutex<i32>>`.",
+       "xp": 20,
+       "hint": "Před `thread::spawn(move || …)` si vytvoř `Arc::clone(&soucet)`.",
+       "starter": "use std::thread;\n\nfn main() {\n    let mut soucet = 0;\n    let mut vlakna = Vec::new();\n    for i in 1..=4 {\n        vlakna.push(thread::spawn(move || i * 100));\n    }\n    for v in vlakna {\n        v.join().unwrap();\n    }\n    println!(\"{soucet}\");\n}",
+       "modelSolution": "use std::sync::{Arc, Mutex};\nuse std::thread;\n\nfn main() {\n    let soucet = Arc::new(Mutex::new(0));\n    let mut vlakna = Vec::new();\n    for i in 1..=4 {\n        let soucet = Arc::clone(&soucet);\n        vlakna.push(thread::spawn(move || {\n            *soucet.lock().unwrap() += i * 100;\n        }));\n    }\n    for v in vlakna {\n        v.join().unwrap();\n    }\n    println!(\"{}\", *soucet.lock().unwrap());\n}",
+       "expectedOutput": "1000"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-12-q-1",
+       "question": "Co udělá `Rc::clone(&a)`?",
+       "options": [
+        "Zkopíruje data",
+        "Přidá dalšího vlastníka týchž dat",
+        "Přesune data"
+       ],
+       "explanation": "Data se uvolní s posledním vlastníkem.",
+       "correctIndex": 1
+      },
+      {
+       "id": "rust-lesson-12-q-2",
+       "question": "Čím se liší `Rc` a `Arc`?",
+       "options": [
+        "`Arc` je bezpečné mezi vlákny",
+        "`Arc` jde měnit",
+        "`Rc` je novější"
+       ],
+       "explanation": "Za bezpečnost platíš o trochu pomalejším počítáním.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-12-q-3",
+       "question": "Kdy `RefCell` kontroluje pravidla půjčování?",
+       "options": [
+        "Při překladu",
+        "Za běhu",
+        "Nikdy"
+       ],
+       "explanation": "Porušení program shodí.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "rust-lesson-13",
+     "slug": "rust-13-asyncawait",
+     "title": "Async/await",
+     "description": "async, await, tokio, futures",
+     "xp": 45,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Server obsluhuje tisíce klientů a většinu času čeká na síť. `async` dovolí čekat na mnoho věcí v pár vláknech."
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::pin::pin;\nuse std::task::{Context, Poll, Waker};\n\nasync fn cena(kusu: u32) -> u32 {\n    kusu * 45\n}\n\nasync fn ucet() -> u32 {\n    let a = cena(2).await;\n    let b = cena(1).await;\n    a + b\n}\n\n// nejjednodušší možný spouštěč, jen pro ukázku\nfn spust<F: Future>(f: F) -> F::Output {\n    let mut f = pin!(f);\n    let mut cx = Context::from_waker(Waker::noop());\n    loop {\n        if let Poll::Ready(v) = f.as_mut().poll(&mut cx) {\n            return v;\n        }\n    }\n}\n\nfn main() {\n    println!(\"{}\", spust(ucet()));\n}",
+       "output": "135"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`async fn` vrátí **future**, příslib výsledku",
+        "`.await` na výsledek počká a mezitím pustí ke slovu jiné úlohy",
+        "future sama **nic nedělá**, musí ji někdo spustit"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Zavolat `cena(2);` bez `.await` neudělá vůbec nic. Překladač tě na to upozorní."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tokio"
+      },
+      {
+       "type": "paragraph",
+       "text": "Rust sám spouštěč nemá. Nejrozšířenější je knihovna **tokio**:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "cargo add tokio --features full"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::time::Duration;\nuse tokio::time::sleep;\n\nasync fn stahni(co: &str) -> String {\n    sleep(Duration::from_millis(200)).await;\n    format!(\"staženo {co}\")\n}\n\n#[tokio::main]\nasync fn main() {\n    let (a, b) = tokio::join!(stahni(\"kurzy\"), stahni(\"lekce\"));\n    println!(\"{a}, {b}\"); // celkem 200 ms, ne 400\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "`tokio::join!` spustí obojí zároveň. Dva `await` pod sebou by čekaly postupně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Samostatné úlohy"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "let uloha = tokio::spawn(async move {\n    stahni(\"obrázek\").await\n});\nlet vysledek = uloha.await.unwrap();\n\ntokio::select! {\n    v = stahni(\"data\") => println!(\"{v}\"),\n    _ = sleep(Duration::from_secs(1)) => println!(\"vypršel čas\"),\n}"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`spawn` běží na pozadí, proto potřebuje `move`",
+        "`select!` vezme, co skončí první, zbytek zruší"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "V `async` kódu nepoužívej `std::thread::sleep` ani dlouhé výpočty. Zablokují vlákno i všem ostatním úlohám. Na výpočty je `tokio::task::spawn_blocking`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "`async` se hodí na čekání (síť, soubory). Na výpočty jsou lepší obyčejná vlákna."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-13-ex-01",
+       "title": "Zároveň",
+       "type": "code",
+       "language": "rust",
+       "run": "fill",
+       "task": "Napiš řádek, který pomocí tokio spustí `stahni(\"a\")` a `stahni(\"b\")` zároveň a výsledky uloží do `x` a `y`.",
+       "xp": 20,
+       "hint": "`let (x, y) = tokio::join!(…, …);`",
+       "modelSolution": "let (x, y) = tokio::join!(stahni(\"a\"), stahni(\"b\"));",
+       "accept": [
+        "let (x, y) = tokio::join!(stahni(\"a\"), stahni(\"b\"));"
+       ]
+      },
+      {
+       "id": "rust-lesson-13-ex-02",
+       "title": "Doplň čekání",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Program nejde přeložit: `cena` vrací jen příslib a nikdo na něj nečeká. Doplň `async` a `.await`.",
+       "xp": 25,
+       "hint": "`async fn soucet() -> u32 { cena(1).await + cena(2).await }`",
+       "starter": "use std::pin::pin;\nuse std::task::{Context, Poll, Waker};\n\nasync fn cena(kusu: u32) -> u32 {\n    kusu * 10\n}\n\nfn soucet() -> u32 {\n    cena(1) + cena(2)\n}\n\nfn spust<F: Future>(f: F) -> F::Output {\n    let mut f = pin!(f);\n    let mut cx = Context::from_waker(Waker::noop());\n    loop {\n        if let Poll::Ready(v) = f.as_mut().poll(&mut cx) {\n            return v;\n        }\n    }\n}\n\nfn main() {\n    println!(\"{}\", spust(soucet()));\n}",
+       "modelSolution": "use std::pin::pin;\nuse std::task::{Context, Poll, Waker};\n\nasync fn cena(kusu: u32) -> u32 {\n    kusu * 10\n}\n\nasync fn soucet() -> u32 {\n    cena(1).await + cena(2).await\n}\n\nfn spust<F: Future>(f: F) -> F::Output {\n    let mut f = pin!(f);\n    let mut cx = Context::from_waker(Waker::noop());\n    loop {\n        if let Poll::Ready(v) = f.as_mut().poll(&mut cx) {\n            return v;\n        }\n    }\n}\n\nfn main() {\n    println!(\"{}\", spust(soucet()));\n}",
+       "expectedOutput": "30"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-13-q-1",
+       "question": "Co udělá volání `async` funkce bez `.await`?",
+       "options": [
+        "Program spadne",
+        "Spustí se na pozadí",
+        "Nic, vznikne jen future"
+       ],
+       "explanation": "Spustí ji až `.await` nebo spouštěč.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-13-q-2",
+       "question": "K čemu je tokio?",
+       "options": [
+        "Spouští a střídá asynchronní úlohy",
+        "Je to databáze",
+        "Nahrazuje cargo"
+       ],
+       "explanation": "Standardní knihovna vlastní spouštěč nemá.",
+       "correctIndex": 0
+      },
+      {
+       "id": "rust-lesson-13-q-3",
+       "question": "Na co se `async` nehodí?",
+       "options": [
+        "Na server s mnoha klienty",
+        "Na stahování ze sítě",
+        "Na dlouhé výpočty"
+       ],
+       "explanation": "Výpočet by zablokoval vlákno ostatním.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "rust-ch5",
+   "slug": "rust-kapitola-5",
+   "title": "Závěrečný projekt",
+   "lessons": [
+    {
+     "id": "rust-lesson-14",
+     "slug": "rust-14-malý-projekt",
+     "title": "Malý projekt",
+     "description": "CLI nástroj",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš nástroj `hledej`: najde v souboru řádky s hledaným textem, jako známý `grep`."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "hledej -i -n chyba server.log"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návrh"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Nastaveni` co, kde a s jakými přepínači",
+        "`Nastaveni::z_argumentu` z argumentů udělá nastavení, nebo chybu",
+        "`hledej` čistá funkce: text dovnitř, řádky ven",
+        "`main` jen čte soubor, vypisuje a vrací kód"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Hledání tak otestuješ bez souborů."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "main"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "use std::{env, fs, process};\n\nfn main() {\n    let n = Nastaveni::z_argumentu(env::args().skip(1)).unwrap_or_else(|e| {\n        eprintln!(\"hledej: {e}\");\n        process::exit(2);\n    });\n    let text = fs::read_to_string(&n.soubor).unwrap_or_else(|e| {\n        eprintln!(\"hledej: {}: {e}\", n.soubor);\n        process::exit(2);\n    });\n    let radky = hledej(&n, &text);\n    for r in &radky {\n        println!(\"{r}\");\n    }\n    process::exit(if radky.is_empty() { 1 } else { 0 });\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Chyby patří na `eprintln!`, aby se nepletly do výstupu. Kód 0 znamená nalezeno, 1 nenalezeno, 2 chyba. Stejně to dělá `grep`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Testy"
+      },
+      {
+       "type": "code",
+       "language": "rust",
+       "code": "#[cfg(test)]\nmod testy {\n    use super::*;\n\n    #[test]\n    fn najde_bez_ohledu_na_velikost() {\n        let n = Nastaveni { hledany: \"CHYBA\".into(), ignoruj: true, ..Default::default() };\n        assert_eq!(hledej(&n, \"ok\\nchyba 5\"), [\"chyba 5\"]);\n    }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Spustíš je příkazem `cargo test`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Hledání (první cvičení).",
+        "Argumenty (druhé cvičení).",
+        "`main` podle ukázky výš.",
+        "Hledání ve více souborech a složkách.",
+        "Knihovny: `clap` na argumenty, `regex` na vzory.",
+        "Instalace: `cargo install --path .`"
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "rust-lesson-14-ex-01",
+       "title": "1. Hledání",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš `hledej(n: &Nastaveni, text: &str) -> Vec<String>`. Při `ignoruj` nezáleží na velikosti písmen, při `cisla` má řádek předponu `číslo:` (od 1).",
+       "xp": 50,
+       "hint": "`text.lines().enumerate().filter(…).map(…).collect()`",
+       "starter": "#[derive(Default)]\nstruct Nastaveni {\n    hledany: String,\n    ignoruj: bool,\n    cisla: bool,\n}\n\nfn main() {\n    let text = \"Start serveru\\nChyba: disk\\nvše ok\\nchyba: síť\";\n    let mut n = Nastaveni { hledany: \"chyba\".into(), ..Default::default() };\n    println!(\"{:?}\", hledej(&n, text));\n    n.ignoruj = true;\n    n.cisla = true;\n    println!(\"{:?}\", hledej(&n, text));\n}",
+       "modelSolution": "#[derive(Default)]\nstruct Nastaveni {\n    hledany: String,\n    ignoruj: bool,\n    cisla: bool,\n}\n\nfn hledej(n: &Nastaveni, text: &str) -> Vec<String> {\n    let hledany = if n.ignoruj { n.hledany.to_lowercase() } else { n.hledany.clone() };\n    text.lines()\n        .enumerate()\n        .filter(|(_, r)| {\n            if n.ignoruj {\n                r.to_lowercase().contains(&hledany)\n            } else {\n                r.contains(&hledany)\n            }\n        })\n        .map(|(i, r)| if n.cisla { format!(\"{}:{r}\", i + 1) } else { r.to_string() })\n        .collect()\n}\n\nfn main() {\n    let text = \"Start serveru\\nChyba: disk\\nvše ok\\nchyba: síť\";\n    let mut n = Nastaveni { hledany: \"chyba\".into(), ..Default::default() };\n    println!(\"{:?}\", hledej(&n, text));\n    n.ignoruj = true;\n    n.cisla = true;\n    println!(\"{:?}\", hledej(&n, text));\n}",
+       "expectedOutput": "[\"chyba: síť\"]\n[\"2:Chyba: disk\", \"4:chyba: síť\"]"
+      },
+      {
+       "id": "rust-lesson-14-ex-02",
+       "title": "2. Argumenty",
+       "type": "code",
+       "language": "rust",
+       "run": "local",
+       "task": "Napiš `z_argumentu(args: &[&str]) -> Result<Nastaveni, String>`. Zná `-i` a `-n`, neznámý přepínač vrátí `neznámý přepínač -x`. Hledaný text a soubor jsou povinné, jinak `chybí hledaný text` nebo `chybí soubor`.",
+       "xp": 50,
+       "hint": "Přepínače poznáš přes `starts_with('-')`, ostatní argumenty sbírej do vektoru.",
+       "starter": "#[derive(Debug, Default)]\nstruct Nastaveni {\n    hledany: String,\n    soubor: String,\n    ignoruj: bool,\n    cisla: bool,\n}\n\nfn z_argumentu(args: &[&str]) -> Result<Nastaveni, String> {\n    Ok(Nastaveni::default())\n}\n\nfn main() {\n    for a in [vec![\"-i\", \"chyba\", \"a.log\"], vec![\"chyba\"], vec![], vec![\"-x\", \"a\", \"b\"]] {\n        match z_argumentu(&a) {\n            Ok(n) => println!(\"{n:?}\"),\n            Err(e) => println!(\"{e}\"),\n        }\n    }\n}",
+       "modelSolution": "#[derive(Debug, Default)]\nstruct Nastaveni {\n    hledany: String,\n    soubor: String,\n    ignoruj: bool,\n    cisla: bool,\n}\n\nfn z_argumentu(args: &[&str]) -> Result<Nastaveni, String> {\n    let mut n = Nastaveni::default();\n    let mut ostatni = Vec::new();\n    for &a in args {\n        match a {\n            \"-i\" => n.ignoruj = true,\n            \"-n\" => n.cisla = true,\n            _ if a.starts_with('-') => return Err(format!(\"neznámý přepínač {a}\")),\n            _ => ostatni.push(a),\n        }\n    }\n    n.hledany = ostatni.first().ok_or(\"chybí hledaný text\")?.to_string();\n    n.soubor = ostatni.get(1).ok_or(\"chybí soubor\")?.to_string();\n    Ok(n)\n}\n\nfn main() {\n    for a in [vec![\"-i\", \"chyba\", \"a.log\"], vec![\"chyba\"], vec![], vec![\"-x\", \"a\", \"b\"]] {\n        match z_argumentu(&a) {\n            Ok(n) => println!(\"{n:?}\"),\n            Err(e) => println!(\"{e}\"),\n        }\n    }\n}",
+       "expectedOutput": "Nastaveni { hledany: \"chyba\", soubor: \"a.log\", ignoruj: true, cisla: false }\nchybí soubor\nchybí hledaný text\nneznámý přepínač -x"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "rust-lesson-14-q-1",
+       "question": "Proč `hledej` nedostává název souboru, ale text?",
+       "options": [
+        "Rust neumí číst soubory ve funkcích",
+        "Je to rychlejší",
+        "Jde otestovat bez souborů"
+       ],
+       "explanation": "Čtení a výpis zůstanou v `main`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-14-q-2",
+       "question": "Kam patří chybové zprávy nástroje?",
+       "options": [
+        "`println!`",
+        "Do souboru",
+        "`eprintln!`"
+       ],
+       "explanation": "Výstup pak jde bezpečně předat dalšímu programu.",
+       "correctIndex": 2
+      },
+      {
+       "id": "rust-lesson-14-q-3",
+       "question": "Co znamená kód 0 při ukončení?",
+       "options": [
+        "Chybu",
+        "Úspěch",
+        "Prázdný soubor"
+       ],
+       "explanation": "Skripty podle něj poznají, jestli mají pokračovat.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }
