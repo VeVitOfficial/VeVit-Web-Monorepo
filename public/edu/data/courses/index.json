@@ -1811,12 +1811,32 @@
   "totalXP": 480,
   "totalLessons": 14,
   "language": "Go",
-  "chapterCount": 1,
+  "chapterCount": 5,
   "chapters": [
    {
     "id": "go-ch1",
-    "slug": "go-kurz",
-    "title": "Kompletní kurz Go"
+    "slug": "go-kapitola-1",
+    "title": "Základy"
+   },
+   {
+    "id": "go-ch2",
+    "slug": "go-kapitola-2",
+    "title": "Vlastní typy"
+   },
+   {
+    "id": "go-ch3",
+    "slug": "go-kapitola-3",
+    "title": "Souběžnost"
+   },
+   {
+    "id": "go-ch4",
+    "slug": "go-kapitola-4",
+    "title": "Chyby, web a testy"
+   },
+   {
+    "id": "go-ch5",
+    "slug": "go-kapitola-5",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [
