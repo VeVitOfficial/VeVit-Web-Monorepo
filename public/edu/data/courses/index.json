@@ -1293,12 +1293,27 @@
   "totalXP": 460,
   "totalLessons": 15,
   "language": "Dockerfile",
-  "chapterCount": 1,
+  "chapterCount": 4,
   "chapters": [
    {
     "id": "docker-ch1",
-    "slug": "docker-kurz",
-    "title": "Kompletní kurz Docker"
+    "slug": "docker-kapitola-1",
+    "title": "Základy"
+   },
+   {
+    "id": "docker-ch2",
+    "slug": "docker-kapitola-2",
+    "title": "Data a síť"
+   },
+   {
+    "id": "docker-ch3",
+    "slug": "docker-kapitola-3",
+    "title": "Produkce"
+   },
+   {
+    "id": "docker-ch4",
+    "slug": "docker-kapitola-4",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [

@@ -1336,7 +1336,7 @@ on: push
 ```
 ```prijmi
 /on: ?(push|\[ ?push ?\])/
-/on: push:/
+/on:\npush:/
 ```
 
 !![fill:yaml] Krok s testy

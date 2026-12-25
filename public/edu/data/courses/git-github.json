@@ -1661,7 +1661,7 @@
        "modelSolution": "on: push",
        "accept": [
         "/on: ?(push|\\[ ?push ?\\])/",
-        "/on: push:/"
+        "/on:\\npush:/"
        ]
       },
       {

@@ -1,1538 +1,2271 @@
 {
-  "id": "prog-docker",
-  "slug": "docker",
-  "title": "Docker",
-  "description": "Kontejnerizace aplikací — Dockerfile, volumes, networking, Compose a orchestrace.",
-  "longDescription": "Docker revolučně změnil způsob, jakým nasazujeme aplikace.",
-  "category": "programovani",
-  "color": "#2496ed",
-  "icon": "Container",
-  "difficulty": "advanced",
-  "totalXP": 460,
-  "totalLessons": 15,
-  "language": "Dockerfile",
-  "chapters": [
+ "id": "prog-docker",
+ "slug": "docker",
+ "title": "Docker",
+ "description": "Kontejnerizace aplikací — Dockerfile, volumes, networking, Compose a orchestrace.",
+ "longDescription": "Docker revolučně změnil způsob, jakým nasazujeme aplikace.",
+ "category": "programovani",
+ "color": "#2496ed",
+ "icon": "Container",
+ "difficulty": "advanced",
+ "totalXP": 460,
+ "totalLessons": 15,
+ "language": "Dockerfile",
+ "chapters": [
+  {
+   "id": "docker-ch1",
+   "slug": "docker-kapitola-1",
+   "title": "Základy",
+   "lessons": [
     {
-      "id": "docker-ch1",
-      "slug": "docker-kurz",
-      "title": "Kompletní kurz Docker",
-      "lessons": [
-        {
-          "id": "docker-lesson-01",
-          "slug": "docker-01-úvod-do-dockeru",
-          "title": "Úvod do Dockeru",
-          "description": "Kontejnery vs VM, image, container, hub",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do Dockeru"
-            },
-            {
-              "type": "paragraph",
-              "text": "Kontejnery vs VM, image, container, hub"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do Dockeru'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Úvod do Dockeru\n# Zde bude váš kód...\nprint('Začínáme s Úvod do Dockeru!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do Dockeru",
-              "type": "code",
-              "task": "První hello-world kontejner.",
-              "description": "Docker revolučně změnil nasazování aplikací.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do Dockeru\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do Dockeru'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do dockeru.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do Dockeru' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-02",
-          "slug": "docker-02-základní-příkazy",
-          "title": "Základní příkazy",
-          "description": "run, ps, stop, rm, images, pull",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Základní příkazy"
-            },
-            {
-              "type": "paragraph",
-              "text": "run, ps, stop, rm, images, pull"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Základní příkazy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Základní příkazy\n# Zde bude váš kód...\nprint('Začínáme s Základní příkazy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-02-ex-01",
-              "title": "Cvičení: Základní příkazy",
-              "type": "code",
-              "task": "Žonglování s kontejnery — spusť, zastav, vyčisti.",
-              "description": "Základní příkazy pro práci s kontejnery.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Základní příkazy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Základní příkazy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti základní příkazy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Základní příkazy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-03",
-          "slug": "docker-03-dockerfile-základy",
-          "title": "Dockerfile základy",
-          "description": "FROM, RUN, COPY, CMD, ENTRYPOINT",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Dockerfile základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "FROM, RUN, COPY, CMD, ENTRYPOINT"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Dockerfile základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Dockerfile základy\n# Zde bude váš kód...\nprint('Začínáme s Dockerfile základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-03-ex-01",
-              "title": "Cvičení: Dockerfile základy",
-              "type": "code",
-              "task": "Vytvoř image pro Node.js app.",
-              "description": "Dockerfile definuje, jak se image postaví.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Dockerfile základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Dockerfile základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti dockerfile základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Dockerfile základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-04",
-          "slug": "docker-04-vrstvy-a-cache",
-          "title": "Vrstvy a cache",
-          "description": "Jak fungují vrstvy, optimalizace buildu",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Vrstvy a cache"
-            },
-            {
-              "type": "paragraph",
-              "text": "Jak fungují vrstvy, optimalizace buildu"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Vrstvy a cache'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Vrstvy a cache\n# Zde bude váš kód...\nprint('Začínáme s Vrstvy a cache!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-04-ex-01",
-              "title": "Cvičení: Vrstvy a cache",
-              "type": "code",
-              "task": "Optimalizuj Dockerfile pro rychlejší build.",
-              "description": "Porozumění vrstvám zrychluje buildy.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Vrstvy a cache\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Vrstvy a cache'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti vrstvy a cache.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Vrstvy a cache' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-05",
-          "slug": "docker-05-volumes",
-          "title": "Volumes",
-          "description": "Bind mount, named volume, data persistence",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Volumes"
-            },
-            {
-              "type": "paragraph",
-              "text": "Bind mount, named volume, data persistence"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Volumes'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Volumes\n# Zde bude váš kód...\nprint('Začínáme s Volumes!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-05-ex-01",
-              "title": "Cvičení: Volumes",
-              "type": "code",
-              "task": "Databáze s persistencí dat.",
-              "description": "Volumes ukládají data mimo kontejner.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Volumes\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Volumes'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti volumes.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Volumes' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-06",
-          "slug": "docker-06-networking",
-          "title": "Networking",
-          "description": "Bridge, host, custom network, DNS",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Networking"
-            },
-            {
-              "type": "paragraph",
-              "text": "Bridge, host, custom network, DNS"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Networking'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Networking\n# Zde bude váš kód...\nprint('Začínáme s Networking!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-06-ex-01",
-              "title": "Cvičení: Networking",
-              "type": "code",
-              "task": "App + DB komunikující přes síť.",
-              "description": "Sítě propojují kontejnery.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Networking\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Networking'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti networking.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Networking' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-07",
-          "slug": "docker-07-docker-compose-základy",
-          "title": "Docker Compose základy",
-          "description": "docker-compose.yml, services, up/down",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Docker Compose základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "docker-compose.yml, services, up/down"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Docker Compose základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Docker Compose základy\n# Zde bude váš kód...\nprint('Začínáme s Docker Compose základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-07-ex-01",
-              "title": "Cvičení: Docker Compose základy",
-              "type": "code",
-              "task": "Multi-container: web + API + DB.",
-              "description": "Compose orchestruje více kontejnerů.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Docker Compose základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Docker Compose základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti docker compose základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Docker Compose základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-08",
-          "slug": "docker-08-compose-pokročilé",
-          "title": "Compose pokročilé",
-          "description": "depends_on, environment, env_file, restart",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Compose pokročilé"
-            },
-            {
-              "type": "paragraph",
-              "text": "depends_on, environment, env_file, restart"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Compose pokročilé'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Compose pokročilé\n# Zde bude váš kód...\nprint('Začínáme s Compose pokročilé!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-08-ex-01",
-              "title": "Cvičení: Compose pokročilé",
-              "type": "code",
-              "task": "Production-ready Compose stack.",
-              "description": "Pokročilé Compose pro produkci.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Compose pokročilé\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Compose pokročilé'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti compose pokročilé.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Compose pokročilé' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-09",
-          "slug": "docker-09-multi-stage-builds",
-          "title": "Multi-stage builds",
-          "description": "Vývojová vs produkční stage, velikost image",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Multi-stage builds"
-            },
-            {
-              "type": "paragraph",
-              "text": "Vývojová vs produkční stage, velikost image"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Multi-stage builds'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Multi-stage builds\n# Zde bude váš kód...\nprint('Začínáme s Multi-stage builds!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-09-ex-01",
-              "title": "Cvičení: Multi-stage builds",
-              "type": "code",
-              "task": "Zmenšení image z 1GB na 100MB.",
-              "description": "Multi-stage šetří místo a zvyšuje bezpečnost.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Multi-stage builds\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Multi-stage builds'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti multi-stage builds.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Multi-stage builds' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-10",
-          "slug": "docker-10-environmenty",
-          "title": "Environmenty",
-          "description": "Dev, staging, production konfigurace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Environmenty"
-            },
-            {
-              "type": "paragraph",
-              "text": "Dev, staging, production konfigurace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Environmenty'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Environmenty\n# Zde bude váš kód...\nprint('Začínáme s Environmenty!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-10-ex-01",
-              "title": "Cvičení: Environmenty",
-              "type": "code",
-              "task": "Přepínání mezi prostředími.",
-              "description": "Různá prostředí mají různé požadavky.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Environmenty\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Environmenty'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti environmenty.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Environmenty' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-11",
-          "slug": "docker-11-health-checks",
-          "title": "Health checks",
-          "description": "HEALTHCHECK, readiness, liveness",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Health checks"
-            },
-            {
-              "type": "paragraph",
-              "text": "HEALTHCHECK, readiness, liveness"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Health checks'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Health checks\n# Zde bude váš kód...\nprint('Začínáme s Health checks!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-11-ex-01",
-              "title": "Cvičení: Health checks",
-              "type": "code",
-              "task": "Robustní stack s health checks.",
-              "description": "Health checks zajišťují stabilitu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Health checks\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Health checks'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti health checks.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Health checks' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-12",
-          "slug": "docker-12-registry",
-          "title": "Registry",
-          "description": "Docker Hub, private registry, tag, push",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Registry"
-            },
-            {
-              "type": "paragraph",
-              "text": "Docker Hub, private registry, tag, push"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Registry'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Registry\n# Zde bude váš kód...\nprint('Začínáme s Registry!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-12-ex-01",
-              "title": "Cvičení: Registry",
-              "type": "code",
-              "task": "Publish vlastního image.",
-              "description": "Registry sdílí mezi týmy.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Registry\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Registry'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti registry.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Registry' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-13",
-          "slug": "docker-13-bezpečnost",
-          "title": "Bezpečnost",
-          "description": "Non-root user, secrets, scanning",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Bezpečnost"
-            },
-            {
-              "type": "paragraph",
-              "text": "Non-root user, secrets, scanning"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Bezpečnost'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Bezpečnost\n# Zde bude váš kód...\nprint('Začínáme s Bezpečnost!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-13-ex-01",
-              "title": "Cvičení: Bezpečnost",
-              "type": "code",
-              "task": "Secure Dockerfile checklist.",
-              "description": "Bezpečný kontejner minimalizuje rizika.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Bezpečnost\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Bezpečnost'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti bezpečnost.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Bezpečnost' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-14",
-          "slug": "docker-14-debugging",
-          "title": "Debugging",
-          "description": "exec, logs, attach, inspect",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Debugging"
-            },
-            {
-              "type": "paragraph",
-              "text": "exec, logs, attach, inspect"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Debugging'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Debugging\n# Zde bude váš kód...\nprint('Začínáme s Debugging!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-14-ex-01",
-              "title": "Cvičení: Debugging",
-              "type": "code",
-              "task": "Šetření: proč kontejner nejde spustit.",
-              "description": "Ladění kontejnerů je esenciální.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Debugging\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Debugging'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti debugging.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Debugging' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "docker-lesson-15",
-          "slug": "docker-15-malý-projekt",
-          "title": "Malý projekt",
-          "description": "Fullstack deployment",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "Fullstack deployment"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 80 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "dockerfile",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "docker-lesson-15-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Kontejnerizuj celou aplikaci s CI/CD.",
-              "description": "Finální projekt integruje Docker workflow.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 80,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-docker-15-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 80,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "docker-lesson-01",
+     "slug": "docker-01-úvod-do-dockeru",
+     "title": "Úvod do Dockeru",
+     "description": "Kontejnery vs VM, image, container, hub",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "„U mě to funguje.“ Program potřebuje správnou verzi jazyka, knihovny a nastavení, a na jiném počítači něco z toho chybí. Docker zabalí program **i s jeho prostředím**, takže běží všude stejně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dva pojmy"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Image** (obraz): neměnný balíček se vším, co program potřebuje. Něco jako recept s přibalenými surovinami.",
+        "**Kontejner**: spuštěný image. Z jednoho image jich spustíš kolik chceš a jeden druhého neovlivní."
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kontejner není virtuální počítač"
+      },
+      {
+       "type": "paragraph",
+       "text": "Virtuální počítač má vlastní operační systém, zabírá gigabajty a startuje desítky sekund. Kontejner sdílí **jádro** hostitele, má jen vlastní soubory, síť a procesy. Startuje za zlomek sekundy."
+      },
+      {
+       "type": "paragraph",
+       "text": "Na Windows a Macu běží Docker uvnitř malého virtuálního Linuxu, protože kontejnery Linux potřebují."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Instalace"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Windows a Mac: Docker Desktop",
+        "Linux: Docker Engine podle návodu na docs.docker.com"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Ověření:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker run hello-world"
+      },
+      {
+       "type": "paragraph",
+       "text": "Docker image nenajde u tebe, stáhne ho z **Docker Hubu** (veřejný sklad hotových obrazů), vytvoří kontejner, ten vypíše zprávu a skončí."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker run -it --rm python:3.14-slim python"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vyzkoušíš Python, aniž bys ho instaloval. `-it` tě připojí ke klávesnici, `--rm` po skončení kontejner smaže."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Na Docker Hubu může publikovat kdokoli. Drž se oficiálních obrazů (štítek **Docker Official Image**) a ověřených vydavatelů."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-01-ex-01",
+       "title": "První kontejner",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který spustí kontejner z image `hello-world`.",
+       "xp": 10,
+       "hint": "`docker run` a název image.",
+       "modelSolution": "docker run hello-world",
+       "accept": [
+        "/docker (container )?run (--rm )?hello-world(:latest)?/"
+       ]
+      },
+      {
+       "id": "docker-lesson-01-ex-02",
+       "title": "Vyzkoušej Node.js",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Spusť image `node:24-alpine` tak, abys v něm mohl psát (interaktivně s terminálem), a aby se kontejner po skončení smazal.",
+       "xp": 10,
+       "hint": "Přepínače `-it` a `--rm` patří před název image.",
+       "modelSolution": "docker run -it --rm node:24-alpine",
+       "accept": [
+        "/docker (container )?run (-it --rm|--rm -it|-ti --rm|--rm -ti|-i -t --rm|--rm -i -t) node:24-alpine( node)?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-01-q-1",
+       "question": "Jaký je vztah image a kontejneru?",
+       "options": [
+        "Kontejner je spuštěný image",
+        "Je to totéž",
+        "Image je spuštěný kontejner"
+       ],
+       "explanation": "Z jednoho image jde spustit mnoho kontejnerů.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-01-q-2",
+       "question": "Proč startuje kontejner rychleji než virtuální počítač?",
+       "options": [
+        "Má víc paměti",
+        "Běží v prohlížeči",
+        "Sdílí jádro systému a nespouští vlastní"
+       ],
+       "explanation": "Proto je taky mnohem menší.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-01-q-3",
+       "question": "Co je Docker Hub?",
+       "options": [
+        "Příkazový řádek",
+        "Veřejný sklad obrazů",
+        "Program pro Windows"
+       ],
+       "explanation": "Docker z něj stahuje, pokud neurčíš jinak.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "docker-lesson-02",
+     "slug": "docker-02-základní-příkazy",
+     "title": "Základní příkazy",
+     "description": "run, ps, stop, rm, images, pull",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Spusť webový server:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker run -d --name web -p 8080:80 nginx:1.29-alpine"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`-d` běž na pozadí",
+        "`--name web` vlastní jméno, jinak Docker nějaké vymyslí",
+        "`-p 8080:80` port **počítače** 8080 vede na port **kontejneru** 80"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Otevři `http://localhost:8080` a uvidíš uvítací stránku."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Každý den"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`docker ps` běžící kontejnery, `docker ps -a` i zastavené",
+        "`docker logs web` co kontejner vypsal",
+        "`docker stop web` zastaví, `docker start web` znovu spustí",
+        "`docker rm web` smaže zastavený, `docker rm -f web` i běžící",
+        "`docker images` stažené obrazy",
+        "`docker pull nginx:1.29-alpine` stáhne bez spuštění",
+        "`docker rmi nginx:1.29-alpine` smaže image"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Verze v názvu"
+      },
+      {
+       "type": "paragraph",
+       "text": "Za dvojtečkou je **tag**, obvykle verze. Bez něj se použije `latest`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`latest` neznamená „nejnovější ověřená“. Je to jen výchozí jméno a zítra může být za ním něco jiného. V projektu vždy piš konkrétní verzi."
+      },
+      {
+       "type": "paragraph",
+       "text": "Přípona `-alpine` nebo `-slim` značí zmenšenou variantu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Úklid"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zastavené kontejnery a staré obrazy zabírají místo. `docker system df` ukáže kolik, `docker system prune` smaže nepoužívané. Před potvrzením si přečti, co zmizí."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-02-ex-01",
+       "title": "Server na pozadí",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Spusť `nginx:1.29-alpine` na pozadí, pojmenuj ho `muj-web` a port 3000 počítače nasměruj na port 80 kontejneru. Přepínače piš v pořadí `-d`, `--name`, `-p`.",
+       "xp": 10,
+       "hint": "`-p počítač:kontejner`",
+       "modelSolution": "docker run -d --name muj-web -p 3000:80 nginx:1.29-alpine",
+       "accept": [
+        "/docker (container )?run (?=.*(-d|--detach) )(?=.*--name[ =]muj-web )(?=.*(-p|--publish)[ =]?3000:80 )[^\\n]*nginx:1\\.29-alpine/"
+       ]
+      },
+      {
+       "id": "docker-lesson-02-ex-02",
+       "title": "Všechny kontejnery",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Kontejner hned po startu skončil a v `docker ps` není. Napiš příkaz, který vypíše i zastavené.",
+       "xp": 10,
+       "hint": "Přepínač od slova all.",
+       "modelSolution": "docker ps -a",
+       "accept": [
+        "/docker (ps|container ls|container ps) (-a|--all)/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-02-q-1",
+       "question": "Co znamená `-p 8080:80`?",
+       "options": [
+        "Otevře oba porty na počítači",
+        "Port 80 počítače vede na 8080 v kontejneru",
+        "Port 8080 počítače vede na port 80 v kontejneru"
+       ],
+       "explanation": "Vlevo je vždycky tvůj počítač.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-02-q-2",
+       "question": "Co udělá `docker stop web`?",
+       "options": [
+        "Smaže image",
+        "Zastaví ho, jde znovu spustit",
+        "Smaže kontejner"
+       ],
+       "explanation": "Smaže ho až `docker rm`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "docker-lesson-02-q-3",
+       "question": "Proč nepoužívat `latest`?",
+       "options": [
+        "Je pomalejší",
+        "Může se změnit a projekt přestane fungovat",
+        "Je placený"
+       ],
+       "explanation": "S konkrétní verzí dostanou všichni stejný základ.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "docker-lesson-03",
+     "slug": "docker-03-dockerfile-základy",
+     "title": "Dockerfile základy",
+     "description": "FROM, RUN, COPY, CMD, ENTRYPOINT",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Vlastní image popisuje soubor `Dockerfile`. Je to seznam kroků shora dolů:"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM node:24-alpine\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`FROM` základ, na kterém stavíš",
+        "`WORKDIR` pracovní složka v image, vytvoří ji",
+        "`COPY zdroj cíl` zkopíruje soubory z počítače",
+        "`RUN` spustí příkaz **při sestavování**",
+        "`EXPOSE` poznámka, na kterém portu program naslouchá. Sama nic neotevře.",
+        "`CMD` příkaz, který se spustí **při startu** kontejneru"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker build -t moje-app:1.0 .\ndocker run --rm -p 3000:3000 moje-app:1.0"
+      },
+      {
+       "type": "paragraph",
+       "text": "`-t` dá jméno a verzi. Tečka na konci je složka, ze které smí `COPY` brát soubory."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CMD a ENTRYPOINT"
+      },
+      {
+       "type": "paragraph",
+       "text": "`CMD` je výchozí příkaz a jde přepsat: `docker run moje-app sh` spustí místo něj shell. `ENTRYPOINT` je pevný a to, co připíšeš, dostane jako argumenty:"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM alpine:3.22\nENTRYPOINT [\"echo\", \"Ahoj\"]\nCMD [\"světe\"]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker run pozdrav` vypíše `Ahoj světe`, `docker run pozdrav Evo` vypíše `Ahoj Evo`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Piš je v hranatých závorkách. V podobě `CMD node server.js` běží program uvnitř shellu, nedostane signál k ukončení a kontejner se zastavuje deset sekund."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": ".dockerignore"
+      },
+      {
+       "type": "paragraph",
+       "text": "Co nemá do image, vyjmenuj v souboru `.dockerignore`:"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "node_modules\n.git\n.env\n*.log"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-03-ex-01",
+       "title": "Image pro Python",
+       "type": "code",
+       "language": "dockerfile",
+       "run": "fill",
+       "task": "Napiš Dockerfile: základ `python:3.14-slim`, složka `/app`, zkopíruj `app.py` do aktuální složky a při startu spusť `python app.py`.",
+       "xp": 15,
+       "hint": "Čtyři řádky: `FROM`, `WORKDIR`, `COPY app.py .`, `CMD [\"python\", \"app.py\"]`.",
+       "modelSolution": "FROM python:3.14-slim\nWORKDIR /app\nCOPY app.py .\nCMD [\"python\", \"app.py\"]",
+       "accept": [
+        "/FROM python:3\\.14-slim\\n+WORKDIR \\/app\\/?\\n+COPY app\\.py (\\.|\\.\\/|\\/app\\/?|app\\.py|\\.\\/app\\.py)\\n+(CMD|ENTRYPOINT) ?\\[ ?\"python3?\", ?\"(\\.\\/)?app\\.py\" ?\\]/"
+       ]
+      },
+      {
+       "id": "docker-lesson-03-ex-02",
+       "title": "Sestav ho",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který z aktuální složky sestaví image `web` ve verzi `2.0`.",
+       "xp": 15,
+       "hint": "Nezapomeň na tečku na konci.",
+       "modelSolution": "docker build -t web:2.0 .",
+       "accept": [
+        "/docker (buildx |image )?build (-t|--tag)[ =]web:2\\.0 (\\.|\\.\\/)/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-03-q-1",
+       "question": "Kdy se provede `RUN npm ci`?",
+       "options": [
+        "Při sestavování image",
+        "Při stažení",
+        "Při startu kontejneru"
+       ],
+       "explanation": "Při startu běží `CMD`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-03-q-2",
+       "question": "Co dělá `EXPOSE 3000`?",
+       "options": [
+        "Spustí server",
+        "Otevře port na počítači",
+        "Jen dokumentuje, kde program naslouchá"
+       ],
+       "explanation": "Port zpřístupní až `-p` u `docker run`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-03-q-3",
+       "question": "K čemu je `.dockerignore`?",
+       "options": [
+        "Vynechá soubory z kopírování do image",
+        "Zakáže síť",
+        "Skryje kontejner"
+       ],
+       "explanation": "Image je menší a neuniknou tajné soubory.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "docker-lesson-04",
+     "slug": "docker-04-vrstvy-a-cache",
+     "title": "Vrstvy a cache",
+     "description": "Jak fungují vrstvy, optimalizace buildu",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Kroky, které mění soubory, vytvoří **vrstvu**. Docker si je pamatuje. Když se krok ani jeho vstupy od minula nezměnily, použije hotovou vrstvu. Jakmile se jeden krok změní, **všechny další** se provedou znovu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Na pořadí záleží"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM node:24-alpine\nWORKDIR /app\nCOPY . .\nRUN npm ci\nCMD [\"node\", \"server.js\"]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Tady stačí opravit překlep v kódu a všechny balíčky se instalují znovu. Lepší pořadí:"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM node:24-alpine\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nCMD [\"node\", \"server.js\"]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Instalace závisí jen na seznamu balíčků. Změna kódu přijde až za ní."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Pravidlo: co se mění zřídka, dej nahoru, co často, dolů."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Velikost"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vrstva se nedá zpětně zmenšit. Soubor smazaný v dalším kroku v image zůstává, jen není vidět. Úklid proto patří do stejného `RUN`:"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM debian:13-slim\nRUN apt-get update \\\n    && apt-get install -y --no-install-recommends curl \\\n    && rm -rf /var/lib/apt/lists/*"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vrstvy a jejich velikost vypíše `docker history moje-app`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Totéž platí pro tajné údaje. Heslo zkopírované do image a o řádek níž smazané jde z vrstvy vytáhnout."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Když cache vadí"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker build --no-cache .` sestaví vše od začátku. Hodí se, když chceš čerstvé systémové balíčky."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-04-ex-01",
+       "title": "Správné pořadí",
+       "type": "code",
+       "language": "dockerfile",
+       "run": "fill",
+       "task": "Doplň tři řádky mezi `WORKDIR /app` a `CMD` tak, aby se balíčky Pythonu neinstalovaly po každé změně kódu. Seznam je v `requirements.txt`, instaluje se příkazem `pip install -r requirements.txt`.",
+       "xp": 10,
+       "hint": "Nejdřív `COPY requirements.txt .`, potom `RUN …`, nakonec `COPY . .`.",
+       "modelSolution": "COPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .",
+       "accept": [
+        "/COPY requirements\\.txt (\\.|\\.\\/|\\/app\\/?)\\n+RUN pip install (--no-cache-dir )?-r requirements\\.txt\\n+COPY \\.\\/? (\\.|\\.\\/|\\/app\\/?)/"
+       ]
+      },
+      {
+       "id": "docker-lesson-04-ex-02",
+       "title": "Bez cache",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Sestav image `web` z aktuální složky úplně od začátku, bez použití uložených vrstev.",
+       "xp": 15,
+       "hint": "Přepínač začíná `--no-`.",
+       "modelSolution": "docker build --no-cache -t web .",
+       "accept": [
+        "/docker (buildx |image )?build (--no-cache (-t|--tag)[ =]web(:latest)?|(-t|--tag)[ =]web(:latest)? --no-cache) \\.\\/?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-04-q-1",
+       "question": "Co se stane, když se změní druhý krok z pěti?",
+       "options": [
+        "Znovu se provede druhý a všechny po něm",
+        "Znovu se provede jen druhý",
+        "Provede se vše včetně prvního"
+       ],
+       "explanation": "Každá vrstva staví na předchozí.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-04-q-2",
+       "question": "Proč kopírovat `package.json` zvlášť před ostatním kódem?",
+       "options": [
+        "Jinak ho Docker nenajde",
+        "Kvůli bezpečnosti",
+        "Instalace balíčků se tak při změně kódu neopakuje"
+       ],
+       "explanation": "Sestavení trvá sekundy místo minut.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-04-q-3",
+       "question": "Zmenší image soubor smazaný v dalším `RUN`?",
+       "options": [
+        "Jen u alpine",
+        "Ano",
+        "Ne, zůstává v předchozí vrstvě"
+       ],
+       "explanation": "Stáhnout a smazat ho musíš v jednom kroku.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "docker-ch2",
+   "slug": "docker-kapitola-2",
+   "title": "Data a síť",
+   "lessons": [
+    {
+     "id": "docker-lesson-05",
+     "slug": "docker-05-volumes",
+     "title": "Volumes",
+     "description": "Bind mount, named volume, data persistence",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Co kontejner zapíše, zmizí s jeho smazáním. Data, která mají přežít, ulož mimo něj."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Named volume"
+      },
+      {
+       "type": "paragraph",
+       "text": "Úložiště, které spravuje Docker. Ideální pro databáze:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker volume create data-db\ndocker run -d --name db \\\n  -e POSTGRES_PASSWORD=tajne \\\n  -v data-db:/var/lib/postgresql \\\n  postgres:18-alpine"
+      },
+      {
+       "type": "paragraph",
+       "text": "Kontejner smažeš, vytvoříš nový se stejným `-v` a data jsou zpátky."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Cílová složka záleží na image. PostgreSQL od verze 18 používá `/var/lib/postgresql`, starší verze `/var/lib/postgresql/data`. Vždy si ji ověř v popisu na Docker Hubu, jinak se data ukládají jinam a přijdeš o ně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Bind mount"
+      },
+      {
+       "type": "paragraph",
+       "text": "Propojí konkrétní složku počítače s kontejnerem. Hodí se při vývoji, změny jsou vidět hned:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker run --rm -p 8080:80 \\\n  -v \"$PWD/web\":/usr/share/nginx/html:ro \\\n  nginx:1.29-alpine"
+      },
+      {
+       "type": "paragraph",
+       "text": "`:ro` znamená jen pro čtení, kontejner tvoje soubory nezmění."
+      },
+      {
+       "type": "paragraph",
+       "text": "Jak je poznáš: vlevo **jméno** je volume, vlevo **cesta** (`/…` nebo `./…`) je bind mount."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Správa"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`docker volume ls` seznam",
+        "`docker volume inspect data-db` podrobnosti",
+        "`docker volume rm data-db` smaže **i data**"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Záloha"
+      },
+      {
+       "type": "paragraph",
+       "text": "Databázi zálohuj jejím vlastním nástrojem, ne kopírováním souborů za běhu:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker exec db pg_dump -U postgres postgres > zaloha.sql"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-05-ex-01",
+       "title": "Databáze s trvalými daty",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Doplň přepínač, který připojí volume `pgdata` do složky `/var/lib/postgresql`.",
+       "xp": 10,
+       "hint": "`-v jméno:cesta`",
+       "modelSolution": "-v pgdata:/var/lib/postgresql",
+       "accept": [
+        "/(-v|--volume)[ =]pgdata:\\/var\\/lib\\/postgresql\\/?/",
+        "/--mount[ =](type=volume,)?(source|src)=pgdata,(target|dst|destination)=\\/var\\/lib\\/postgresql\\/?/"
+       ]
+      },
+      {
+       "id": "docker-lesson-05-ex-02",
+       "title": "Jen pro čtení",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Doplň přepínač, který složku `/home/eva/web` z počítače připojí do `/usr/share/nginx/html` jen pro čtení.",
+       "xp": 15,
+       "hint": "Za cílovou cestu přidej `:ro`.",
+       "modelSolution": "-v /home/eva/web:/usr/share/nginx/html:ro",
+       "accept": [
+        "/(-v|--volume)[ =]\\/home\\/eva\\/web\\/?:\\/usr\\/share\\/nginx\\/html\\/?:ro/",
+        "/--mount[ =]type=bind,(source|src)=\\/home\\/eva\\/web,(target|dst|destination)=\\/usr\\/share\\/nginx\\/html,(readonly|ro)/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-05-q-1",
+       "question": "Kde skončí data databáze bez volume?",
+       "options": [
+        "V domovské složce",
+        "Na Docker Hubu",
+        "V kontejneru, a s jeho smazáním zmizí"
+       ],
+       "explanation": "Některé obrazy vytvoří bezejmenný volume, ten se ale snadno ztratí.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-05-q-2",
+       "question": "Co je `-v ./src:/app/src`?",
+       "options": [
+        "Bind mount",
+        "Named volume",
+        "Kopie souborů"
+       ],
+       "explanation": "Vlevo je cesta, ne jméno.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-05-q-3",
+       "question": "K čemu se hodí bind mount?",
+       "options": [
+        "Ke zmenšení image",
+        "K vývoji, změny kódu jsou v kontejneru hned",
+        "K zálohám databáze"
+       ],
+       "explanation": "V produkci patří kód přímo do image.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "docker-lesson-06",
+     "slug": "docker-06-networking",
+     "title": "Networking",
+     "description": "Bridge, host, custom network, DNS",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Kontejner má vlastní síť. `localhost` uvnitř kontejneru je **on sám**, ne tvůj počítač ani vedlejší kontejner. Na tom se spálí skoro každý."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní síť"
+      },
+      {
+       "type": "paragraph",
+       "text": "Kontejnery ve stejné vlastní síti se najdou podle **jména**. Docker má uvnitř DNS server:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker network create aplikace\n\ndocker run -d --name db --network aplikace \\\n  -e POSTGRES_PASSWORD=tajne postgres:18-alpine\n\ndocker run --rm --network aplikace -e PGPASSWORD=tajne \\\n  postgres:18-alpine psql -h db -U postgres -c \"SELECT 1\""
+      },
+      {
+       "type": "paragraph",
+       "text": "Druhý kontejner se připojil na adresu `db`. Žádná IP adresa, žádné `-p`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Ve výchozí síti hledání podle jména nefunguje. Vždy si vytvoř vlastní."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Druhy sítí"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**bridge**: běžná oddělená síť, výchozí volba",
+        "**host**: kontejner používá přímo síť počítače, `-p` nemá význam",
+        "**none**: bez sítě, pro nedůvěryhodné programy"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kdy je potřeba -p"
+      },
+      {
+       "type": "paragraph",
+       "text": "`-p` otevírá kontejner **ven z Dockeru**: tvému prohlížeči nebo internetu. Mezi kontejnery v jedné síti ho nepotřebuješ. Databázi proto ven vůbec neotevírej."
+      },
+      {
+       "type": "paragraph",
+       "text": "Když přístup potřebuješ jen ty, omez ho na svůj počítač: `-p 127.0.0.1:5432:5432`. Bez adresy naslouchá na všech rozhraních a Docker na Linuxu obchází i firewall `ufw`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Z kontejneru na počítač"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na Windows a Macu použij adresu `host.docker.internal`. Na Linuxu přidej `--add-host=host.docker.internal:host-gateway`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-06-ex-01",
+       "title": "Vytvoř síť",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který vytvoří síť `eshop`.",
+       "xp": 15,
+       "hint": "`docker network …`",
+       "modelSolution": "docker network create eshop",
+       "accept": [
+        "/docker network create (--driver[ =]bridge |-d bridge )?eshop/"
+       ]
+      },
+      {
+       "id": "docker-lesson-06-ex-02",
+       "title": "Adresa databáze",
+       "type": "code",
+       "language": "text",
+       "run": "fill",
+       "task": "Kontejnery `api` a `databaze` jsou ve stejné síti. PostgreSQL naslouchá na výchozím portu 5432, uživatel je `app`, heslo `x1` a databáze `shop`. Doplň adresu pro `api` ve tvaru `postgres://uživatel:heslo@adresa:port/databáze`.",
+       "xp": 15,
+       "hint": "Adresa je jméno kontejneru, ne `localhost`.",
+       "modelSolution": "postgres://app:x1@databaze:5432/shop",
+       "accept": [
+        "/postgres(ql)?:\\/\\/app:x1@databaze(:5432)?\\/shop/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-06-q-1",
+       "question": "Kam vede `localhost` uvnitř kontejneru?",
+       "options": [
+        "Na databázi",
+        "Na tvůj počítač",
+        "Na tentýž kontejner"
+       ],
+       "explanation": "Jiný kontejner oslovíš jménem.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-06-q-2",
+       "question": "Potřebuje databáze `-p`, když ji používá jen jiný kontejner?",
+       "options": [
+        "Ano",
+        "Ne, stačí společná síť",
+        "Jen v produkci"
+       ],
+       "explanation": "Neotevřený port nejde z internetu napadnout.",
+       "correctIndex": 1
+      },
+      {
+       "id": "docker-lesson-06-q-3",
+       "question": "Co omezí `-p 127.0.0.1:5432:5432`?",
+       "options": [
+        "Rychlost spojení",
+        "Počet připojení",
+        "Port je dostupný jen z tvého počítače"
+       ],
+       "explanation": "Bez adresy by byl dostupný z celé sítě.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "docker-lesson-07",
+     "slug": "docker-07-docker-compose-základy",
+     "title": "Docker Compose základy",
+     "description": "docker-compose.yml, services, up/down",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Dlouhé příkazy `docker run` nahradí jeden soubor `compose.yaml`. Popíše všechny kontejnery projektu, sítě i úložiště. Starší název `docker-compose.yml` funguje taky."
+      },
+      {
+       "type": "code",
+       "language": "yaml",
+       "code": "services:\n  web:\n    build: .\n    ports:\n      - \"3000:3000\"\n    environment:\n      DATABASE_URL: postgres://app:tajne@db:5432/app\n  db:\n    image: postgres:18-alpine\n    environment:\n      POSTGRES_USER: app\n      POSTGRES_PASSWORD: tajne\n      POSTGRES_DB: app\n    volumes:\n      - data:/var/lib/postgresql\n\nvolumes:\n  data:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`services`: jednotlivé kontejnery",
+        "`build: .` sestaví image z Dockerfile, `image:` použije hotový",
+        "`volumes` dole deklaruje pojmenovaná úložiště"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Compose vytvoří společnou síť sám. Služby se najdou podle jména: `web` se připojuje na `db`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ovládání"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`docker compose up` spustí vše, `-d` na pozadí",
+        "`docker compose up --build` předtím znovu sestaví",
+        "`docker compose ps` stav",
+        "`docker compose logs -f web` výpisy jedné služby",
+        "`docker compose exec db psql -U app` příkaz v běžící službě",
+        "`docker compose down` zastaví a smaže kontejnery i síť"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`docker compose down -v` smaže **i volumes**, tedy databázi. Bez `-v` data zůstanou."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "V YAML rozhoduje odsazení. Používej dvě mezery, nikdy tabulátor. Porty piš do uvozovek."
+      },
+      {
+       "type": "paragraph",
+       "text": "Soubor zkontroluje `docker compose config`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-07-ex-01",
+       "title": "Služba s nginx",
+       "type": "code",
+       "language": "yaml",
+       "run": "fill",
+       "task": "Napiš službu `web` (včetně řádku `services:`) z image `nginx:1.29-alpine`, která port 8080 počítače vede na port 80.",
+       "xp": 15,
+       "hint": "`services:`, pod ním `web:`, dál `image:` a `ports:` se seznamem.",
+       "modelSolution": "services:\n  web:\n    image: nginx:1.29-alpine\n    ports:\n      - \"8080:80\"",
+       "accept": [
+        "/services:\\n+web:\\n+image: [\"']?nginx:1\\.29-alpine[\"']?\\n+ports:( ?\\[ ?[\"']?8080:80[\"']? ?\\]|\\n+- ?[\"']?8080:80[\"']?)/",
+        "/services:\\n+web:\\n+ports:( ?\\[ ?[\"']?8080:80[\"']? ?\\]|\\n+- ?[\"']?8080:80[\"']?)\\n+image: [\"']?nginx:1\\.29-alpine[\"']?/"
+       ]
+      },
+      {
+       "id": "docker-lesson-07-ex-02",
+       "title": "Spusť projekt",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který spustí všechny služby na pozadí a předtím znovu sestaví image.",
+       "xp": 15,
+       "hint": "`docker compose up` se dvěma přepínači.",
+       "modelSolution": "docker compose up -d --build",
+       "accept": [
+        "/docker[ -]compose up (-d --build|--build -d|--detach --build|--build --detach)/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-07-q-1",
+       "question": "Pod jakou adresou najde `web` službu `db`?",
+       "options": [
+        "`db`",
+        "`localhost`",
+        "`127.0.0.1`"
+       ],
+       "explanation": "Compose vytvoří síť, ve které se služby hledají podle jména.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-07-q-2",
+       "question": "Co smaže `docker compose down`?",
+       "options": [
+        "Kontejnery a síť, data ve volumes zůstanou",
+        "Vše včetně dat",
+        "Jen image"
+       ],
+       "explanation": "Data by smazal až přepínač `-v`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-07-q-3",
+       "question": "Čím se liší `build` a `image`?",
+       "options": [
+        "`image` je rychlejší verze",
+        "Ničím",
+        "`build` sestaví z Dockerfile, `image` použije hotový"
+       ],
+       "explanation": "Dají se i spojit, `image` pak určí jméno sestaveného obrazu.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "docker-lesson-08",
+     "slug": "docker-08-compose-pokročilé",
+     "title": "Compose pokročilé",
+     "description": "depends_on, environment, env_file, restart",
+     "xp": 30,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pořadí startu"
+      },
+      {
+       "type": "paragraph",
+       "text": "`depends_on` spustí službu až po jiné. Samotné ale čeká jen na **spuštění** kontejneru, ne na to, až databáze přijímá spojení. To vyřeší kontrola zdraví:"
+      },
+      {
+       "type": "code",
+       "language": "yaml",
+       "code": "services:\n  web:\n    build: .\n    depends_on:\n      db:\n        condition: service_healthy\n    restart: unless-stopped\n  db:\n    image: postgres:18-alpine\n    environment:\n      POSTGRES_PASSWORD: ${DB_HESLO:?chybí DB_HESLO}\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U postgres\"]\n      interval: 5s\n      timeout: 3s\n      retries: 10"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proměnné"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dvě věci, které se pletou:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "soubor **`.env`** vedle `compose.yaml` doplňuje hodnoty `${…}` v samotném souboru",
+        "**`env_file:`** a **`environment:`** nastavují proměnné **uvnitř kontejneru**"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "`${PORT:-3000}` dosadí výchozí hodnotu, `${DB_HESLO:?zpráva}` bez hodnoty skončí chybou. `environment` má přednost před `env_file`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Restart"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`no` nikdy (výchozí)",
+        "`on-failure` jen po chybě",
+        "`always` vždy",
+        "`unless-stopped` vždy, dokud ho nezastavíš sám. Dobrá volba pro server."
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Profily"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pomocné služby spustíš jen na vyžádání:"
+      },
+      {
+       "type": "code",
+       "language": "yaml",
+       "code": "services:\n  web:\n    image: nginx:1.29-alpine\n  adminer:\n    image: adminer:5\n    profiles: [nastroje]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker compose --profile nastroje up` spustí i správu databáze."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Živý vývoj"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker compose watch` sleduje soubory a změny přenáší do kontejneru. Pravidla jsou v sekci `develop.watch`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Služba, která se dokola restartuje, má chybu. `restart` ji jen skryje. Přečti si `docker compose logs`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-08-ex-01",
+       "title": "Počkej na databázi",
+       "type": "code",
+       "language": "yaml",
+       "run": "fill",
+       "task": "Doplň sekci `depends_on` tak, aby služba počkala, až bude `db` zdravá.",
+       "xp": 15,
+       "hint": "Pod `db:` patří `condition:` s hodnotou `service_healthy`.",
+       "modelSolution": "depends_on:\n  db:\n    condition: service_healthy",
+       "accept": [
+        "depends_on:\n  db:\n    condition: service_healthy"
+       ]
+      },
+      {
+       "id": "docker-lesson-08-ex-02",
+       "title": "Port s výchozí hodnotou",
+       "type": "code",
+       "language": "yaml",
+       "run": "fill",
+       "task": "Doplň položku seznamu `ports`: port počítače se vezme z proměnné `PORT`, výchozí je 3000, a vede na port 3000 kontejneru.",
+       "xp": 15,
+       "hint": "`${PROMĚNNÁ:-výchozí}`",
+       "modelSolution": "- \"${PORT:-3000}:3000\"",
+       "accept": [
+        "/- ?[\"']?\\$\\{PORT:?-3000\\}:3000[\"']?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-08-q-1",
+       "question": "Na co čeká `depends_on: [db]` bez podmínky?",
+       "options": [
+        "Na vytvoření tabulek",
+        "Jen na spuštění kontejneru",
+        "Na připravenou databázi"
+       ],
+       "explanation": "Připravenost zjistí `healthcheck` a `service_healthy`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "docker-lesson-08-q-2",
+       "question": "K čemu slouží soubor `.env` vedle `compose.yaml`?",
+       "options": [
+        "Doplní hodnoty `${…}` v souboru",
+        "Automaticky nastaví proměnné ve všech kontejnerech",
+        "Uloží data databáze"
+       ],
+       "explanation": "Do kontejneru je předá `environment` nebo `env_file`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-08-q-3",
+       "question": "Které nastavení restartu se hodí na server?",
+       "options": [
+        "`on-failure:0`",
+        "`unless-stopped`",
+        "`no`"
+       ],
+       "explanation": "Služba naběhne i po restartu počítače, ale respektuje ruční zastavení.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "docker-ch3",
+   "slug": "docker-kapitola-3",
+   "title": "Produkce",
+   "lessons": [
+    {
+     "id": "docker-lesson-09",
+     "slug": "docker-09-multi-stage-builds",
+     "title": "Multi-stage builds",
+     "description": "Vývojová vs produkční stage, velikost image",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Na sestavení potřebuješ překladač a vývojové balíčky. Na běh ne. Vícefázové sestavení použije velký image na práci a do malého přenese jen výsledek."
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM node:24-alpine AS build\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:1.29-alpine\nCOPY --from=build /app/dist /usr/share/nginx/html"
+      },
+      {
+       "type": "paragraph",
+       "text": "Každé `FROM` začíná novou fázi. `COPY --from=build` vezme soubory z první fáze. Do výsledku se dostane jen poslední, tedy nginx a hotový web. Místo stovek megabajtů zbydou desítky."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Program přeložený do jednoho souboru"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM golang:1.26-alpine AS build\nWORKDIR /src\nCOPY . .\nRUN CGO_ENABLED=0 go build -o /app .\n\nFROM scratch\nCOPY --from=build /app /app\nENTRYPOINT [\"/app\"]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`scratch` je úplně prázdný základ. Výsledek má jen velikost programu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vývoj a produkce v jednom souboru"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM node:24-alpine AS base\nWORKDIR /app\nCOPY package.json package-lock.json ./\n\nFROM base AS dev\nRUN npm ci\nCMD [\"npm\", \"run\", \"dev\"]\n\nFROM base AS prod\nRUN npm ci --omit=dev\nCOPY . .\nCMD [\"node\", \"server.js\"]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker build --target dev .` sestaví jen vybranou fázi. V Compose totéž zařídí `build.target`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Menší image se rychleji stahuje a má méně programů, ve kterých může být bezpečnostní chyba."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-09-ex-01",
+       "title": "Přenes výsledek",
+       "type": "code",
+       "language": "dockerfile",
+       "run": "fill",
+       "task": "Fáze se jmenuje `sestaveni` a hotový web je v `/app/dist`. Napiš řádek, který ho zkopíruje do `/usr/share/nginx/html`.",
+       "xp": 15,
+       "hint": "`COPY --from=…`",
+       "modelSolution": "COPY --from=sestaveni /app/dist /usr/share/nginx/html",
+       "accept": [
+        "/COPY --from=sestaveni \\/app\\/dist\\/? \\/usr\\/share\\/nginx\\/html\\/?/"
+       ]
+      },
+      {
+       "id": "docker-lesson-09-ex-02",
+       "title": "Jen vývojová fáze",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Sestav z aktuální složky jen fázi `dev` a výsledek pojmenuj `app:dev`.",
+       "xp": 20,
+       "hint": "Fázi vybírá `--target`.",
+       "modelSolution": "docker build --target dev -t app:dev .",
+       "accept": [
+        "/docker (buildx |image )?build (--target[ =]dev (-t|--tag)[ =]app:dev|(-t|--tag)[ =]app:dev --target[ =]dev) \\.\\/?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-09-q-1",
+       "question": "Co je ve výsledném image?",
+       "options": [
+        "Jen poslední fáze a co do ní zkopíruješ",
+        "Jen první fáze",
+        "Všechny fáze"
+       ],
+       "explanation": "Překladače a vývojové balíčky zůstanou mimo.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-09-q-2",
+       "question": "Co je `scratch`?",
+       "options": [
+        "Zmenšené Ubuntu",
+        "Poznámkový blok",
+        "Prázdný základ bez systému"
+       ],
+       "explanation": "Hodí se pro programy, které nic dalšího nepotřebují.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-09-q-3",
+       "question": "Výhoda menšího image kromě rychlosti?",
+       "options": [
+        "Má víc paměti",
+        "Méně programů, ve kterých může být díra",
+        "Nepotřebuje síť"
+       ],
+       "explanation": "Říká se tomu menší plocha pro útok.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "docker-lesson-10",
+     "slug": "docker-10-environmenty",
+     "title": "Environmenty",
+     "description": "Dev, staging, production konfigurace",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Stejný image má projít vývojem, testováním (staging) i produkcí. Mění se jen **nastavení**, a to zvenčí. Jinak testuješ něco jiného, než nasadíš."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proměnné prostředí"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker run -e NODE_ENV=production -e PORT=8080 moje-app\ndocker run --env-file .env.prod moje-app"
+      },
+      {
+       "type": "paragraph",
+       "text": "V Dockerfile existují dvě různé věci:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`ENV` platí při sestavení **i za běhu**, je to výchozí hodnota",
+        "`ARG` platí jen při sestavení: `docker build --build-arg VERZE=1.2 .`"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM alpine:3.22\nARG VERZE=dev\nENV APP_VERZE=$VERZE PORT=3000\nCMD [\"sh\", \"-c\", \"echo Verze $APP_VERZE na portu $PORT\"]"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Ani `ENV`, ani `ARG` nejsou pro hesla. Obojí jde z hotového image přečíst."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Více souborů Compose"
+      },
+      {
+       "type": "paragraph",
+       "text": "Společný základ a odlišnosti zvlášť:"
+      },
+      {
+       "type": "code",
+       "language": "yaml",
+       "code": "# compose.yaml\nservices:\n  web:\n    image: moje-app:1.0"
+      },
+      {
+       "type": "code",
+       "language": "yaml",
+       "code": "# compose.prod.yaml\nservices:\n  web:\n    restart: unless-stopped\n    ports: [\"80:3000\"]"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker compose -f compose.yaml -f compose.prod.yaml up -d"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pozdější soubor doplní a přepíše předchozí. Soubor `compose.override.yaml` se načte sám, patří do něj nastavení pro vývoj."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Co se obvykle liší"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**vývoj**: bind mount s kódem, podrobné výpisy, testovací databáze",
+        "**staging**: jako produkce, ale s vymyšlenými daty",
+        "**produkce**: hotový image, restart, žádné ladicí nástroje"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "`docker compose config` ukáže výsledek po spojení souborů."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-10-ex-01",
+       "title": "Verze při sestavení",
+       "type": "code",
+       "language": "dockerfile",
+       "run": "fill",
+       "task": "Napiš dva řádky: argument sestavení `VERZE` s výchozí hodnotou `dev` a proměnnou `APP_VERZE`, která ji převezme.",
+       "xp": 10,
+       "hint": "První řádek `ARG`, druhý `ENV APP_VERZE=$VERZE`.",
+       "modelSolution": "ARG VERZE=dev\nENV APP_VERZE=$VERZE",
+       "accept": [
+        "/ARG VERZE=[\"']?dev[\"']?\\n+ENV APP_VERZE=[\"']?(\\$VERZE|\\$\\{VERZE\\})[\"']?/"
+       ]
+      },
+      {
+       "id": "docker-lesson-10-ex-02",
+       "title": "Produkční spuštění",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Spusť na pozadí Compose se soubory `compose.yaml` a `compose.prod.yaml`, v tomto pořadí.",
+       "xp": 15,
+       "hint": "Každý soubor má vlastní `-f` a stojí před `up`.",
+       "modelSolution": "docker compose -f compose.yaml -f compose.prod.yaml up -d",
+       "accept": [
+        "/docker[ -]compose (-f|--file)[ =]compose\\.yaml (-f|--file)[ =]compose\\.prod\\.yaml up (-d|--detach)/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-10-q-1",
+       "question": "Proč používat ve všech prostředích stejný image?",
+       "options": [
+        "Nasadíš přesně to, co jsi otestoval",
+        "Kvůli místu na disku",
+        "Docker víc neumí"
+       ],
+       "explanation": "Liší se jen nastavení zvenčí.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-10-q-2",
+       "question": "Kdy platí `ARG`?",
+       "options": [
+        "Jen při sestavování",
+        "Vždy",
+        "Jen za běhu"
+       ],
+       "explanation": "Za běhu platí `ENV`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-10-q-3",
+       "question": "Který soubor Compose načte automaticky navíc?",
+       "options": [
+        "`compose.prod.yaml`",
+        "`compose.override.yaml`",
+        "`.dockerignore`"
+       ],
+       "explanation": "Pokud ale použiješ `-f`, vyjmenuj všechny soubory sám.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "docker-lesson-11",
+     "slug": "docker-11-health-checks",
+     "title": "Health checks",
+     "description": "HEALTHCHECK, readiness, liveness",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Kontejner může běžet, a přesto nefungovat: program se zasekl nebo nemá databázi. Docker vidí jen to, že proces žije. **Healthcheck** ho pravidelně zkouší."
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM nginx:1.29-alpine\nHEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \\\n  CMD wget -q --spider http://127.0.0.1/ || exit 1"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`interval` jak často",
+        "`timeout` jak dlouho čekat na odpověď",
+        "`start-period` doba na rozběh, neúspěchy se v ní nepočítají",
+        "`retries` po kolika chybách je kontejner nemocný"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Příkaz vrátí 0 (zdravý) nebo 1 (nemocný). Stav je vidět v `docker ps`: `healthy`, `unhealthy` nebo `starting`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Příkaz běží **uvnitř** kontejneru. Nástroj jako `curl` v malých obrazech často chybí. Alpine má `wget`, v Node.js použij krátký skript."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Samotný Docker nemocný kontejner nerestartuje, jen ho označí. Reaguje na to až `depends_on`, Swarm nebo jiný nástroj."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Adresa pro kontrolu"
+      },
+      {
+       "type": "paragraph",
+       "text": "Aplikace pro to obvykle má cestu `/health`:"
+      },
+      {
+       "type": "code",
+       "language": "javascript",
+       "code": "app.get(\"/health\", async (req, res) => {\n  try {\n    await db.query(\"SELECT 1\");\n    res.json({ stav: \"ok\" });\n  } catch {\n    res.status(503).json({ stav: \"chyba\" });\n  }\n});"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Liveness a readiness"
+      },
+      {
+       "type": "paragraph",
+       "text": "Kubernetes rozlišuje dvě otázky:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**liveness**: žije program? Když ne, restartuj ho.",
+        "**readiness**: může přijímat požadavky? Když ne, zatím mu žádné neposílej."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Výpadek databáze patří do readiness. Kdyby byl v liveness, restartovaly by se zbytečně všechny kontejnery a problém by to jen zhoršilo."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-11-ex-01",
+       "title": "Kontrola každou minutu",
+       "type": "code",
+       "language": "dockerfile",
+       "run": "fill",
+       "task": "Napiš na jeden řádek `HEALTHCHECK` s intervalem 60 sekund, který spustí `wget -q --spider http://127.0.0.1:3000/health`.",
+       "xp": 15,
+       "hint": "`HEALTHCHECK --interval=60s CMD …`",
+       "modelSolution": "HEALTHCHECK --interval=60s CMD wget -q --spider http://127.0.0.1:3000/health",
+       "accept": [
+        "/HEALTHCHECK --interval=(60s|1m) CMD wget -q --spider http:\\/\\/(127\\.0\\.0\\.1|localhost):3000\\/health( \\|\\| exit 1)?/"
+       ]
+      },
+      {
+       "id": "docker-lesson-11-ex-02",
+       "title": "Zdraví v Compose",
+       "type": "code",
+       "language": "yaml",
+       "run": "fill",
+       "task": "Napiš sekci `healthcheck` s testem `[\"CMD\", \"redis-cli\", \"ping\"]` a intervalem 10 sekund.",
+       "xp": 15,
+       "hint": "Pod `healthcheck:` patří `test:` a `interval:`.",
+       "modelSolution": "healthcheck:\n  test: [\"CMD\", \"redis-cli\", \"ping\"]\n  interval: 10s",
+       "accept": [
+        "/healthcheck:\\n+test: ?\\[ ?[\"']CMD[\"'], ?[\"']redis-cli[\"'], ?[\"']ping[\"'] ?\\]\\n+interval: 10s/",
+        "/healthcheck:\\n+interval: 10s\\n+test: ?\\[ ?[\"']CMD[\"'], ?[\"']redis-cli[\"'], ?[\"']ping[\"'] ?\\]/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-11-q-1",
+       "question": "Co znamená stav `unhealthy`?",
+       "options": [
+        "Kontejner je smazaný",
+        "Kontejner běží, ale kontrola opakovaně selhala",
+        "Image je poškozený"
+       ],
+       "explanation": "Proces žije, jen neodpovídá správně.",
+       "correctIndex": 1
+      },
+      {
+       "id": "docker-lesson-11-q-2",
+       "question": "Kde se kontrolní příkaz spouští?",
+       "options": [
+        "Uvnitř kontejneru",
+        "Na počítači",
+        "Na Docker Hubu"
+       ],
+       "explanation": "Nástroj, který používá, proto musí být v image.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-11-q-3",
+       "question": "Kam patří výpadek databáze?",
+       "options": [
+        "Do readiness",
+        "Nikam",
+        "Do liveness"
+       ],
+       "explanation": "Restart aplikace nefunkční databázi neopraví.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "docker-lesson-12",
+     "slug": "docker-12-registry",
+     "title": "Registry",
+     "description": "Docker Hub, private registry, tag, push",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Registr** je sklad obrazů. Docker Hub je výchozí, GitHub má `ghcr.io` a firmy mívají vlastní."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Celé jméno"
+      },
+      {
+       "type": "paragraph",
+       "text": "`ghcr.io/eva/web:1.2.0` čti jako **registr / vlastník / název : tag**. Bez registru se použije Docker Hub, `nginx` je zkratka za `docker.io/library/nginx:latest`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nahrání"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker login\ndocker build -t web .\ndocker tag web eva/web:1.2.0\ndocker push eva/web:1.2.0"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker tag` nic nekopíruje, jen přidá další jméno. Na serveru pak stačí `docker pull eva/web:1.2.0`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Obrazy na Docker Hubu jsou výchozím nastavením veřejné. Než něco nahraješ, ověř, že v image nejsou hesla ani `.env`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Místo hesla používej **access token** s omezenými právy. Zadává se přes vstup, aby nezůstal v historii:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "echo \"$TOKEN\" | docker login ghcr.io -u eva --password-stdin"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jak značit verze"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`1.2.0` přesná verze, nikdy ji nepřepisuj",
+        "`1.2`, `1` se posouvají s opravami",
+        "otisk commitu, například `sha-a1b2c3d`, dohledáš podle něj přesný kód"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Úplně neměnný odkaz je **digest**: `nginx@sha256:…`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Různé procesory"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nové Macy a část serverů mají procesor ARM, jiné x86. Image pro oba:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker buildx build --platform linux/amd64,linux/arm64 -t eva/web:1.2.0 --push ."
+      },
+      {
+       "type": "paragraph",
+       "text": "Bez toho uvidíš na jiném procesoru chybu `exec format error`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní registr"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker run -d -p 127.0.0.1:5000:5000 --name registr registry:3\ndocker tag web localhost:5000/web:1.0\ndocker push localhost:5000/web:1.0"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-12-ex-01",
+       "title": "Připrav k nahrání",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Místní image `blog` pojmenuj pro registr `ghcr.io`, vlastníka `eva` a verzi `2.1.0`.",
+       "xp": 10,
+       "hint": "`docker tag staré nové`",
+       "modelSolution": "docker tag blog ghcr.io/eva/blog:2.1.0",
+       "accept": [
+        "/docker (image )?tag blog(:latest)? ghcr\\.io\\/eva\\/blog:2\\.1\\.0/"
+       ]
+      },
+      {
+       "id": "docker-lesson-12-ex-02",
+       "title": "Nahraj",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Nahraj image `eva/blog:2.1.0` na Docker Hub.",
+       "xp": 15,
+       "hint": "Opak `docker pull`.",
+       "modelSolution": "docker push eva/blog:2.1.0",
+       "accept": [
+        "/docker (image )?push (docker\\.io\\/)?eva\\/blog:2\\.1\\.0/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-12-q-1",
+       "question": "Odkud se stáhne `nginx:1.29-alpine`?",
+       "options": [
+        "Z GitHubu",
+        "Z Docker Hubu",
+        "Z webu nginx.org"
+       ],
+       "explanation": "Bez uvedeného registru platí `docker.io`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "docker-lesson-12-q-2",
+       "question": "Co udělá `docker tag`?",
+       "options": [
+        "Přidá existujícímu image další jméno",
+        "Zkopíruje image",
+        "Nahraje image"
+       ],
+       "explanation": "Obě jména ukazují na tytéž vrstvy.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-12-q-3",
+       "question": "Co značí `exec format error`?",
+       "options": [
+        "Image je pro jiný typ procesoru",
+        "Chybu v kódu",
+        "Plný disk"
+       ],
+       "explanation": "Pomůže sestavení s `--platform`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "docker-lesson-13",
+     "slug": "docker-13-bezpečnost",
+     "title": "Bezpečnost",
+     "description": "Non-root user, secrets, scanning",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Kontejner není neprůstřelná zeď. Sdílí jádro s počítačem, a proto omez, co smí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ne jako root"
+      },
+      {
+       "type": "paragraph",
+       "text": "Program v kontejneru běží normálně jako **root**. Přepni ho:"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM node:24-alpine\nWORKDIR /app\nCOPY --chown=node:node . .\nUSER node\nCMD [\"node\", \"server.js\"]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Image `node` uživatele `node` už má. Jinde ho vytvoř: `RUN adduser -D app` (Alpine) nebo `RUN useradd -m app` (Debian). `USER` patří až za instalaci balíčků."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tajné údaje"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Heslo nepatří do Dockerfile, `ENV`, `ARG` ani do zkopírovaného souboru. Kdo má image, přečte ho."
+      },
+      {
+       "type": "paragraph",
+       "text": "Při sestavení ho předej dočasně, ve vrstvě nezůstane:"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM node:24-alpine\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker build --secret id=npmrc,src=$HOME/.npmrc ."
+      },
+      {
+       "type": "paragraph",
+       "text": "Za běhu v Compose:"
+      },
+      {
+       "type": "code",
+       "language": "yaml",
+       "code": "services:\n  db:\n    image: postgres:18-alpine\n    environment:\n      POSTGRES_PASSWORD_FILE: /run/secrets/heslo\n    secrets: [heslo]\n\nsecrets:\n  heslo:\n    file: ./heslo.txt"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Omezení za běhu"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker run --read-only --tmpfs /tmp --cap-drop ALL \\\n  --security-opt no-new-privileges --memory 512m --cpus 1 moje-app"
+      },
+      {
+       "type": "paragraph",
+       "text": "Souborový systém jen pro čtení, žádná zvláštní oprávnění, omezená paměť a procesor."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čemu se vyhnout"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`--privileged` vypne většinu ochrany",
+        "připojení `/var/run/docker.sock` dá kontejneru vládu nad celým počítačem"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hledání známých chyb"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker scout cves moje-app` nebo nástroj Trivy (`trivy image moje-app`) porovná obsah s databází zranitelností. Nejvíc pomůže pravidelně aktualizovat základní image."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-13-ex-01",
+       "title": "Bez roota",
+       "type": "code",
+       "language": "dockerfile",
+       "run": "fill",
+       "task": "Napiš dva řádky pro Alpine: vytvoř uživatele `app` příkazem `adduser -D app` a přepni na něj.",
+       "xp": 15,
+       "hint": "První řádek `RUN …`, druhý `USER …`.",
+       "modelSolution": "RUN adduser -D app\nUSER app",
+       "accept": [
+        "RUN adduser -D app\nUSER app"
+       ]
+      },
+      {
+       "id": "docker-lesson-13-ex-02",
+       "title": "Omez paměť",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Spusť `moje-app` s nejvýš 256 MB paměti a souborovým systémem jen pro čtení. Přepínače v pořadí `--memory`, `--read-only`.",
+       "xp": 15,
+       "hint": "Hodnota se píše jako `256m`.",
+       "modelSolution": "docker run --memory 256m --read-only moje-app",
+       "accept": [
+        "/docker (container )?run (--rm )?((--memory|-m)[ =]256(m|mb|M|MB) --read-only|--read-only (--memory|-m)[ =]256(m|mb|M|MB)) moje-app/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-13-q-1",
+       "question": "Pod jakým uživatelem běží program bez instrukce `USER`?",
+       "options": [
+        "Nobody",
+        "Pod tvým účtem",
+        "Obvykle root"
+       ],
+       "explanation": "Některé obrazy mají vlastního uživatele nastaveného, většina ne.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-13-q-2",
+       "question": "Proč nedávat heslo do `ENV`?",
+       "options": [
+        "Smí mít jen 8 znaků",
+        "Přečte ho každý, kdo má image",
+        "Zpomalí start"
+       ],
+       "explanation": "Ukáže ho i obyčejné `docker inspect`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "docker-lesson-13-q-3",
+       "question": "Proč je nebezpečné připojit `docker.sock`?",
+       "options": [
+        "Zpomalí síť",
+        "Zabírá port",
+        "Kontejner tak ovládne celý počítač"
+       ],
+       "explanation": "Může si spustit další kontejner s přístupem k celému disku.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "docker-lesson-14",
+     "slug": "docker-14-debugging",
+     "title": "Debugging",
+     "description": "exec, logs, attach, inspect",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Kontejner nefunguje. Postupuj od nejjednoduššího:"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "**Běží?** `docker ps -a` ukáže stav a kód ukončení.",
+        "**Co říká?** `docker logs web`",
+        "**Jak je nastavený?** `docker inspect web`",
+        "**Podívej se dovnitř:** `docker exec -it web sh`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Výpisy"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker logs --tail 50 -f web\ndocker logs --since 10m web"
+      },
+      {
+       "type": "paragraph",
+       "text": "Docker sbírá jen to, co program píše na výstup. Logy proto nezapisuj do souboru v kontejneru."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dovnitř"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker exec` spustí další příkaz v běžícím kontejneru:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker exec -it web sh\ndocker exec web ls -la /app\ndocker exec web env"
+      },
+      {
+       "type": "paragraph",
+       "text": "Malé obrazy nemají `bash`, použij `sh`. `docker attach` tě naopak připojí k **hlavnímu** programu a Ctrl+C ho vypne, takže raději `exec`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Kontejner hned spadne? Spusť ho se shellem místo programu: `docker run -it --rm --entrypoint sh moje-app`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kódy ukončení"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`0` program doběhl, možná neměl co dělat",
+        "`1` chyba programu, čti logy",
+        "`125` špatně zapsaný `docker run`",
+        "`127` příkaz nenalezen, zkontroluj `CMD`",
+        "`137` násilné ukončení, často došla paměť"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přesný údaj"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "docker inspect -f '{{.State.ExitCode}} {{.State.OOMKilled}}' web\ndocker inspect -f '{{json .Mounts}}' web\ndocker stats"
+      },
+      {
+       "type": "paragraph",
+       "text": "`docker stats` ukazuje živě paměť a procesor, `docker cp web:/app/log.txt .` zkopíruje soubor ven."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nejčastější příčiny"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "program naslouchá na `127.0.0.1` místo `0.0.0.0`, zvenku se k němu nedostaneš",
+        "`localhost` místo jména služby",
+        "port je obsazený: `port is already allocated`",
+        "zapomenuté `--build`, běží starý image"
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-14-ex-01",
+       "title": "Shell v kontejneru",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Otevři interaktivní shell `sh` v běžícím kontejneru `api`.",
+       "xp": 10,
+       "hint": "`docker exec` s přepínači pro terminál.",
+       "modelSolution": "docker exec -it api sh",
+       "accept": [
+        "/docker (container )?exec (-it|-ti|-i -t|-t -i) api (\\/bin\\/)?sh/"
+       ]
+      },
+      {
+       "id": "docker-lesson-14-ex-02",
+       "title": "Posledních sto řádků",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Vypiš posledních 100 řádků výpisu kontejneru `api`.",
+       "xp": 15,
+       "hint": "`--tail` nebo `-n`",
+       "modelSolution": "docker logs --tail 100 api",
+       "accept": [
+        "/docker (container )?logs (--tail[ =]|-n ?)100 api/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-14-q-1",
+       "question": "Kontejner skončil s kódem 137. Co je pravděpodobné?",
+       "options": [
+        "Chybí image",
+        "Vše je v pořádku",
+        "Došla mu paměť a systém ho ukončil"
+       ],
+       "explanation": "Potvrdí to `State.OOMKilled` v `docker inspect`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-14-q-2",
+       "question": "Proč raději `exec` než `attach`?",
+       "options": [
+        "`attach` tě připojí k hlavnímu programu a Ctrl+C ho vypne",
+        "`attach` neumí výstup",
+        "`exec` je novější"
+       ],
+       "explanation": "`exec` spustí samostatný proces vedle něj.",
+       "correctIndex": 0
+      },
+      {
+       "id": "docker-lesson-14-q-3",
+       "question": "Program v kontejneru běží, ale zvenku neodpovídá, i když máš `-p`. Proč?",
+       "options": [
+        "Chybí volume",
+        "Nejspíš naslouchá jen na `127.0.0.1`",
+        "Image je moc malý"
+       ],
+       "explanation": "Nastav adresu `0.0.0.0`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "docker-ch4",
+   "slug": "docker-kapitola-4",
+   "title": "Závěrečný projekt",
+   "lessons": [
+    {
+     "id": "docker-lesson-15",
+     "slug": "docker-15-malý-projekt",
+     "title": "Malý projekt",
+     "description": "Fullstack deployment",
+     "xp": 80,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Nasadíš celou aplikaci: webový server, API a databázi."
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "prohlížeč → web (nginx, port 80) → api (Node.js, 3000) → db (PostgreSQL)"
+      },
+      {
+       "type": "paragraph",
+       "text": "Ven vede jen `web`. API a databáze jsou dostupné pouze uvnitř."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Složky"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "projekt/\n├── compose.yaml\n├── .env\n├── api/      Dockerfile, server.js, package.json\n└── web/      nginx.conf, index.html"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "API"
+      },
+      {
+       "type": "code",
+       "language": "dockerfile",
+       "code": "FROM node:24-alpine\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci --omit=dev\nCOPY server.js ./\nUSER node\nEXPOSE 3000\nHEALTHCHECK --interval=10s --timeout=3s CMD wget -q --spider http://127.0.0.1:3000/health || exit 1\nCMD [\"node\", \"server.js\"]"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Webový server"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nginx posílá soubory a cesty začínající `/api/` předá službě `api`:"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "server {\n  listen 80;\n  root /usr/share/nginx/html;\n\n  location /api/ {\n    proxy_pass http://api:3000/;\n    proxy_set_header Host $host;\n  }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Lomítko na konci `proxy_pass` odřízne `/api`: požadavek `/api/ukoly` dorazí jako `/ukoly`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vše dohromady"
+      },
+      {
+       "type": "code",
+       "language": "yaml",
+       "code": "services:\n  web:\n    image: nginx:1.29-alpine\n    ports: [\"${PORT:-8080}:80\"]\n    volumes:\n      - ./web/nginx.conf:/etc/nginx/conf.d/default.conf:ro\n      - ./web/index.html:/usr/share/nginx/html/index.html:ro\n    depends_on:\n      api:\n        condition: service_healthy\n    restart: unless-stopped\n\n  api:\n    build: ./api\n    environment:\n      DATABASE_URL: postgres://app:${DB_HESLO}@db:5432/app\n    depends_on:\n      db:\n        condition: service_healthy\n    restart: unless-stopped\n\n  db:\n    image: postgres:18-alpine\n    environment:\n      POSTGRES_USER: app\n      POSTGRES_DB: app\n      POSTGRES_PASSWORD: ${DB_HESLO:?nastav DB_HESLO v .env}\n    volumes:\n      - data:/var/lib/postgresql\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U app\"]\n      interval: 5s\n      retries: 10\n    restart: unless-stopped\n\nvolumes:\n  data:"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nasazení na server"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "`git clone` projektu na server s Dockerem",
+        "vytvoř `.env` s dlouhým náhodným heslem (`openssl rand -hex 24`)",
+        "`docker compose up -d --build`",
+        "`docker compose ps`, vše má být `healthy`"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Aktualizace: `git pull && docker compose up -d --build`. Před web ještě patří HTTPS, nejjednodušeji ho zařídí Caddy."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nastav zálohu databáze dřív, než přijdou první uživatelé. A zkus si ji i obnovit."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "docker-lesson-15-ex-01",
+       "title": "Předání požadavků",
+       "type": "code",
+       "language": "text",
+       "run": "fill",
+       "task": "Nginx má předat cesty `/api/` službě `backend` na portu 4000 a `/api` přitom odříznout. Napiš řádek `proxy_pass`.",
+       "xp": 40,
+       "hint": "Adresa je jméno služby. Na lomítku na konci záleží, řádek končí středníkem.",
+       "modelSolution": "proxy_pass http://backend:4000/;",
+       "accept": [
+        "proxy_pass http://backend:4000/;"
+       ]
+      },
+      {
+       "id": "docker-lesson-15-ex-02",
+       "title": "Záloha databáze",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který v běžící službě `db` spustí `pg_dump -U app app` a výsledek uloží do `zaloha.sql`. Terminál vypni přepínačem `-T`.",
+       "xp": 40,
+       "hint": "`docker compose exec -T služba příkaz > soubor`",
+       "modelSolution": "docker compose exec -T db pg_dump -U app app > zaloha.sql",
+       "accept": [
+        "/docker[ -]compose exec -T db pg_dump -U app (-d )?app > ?(\\.\\/)?zaloha\\.sql/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "docker-lesson-15-q-1",
+       "question": "Proč má port ven jen služba `web`?",
+       "options": [
+        "Docker víc portů neumí",
+        "API a databáze nejsou z internetu dostupné přímo",
+        "Kvůli rychlosti"
+       ],
+       "explanation": "Méně otevřených míst znamená méně možností útoku.",
+       "correctIndex": 1
+      },
+      {
+       "id": "docker-lesson-15-q-2",
+       "question": "Co se stane bez `DB_HESLO` v `.env`?",
+       "options": [
+        "Použije se heslo `app`",
+        "Databáze poběží bez hesla",
+        "Compose skončí chybou se zprávou"
+       ],
+       "explanation": "Postará se o to zápis `${DB_HESLO:?…}`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "docker-lesson-15-q-3",
+       "question": "Kde přežijí data při `docker compose up -d --build`?",
+       "options": [
+        "V souboru `.env`",
+        "Ve volume `data`",
+        "V image"
+       ],
+       "explanation": "Kontejnery se vymění, volume zůstane.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }
