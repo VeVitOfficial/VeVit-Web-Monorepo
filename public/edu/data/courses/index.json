@@ -701,12 +701,27 @@
   "totalXP": 510,
   "totalLessons": 19,
   "language": "Pseudokód",
-  "chapterCount": 1,
+  "chapterCount": 4,
   "chapters": [
    {
-    "id": "zaklady-ch1",
-    "slug": "zaklady-kurz",
-    "title": "Základy programování"
+    "id": "zaklady-programovani-ch1",
+    "slug": "zaklady-programovani-kapitola-1",
+    "title": "Stavební kameny"
+   },
+   {
+    "id": "zaklady-programovani-ch2",
+    "slug": "zaklady-programovani-kapitola-2",
+    "title": "Algoritmy"
+   },
+   {
+    "id": "zaklady-programovani-ch3",
+    "slug": "zaklady-programovani-kapitola-3",
+    "title": "Datové struktury"
+   },
+   {
+    "id": "zaklady-programovani-ch4",
+    "slug": "zaklady-programovani-kapitola-4",
+    "title": "Návrh a praxe"
    }
   ],
   "lessons": [
