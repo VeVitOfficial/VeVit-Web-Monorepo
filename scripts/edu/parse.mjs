@@ -118,6 +118,9 @@ export function parseCourse(slug) {
           const language = lang || courseLang;
           ex = { id: `${lesson.id}-ex-${String(n).padStart(2, "0")}`, title: m[2].trim(), type: "code", language, run: mode || (language === "html" ? "html" : BROWSER.has(language) ? "browser" : "local"), task: "", xp: 0 };
           Object.defineProperty(ex, "_at", { value: at(i), enumerable: false });
+          // SQL cvičení bez vlastního bloku ```setup pracují se společnými tabulkami kurzu.
+          const sample = path.join(ROOT, slug, "priklad.sql");
+          if (language === "sql" && fs.existsSync(sample)) ex.setup = fs.readFileSync(sample, "utf8").trim();
           lesson.exercises.push(ex);
         } else if ((m = /^\? (.+)$/.exec(line)) && ex) {
           flush(); ex.hint = m[1];

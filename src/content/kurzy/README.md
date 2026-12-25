@@ -20,3 +20,4 @@ npm run build:kurzy              # vygeneruje public/edu/data/courses
   - Python v testech: `vystup`, `kod`, `await spust("vstup", …)`. JS: `assert`, `eq`, `throws`, `logs`, `await cekej(ms)`. HTML navíc `$`, `$$`, `styl(sel, vlastnost)`, `pravidla()`.
 - `?? Otázka`, `* správně`, `- špatně`, `= vysvětlení`. Pořadí možností se zamíchá.
 - Každý JS test má vlastní rozsah. Co potřebuje víc testů, ulož do `globalThis.x`.
+- `<kurz>/priklad.sql` jsou společné tabulky pro ukázky i cvičení SQL. Vlastní blok `setup` je nahradí.

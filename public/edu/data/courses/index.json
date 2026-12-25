@@ -646,12 +646,42 @@
   "totalXP": 620,
   "totalLessons": 19,
   "language": "SQL",
-  "chapterCount": 1,
+  "chapterCount": 7,
   "chapters": [
    {
     "id": "sql-ch1",
-    "slug": "sql-kurz",
-    "title": "Kompletní kurz SQL"
+    "slug": "sql-kapitola-1",
+    "title": "Čtení dat"
+   },
+   {
+    "id": "sql-ch2",
+    "slug": "sql-kapitola-2",
+    "title": "Souhrny"
+   },
+   {
+    "id": "sql-ch3",
+    "slug": "sql-kapitola-3",
+    "title": "Spojování tabulek"
+   },
+   {
+    "id": "sql-ch4",
+    "slug": "sql-kapitola-4",
+    "title": "Složitější dotazy"
+   },
+   {
+    "id": "sql-ch5",
+    "slug": "sql-kapitola-5",
+    "title": "Změny dat"
+   },
+   {
+    "id": "sql-ch6",
+    "slug": "sql-kapitola-6",
+    "title": "Návrh databáze"
+   },
+   {
+    "id": "sql-ch7",
+    "slug": "sql-kapitola-7",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [
