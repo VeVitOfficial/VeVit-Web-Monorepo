@@ -36,10 +36,17 @@ const HOST = {
   rust: "rustc --edition 2024 -A warnings -o p p.rs && ./p", go: "go run main.go", java: "java Ukazka.java",
   cpp: "g++ -std=c++20 -Wall -Wextra -o p p.cpp && ./p", kotlin: "kotlinc p.kt -nowarn -include-runtime -d p.jar 2>&1 && java -jar p.jar",
 };
+// Překladač C# přímo: `dotnet run` potřebuje síť a trvá desítky sekund.
+const CSC = `D=$(dirname $(readlink -f $(command -v dotnet))); R=$(ls -d $D/packs/Microsoft.NETCore.App.Ref/*/ref/net* $D/packs/Microsoft.AspNetCore.App.Ref/*/ref/net*)
+for n in System System.IO System.Linq System.Net.Http System.Threading System.Threading.Tasks System.Collections.Generic; do echo "global using $n;"; done > g.cs
+if grep -q WebApplication p.cs; then for n in Microsoft.AspNetCore.Builder Microsoft.AspNetCore.Hosting Microsoft.Extensions.Configuration Microsoft.AspNetCore.Http Microsoft.AspNetCore.Mvc Microsoft.AspNetCore.Routing Microsoft.Extensions.DependencyInjection Microsoft.Extensions.Hosting Microsoft.Extensions.Logging System.Net.Http.Json; do echo "global using $n;"; done >> g.cs; fi
+echo '{"runtimeOptions":{"tfm":"net10.0","frameworks":[{"name":"Microsoft.NETCore.App","version":"10.0.0"},{"name":"Microsoft.AspNetCore.App","version":"10.0.0"}],"configProperties":{"System.Globalization.Invariant":true}}}' > p.runtimeconfig.json
+for d in $R; do for f in $d/*.dll; do echo "-r:$f"; done; done > r.rsp
+dotnet $D/sdk/*/Roslyn/bincore/csc.dll -nologo -nullable:enable -langversion:latest -warn:0 -out:p.dll @r.rsp p.cs g.cs && dotnet p.dll`;
 const DOCKER = {
   bash: ["swift:6.2", "bash p.sh"],
   swift: ["swift:6.2", "swiftc -swift-version 5 -suppress-warnings p.swift -o p && ./p"],
-  csharp: ["mcr.microsoft.com/dotnet/sdk:10.0", "dotnet run p.cs"],
+  csharp: ["mcr.microsoft.com/dotnet/sdk:10.0", CSC],
 };
 const LIMIT = { kotlin: 4, csharp: 4, swift: 4, rust: 8, java: 6, cpp: 8 };
 

@@ -1520,12 +1520,27 @@
   "totalXP": 505,
   "totalLessons": 14,
   "language": "C#",
-  "chapterCount": 1,
+  "chapterCount": 4,
   "chapters": [
    {
     "id": "csharp-ch1",
-    "slug": "csharp-kurz",
-    "title": "Kompletní kurz C#"
+    "slug": "csharp-kapitola-1",
+    "title": "Základy jazyka"
+   },
+   {
+    "id": "csharp-ch2",
+    "slug": "csharp-kapitola-2",
+    "title": "Objekty"
+   },
+   {
+    "id": "csharp-ch3",
+    "slug": "csharp-kapitola-3",
+    "title": "Moderní C#"
+   },
+   {
+    "id": "csharp-ch4",
+    "slug": "csharp-kapitola-4",
+    "title": "Web"
    }
   ],
   "lessons": [

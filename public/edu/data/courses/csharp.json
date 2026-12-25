@@ -1,1437 +1,1984 @@
 {
-  "id": "prog-csharp",
-  "slug": "csharp",
-  "title": "C#",
-  "description": "Moderní .NET jazyk pro webové API, hry v Unity a desktopové aplikace.",
-  "longDescription": "C# je moderní, všestranný jazyk v ekosystému .NET.",
-  "category": "programovani",
-  "color": "#512bd4",
-  "icon": "Gamepad2",
-  "difficulty": "advanced",
-  "totalXP": 505,
-  "totalLessons": 14,
-  "language": "C#",
-  "chapters": [
+ "id": "prog-csharp",
+ "slug": "csharp",
+ "title": "C#",
+ "description": "Moderní .NET jazyk pro webové API, hry v Unity a desktopové aplikace.",
+ "longDescription": "C# je moderní, všestranný jazyk v ekosystému .NET.",
+ "category": "programovani",
+ "color": "#512bd4",
+ "icon": "Gamepad2",
+ "difficulty": "advanced",
+ "totalXP": 505,
+ "totalLessons": 14,
+ "language": "C#",
+ "chapters": [
+  {
+   "id": "csharp-ch1",
+   "slug": "csharp-kapitola-1",
+   "title": "Základy jazyka",
+   "lessons": [
     {
-      "id": "csharp-ch1",
-      "slug": "csharp-kurz",
-      "title": "Kompletní kurz C#",
-      "lessons": [
-        {
-          "id": "csharp-lesson-01",
-          "slug": "csharp-01-úvod-do-c",
-          "title": "Úvod do C#",
-          "description": ".NET, první program, struktura",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do C#"
-            },
-            {
-              "type": "paragraph",
-              "text": ".NET, první program, struktura"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do C#'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Úvod do C#\n# Zde bude váš kód...\nprint('Začínáme s Úvod do C#!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do C#",
-              "type": "code",
-              "task": "Hello World s komentáři.",
-              "description": "C# je moderní jazyk v ekosystému .NET.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do C#\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do C#'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do c#.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do C#' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-02",
-          "slug": "csharp-02-proměnné-a-typy",
-          "title": "Proměnné a typy",
-          "description": "int, string, bool, var, nullable",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proměnné a typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "int, string, bool, var, nullable"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proměnné a typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Proměnné a typy\n# Zde bude váš kód...\nprint('Začínáme s Proměnné a typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-02-ex-01",
-              "title": "Cvičení: Proměnné a typy",
-              "type": "code",
-              "task": "Evidence kontaktů s různými typy.",
-              "description": "C# má silné typování s moderními vlastnostmi.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proměnné a typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proměnné a typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proměnné a typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proměnné a typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-03",
-          "slug": "csharp-03-operátory-a-podmínky",
-          "title": "Operátory a podmínky",
-          "description": "Aritmetika, if/switch, logika",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Operátory a podmínky"
-            },
-            {
-              "type": "paragraph",
-              "text": "Aritmetika, if/switch, logika"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Operátory a podmínky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Operátory a podmínky\n# Zde bude váš kód...\nprint('Začínáme s Operátory a podmínky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-03-ex-01",
-              "title": "Cvičení: Operátory a podmínky",
-              "type": "code",
-              "task": "Hra: kámen/nůžky/papír.",
-              "description": "Základní stavební kameny programování.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Operátory a podmínky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Operátory a podmínky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti operátory a podmínky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Operátory a podmínky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-04",
-          "slug": "csharp-04-smyčky",
-          "title": "Smyčky",
-          "description": "for, while, foreach, break, continue",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Smyčky"
-            },
-            {
-              "type": "paragraph",
-              "text": "for, while, foreach, break, continue"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Smyčky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Smyčky\n# Zde bude váš kód...\nprint('Začínáme s Smyčky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-04-ex-01",
-              "title": "Cvičení: Smyčky",
-              "type": "code",
-              "task": "Generátor náhodných hesel.",
-              "description": "Smyčky opakují operace.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Smyčky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Smyčky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti smyčky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Smyčky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-05",
-          "slug": "csharp-05-pole-a-kolekce",
-          "title": "Pole a kolekce",
-          "description": "Array, List, Dictionary, LINQ základy",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Pole a kolekce"
-            },
-            {
-              "type": "paragraph",
-              "text": "Array, List, Dictionary, LINQ základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Pole a kolekce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Pole a kolekce\n# Zde bude váš kód...\nprint('Začínáme s Pole a kolekce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-05-ex-01",
-              "title": "Cvičení: Pole a kolekce",
-              "type": "code",
-              "task": "Analýza prodejních dat.",
-              "description": "Kolekce jsou flexibilnější než pole.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Pole a kolekce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Pole a kolekce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti pole a kolekce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Pole a kolekce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-06",
-          "slug": "csharp-06-metody-a-scope",
-          "title": "Metody a scope",
-          "description": "Parameters, return, overloading, ref/out",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Metody a scope"
-            },
-            {
-              "type": "paragraph",
-              "text": "Parameters, return, overloading, ref/out"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Metody a scope'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Metody a scope\n# Zde bude váš kód...\nprint('Začínáme s Metody a scope!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-06-ex-01",
-              "title": "Cvičení: Metody a scope",
-              "type": "code",
-              "task": "Kalkulačka s přetíženými metodami.",
-              "description": "Metody organizují logiku.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Metody a scope\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Metody a scope'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti metody a scope.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Metody a scope' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-07",
-          "slug": "csharp-07-třídy-a-objekty",
-          "title": "Třídy a objekty",
-          "description": "Properties, fields, constructors",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Třídy a objekty"
-            },
-            {
-              "type": "paragraph",
-              "text": "Properties, fields, constructors"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Třídy a objekty'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Třídy a objekty\n# Zde bude váš kód...\nprint('Začínáme s Třídy a objekty!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-07-ex-01",
-              "title": "Cvičení: Třídy a objekty",
-              "type": "code",
-              "task": "Správa inventáře RPG.",
-              "description": "OOP je centrální pro C#.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Třídy a objekty\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Třídy a objekty'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti třídy a objekty.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Třídy a objekty' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-08",
-          "slug": "csharp-08-oop-dědičnost",
-          "title": "OOP — dědičnost",
-          "description": "base, virtual, override, sealed",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — dědičnost"
-            },
-            {
-              "type": "paragraph",
-              "text": "base, virtual, override, sealed"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — dědičnost'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: OOP — dědičnost\n# Zde bude váš kód...\nprint('Začínáme s OOP — dědičnost!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-08-ex-01",
-              "title": "Cvičení: OOP — dědičnost",
-              "type": "code",
-              "task": "Zoologická zahrada hierarchie.",
-              "description": "Dědičnost sdílí chování.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — dědičnost\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — dědičnost'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — dědičnost.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — dědičnost' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-09",
-          "slug": "csharp-09-oop-interface",
-          "title": "OOP — interface",
-          "description": "Interface, IEnumerable, IDisposable",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — interface"
-            },
-            {
-              "type": "paragraph",
-              "text": "Interface, IEnumerable, IDisposable"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — interface'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: OOP — interface\n# Zde bude váš kód...\nprint('Začínáme s OOP — interface!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-09-ex-01",
-              "title": "Cvičení: OOP — interface",
-              "type": "code",
-              "task": "Pluginový systém s IDisposable.",
-              "description": "Interface definuje kontrakty.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — interface\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — interface'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — interface.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — interface' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-10",
-          "slug": "csharp-10-linq",
-          "title": "LINQ",
-          "description": "Where, Select, OrderBy, GroupBy, Any/All",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "LINQ"
-            },
-            {
-              "type": "paragraph",
-              "text": "Where, Select, OrderBy, GroupBy, Any/All"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'LINQ'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: LINQ\n# Zde bude váš kód...\nprint('Začínáme s LINQ!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-10-ex-01",
-              "title": "Cvičení: LINQ",
-              "type": "code",
-              "task": "Komplexní dotazování dat.",
-              "description": "LINQ je mocný nástroj pro data.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: LINQ\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'LINQ'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti linq.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'LINQ' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-11",
-          "slug": "csharp-11-výjimky",
-          "title": "Výjimky",
-          "description": "try/catch/finally, throw, custom",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Výjimky"
-            },
-            {
-              "type": "paragraph",
-              "text": "try/catch/finally, throw, custom"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Výjimky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Výjimky\n# Zde bude váš kód...\nprint('Začínáme s Výjimky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-11-ex-01",
-              "title": "Cvičení: Výjimky",
-              "type": "code",
-              "task": "Global exception handler.",
-              "description": "Výjimky řídí chyby elegantně.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Výjimky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Výjimky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti výjimky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Výjimky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-12",
-          "slug": "csharp-12-asyncawait",
-          "title": "Async/await",
-          "description": "Task, async, await, cancellation",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Async/await"
-            },
-            {
-              "type": "paragraph",
-              "text": "Task, async, await, cancellation"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Async/await'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Async/await\n# Zde bude váš kód...\nprint('Začínáme s Async/await!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-12-ex-01",
-              "title": "Cvičení: Async/await",
-              "type": "code",
-              "task": "Async downloader souborů.",
-              "description": "Asynchronní C# zvyšuje responsivitu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Async/await\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Async/await'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti async/await.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Async/await' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-13",
-          "slug": "csharp-13-aspnet-core-základy",
-          "title": "ASP.NET Core základy",
-          "description": "Controller, routing, dependency injection",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "ASP.NET Core základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Controller, routing, dependency injection"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'ASP.NET Core základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 45 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: ASP.NET Core základy\n# Zde bude váš kód...\nprint('Začínáme s ASP.NET Core základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-13-ex-01",
-              "title": "Cvičení: ASP.NET Core základy",
-              "type": "code",
-              "task": "Jednoduché REST API.",
-              "description": "ASP.NET Core je moderní webový framework.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: ASP.NET Core základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 45,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'ASP.NET Core základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti asp.net core základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'ASP.NET Core základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 45,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "csharp-lesson-14",
-          "slug": "csharp-14-malý-projekt",
-          "title": "Malý projekt",
-          "description": "Task management API",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "Task management API"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "csharp",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "csharp-lesson-14-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Kompletní API s CRUD a filtrováním.",
-              "description": "Projekt integruje všechny C# dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-csharp-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "csharp-lesson-01",
+     "slug": "csharp-01-úvod-do-c",
+     "title": "Úvod do C#",
+     "description": ".NET, první program, struktura",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "C# (čti „sí šárp“) je jazyk od Microsoftu. Píšou se v něm weby, programy pro Windows, mobilní aplikace i hry v Unity. Běží na platformě **.NET**, která funguje na Windows, Macu i Linuxu."
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Console.WriteLine(\"Ahoj, světe!\");",
+       "output": "Ahoj, světe!"
+      },
+      {
+       "type": "paragraph",
+       "text": "To je celý program. `Console.WriteLine` vypíše text a přejde na nový řádek, `Console.Write` nepřejde. Příkaz končí středníkem."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Projekt"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nainstaluj **.NET SDK** z dotnet.microsoft.com a v terminálu zadej:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "dotnet new console -o Pozdrav\ncd Pozdrav\ndotnet run"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vzniknou dva soubory: `Program.cs` s kódem a `Pozdrav.csproj` s nastavením. Od .NET 10 spustíš i samotný soubor: `dotnet run Program.cs`. Píše se nejlépe ve Visual Studiu nebo ve VS Code s rozšířením C# Dev Kit."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Starší podoba"
+      },
+      {
+       "type": "paragraph",
+       "text": "V mnoha návodech uvidíš obal navíc. Dělá totéž:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine(\"Ahoj ze třídy Program\");\n    }\n}",
+       "output": "Ahoj ze třídy Program"
+      },
+      {
+       "type": "paragraph",
+       "text": "Moderní C# ho za tebe doplní. `using` zpřístupní knihovnu, ty nejběžnější jsou dostupné rovnou."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Komentáře a vkládání hodnot"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "// jeden řádek\n/* víc\n   řádků */\nint rok = 2027;\nConsole.WriteLine($\"Rok {rok}, příští bude {rok + 1}\");",
+       "output": "Rok 2027, příští bude 2028"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dolar před uvozovkami dovolí vložit do textu výraz ve složených závorkách."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-01-ex-01",
+       "title": "První program",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Vypiš tři řádky: `Učím se C#`, `6 * 7 = 42` (výsledek spočítej) a `Hotovo`.",
+       "xp": 10,
+       "hint": "`Console.WriteLine($\"6 * 7 = {6 * 7}\");`",
+       "starter": "Console.WriteLine(\"Učím se C#\");",
+       "modelSolution": "Console.WriteLine(\"Učím se C#\");\nConsole.WriteLine($\"6 * 7 = {6 * 7}\");\nConsole.WriteLine(\"Hotovo\");",
+       "expectedOutput": "Učím se C#\n6 * 7 = 42\nHotovo"
+      },
+      {
+       "id": "csharp-lesson-01-ex-02",
+       "title": "Nový projekt",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který vytvoří konzolový projekt ve složce `Hra`.",
+       "xp": 10,
+       "hint": "`dotnet new typ -o složka`",
+       "modelSolution": "dotnet new console -o Hra",
+       "accept": [
+        "/dotnet new console (-o|--output|-n|--name) Hra/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-01-q-1",
+       "question": "Co je .NET?",
+       "options": [
+        "Editor",
+        "Webová stránka",
+        "Platforma, na které programy v C# běží"
+       ],
+       "explanation": "SDK k ní přidává překladač a nástroje.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-01-q-2",
+       "question": "K čemu je dolar před uvozovkami?",
+       "options": [
+        "Dovolí vložit do textu hodnoty ve složených závorkách",
+        "K zápisu ceny",
+        "Označí proměnnou"
+       ],
+       "explanation": "Říká se tomu interpolace.",
+       "correctIndex": 0
+      },
+      {
+       "id": "csharp-lesson-01-q-3",
+       "question": "Co udělá `dotnet run`?",
+       "options": [
+        "Přeloží a spustí program",
+        "Vytvoří projekt",
+        "Nainstaluje .NET"
+       ],
+       "explanation": "Projekt vytvoří `dotnet new`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 10
+    },
+    {
+     "id": "csharp-lesson-02",
+     "slug": "csharp-02-proměnné-a-typy",
+     "title": "Proměnné a typy",
+     "description": "int, string, bool, var, nullable",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int vek = 16;\nstring jmeno = \"Eva\";\nbool aktivni = true;\nchar znamka = 'A';\ndecimal cena = 50m;\nvar mesto = \"Brno\";\nConsole.WriteLine($\"{jmeno} {vek} {aktivni} {znamka} {cena} {mesto}\");",
+       "output": "Eva 16 True A 50 Brno"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`int` celé číslo, `long` větší",
+        "`double` desetinné, `decimal` **přesné** desetinné na peníze, na konci `m`",
+        "`string` text ve dvojitých, `char` znak v jednoduchých uvozovkách",
+        "`bool` je `true` nebo `false`",
+        "`var` typ odvodí z hodnoty, později se už nezmění",
+        "`const` hodnotu zafixuje"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Console.WriteLine(0.1 + 0.2 == 0.3);\nConsole.WriteLine(0.1m + 0.2m == 0.3m);",
+       "output": "False\nTrue"
+      },
+      {
+       "type": "paragraph",
+       "text": "`double` počítá ve dvojkové soustavě a drobně se plete. Peníze proto patří do `decimal`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Desetinná čísla se vypisují podle nastavení počítače, u nás tedy s čárkou."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Převody"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int cislo = int.Parse(\"42\");\nbool jde = int.TryParse(\"abc\", out int vysledek);\nConsole.WriteLine($\"{cislo + 1} {jde} {vysledek} {(int)9.99} {42.ToString().Length}\");",
+       "output": "43 False 0 9 2"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Parse` při neplatném textu skončí chybou, `TryParse` vrátí `false`. Převod `(int)` desetinnou část uřízne."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nullable"
+      },
+      {
+       "type": "paragraph",
+       "text": "Běžná proměnná nesmí být prázdná. Otazník to povolí:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int? body = null;\nstring? prezdivka = null;\nConsole.WriteLine(body ?? 0);\nConsole.WriteLine(prezdivka?.Length ?? -1);\nprezdivka ??= \"host\";\nConsole.WriteLine(prezdivka);",
+       "output": "0\n-1\nhost"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`a ?? b` když je `a` null, použij `b`",
+        "`a?.Length` když je `a` null, vrať null a nespadni",
+        "`a ??= b` doplň hodnotu, jen když chybí"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Volání na `null` skončí chybou `NullReferenceException`. Překladač tě na nebezpečná místa upozorní, varování neignoruj."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-02-ex-01",
+       "title": "Účtenka",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Doplň proměnné: název `Káva`, cena 45 (`decimal`), kusů 3. Vypiš `Káva: 3 ks za 135 Kč`.",
+       "xp": 10,
+       "hint": "Výsledek spočítej uvnitř textu: `{cena * kusu}`.",
+       "starter": "string nazev = \"Káva\";",
+       "modelSolution": "string nazev = \"Káva\";\ndecimal cena = 45m;\nint kusu = 3;\nConsole.WriteLine($\"{nazev}: {kusu} ks za {cena * kusu} Kč\");",
+       "expectedOutput": "Káva: 3 ks za 135 Kč"
+      },
+      {
+       "id": "csharp-lesson-02-ex-02",
+       "title": "Bezpečné čtení",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Pro texty `\"15\"` a `\"abc\"` vypiš dvojnásobek čísla, nebo `není číslo`.",
+       "xp": 10,
+       "hint": "`if (int.TryParse(text, out int n))`",
+       "starter": "foreach (string text in new[] { \"15\", \"abc\" })\n{\n    Console.WriteLine(int.Parse(text) * 2);\n}",
+       "modelSolution": "foreach (string text in new[] { \"15\", \"abc\" })\n{\n    if (int.TryParse(text, out int n))\n    {\n        Console.WriteLine(n * 2);\n    }\n    else\n    {\n        Console.WriteLine(\"není číslo\");\n    }\n}",
+       "expectedOutput": "30\nnení číslo"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-02-q-1",
+       "question": "Který typ se hodí na peníze?",
+       "options": [
+        "`double`",
+        "`decimal`",
+        "`float`"
+       ],
+       "explanation": "Počítá přesně v desítkové soustavě.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-02-q-2",
+       "question": "Co vrátí `jmeno?.Length`, když je `jmeno` null?",
+       "options": [
+        "Skončí chybou",
+        "0",
+        "`null`"
+       ],
+       "explanation": "Otazník další volání přeskočí.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-02-q-3",
+       "question": "Čím se liší `Parse` a `TryParse`?",
+       "options": [
+        "Ničím",
+        "`TryParse` při neplatném textu nespadne, vrátí `false`",
+        "`Parse` je jen pro texty"
+       ],
+       "explanation": "Na vstup od uživatele používej `TryParse`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "csharp-lesson-03",
+     "slug": "csharp-03-operátory-a-podmínky",
+     "title": "Operátory a podmínky",
+     "description": "Aritmetika, if/switch, logika",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Console.WriteLine($\"{7 / 2} {7 % 2} {7 / 2.0 > 3} {Math.Pow(2, 10)} {Math.Max(3, 8)}\");\nint x = 5;\nx += 3;\nx++;\nConsole.WriteLine(x);",
+       "output": "3 1 True 1024 8\n9"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Dělení dvou celých čísel je celé: `7 / 2` je 3. Pro přesný výsledek musí být jedno desetinné."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "if"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int body = 76;\nif (body >= 90)\n{\n    Console.WriteLine(\"výborně\");\n}\nelse if (body >= 60)\n{\n    Console.WriteLine(\"prošel\");\n}\nelse\n{\n    Console.WriteLine(\"neprošel\");\n}\nConsole.WriteLine(body % 2 == 0 ? \"sudé\" : \"liché\");",
+       "output": "prošel\nsudé"
+      },
+      {
+       "type": "paragraph",
+       "text": "`&&` a zároveň, `||` nebo, `!` opak. Texty se na rozdíl od Javy porovnávají normálně přes `==`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "switch jako výraz"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int vek = 70;\nstring cena = vek switch\n{\n    < 6 => \"zdarma\",\n    < 18 => \"80 Kč\",\n    >= 65 => \"60 Kč\",\n    _ => \"120 Kč\",\n};\nConsole.WriteLine(cena);\n\nstring den = \"sobota\";\nConsole.WriteLine(den switch\n{\n    \"sobota\" or \"neděle\" => \"víkend\",\n    _ => \"pracovní den\",\n});",
+       "output": "60 Kč\nvíkend"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vzory se zkoušejí shora, podtržítko znamená „cokoli jiného“."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Klasický switch"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "switch (3)\n{\n    case 1:\n        Console.WriteLine(\"jedna\");\n        break;\n    case 2:\n    case 3:\n        Console.WriteLine(\"dva nebo tři\");\n        break;\n    default:\n        Console.WriteLine(\"jiné\");\n        break;\n}",
+       "output": "dva nebo tři"
+      },
+      {
+       "type": "paragraph",
+       "text": "`break` je tu povinný."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vzory v podmínce"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "object vec = \"ahoj\";\nif (vec is string s && s.Length > 3)\n{\n    Console.WriteLine($\"text dlouhý {s.Length}\");\n}\nint teplota = 22;\nConsole.WriteLine(teplota is > 18 and < 26);",
+       "output": "text dlouhý 4\nTrue"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-03-ex-01",
+       "title": "Známka z bodů",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Pro body 95, 80, 61 a 30 vypiš známku pomocí výrazu `switch`: od 90 `1`, od 75 `2`, od 60 `3`, jinak `5`.",
+       "xp": 10,
+       "hint": "`body switch { >= 90 => 1, >= 75 => 2, … }`",
+       "starter": "foreach (int body in new[] { 95, 80, 61, 30 })\n{\n    Console.WriteLine(body);\n}",
+       "modelSolution": "foreach (int body in new[] { 95, 80, 61, 30 })\n{\n    int znamka = body switch\n    {\n        >= 90 => 1,\n        >= 75 => 2,\n        >= 60 => 3,\n        _ => 5,\n    };\n    Console.WriteLine(znamka);\n}",
+       "expectedOutput": "1\n2\n3\n5"
+      },
+      {
+       "id": "csharp-lesson-03-ex-02",
+       "title": "Přestupný rok",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Pro roky 2024, 2027, 1900 a 2000 vypiš `rok: ano` nebo `rok: ne`. Přestupný je dělitelný 4, ale ne 100, ledaže je dělitelný 400.",
+       "xp": 15,
+       "hint": "`rok % 4 == 0 && rok % 100 != 0 || rok % 400 == 0`",
+       "starter": "foreach (int rok in new[] { 2024, 2027, 1900, 2000 })\n{\n    Console.WriteLine($\"{rok}: ne\");\n}",
+       "modelSolution": "foreach (int rok in new[] { 2024, 2027, 1900, 2000 })\n{\n    bool prestupny = rok % 4 == 0 && rok % 100 != 0 || rok % 400 == 0;\n    Console.WriteLine($\"{rok}: {(prestupny ? \"ano\" : \"ne\")}\");\n}",
+       "expectedOutput": "2024: ano\n2027: ne\n1900: ne\n2000: ano"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-03-q-1",
+       "question": "Kolik je `9 / 2`?",
+       "options": [
+        "4,5",
+        "4",
+        "5"
+       ],
+       "explanation": "Obě čísla jsou celá.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-03-q-2",
+       "question": "Co znamená `_` ve výrazu `switch`?",
+       "options": [
+        "Všechny ostatní případy",
+        "Chybu",
+        "Prázdný text"
+       ],
+       "explanation": "Bez něj by neošetřená hodnota skončila výjimkou.",
+       "correctIndex": 0
+      },
+      {
+       "id": "csharp-lesson-03-q-3",
+       "question": "Co dělá `vec is string s`?",
+       "options": [
+        "Převede cokoli na text",
+        "Ověří typ a uloží hodnotu do `s`",
+        "Porovná dva texty"
+       ],
+       "explanation": "Proměnná `s` je použitelná tam, kde test uspěl.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "csharp-lesson-04",
+     "slug": "csharp-04-smyčky",
+     "title": "Smyčky",
+     "description": "for, while, foreach, break, continue",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "for (int i = 1; i <= 3; i++)\n{\n    Console.Write($\"{i} \");\n}\nConsole.WriteLine();\n\nint n = 100;\nwhile (n > 10)\n{\n    n /= 2;\n}\nConsole.WriteLine(n);\n\nint pokus = 0;\ndo\n{\n    pokus++;\n} while (pokus < 3);\nConsole.WriteLine(pokus);\n\nforeach (string jmeno in new[] { \"Eva\", \"Jan\" })\n{\n    Console.Write(jmeno + \" \");\n}",
+       "output": "1 2 3 \n6\n3\nEva Jan"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`for` když znáš počet opakování",
+        "`while` dokud platí podmínka",
+        "`do … while` aspoň jednou",
+        "`foreach` pro každý prvek kolekce"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "break a continue"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "for (int i = 1; i <= 10; i++)\n{\n    if (i % 2 == 0) continue;\n    if (i > 7) break;\n    Console.Write($\"{i} \");\n}",
+       "output": "1 3 5 7"
+      },
+      {
+       "type": "paragraph",
+       "text": "`continue` přejde na další kolo, `break` smyčku ukončí (jen tu nejbližší)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čtení ve smyčce"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Console.ReadLine()` vrátí řádek od uživatele, nebo `null` na konci vstupu:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int soucet = 0;\nwhile (Console.ReadLine() is string radek && radek != \"konec\")\n{\n    if (int.TryParse(radek, out int cislo))\n    {\n        soucet += cislo;\n    }\n    else\n    {\n        Console.WriteLine($\"přeskakuji {radek}\");\n    }\n}\nConsole.WriteLine(soucet);",
+       "output": "přeskakuji x\n12"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Uvnitř `foreach` nesmíš kolekci měnit. Prvky odebírej přes `RemoveAll`, nebo jdi odzadu běžným `for`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-04-ex-01",
+       "title": "Prvočísla",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Vypiš na jeden řádek všechna prvočísla do 30, oddělená mezerou.",
+       "xp": 10,
+       "hint": "Pro každé číslo zkus dělitele od 2, dokud `d * d <= n`. Najdeš-li ho, `break`.",
+       "starter": "var prvocisla = new List<int>();\nfor (int n = 2; n <= 30; n++)\n{\n}\nConsole.WriteLine(string.Join(\" \", prvocisla));",
+       "modelSolution": "var prvocisla = new List<int>();\nfor (int n = 2; n <= 30; n++)\n{\n    bool prvocislo = true;\n    for (int d = 2; d * d <= n; d++)\n    {\n        if (n % d == 0)\n        {\n            prvocislo = false;\n            break;\n        }\n    }\n    if (prvocislo) prvocisla.Add(n);\n}\nConsole.WriteLine(string.Join(\" \", prvocisla));",
+       "expectedOutput": "2 3 5 7 11 13 17 19 23 29"
+      },
+      {
+       "id": "csharp-lesson-04-ex-02",
+       "title": "Spoření",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Máš 1000 Kč a každý rok přibude 10 % (celé koruny, zbytek se uřízne). Zjisti, za kolik let budeš mít aspoň 2000, a vypiš `N let, X Kč`.",
+       "xp": 15,
+       "hint": "`while (kc < 2000) { kc += kc / 10; roky++; }`",
+       "starter": "int kc = 1000;\nint roky = 0;\nConsole.WriteLine($\"{roky} let, {kc} Kč\");",
+       "modelSolution": "int kc = 1000;\nint roky = 0;\nwhile (kc < 2000)\n{\n    kc += kc / 10;\n    roky++;\n}\nConsole.WriteLine($\"{roky} let, {kc} Kč\");",
+       "expectedOutput": "8 let, 2142 Kč"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-04-q-1",
+       "question": "Která smyčka projde kolekci bez počítání indexu?",
+       "options": [
+        "`foreach`",
+        "`do`",
+        "`for`"
+       ],
+       "explanation": "Prvek máš rovnou v proměnné.",
+       "correctIndex": 0
+      },
+      {
+       "id": "csharp-lesson-04-q-2",
+       "question": "Co udělá `break` ve vnitřní smyčce?",
+       "options": [
+        "Ukončí program",
+        "Ukončí jen ji",
+        "Ukončí obě"
+       ],
+       "explanation": "Vnější pokračuje.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-04-q-3",
+       "question": "Co vrátí `Console.ReadLine()` na konci vstupu?",
+       "options": [
+        "Prázdný text",
+        "`null`",
+        "Chybu"
+       ],
+       "explanation": "Proto má typ `string?`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "csharp-lesson-05",
+     "slug": "csharp-05-pole-a-kolekce",
+     "title": "Pole a kolekce",
+     "description": "Array, List, Dictionary, LINQ základy",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int[] znamky = { 2, 1, 3 };\nznamky[0] = 1;\nConsole.WriteLine($\"{znamky.Length} {znamky[0]} {znamky[^1]}\");\nArray.Sort(znamky);\nConsole.WriteLine(string.Join(\", \", znamky));\nConsole.WriteLine(string.Join(\", \", znamky[1..]));",
+       "output": "3 1 3\n1, 1, 3\n1, 3"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pole má pevnou délku a čísluje se od nuly. `[^1]` je poslední prvek, `[1..]` vše od druhého."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "List"
+      },
+      {
+       "type": "paragraph",
+       "text": "Seznam, který roste:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "List<string> ukoly = [\"nákup\", \"úklid\"];\nukoly.Add(\"běh\");\nukoly.Insert(0, \"snídaně\");\nukoly.Remove(\"nákup\");\nConsole.WriteLine($\"{ukoly.Count}: {string.Join(\", \", ukoly)}\");\nConsole.WriteLine($\"{ukoly.Contains(\"běh\")} {ukoly.IndexOf(\"úklid\")}\");",
+       "output": "3: snídaně, úklid, běh\nTrue 1"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pole má `Length`, kolekce mají `Count`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`Console.WriteLine(ukoly)` vypíše jen název typu. Prvky spoj přes `string.Join`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dictionary"
+      },
+      {
+       "type": "paragraph",
+       "text": "Slovník: ke klíči najde hodnotu."
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "var sklad = new Dictionary<string, int>\n{\n    [\"pero\"] = 10,\n    [\"sešit\"] = 4,\n};\nsklad[\"pero\"] += 2;\nsklad[\"guma\"] = 1;\nConsole.WriteLine(sklad[\"pero\"]);\nConsole.WriteLine(sklad.TryGetValue(\"křída\", out int kusu) ? kusu : \"není\");\nforeach (var (nazev, pocet) in sklad)\n{\n    Console.Write($\"{nazev}={pocet} \");\n}",
+       "output": "12\nnení\npero=12 sešit=4 guma=1"
+      },
+      {
+       "type": "paragraph",
+       "text": "Čtení chybějícího klíče přes `[]` skončí `KeyNotFoundException`. Použij `TryGetValue` nebo `GetValueOrDefault`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "HashSet a první LINQ"
+      },
+      {
+       "type": "paragraph",
+       "text": "`HashSet<T>` drží každou hodnotu jen jednou. **LINQ** přidá všem kolekcím užitečné metody:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int[] cisla = [5, 2, 8, 2];\nConsole.WriteLine($\"{cisla.Sum()} {cisla.Max()} {cisla.Distinct().Count()}\");\nConsole.WriteLine(string.Join(\" \", cisla.Where(c => c > 2)));\nConsole.WriteLine(new HashSet<int>(cisla).Count);",
+       "output": "17 8 3\n5 8\n3"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-05-ex-01",
+       "title": "Počet slov",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Spočítej výskyty slov ve větě a vypiš je podle abecedy jako `slovo: počet`.",
+       "xp": 15,
+       "hint": "`pocty[slovo] = pocty.GetValueOrDefault(slovo) + 1;` a procházej `pocty.OrderBy(p => p.Key)`.",
+       "starter": "string veta = \"pes a kocka a pes\";\nvar pocty = new Dictionary<string, int>();",
+       "modelSolution": "string veta = \"pes a kocka a pes\";\nvar pocty = new Dictionary<string, int>();\nforeach (string slovo in veta.Split(' '))\n{\n    pocty[slovo] = pocty.GetValueOrDefault(slovo) + 1;\n}\nforeach (var p in pocty.OrderBy(p => p.Key))\n{\n    Console.WriteLine($\"{p.Key}: {p.Value}\");\n}",
+       "expectedOutput": "a: 2\nkocka: 1\npes: 2"
+      },
+      {
+       "id": "csharp-lesson-05-ex-02",
+       "title": "Úprava seznamu",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Ze seznamu odeber všechna záporná čísla, na konec přidej 100, seřaď ho sestupně a vypiš oddělený čárkou a mezerou.",
+       "xp": 15,
+       "hint": "`RemoveAll(c => c < 0)`, `Add`, `Sort`, `Reverse`.",
+       "starter": "List<int> cisla = [5, -3, 12, -8, 7];\nConsole.WriteLine(string.Join(\", \", cisla));",
+       "modelSolution": "List<int> cisla = [5, -3, 12, -8, 7];\ncisla.RemoveAll(c => c < 0);\ncisla.Add(100);\ncisla.Sort();\ncisla.Reverse();\nConsole.WriteLine(string.Join(\", \", cisla));",
+       "expectedOutput": "100, 12, 7, 5"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-05-q-1",
+       "question": "Co je `pole[^1]`?",
+       "options": [
+        "Chyba",
+        "Poslední prvek",
+        "První prvek"
+       ],
+       "explanation": "Stříška počítá od konce.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-05-q-2",
+       "question": "Jak bezpečně přečteš hodnotu ze slovníku?",
+       "options": [
+        "`slovnik[klic]`",
+        "`slovnik.Read(klic)`",
+        "`slovnik.TryGetValue(klic, out var h)`"
+       ],
+       "explanation": "Hranaté závorky u chybějícího klíče vyhodí výjimku.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-05-q-3",
+       "question": "Jak zjistíš počet prvků v `List`?",
+       "options": [
+        "`Length`",
+        "`Size`",
+        "`Count`"
+       ],
+       "explanation": "`Length` mají pole a texty.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "csharp-lesson-06",
+     "slug": "csharp-06-metody-a-scope",
+     "title": "Metody a scope",
+     "description": "Parameters, return, overloading, ref/out",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int Secti(int a, int b)\n{\n    return a + b;\n}\nint NaDruhou(int x) => x * x;\nvoid Pozdrav(string jmeno, string osloveni = \"Ahoj\")\n{\n    Console.WriteLine($\"{osloveni}, {jmeno}!\");\n}\n\nConsole.WriteLine(Secti(2, 3) + NaDruhou(4));\nPozdrav(\"Evo\");\nPozdrav(osloveni: \"Dobrý den\", jmeno: \"Jane\");",
+       "output": "21\nAhoj, Evo!\nDobrý den, Jane!"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "před jménem je typ výsledku, `void` znamená žádný",
+        "krátkou metodu zapíšeš šipkou `=>`",
+        "parametr může mít výchozí hodnotu",
+        "argumenty jde předat jménem"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Názvy metod začínají v C# velkým písmenem."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přetěžování"
+      },
+      {
+       "type": "paragraph",
+       "text": "Stejné jméno, jiné parametry. Funguje uvnitř třídy:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Console.WriteLine(Popis.Vytvor(5));\nConsole.WriteLine(Popis.Vytvor(\"pes\"));\nConsole.WriteLine(Popis.Vytvor(2, 3));\n\nstatic class Popis\n{\n    public static string Vytvor(int x) => $\"číslo {x}\";\n    public static string Vytvor(string s) => $\"text {s}\";\n    public static string Vytvor(int a, int b) => $\"dvojice {a} a {b}\";\n}",
+       "output": "číslo 5\ntext pes\ndvojice 2 a 3"
+      },
+      {
+       "type": "paragraph",
+       "text": "Třídy se v souboru píšou až **za** hlavní program."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Platnost proměnných"
+      },
+      {
+       "type": "paragraph",
+       "text": "Proměnná existuje jen ve složených závorkách, kde vznikla. Proměnná z `for` proto za smyčkou neplatí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "ref a out"
+      },
+      {
+       "type": "paragraph",
+       "text": "Čísla se předávají jako kopie, změna uvnitř metody se ven nedostane. `ref` předá samotnou proměnnou, `out` slouží k vrácení další hodnoty:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "void Zdvojnasob(int x) => x *= 2;\nvoid ZdvojnasobRef(ref int x) => x *= 2;\nbool Vydel(int a, int b, out int vysledek)\n{\n    vysledek = b == 0 ? 0 : a / b;\n    return b != 0;\n}\n\nint n = 5;\nZdvojnasob(n);\nConsole.Write(n + \" \");\nZdvojnasobRef(ref n);\nConsole.WriteLine(n);\nConsole.WriteLine($\"{Vydel(10, 3, out int v)} {v}\");",
+       "output": "5 10\nTrue 3"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Víc hodnot najednou"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přehlednější než `out` bývá **tuple**:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "(int min, int max) Rozsah(int[] c) => (c.Min(), c.Max());\nvar (min, max) = Rozsah([4, 9, 1]);\nConsole.WriteLine($\"{min} až {max}\");",
+       "output": "1 až 9"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-06-ex-01",
+       "title": "Statistika",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Napiš metodu `Statistika(int[] cisla)`, která vrátí trojici `(int soucet, int nejvetsi, int sudych)`. Vypiš hodnoty oddělené mezerou.",
+       "xp": 15,
+       "hint": "`return (cisla.Sum(), cisla.Max(), cisla.Count(c => c % 2 == 0));`",
+       "starter": "var (soucet, nejvetsi, sudych) = Statistika([4, 7, 10, 3]);\nConsole.WriteLine($\"{soucet} {nejvetsi} {sudych}\");",
+       "modelSolution": "(int soucet, int nejvetsi, int sudych) Statistika(int[] cisla)\n{\n    return (cisla.Sum(), cisla.Max(), cisla.Count(c => c % 2 == 0));\n}\n\nvar (soucet, nejvetsi, sudych) = Statistika([4, 7, 10, 3]);\nConsole.WriteLine($\"{soucet} {nejvetsi} {sudych}\");",
+       "expectedOutput": "24 10 2"
+      },
+      {
+       "id": "csharp-lesson-06-ex-02",
+       "title": "Prohození",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Napiš metodu `Prohod`, která pomocí `ref` vymění obsah dvou proměnných.",
+       "xp": 15,
+       "hint": "Uvnitř stačí `(a, b) = (b, a);`",
+       "starter": "int x = 1, y = 2;\nConsole.WriteLine($\"{x} {y}\");",
+       "modelSolution": "void Prohod(ref int a, ref int b)\n{\n    (a, b) = (b, a);\n}\n\nint x = 1, y = 2;\nProhod(ref x, ref y);\nConsole.WriteLine($\"{x} {y}\");",
+       "expectedOutput": "2 1"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-06-q-1",
+       "question": "Změní metoda `void M(int x) => x = 5;` proměnnou volajícího?",
+       "options": [
+        "Jen v cyklu",
+        "Ne, dostane kopii",
+        "Ano"
+       ],
+       "explanation": "Musela by mít parametr `ref int x`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-06-q-2",
+       "question": "Co je přetěžování?",
+       "options": [
+        "Příliš dlouhá metoda",
+        "Volání metody ve smyčce",
+        "Víc metod stejného jména s různými parametry"
+       ],
+       "explanation": "Překladač vybere podle argumentů.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-06-q-3",
+       "question": "Co znamená `void`?",
+       "options": [
+        "Metoda je prázdná",
+        "Metoda vrací null",
+        "Metoda nic nevrací"
+       ],
+       "explanation": "Výsledek takové metody nejde uložit.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "csharp-ch2",
+   "slug": "csharp-kapitola-2",
+   "title": "Objekty",
+   "lessons": [
+    {
+     "id": "csharp-lesson-07",
+     "slug": "csharp-07-třídy-a-objekty",
+     "title": "Třídy a objekty",
+     "description": "Properties, fields, constructors",
+     "xp": 35,
+     "content": [
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "var ucet = new Ucet(\"Eva\", 100);\nucet.Vloz(50);\nConsole.WriteLine($\"{ucet.Majitel}: {ucet.Zustatek} Kč\");\n\nclass Ucet\n{\n    public string Majitel { get; }\n    public int Zustatek { get; private set; }\n\n    public Ucet(string majitel, int pocatek)\n    {\n        Majitel = majitel;\n        Zustatek = pocatek;\n    }\n\n    public void Vloz(int kc)\n    {\n        if (kc <= 0)\n        {\n            throw new ArgumentException(\"Vklad musí být kladný\");\n        }\n        Zustatek += kc;\n    }\n}",
+       "output": "Eva: 150 Kč"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastnosti"
+      },
+      {
+       "type": "paragraph",
+       "text": "`{ get; set; }` je **vlastnost** (property): zvenku vypadá jako proměnná, ale určíš, kdo ji smí číst a měnit."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`{ get; }` nastaví ji jen konstruktor",
+        "`{ get; private set; }` číst smí každý, měnit jen třída",
+        "`{ get; init; }` nastaví se jen při vytvoření"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Vlastnost může mít i pravidlo nebo se počítat:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "var o = new Obdelnik { Sirka = 3, Vyska = 4 };\nConsole.WriteLine($\"{o.Obsah} {o.JeCtverec}\");\no.Sirka = -5;\nConsole.WriteLine(o.Sirka);\n\nclass Obdelnik\n{\n    private int _sirka;\n\n    public int Sirka\n    {\n        get => _sirka;\n        set => _sirka = Math.Max(0, value);\n    }\n    public int Vyska { get; set; }\n    public int Obsah => Sirka * Vyska;\n    public bool JeCtverec => Sirka == Vyska;\n}",
+       "output": "12 False\n0"
+      },
+      {
+       "type": "paragraph",
+       "text": "Soukromá proměnná `_sirka` je **pole** (field). `value` je nová hodnota."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Krátký konstruktor"
+      },
+      {
+       "type": "paragraph",
+       "text": "Parametry jde zapsat rovnou za jméno třídy. A co patří třídě, ne objektu, je `static`:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Console.WriteLine(new Hrac(\"Eva\").Predstav());\nConsole.WriteLine(new Hrac(\"Jan\").Predstav());\nConsole.WriteLine(Hrac.Pocet);\n\nclass Hrac(string jmeno)\n{\n    public static int Pocet { get; private set; }\n    private readonly int _cislo = ++Pocet;\n\n    public string Predstav() => $\"#{_cislo} {jmeno}\";\n}",
+       "output": "#1 Eva\n#2 Jan\n2"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "record"
+      },
+      {
+       "type": "paragraph",
+       "text": "Třída na data. Porovnává se podle obsahu a umí vytvořit upravenou kopii:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "var a = new Bod(1, 2);\nvar b = a with { Y = 5 };\nConsole.WriteLine($\"{a} {b} {a == new Bod(1, 2)}\");\n\nrecord Bod(int X, int Y);",
+       "output": "Bod { X = 1, Y = 2 } Bod { X = 1, Y = 5 } True"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-07-ex-01",
+       "title": "Teploměr",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Napiš třídu `Teplomer` s vlastností `Misto` (jen pro čtení), metodou `Zapis(int c)` a počítanou vlastností `Maximum` (`int?`, bez měření `null`).",
+       "xp": 15,
+       "hint": "`public int? Maximum => _mereni.Count > 0 ? _mereni.Max() : null;`",
+       "starter": "var t = new Teplomer(\"Brno\");\nConsole.WriteLine(t.Maximum is null);\nt.Zapis(-5);\nt.Zapis(3);\nConsole.WriteLine($\"{t.Misto}: {t.Maximum}\");\n\nclass Teplomer\n{\n}",
+       "modelSolution": "var t = new Teplomer(\"Brno\");\nConsole.WriteLine(t.Maximum is null);\nt.Zapis(-5);\nt.Zapis(3);\nConsole.WriteLine($\"{t.Misto}: {t.Maximum}\");\n\nclass Teplomer\n{\n    private readonly List<int> _mereni = [];\n\n    public string Misto { get; }\n    public int? Maximum => _mereni.Count > 0 ? _mereni.Max() : null;\n\n    public Teplomer(string misto)\n    {\n        Misto = misto;\n    }\n\n    public void Zapis(int c) => _mereni.Add(c);\n}",
+       "expectedOutput": "True\nBrno: 3"
+      },
+      {
+       "id": "csharp-lesson-07-ex-02",
+       "title": "Produkt se slevou",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Vytvoř `record Produkt(string Nazev, int Cena)` s metodou `SeSlevou(int procent)`, která vrátí **nový** produkt s nižší cenou.",
+       "xp": 20,
+       "hint": "`return this with { Cena = … };`",
+       "starter": "var p = new Produkt(\"Batoh\", 800);\nConsole.WriteLine(p.SeSlevou(25));\nConsole.WriteLine(p);",
+       "modelSolution": "var p = new Produkt(\"Batoh\", 800);\nConsole.WriteLine(p.SeSlevou(25));\nConsole.WriteLine(p);\n\nrecord Produkt(string Nazev, int Cena)\n{\n    public Produkt SeSlevou(int procent) => this with { Cena = Cena * (100 - procent) / 100 };\n}",
+       "expectedOutput": "Produkt { Nazev = Batoh, Cena = 600 }\nProdukt { Nazev = Batoh, Cena = 800 }"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-07-q-1",
+       "question": "Co dovolí `{ get; private set; }`?",
+       "options": [
+        "Měnit každému",
+        "Číst jen třídě",
+        "Číst každému, měnit jen třídě"
+       ],
+       "explanation": "Zvenku se hodnota změní jen přes metody třídy.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-07-q-2",
+       "question": "Čím se `record` liší od běžné třídy?",
+       "options": [
+        "Neumí metody",
+        "Porovnává se podle obsahu",
+        "Je rychlejší"
+       ],
+       "explanation": "Dvě běžné třídy se stejnými daty jsou různé objekty.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-07-q-3",
+       "question": "Co je `public int Obsah => Sirka * Vyska;`?",
+       "options": [
+        "Pole",
+        "Vlastnost, která se pokaždé spočítá",
+        "Konstruktor"
+       ],
+       "explanation": "Nic se neukládá, proto je vždy aktuální.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "csharp-lesson-08",
+     "slug": "csharp-08-oop-dědičnost",
+     "title": "OOP — dědičnost",
+     "description": "base, virtual, override, sealed",
+     "xp": 35,
+     "content": [
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Zvire[] zvirata = [new Pes(\"Rek\"), new Kocka(\"Mína\"), new Zvire(\"Něco\")];\nforeach (Zvire z in zvirata)\n{\n    Console.WriteLine(z.Predstav());\n}\n\nclass Zvire(string jmeno)\n{\n    protected string Jmeno { get; } = jmeno;\n\n    public virtual string Zvuk() => \"...\";\n\n    public string Predstav() => $\"{Jmeno} dělá {Zvuk()}\";\n}\n\nclass Pes(string jmeno) : Zvire(jmeno)\n{\n    public override string Zvuk() => \"haf\";\n}\n\nclass Kocka(string jmeno) : Zvire(jmeno)\n{\n    public override string Zvuk() => \"mňau\";\n}",
+       "output": "Rek dělá haf\nMína dělá mňau\nNěco dělá ..."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "dvojtečka znamená „dědí z“",
+        "`virtual` dovolí metodu přepsat, `override` ji přepíše",
+        "`protected` je dostupné i potomkům"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Smyčka netuší, o jaké zvíře jde. Každé si zavolá svou verzi, tomu se říká **polymorfismus**."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Bez `virtual` a `override` se metoda nepřepíše, jen zakryje, a volání přes typ rodiče spustí tu původní."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "base"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zavolá verzi rodiče, metodu i konstruktor:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Console.WriteLine(new Vedouci(\"Eva\", 40000, 5000).Plat());\n\nclass Zamestnanec\n{\n    protected readonly string Jmeno;\n    private readonly int _zaklad;\n\n    public Zamestnanec(string jmeno, int zaklad)\n    {\n        Jmeno = jmeno;\n        _zaklad = zaklad;\n    }\n\n    public virtual int Plat() => _zaklad;\n}\n\nclass Vedouci : Zamestnanec\n{\n    private readonly int _premie;\n\n    public Vedouci(string jmeno, int zaklad, int premie) : base(jmeno, zaklad)\n    {\n        _premie = premie;\n    }\n\n    public override int Plat() => base.Plat() + _premie;\n}",
+       "output": "45000"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "abstract a sealed"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`abstract class` je nedokončený základ, nejde z ní vytvořit objekt. Její `abstract` metody musí potomek doplnit.",
+        "`sealed class` zakáže další dědění."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Všechny třídy dědí z `object`, odtud mají `ToString()`. Přepsat ho můžeš taky."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Dědičnost znamená „je druhem“. Když věc jinou jen **má**, ulož ji do vlastnosti."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-08-ex-01",
+       "title": "Účty",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Od `Ucet` odvoď `SporiciUcet` s úrokem v procentech. Metoda `Popis()` vrátí text rodiče doplněný o `, úrok 3 %`.",
+       "xp": 15,
+       "hint": "`public override string Popis() => base.Popis() + $\", úrok {_urok} %\";`",
+       "starter": "Ucet[] ucty = [new Ucet(\"Jan\"), new SporiciUcet(\"Eva\", 3)];\nforeach (Ucet u in ucty) Console.WriteLine(u.Popis());\n\nclass Ucet(string majitel)\n{\n    public string Popis() => $\"Účet: {majitel}\";\n}",
+       "modelSolution": "Ucet[] ucty = [new Ucet(\"Jan\"), new SporiciUcet(\"Eva\", 3)];\nforeach (Ucet u in ucty) Console.WriteLine(u.Popis());\n\nclass Ucet(string majitel)\n{\n    public virtual string Popis() => $\"Účet: {majitel}\";\n}\n\nclass SporiciUcet(string majitel, int urok) : Ucet(majitel)\n{\n    public override string Popis() => base.Popis() + $\", úrok {urok} %\";\n}",
+       "expectedOutput": "Účet: Jan\nÚčet: Eva, úrok 3 %"
+      },
+      {
+       "id": "csharp-lesson-08-ex-02",
+       "title": "Doprava",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Vytvoř abstraktní `Doprava` s vlastností `Nazev`, abstraktní metodou `int Cena(int kg)` a hotovou `Nabidka(int kg)` (`Pošta: 110 Kč`). Potomci: `Posta` 60 + 10 za kg, `Kuryr` (`Kurýr`) vždy 150.",
+       "xp": 20,
+       "hint": "`abstract class Doprava(string nazev)` a `class Posta() : Doprava(\"Pošta\")`.",
+       "starter": "foreach (Doprava d in new Doprava[] { new Posta(), new Kuryr() })\n{\n    Console.WriteLine(d.Nabidka(5));\n}",
+       "modelSolution": "foreach (Doprava d in new Doprava[] { new Posta(), new Kuryr() })\n{\n    Console.WriteLine(d.Nabidka(5));\n}\n\nabstract class Doprava(string nazev)\n{\n    public string Nazev { get; } = nazev;\n\n    public abstract int Cena(int kg);\n\n    public string Nabidka(int kg) => $\"{Nazev}: {Cena(kg)} Kč\";\n}\n\nclass Posta() : Doprava(\"Pošta\")\n{\n    public override int Cena(int kg) => 60 + 10 * kg;\n}\n\nclass Kuryr() : Doprava(\"Kurýr\")\n{\n    public override int Cena(int kg) => 150;\n}",
+       "expectedOutput": "Pošta: 110 Kč\nKurýr: 150 Kč"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-08-q-1",
+       "question": "Co musí mít metoda rodiče, aby šla přepsat?",
+       "options": [
+        "`virtual` nebo `abstract`",
+        "`sealed`",
+        "`static`"
+       ],
+       "explanation": "Potomek pak použije `override`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "csharp-lesson-08-q-2",
+       "question": "Co udělá `base.Plat()`?",
+       "options": [
+        "Vytvoří rodiče",
+        "Zavolá metodu potomka",
+        "Zavolá verzi rodiče"
+       ],
+       "explanation": "Na konstruktor rodiče slouží `: base(…)`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-08-q-3",
+       "question": "Co zakáže `sealed`?",
+       "options": [
+        "Číst vlastnosti",
+        "Dědit z třídy",
+        "Vytvořit objekt"
+       ],
+       "explanation": "Vytvořit objekt nejde z třídy `abstract`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "csharp-lesson-09",
+     "slug": "csharp-09-oop-interface",
+     "title": "OOP — interface",
+     "description": "Interface, IEnumerable, IDisposable",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Interface je slib: „tohle umím“. Neříká jak."
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "IOdesilatel[] kanaly = [new Email(), new Sms()];\nforeach (var k in kanaly)\n{\n    Console.WriteLine(k.Posli(\"Objednávka odeslána\"));\n}\n\ninterface IOdesilatel\n{\n    string Posli(string text);\n}\n\nclass Email : IOdesilatel\n{\n    public string Posli(string text) => $\"E-mail: {text}\";\n}\n\nclass Sms : IOdesilatel\n{\n    public string Posli(string text) => $\"SMS: {text[..10]}\";\n}",
+       "output": "E-mail: Objednávka odeslána\nSMS: Objednávka"
+      },
+      {
+       "type": "paragraph",
+       "text": "Názvy rozhraní začínají písmenem `I`. Třída jich může splnit víc: `class A : Rodic, IPrvni, IDruhy`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "IEnumerable: jde projít přes foreach"
+      },
+      {
+       "type": "paragraph",
+       "text": "Umí ho pole, seznamy i slovníky. Metoda ho může vracet sama a prvky vydávat postupně přes `yield return`:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "foreach (int n in Fibonacci().Take(8))\n{\n    Console.Write($\"{n} \");\n}\n\nIEnumerable<int> Fibonacci()\n{\n    int a = 0, b = 1;\n    while (true)\n    {\n        yield return a;\n        (a, b) = (b, a + b);\n    }\n}",
+       "output": "0 1 1 2 3 5 8 13"
+      },
+      {
+       "type": "paragraph",
+       "text": "Smyčka je nekonečná, a přesto program skončí. Další číslo se počítá, až když ho někdo chce."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "IDisposable: umí po sobě uklidit"
+      },
+      {
+       "type": "paragraph",
+       "text": "Soubory a spojení se musí zavřít. `using` zavolá `Dispose` na konci bloku, i po chybě:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Prace();\nConsole.WriteLine(\"po práci\");\n\nvoid Prace()\n{\n    using var s = new Soubor(\"data.txt\");\n    Console.WriteLine(\"pracuju\");\n}\n\nclass Soubor : IDisposable\n{\n    private readonly string _nazev;\n\n    public Soubor(string nazev)\n    {\n        _nazev = nazev;\n        Console.WriteLine($\"otevírám {_nazev}\");\n    }\n\n    public void Dispose() => Console.WriteLine($\"zavírám {_nazev}\");\n}",
+       "output": "otevírám data.txt\npracuju\nzavírám data.txt\npo práci"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "IComparable"
+      },
+      {
+       "type": "paragraph",
+       "text": "Kdo ho splní, toho umí `Sort()` seřadit. Na jednorázové řazení stačí `OrderBy`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Piš parametry jako rozhraní (`IEnumerable<int>`), ne jako konkrétní `List<int>`. Metoda pak přijme cokoli, co jde projít."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-09-ex-01",
+       "title": "Sudá čísla",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Napiš metodu `Suda(IEnumerable<int> cisla)`, která přes `yield return` vydává jen sudá čísla. Zavolej ji na pole i na seznam.",
+       "xp": 15,
+       "hint": "`foreach (int c in cisla) if (c % 2 == 0) yield return c;`",
+       "starter": "Console.WriteLine(string.Join(\" \", Suda(new[] { 1, 2, 3, 4 })));\nConsole.WriteLine(string.Join(\" \", Suda(new List<int> { 10, 15, 20 })));",
+       "modelSolution": "Console.WriteLine(string.Join(\" \", Suda(new[] { 1, 2, 3, 4 })));\nConsole.WriteLine(string.Join(\" \", Suda(new List<int> { 10, 15, 20 })));\n\nIEnumerable<int> Suda(IEnumerable<int> cisla)\n{\n    foreach (int c in cisla)\n    {\n        if (c % 2 == 0) yield return c;\n    }\n}",
+       "expectedOutput": "2 4\n10 20"
+      },
+      {
+       "id": "csharp-lesson-09-ex-02",
+       "title": "Tvary",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Vytvoř rozhraní `ITvar` s `int Obsah { get; }` a záznamy `Ctverec(int A)` a `Obdelnik(int A, int B)`, které ho splňují. Vypiš součet obsahů.",
+       "xp": 20,
+       "hint": "`record Ctverec(int A) : ITvar { public int Obsah => A * A; }`",
+       "starter": "ITvar[] tvary = [new Ctverec(3), new Obdelnik(2, 5)];\nConsole.WriteLine(tvary.Sum(t => t.Obsah));",
+       "modelSolution": "ITvar[] tvary = [new Ctverec(3), new Obdelnik(2, 5)];\nConsole.WriteLine(tvary.Sum(t => t.Obsah));\n\ninterface ITvar\n{\n    int Obsah { get; }\n}\n\nrecord Ctverec(int A) : ITvar\n{\n    public int Obsah => A * A;\n}\n\nrecord Obdelnik(int A, int B) : ITvar\n{\n    public int Obsah => A * B;\n}",
+       "expectedOutput": "19"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-09-q-1",
+       "question": "K čemu je `using var s = …;`?",
+       "options": [
+        "Importuje knihovnu",
+        "Vytvoří kopii",
+        "Na konci bloku objekt sám uklidí"
+       ],
+       "explanation": "Import vypadá jinak: `using System.Text;` na začátku souboru.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-09-q-2",
+       "question": "Co dělá `yield return`?",
+       "options": [
+        "Vydá jeden prvek a počká na další požadavek",
+        "Ukončí metodu",
+        "Vrátí celý seznam"
+       ],
+       "explanation": "Proto smí být i nekonečné řady.",
+       "correctIndex": 0
+      },
+      {
+       "id": "csharp-lesson-09-q-3",
+       "question": "Kolik rozhraní může třída splnit?",
+       "options": [
+        "Jedno",
+        "Žádné, když má rodiče",
+        "Libovolně mnoho"
+       ],
+       "explanation": "Rodičovská třída může být jen jedna.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "csharp-ch3",
+   "slug": "csharp-kapitola-3",
+   "title": "Moderní C#",
+   "lessons": [
+    {
+     "id": "csharp-lesson-10",
+     "slug": "csharp-10-linq",
+     "title": "LINQ",
+     "description": "Where, Select, OrderBy, GroupBy, Any/All",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**LINQ** jsou metody, které fungují na každé kolekci. Místo smyčky popíšeš, co chceš."
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int[] cisla = [5, 2, 8, 1, 9, 4];\nvar vysledek = cisla\n    .Where(c => c % 2 == 0)\n    .Select(c => c * 10)\n    .OrderBy(c => c);\nConsole.WriteLine(string.Join(\", \", vysledek));",
+       "output": "20, 40, 80"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Where` vybere, `Select` změní",
+        "`OrderBy`, `OrderByDescending`, `ThenBy` seřadí",
+        "`Take(3)`, `Skip(3)`, `Distinct()`",
+        "`Sum`, `Count`, `Max`, `Average` spočítají",
+        "`Any(podm)` aspoň jeden, `All(podm)` všechny"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Zápisu `c => c * 10` se říká **lambda**: vezmi `c` a vrať `c * 10`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nad objekty"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "List<Produkt> sklad =\n[\n    new(\"pero\", \"psaní\", 45), new(\"tužka\", \"psaní\", 15), new(\"batoh\", \"tašky\", 890),\n];\nConsole.WriteLine(sklad.First(p => p.Cena > 40).Nazev);\nConsole.WriteLine(sklad.FirstOrDefault(p => p.Cena > 5000)?.Nazev ?? \"nic\");\nConsole.WriteLine(sklad.MaxBy(p => p.Cena)!.Nazev);\nConsole.WriteLine($\"{sklad.Any(p => p.Druh == \"tašky\")} {sklad.All(p => p.Cena > 20)}\");\n\nforeach (var skupina in sklad.GroupBy(p => p.Druh))\n{\n    Console.WriteLine($\"{skupina.Key}: {skupina.Count()} ks, {skupina.Sum(p => p.Cena)} Kč\");\n}\n\nrecord Produkt(string Nazev, string Druh, int Cena);",
+       "output": "pero\nnic\nbatoh\nTrue False\npsaní: 2 ks, 60 Kč\ntašky: 1 ks, 890 Kč"
+      },
+      {
+       "type": "paragraph",
+       "text": "`First` u prázdného výsledku vyhodí výjimku, `FirstOrDefault` vrátí `null`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vyhodnotí se až na konci"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Dotaz se neprovede hned, ale při každém procházení znovu. Když výsledek potřebuješ víckrát, ulož ho přes `ToList()`."
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "List<int> c = [1, 2, 3];\nvar velka = c.Where(x => x > 1);\nvar ulozena = velka.ToList();\nc.Add(10);\nConsole.WriteLine($\"{velka.Count()} {ulozena.Count}\");",
+       "output": "3 2"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Druhý zápis"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vypadá skoro jako SQL a znamená totéž:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "int[] c = [5, 2, 8];\nvar q = from x in c\n        where x > 3\n        orderby x descending\n        select x;\nConsole.WriteLine(string.Join(\" \", q));",
+       "output": "8 5"
+      },
+      {
+       "type": "paragraph",
+       "text": "Stejné metody používá Entity Framework a překládá je na SQL pro databázi."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-10-ex-01",
+       "title": "Nejlepší žáci",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Vypiš jména žáků s průměrem bodů aspoň 80, od nejlepšího, každé na řádek.",
+       "xp": 15,
+       "hint": "`Where(z => z.Body.Average() >= 80)` a `OrderByDescending`.",
+       "starter": "List<Zak> zaci =\n[\n    new(\"Eva\", [90, 95]), new(\"Jan\", [50, 70]), new(\"Iva\", [80, 84]),\n];\n\nrecord Zak(string Jmeno, int[] Body);",
+       "modelSolution": "List<Zak> zaci =\n[\n    new(\"Eva\", [90, 95]), new(\"Jan\", [50, 70]), new(\"Iva\", [80, 84]),\n];\nvar nejlepsi = zaci\n    .Where(z => z.Body.Average() >= 80)\n    .OrderByDescending(z => z.Body.Average())\n    .Select(z => z.Jmeno);\nforeach (string jmeno in nejlepsi)\n{\n    Console.WriteLine(jmeno);\n}\n\nrecord Zak(string Jmeno, int[] Body);",
+       "expectedOutput": "Eva\nIva"
+      },
+      {
+       "id": "csharp-lesson-10-ex-02",
+       "title": "Útrata podle druhu",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Seskup nákupy podle druhu a vypiš `druh: součet` od největší útraty.",
+       "xp": 20,
+       "hint": "`GroupBy(n => n.Druh)`, `Select(g => new { g.Key, Soucet = g.Sum(n => n.Cena) })`",
+       "starter": "Nakup[] nakupy = [new(\"jídlo\", 120), new(\"kino\", 200), new(\"jídlo\", 95), new(\"doprava\", 40)];\n\nrecord Nakup(string Druh, int Cena);",
+       "modelSolution": "Nakup[] nakupy = [new(\"jídlo\", 120), new(\"kino\", 200), new(\"jídlo\", 95), new(\"doprava\", 40)];\nvar soucty = nakupy\n    .GroupBy(n => n.Druh)\n    .Select(g => new { g.Key, Soucet = g.Sum(n => n.Cena) })\n    .OrderByDescending(s => s.Soucet);\nforeach (var s in soucty)\n{\n    Console.WriteLine($\"{s.Key}: {s.Soucet}\");\n}\n\nrecord Nakup(string Druh, int Cena);",
+       "expectedOutput": "jídlo: 215\nkino: 200\ndoprava: 40"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-10-q-1",
+       "question": "Co dělá `Select`?",
+       "options": [
+        "Seřadí prvky",
+        "Každý prvek změní na něco jiného",
+        "Vybere prvky podle podmínky"
+       ],
+       "explanation": "Vybírá `Where`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-10-q-2",
+       "question": "Kdy se provede `cisla.Where(…)`?",
+       "options": [
+        "Až když výsledek někdo projde",
+        "Hned",
+        "Při ukončení programu"
+       ],
+       "explanation": "Hned ho provede `ToList()`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "csharp-lesson-10-q-3",
+       "question": "Co vrátí `Any(p => p > 5)`?",
+       "options": [
+        "Počet prvků",
+        "První takový prvek",
+        "`true`, když podmínku splní aspoň jeden prvek"
+       ],
+       "explanation": "Pro všechny prvky slouží `All`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "csharp-lesson-11",
+     "slug": "csharp-11-výjimky",
+     "title": "Výjimky",
+     "description": "try/catch/finally, throw, custom",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "try\n{\n    int cislo = int.Parse(\"12a\");\n    Console.WriteLine(cislo);\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"Tohle není číslo\");\n}\nfinally\n{\n    Console.WriteLine(\"proběhne vždy\");\n}",
+       "output": "Tohle není číslo\nproběhne vždy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Bloků `catch` může být víc, od konkrétního k obecnému. Podmínku přidá `when`: `catch (HttpRequestException e) when (e.StatusCode == HttpStatusCode.NotFound)`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Často potkáš `ArgumentException` (špatný parametr), `InvalidOperationException` (teď to nejde), `NullReferenceException` a `IndexOutOfRangeException`. Poslední dvě nezachytávej, oprav chybu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní výjimka"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "try\n{\n    Zaplat(100, 250);\n}\ncatch (NedostatekException e)\n{\n    Console.WriteLine($\"{e.Message} / {e.Chybi}\");\n}\n\nint Zaplat(int zustatek, int cena) =>\n    cena <= zustatek ? zustatek - cena : throw new NedostatekException(cena - zustatek);\n\nclass NedostatekException(int chybi) : Exception($\"Chybí {chybi} Kč\")\n{\n    public int Chybi { get; } = chybi;\n}",
+       "output": "Chybí 150 Kč / 150"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kontrola parametrů"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "try\n{\n    Pozdrav(\"\");\n}\ncatch (ArgumentException e)\n{\n    Console.WriteLine(e.ParamName);\n}\n\nvoid Pozdrav(string jmeno)\n{\n    ArgumentException.ThrowIfNullOrWhiteSpace(jmeno);\n    Console.WriteLine($\"Ahoj, {jmeno}\");\n}",
+       "output": "jmeno"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Předání dál"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "V bloku `catch` piš `throw;`, ne `throw e;`. Druhá podoba zahodí informaci, kde chyba vznikla."
+      },
+      {
+       "type": "paragraph",
+       "text": "Když výjimku balíš do vlastní, předej původní: `throw new NacteniException(\"…\", e);`. Najdeš ji pak v `InnerException`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Výjimky jsou na nečekané situace. Že uživatel napíše písmeno místo čísla, čekat máš, a tam patří `TryParse`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-11-ex-01",
+       "title": "Kontrola objednávky",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Metoda `Objednej(int kusu, int skladem)` pro kusy menší než 1 vyhodí `ArgumentException(\"Neplatný počet\")`, pro příliš mnoho `InvalidOperationException(\"Nedostatek zboží\")`, jinak vrátí zbytek na skladě. Vypiš výsledek nebo zprávu pro počty 3, 0 a 50 při 10 kusech.",
+       "xp": 15,
+       "hint": "`catch (Exception e) when (e is ArgumentException or InvalidOperationException)`",
+       "starter": "foreach (int kusu in new[] { 3, 0, 50 })\n{\n    Console.WriteLine(Objednej(kusu, 10));\n}\n\nint Objednej(int kusu, int skladem) => skladem - kusu;",
+       "modelSolution": "foreach (int kusu in new[] { 3, 0, 50 })\n{\n    try\n    {\n        Console.WriteLine(Objednej(kusu, 10));\n    }\n    catch (Exception e) when (e is ArgumentException or InvalidOperationException)\n    {\n        Console.WriteLine(e.Message);\n    }\n}\n\nint Objednej(int kusu, int skladem)\n{\n    if (kusu < 1) throw new ArgumentException(\"Neplatný počet\");\n    if (kusu > skladem) throw new InvalidOperationException(\"Nedostatek zboží\");\n    return skladem - kusu;\n}",
+       "expectedOutput": "7\nNeplatný počet\nNedostatek zboží"
+      },
+      {
+       "id": "csharp-lesson-11-ex-02",
+       "title": "Opakované pokusy",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Napiš metodu `Opakuj(int pokusu, Func<int> akce)`. Akci zkusí nejvýš `pokusu`krát, po posledním neúspěchu výjimku pustí dál.",
+       "xp": 15,
+       "hint": "`catch when (i < pokusu)` zachytí chybu jen tehdy, když ještě zbývá pokus.",
+       "starter": "int volani = 0;\nConsole.WriteLine(Opakuj(3, () => ++volani < 3 ? throw new Exception(\"výpadek\") : volani));\ntry\n{\n    Opakuj(2, () => throw new Exception(\"trvalý výpadek\"));\n}\ncatch (Exception e)\n{\n    Console.WriteLine(e.Message);\n}\n\nint Opakuj(int pokusu, Func<int> akce) => 0;",
+       "modelSolution": "int volani = 0;\nConsole.WriteLine(Opakuj(3, () => ++volani < 3 ? throw new Exception(\"výpadek\") : volani));\ntry\n{\n    Opakuj(2, () => throw new Exception(\"trvalý výpadek\"));\n}\ncatch (Exception e)\n{\n    Console.WriteLine(e.Message);\n}\n\nint Opakuj(int pokusu, Func<int> akce)\n{\n    for (int i = 1; ; i++)\n    {\n        try\n        {\n            return akce();\n        }\n        catch when (i < pokusu)\n        {\n            Console.WriteLine($\"pokus {i} selhal\");\n        }\n    }\n}",
+       "expectedOutput": "pokus 1 selhal\npokus 2 selhal\n3\npokus 1 selhal\ntrvalý výpadek"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-11-q-1",
+       "question": "Jak v `catch` správně pošleš výjimku dál?",
+       "options": [
+        "`throw e;`",
+        "`throw;`",
+        "`return e;`"
+       ],
+       "explanation": "Zachová se místo, kde chyba vznikla.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-11-q-2",
+       "question": "Kdy proběhne `finally`?",
+       "options": [
+        "Jen po chybě",
+        "Jen bez chyby",
+        "Vždy"
+       ],
+       "explanation": "Na úklid objektů je pohodlnější `using`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-11-q-3",
+       "question": "Co s neplatným číslem od uživatele?",
+       "options": [
+        "Nechat program spadnout",
+        "Použít `int.TryParse`",
+        "Zachytit `FormatException`"
+       ],
+       "explanation": "Překlep není výjimečná situace.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "csharp-lesson-12",
+     "slug": "csharp-12-asyncawait",
+     "title": "Async/await",
+     "description": "Task, async, await, cancellation",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Čekání na síť nebo soubor trvá. Bez `async` by program mezitím stál a okno by zamrzlo."
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "Console.WriteLine(\"začátek\");\nstring data = await StahniAsync(\"kurzy\");\nConsole.WriteLine(data);\n\nasync Task<string> StahniAsync(string co)\n{\n    await Task.Delay(50); // tady by byl požadavek na server\n    return $\"staženo: {co}\";\n}",
+       "output": "začátek\nstaženo: kurzy"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`async` označí metodu, která umí čekat",
+        "`await` počká na výsledek a vlákno mezitím uvolní jiné práci",
+        "`Task<string>` je příslib textu, `Task` příslib bez hodnoty"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Názvy takových metod končí na `Async`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zároveň"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "var hodiny = System.Diagnostics.Stopwatch.StartNew();\nint[] v = await Task.WhenAll(PocitejAsync(1), PocitejAsync(2), PocitejAsync(3));\nConsole.WriteLine(string.Join(\" \", v));\nConsole.WriteLine(hodiny.ElapsedMilliseconds < 550 ? \"běželo zároveň\" : \"běželo po sobě\");\n\nasync Task<int> PocitejAsync(int n)\n{\n    await Task.Delay(200);\n    return n * n;\n}",
+       "output": "1 4 9\nběželo zároveň"
+      },
+      {
+       "type": "paragraph",
+       "text": "Tři čekání po 200 ms trvala dohromady jen asi 200 ms. Tři `await` pod sebou by trvala 600."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nepoužívej `.Result` ani `.Wait()`. Umí program zaseknout. A `async void` patří jen k obsluze událostí, výjimku z něj nezachytíš."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zrušení"
+      },
+      {
+       "type": "paragraph",
+       "text": "Uživatel zavřel okno, už nemá smysl pokračovat. `CancellationToken` tu zprávu předá:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "using var zdroj = new CancellationTokenSource(TimeSpan.FromMilliseconds(100));\ntry\n{\n    await DlouhaPraceAsync(zdroj.Token);\n}\ncatch (OperationCanceledException)\n{\n    Console.WriteLine(\"zrušeno po časovém limitu\");\n}\n\nasync Task DlouhaPraceAsync(CancellationToken token)\n{\n    for (int i = 0; i < 100; i++)\n    {\n        await Task.Delay(50, token);\n    }\n    Console.WriteLine(\"dokončeno\");\n}",
+       "output": "zrušeno po časovém limitu"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Skutečné stahování"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "using var klient = new HttpClient();\nstring html = await klient.GetStringAsync(\"https://example.com\");\nstring text = await File.ReadAllTextAsync(\"data.txt\");"
+      },
+      {
+       "type": "paragraph",
+       "text": "`HttpClient` vytvoř jednou a používej opakovaně."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-12-ex-01",
+       "title": "Souběžné načtení",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Metoda `CenaAsync` vrací cenu zboží po krátkém čekání. Načti ceny všech tří věcí **zároveň** a vypiš jejich součet.",
+       "xp": 20,
+       "hint": "`await Task.WhenAll(zbozi.Select(CenaAsync))` vrátí pole cen.",
+       "starter": "string[] zbozi = [\"pero\", \"sešit\", \"batoh\"];\nint celkem = 0;\nConsole.WriteLine(celkem);\n\nasync Task<int> CenaAsync(string nazev)\n{\n    await Task.Delay(50);\n    return nazev.Length * 10;\n}",
+       "modelSolution": "string[] zbozi = [\"pero\", \"sešit\", \"batoh\"];\nint[] ceny = await Task.WhenAll(zbozi.Select(CenaAsync));\nConsole.WriteLine(ceny.Sum());\n\nasync Task<int> CenaAsync(string nazev)\n{\n    await Task.Delay(50);\n    return nazev.Length * 10;\n}",
+       "expectedOutput": "140"
+      },
+      {
+       "id": "csharp-lesson-12-ex-02",
+       "title": "Časový limit",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Napiš `SLimitemAsync(Task<string> prace, int ms)`: když práce nestihne skončit včas, vrátí `vypršel čas`, jinak její výsledek.",
+       "xp": 20,
+       "hint": "`await Task.WhenAny(prace, Task.Delay(ms))` vrátí tu úlohu, která skončila první.",
+       "starter": "Console.WriteLine(await SLimitemAsync(PraceAsync(10), 500));\nConsole.WriteLine(await SLimitemAsync(PraceAsync(2000), 100));\n\nasync Task<string> PraceAsync(int ms)\n{\n    await Task.Delay(ms);\n    return \"hotovo\";\n}\n\nasync Task<string> SLimitemAsync(Task<string> prace, int ms)\n{\n    return await prace;\n}",
+       "modelSolution": "Console.WriteLine(await SLimitemAsync(PraceAsync(10), 500));\nConsole.WriteLine(await SLimitemAsync(PraceAsync(2000), 100));\n\nasync Task<string> PraceAsync(int ms)\n{\n    await Task.Delay(ms);\n    return \"hotovo\";\n}\n\nasync Task<string> SLimitemAsync(Task<string> prace, int ms)\n{\n    Task prvni = await Task.WhenAny(prace, Task.Delay(ms));\n    return prvni == prace ? await prace : \"vypršel čas\";\n}",
+       "expectedOutput": "hotovo\nvypršel čas"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-12-q-1",
+       "question": "Co dělá `await`?",
+       "options": [
+        "Spustí nové vlákno",
+        "Počká na výsledek a vlákno zatím uvolní",
+        "Zastaví celý program"
+       ],
+       "explanation": "Proto okno aplikace během stahování nezamrzne.",
+       "correctIndex": 1
+      },
+      {
+       "id": "csharp-lesson-12-q-2",
+       "question": "Jak spustíš tři úlohy zároveň?",
+       "options": [
+        "`await Task.WhenAll(a, b, c)`",
+        "Třemi `await` pod sebou",
+        "`Task.Run` ve smyčce s `Wait`"
+       ],
+       "explanation": "Tři `await` pod sebou běží po sobě, pokud se úlohy předtím nespustily.",
+       "correctIndex": 0
+      },
+      {
+       "id": "csharp-lesson-12-q-3",
+       "question": "K čemu je `CancellationToken`?",
+       "options": [
+        "Měří čas",
+        "Šifruje data",
+        "Předá zprávu, že práce už není potřeba"
+       ],
+       "explanation": "Metoda ho musí přijmout a předávat dál.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "csharp-ch4",
+   "slug": "csharp-kapitola-4",
+   "title": "Web",
+   "lessons": [
+    {
+     "id": "csharp-lesson-13",
+     "slug": "csharp-13-aspnet-core-základy",
+     "title": "ASP.NET Core základy",
+     "description": "Controller, routing, dependency injection",
+     "xp": 45,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**ASP.NET Core** je framework pro weby a API. Nový projekt: `dotnet new web -o Api`."
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "var builder = WebApplication.CreateBuilder(args);\nbuilder.Logging.ClearProviders();\nvar app = builder.Build();\napp.Urls.Add(\"http://127.0.0.1:5101\");\n\napp.MapGet(\"/\", () => \"Ahoj z API\");\napp.MapGet(\"/kurzy/{id:int}\", (int id) => new { Id = id, Nazev = \"C#\" });\napp.MapGet(\"/hledat\", (string? q) => $\"hledám {q ?? \"vše\"}\");\n\nawait app.StartAsync(); // v běžném projektu: app.Run();\n\nvar klient = new HttpClient { BaseAddress = new Uri(\"http://127.0.0.1:5101\") };\nConsole.WriteLine(await klient.GetStringAsync(\"/\"));\nConsole.WriteLine(await klient.GetStringAsync(\"/kurzy/7\"));\nConsole.WriteLine(await klient.GetStringAsync(\"/hledat?q=linq\"));",
+       "output": "Ahoj z API\n{\"id\":7,\"nazev\":\"C#\"}\nhledám linq"
+      },
+      {
+       "type": "paragraph",
+       "text": "Ukázka si sama posílá požadavky, abys viděl odpovědi. Hodnoty z adresy i z otazníkové části přijdou jako parametry a objekty se převedou na JSON."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Controllery"
+      },
+      {
+       "type": "paragraph",
+       "text": "Ve větších projektech se adresy seskupují do tříd:"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "[ApiController]\n[Route(\"api/[controller]\")]\npublic class KurzyController(IKurzyService kurzy) : ControllerBase\n{\n    [HttpGet]\n    public IEnumerable<Kurz> Vsechny() => kurzy.Vsechny();\n\n    [HttpGet(\"{id:int}\")]\n    public ActionResult<Kurz> Jeden(int id) =>\n        kurzy.Najdi(id) is { } k ? k : NotFound();\n\n    [HttpPost]\n    public ActionResult<Kurz> Vytvor(NovyKurz vstup)\n    {\n        Kurz k = kurzy.Vytvor(vstup);\n        return CreatedAtAction(nameof(Jeden), new { id = k.Id }, k);\n    }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "`[controller]` se nahradí jménem třídy bez přípony, tedy `/api/kurzy`. V `Program.cs` je zapneš přes `builder.Services.AddControllers()` a `app.MapControllers()`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dependency injection"
+      },
+      {
+       "type": "paragraph",
+       "text": "Controller si službu nevytváří, jen ji žádá v konstruktoru. Framework ji dodá. V testech pak podstrčíš jinou."
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "var sluzby = new ServiceCollection();\nsluzby.AddSingleton<IHodiny, PevneHodiny>();\nsluzby.AddTransient<Pozdrav>();\n\nusing var kontejner = sluzby.BuildServiceProvider();\nConsole.WriteLine(kontejner.GetRequiredService<Pozdrav>().Text());\n\ninterface IHodiny { int Hodina { get; } }\nclass PevneHodiny : IHodiny { public int Hodina => 8; }\nclass Pozdrav(IHodiny hodiny)\n{\n    public string Text() => hodiny.Hodina < 12 ? \"Dobré ráno\" : \"Dobrý den\";\n}\n// WebApplication tenhle kontejner nabízí jako builder.Services",
+       "output": "Dobré ráno"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`AddSingleton` jeden objekt pro celou aplikaci",
+        "`AddScoped` jeden na každý požadavek, například databáze",
+        "`AddTransient` pokaždé nový"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Do singletonu nevkládej službu typu scoped. Přežila by svůj požadavek a míchala by data uživatelů."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-13-ex-01",
+       "title": "Adresa s číslem",
+       "type": "code",
+       "language": "csharp",
+       "run": "fill",
+       "task": "Napiš řádek, který na `GET /ukoly/{id}` s celočíselným `id` odpoví textem `Úkol 5` (podle čísla v adrese). Aplikace je v proměnné `app`.",
+       "xp": 20,
+       "hint": "`app.MapGet(\"/ukoly/{id:int}\", (int id) => $\"…\");`",
+       "modelSolution": "app.MapGet(\"/ukoly/{id:int}\", (int id) => $\"Úkol {id}\");",
+       "accept": [
+        "/app\\.MapGet\\(\"\\/?ukoly\\/\\{id(:int)?\\}\", ?\\(int id\\) ?=> ?(\\$\"Úkol \\{id\\}\"|\"Úkol \" \\+ id)\\);/"
+       ]
+      },
+      {
+       "id": "csharp-lesson-13-ex-02",
+       "title": "Služba za rozhraním",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Třída `Kosik` má v konstruktoru dostat `ICenik` a metodou `Celkem(params string[] zbozi)` sečíst ceny. Vytvoř i `TestovaciCenik`, kde vše stojí 10.",
+       "xp": 25,
+       "hint": "`class Kosik(ICenik cenik)` a `zbozi.Sum(cenik.Cena)`.",
+       "starter": "var kosik = new Kosik(new TestovaciCenik());\nConsole.WriteLine(kosik.Celkem(\"pero\", \"sešit\", \"guma\"));\n\ninterface ICenik\n{\n    int Cena(string zbozi);\n}",
+       "modelSolution": "var kosik = new Kosik(new TestovaciCenik());\nConsole.WriteLine(kosik.Celkem(\"pero\", \"sešit\", \"guma\"));\n\ninterface ICenik\n{\n    int Cena(string zbozi);\n}\n\nclass TestovaciCenik : ICenik\n{\n    public int Cena(string zbozi) => 10;\n}\n\nclass Kosik(ICenik cenik)\n{\n    public int Celkem(params string[] zbozi) => zbozi.Sum(cenik.Cena);\n}",
+       "expectedOutput": "30"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-13-q-1",
+       "question": "Co je dependency injection?",
+       "options": [
+        "Kopírování kódu",
+        "Vkládání SQL do adresy",
+        "Třída dostane, co potřebuje, zvenku"
+       ],
+       "explanation": "Závislosti pak jdou snadno vyměnit, třeba v testech.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-13-q-2",
+       "question": "Jak dlouho žije služba přidaná přes `AddScoped`?",
+       "options": [
+        "Jednu minutu",
+        "Po celou dobu běhu",
+        "Po dobu jednoho požadavku"
+       ],
+       "explanation": "Celou dobu žije singleton.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-13-q-3",
+       "question": "Co znamená `{id:int}` v adrese?",
+       "options": [
+        "Výchozí hodnotu",
+        "Část adresy, která musí být celé číslo",
+        "Port"
+       ],
+       "explanation": "Adresa `/kurzy/abc` pak skončí kódem 404.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "csharp-lesson-14",
+     "slug": "csharp-14-malý-projekt",
+     "title": "Malý projekt",
+     "description": "Task management API",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš API pro správu úkolů: vypsat, přidat, dokončit, smazat."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návrh"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`GET /ukoly` seznam, `?hotove=true` filtr",
+        "`GET /ukoly/5` jeden, nebo 404",
+        "`POST /ukoly` vytvoří, vrátí 201 a adresu nového",
+        "`PUT /ukoly/5/hotovo` označí",
+        "`DELETE /ukoly/5` smaže, vrátí 204"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Celá kostra"
+      },
+      {
+       "type": "code",
+       "language": "csharp",
+       "code": "var builder = WebApplication.CreateBuilder(args);\nbuilder.Logging.ClearProviders();\nbuilder.Services.AddSingleton<UkolyService>();\nvar app = builder.Build();\napp.Urls.Add(\"http://127.0.0.1:5102\");\n\nvar ukoly = app.MapGroup(\"/ukoly\");\nukoly.MapGet(\"/\", (UkolyService s) => s.Vsechny());\nukoly.MapGet(\"/{id:int}\", (int id, UkolyService s) =>\n    s.Najdi(id) is { } u ? Results.Ok(u) : Results.NotFound());\nukoly.MapPost(\"/\", (NovyUkol vstup, UkolyService s) =>\n{\n    if (string.IsNullOrWhiteSpace(vstup.Text))\n    {\n        return Results.BadRequest(new { Chyba = \"Text je povinný\" });\n    }\n    Ukol u = s.Pridej(vstup.Text);\n    return Results.Created($\"/ukoly/{u.Id}\", u);\n});\nawait app.StartAsync();\n\nvar k = new HttpClient { BaseAddress = new Uri(\"http://127.0.0.1:5102\") };\nforeach (string text in new[] { \"Nákup\", \" \" })\n{\n    var o = await k.PostAsJsonAsync(\"/ukoly\", new { text });\n    Console.WriteLine($\"{(int)o.StatusCode} {o.Headers.Location}\");\n}\nConsole.WriteLine((await k.GetFromJsonAsync<Ukol[]>(\"/ukoly\"))!.Length);\nConsole.WriteLine((int)(await k.GetAsync(\"/ukoly/99\")).StatusCode);\n\nrecord Ukol(int Id, string Text, bool Hotovo);\nrecord NovyUkol(string Text);\n\nclass UkolyService\n{\n    private readonly List<Ukol> _ukoly = [];\n\n    public IEnumerable<Ukol> Vsechny() => _ukoly;\n    public Ukol? Najdi(int id) => _ukoly.Find(u => u.Id == id);\n    public Ukol Pridej(string text)\n    {\n        var u = new Ukol(_ukoly.Count + 1, text, false);\n        _ukoly.Add(u);\n        return u;\n    }\n}",
+       "output": "201 /ukoly/1\n400 \n1\n404"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vstup má vlastní typ `NovyUkol`. Klient tak nemůže poslat `Id` ani `Hotovo`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Singleton používá víc požadavků zároveň a `List` na to není stavěný. Ve skutečném projektu patří data do databáze."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Další kroky"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Pravidla ve službě (první cvičení) a filtrování (druhé).",
+        "Databáze přes Entity Framework Core a SQLite.",
+        "Dokumentace: `builder.Services.AddOpenApi()` a `app.MapOpenApi()`.",
+        "Přihlášení.",
+        "Testy s `WebApplicationFactory`."
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "csharp-lesson-14-ex-01",
+       "title": "1. Služba úkolů",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Doplň `UkolyService`: `Pridej(text)` (id od 1, nikdy se neopakuje), `Dokonci(id)` a `Smaz(id)` vrátí `bool` podle toho, jestli úkol existoval. `Vsechny` vrátí seznam.",
+       "xp": 50,
+       "hint": "Záznam nejde měnit: `_ukoly[i] = _ukoly[i] with { Hotovo = true };`. Id drž ve vlastním počítadle.",
+       "starter": "var s = new UkolyService();\ns.Pridej(\"Nákup\");\ns.Pridej(\"Úklid\");\nConsole.WriteLine($\"{s.Dokonci(1)} {s.Dokonci(9)} {s.Smaz(2)} {s.Smaz(2)}\");\nConsole.WriteLine(s.Pridej(\"Běh\").Id);\nforeach (Ukol u in s.Vsechny) Console.WriteLine($\"{u.Id} {u.Text} {u.Hotovo}\");\n\nrecord Ukol(int Id, string Text, bool Hotovo);\n\nclass UkolyService\n{\n}",
+       "modelSolution": "var s = new UkolyService();\ns.Pridej(\"Nákup\");\ns.Pridej(\"Úklid\");\nConsole.WriteLine($\"{s.Dokonci(1)} {s.Dokonci(9)} {s.Smaz(2)} {s.Smaz(2)}\");\nConsole.WriteLine(s.Pridej(\"Běh\").Id);\nforeach (Ukol u in s.Vsechny) Console.WriteLine($\"{u.Id} {u.Text} {u.Hotovo}\");\n\nrecord Ukol(int Id, string Text, bool Hotovo);\n\nclass UkolyService\n{\n    private readonly List<Ukol> _ukoly = [];\n    private int _posledniId;\n\n    public IReadOnlyList<Ukol> Vsechny => _ukoly;\n\n    public Ukol Pridej(string text)\n    {\n        var u = new Ukol(++_posledniId, text, false);\n        _ukoly.Add(u);\n        return u;\n    }\n\n    public bool Dokonci(int id)\n    {\n        int i = _ukoly.FindIndex(u => u.Id == id);\n        if (i < 0) return false;\n        _ukoly[i] = _ukoly[i] with { Hotovo = true };\n        return true;\n    }\n\n    public bool Smaz(int id) => _ukoly.RemoveAll(u => u.Id == id) > 0;\n}",
+       "expectedOutput": "True False True False\n3\n1 Nákup True\n3 Běh False"
+      },
+      {
+       "id": "csharp-lesson-14-ex-02",
+       "title": "2. Filtr a stránkování",
+       "type": "code",
+       "language": "csharp",
+       "run": "local",
+       "task": "Napiš `Filtruj(IEnumerable<Ukol> ukoly, bool? hotove, int strana)`. Když je `hotove` null, vrátí všechny. Na stránce jsou 2 úkoly, stránky se číslují od 1.",
+       "xp": 50,
+       "hint": "`Where(u => hotove is null || u.Hotovo == hotove)`, potom `Skip((strana - 1) * 2).Take(2)`.",
+       "starter": "Ukol[] ukoly = [new(\"A\", true), new(\"B\", false), new(\"C\", true), new(\"D\", true)];\nVypis(Filtruj(ukoly, null, 2));\nVypis(Filtruj(ukoly, true, 1));\nVypis(Filtruj(ukoly, false, 1));\n\nvoid Vypis(IEnumerable<Ukol> u) => Console.WriteLine(string.Join(\" \", u.Select(x => x.Text)));\n\nIEnumerable<Ukol> Filtruj(IEnumerable<Ukol> ukoly, bool? hotove, int strana) => ukoly;\n\nrecord Ukol(string Text, bool Hotovo);",
+       "modelSolution": "Ukol[] ukoly = [new(\"A\", true), new(\"B\", false), new(\"C\", true), new(\"D\", true)];\nVypis(Filtruj(ukoly, null, 2));\nVypis(Filtruj(ukoly, true, 1));\nVypis(Filtruj(ukoly, false, 1));\n\nvoid Vypis(IEnumerable<Ukol> u) => Console.WriteLine(string.Join(\" \", u.Select(x => x.Text)));\n\nIEnumerable<Ukol> Filtruj(IEnumerable<Ukol> ukoly, bool? hotove, int strana) => ukoly\n    .Where(u => hotove is null || u.Hotovo == hotove)\n    .Skip((strana - 1) * 2)\n    .Take(2);\n\nrecord Ukol(string Text, bool Hotovo);",
+       "expectedOutput": "C D\nA C\nB"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "csharp-lesson-14-q-1",
+       "question": "Proč má vstup vlastní typ `NovyUkol`?",
+       "options": [
+        "Klient nemůže nastavit to, co nemá, třeba `Id`",
+        "Kvůli rychlosti",
+        "JSON to vyžaduje"
+       ],
+       "explanation": "Přijímej jen to, co opravdu chceš.",
+       "correctIndex": 0
+      },
+      {
+       "id": "csharp-lesson-14-q-2",
+       "question": "Který kód odpovídá úspěšnému vytvoření?",
+       "options": [
+        "404",
+        "200",
+        "201"
+       ],
+       "explanation": "V hlavičce `Location` je adresa nového záznamu.",
+       "correctIndex": 2
+      },
+      {
+       "id": "csharp-lesson-14-q-3",
+       "question": "Proč nebrat id z `_ukoly.Count + 1`?",
+       "options": [
+        "`Count` začíná od nuly",
+        "Je to pomalé",
+        "Po smazání úkolu by se id opakovalo"
+       ],
+       "explanation": "Proto má služba vlastní počítadlo.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }
