@@ -1,1639 +1,2250 @@
 {
-  "id": "prog-git",
-  "slug": "git-github",
-  "title": "Git & GitHub",
-  "description": "Verzovací systém Git od základů — commity, větve, merge, rebase a GitHub workflow.",
-  "longDescription": "Git je nepostradatelný nástroj pro každého vývojáře.",
-  "category": "programovani",
-  "color": "#f05032",
-  "icon": "GitBranch",
-  "difficulty": "beginner",
-  "totalXP": 455,
-  "totalLessons": 16,
-  "language": "Git",
-  "chapters": [
+ "id": "prog-git",
+ "slug": "git-github",
+ "title": "Git & GitHub",
+ "description": "Verzovací systém Git od základů — commity, větve, merge, rebase a GitHub workflow.",
+ "longDescription": "Git je nepostradatelný nástroj pro každého vývojáře.",
+ "category": "programovani",
+ "color": "#f05032",
+ "icon": "GitBranch",
+ "difficulty": "beginner",
+ "totalXP": 455,
+ "totalLessons": 16,
+ "language": "Git",
+ "chapters": [
+  {
+   "id": "git-github-ch1",
+   "slug": "git-github-kapitola-1",
+   "title": "Základy Gitu",
+   "lessons": [
     {
-      "id": "git-ch1",
-      "slug": "git-kurz",
-      "title": "Kompletní kurz Git & GitHub",
-      "lessons": [
-        {
-          "id": "git-lesson-01",
-          "slug": "git-01-proč-verzování",
-          "title": "Proč verzování",
-          "description": "Git vs jiné VCS, instalace, konfigurace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proč verzování"
-            },
-            {
-              "type": "paragraph",
-              "text": "Git vs jiné VCS, instalace, konfigurace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proč verzování'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 15 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Proč verzování\n# Zde bude váš kód...\nprint('Začínáme s Proč verzování!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-01-ex-01",
-              "title": "Cvičení: Proč verzování",
-              "type": "code",
-              "task": "Nastav Git s tvým jménem a emailem.",
-              "description": "Verzování je nepostradatelné pro každého vývojáře.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proč verzování\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 15,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proč verzování'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proč verzování.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proč verzování' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 15,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-02",
-          "slug": "git-02-první-repozitář",
-          "title": "První repozitář",
-          "description": "init, status, add, commit, log",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "První repozitář"
-            },
-            {
-              "type": "paragraph",
-              "text": "init, status, add, commit, log"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'První repozitář'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: První repozitář\n# Zde bude váš kód...\nprint('Začínáme s První repozitář!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-02-ex-01",
-              "title": "Cvičení: První repozitář",
-              "type": "code",
-              "task": "Vytvoř repozitář a 3 commity.",
-              "description": "Základní workflow Gitu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: První repozitář\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'První repozitář'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti první repozitář.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'První repozitář' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-03",
-          "slug": "git-03-prohlížení-historie",
-          "title": "Prohlížení historie",
-          "description": "log, show, diff, blame",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Prohlížení historie"
-            },
-            {
-              "type": "paragraph",
-              "text": "log, show, diff, blame"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Prohlížení historie'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Prohlížení historie\n# Zde bude váš kód...\nprint('Začínáme s Prohlížení historie!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-03-ex-01",
-              "title": "Cvičení: Prohlížení historie",
-              "type": "code",
-              "task": "Vyšetřuj: kdo a kdy změnil konkrétní řádek.",
-              "description": "Historie umožňuje pochopit změny.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Prohlížení historie\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Prohlížení historie'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti prohlížení historie.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Prohlížení historie' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-04",
-          "slug": "git-04-větvení-základy",
-          "title": "Větvení základy",
-          "description": "branch, checkout, vytvoření, přepínání",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Větvení základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "branch, checkout, vytvoření, přepínání"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Větvení základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Větvení základy\n# Zde bude váš kód...\nprint('Začínáme s Větvení základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-04-ex-01",
-              "title": "Cvičení: Větvení základy",
-              "type": "code",
-              "task": "Feature branch workflow simulace.",
-              "description": "Větve umožňují paralelní vývoj.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Větvení základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Větvení základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti větvení základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Větvení základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-05",
-          "slug": "git-05-slučování",
-          "title": "Slučování",
-          "description": "merge, fast-forward, merge commit",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Slučování"
-            },
-            {
-              "type": "paragraph",
-              "text": "merge, fast-forward, merge commit"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Slučování'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Slučování\n# Zde bude váš kód...\nprint('Začínáme s Slučování!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-05-ex-01",
-              "title": "Cvičení: Slučování",
-              "type": "code",
-              "task": "Merge dvou feature branchů.",
-              "description": "Merge kombinuje práci z více větví.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Slučování\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Slučování'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti slučování.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Slučování' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-06",
-          "slug": "git-06-řešení-konfliktů",
-          "title": "Řešení konfliktů",
-          "description": "Co je konflikt, jak ho řešit, nástroje",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Řešení konfliktů"
-            },
-            {
-              "type": "paragraph",
-              "text": "Co je konflikt, jak ho řešit, nástroje"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Řešení konfliktů'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Řešení konfliktů\n# Zde bude váš kód...\nprint('Začínáme s Řešení konfliktů!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-06-ex-01",
-              "title": "Cvičení: Řešení konfliktů",
-              "type": "code",
-              "task": "Vyřeš 3 různé typy konfliktů.",
-              "description": "Konflikty jsou běžné při týmové práci.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Řešení konfliktů\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Řešení konfliktů'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti řešení konfliktů.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Řešení konfliktů' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-07",
-          "slug": "git-07-stash",
-          "title": "Stash",
-          "description": "stash, pop, list, apply, drop",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Stash"
-            },
-            {
-              "type": "paragraph",
-              "text": "stash, pop, list, apply, drop"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Stash'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Stash\n# Zde bude váš kód...\nprint('Začínáme s Stash!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-07-ex-01",
-              "title": "Cvičení: Stash",
-              "type": "code",
-              "task": "Ulož rozpracovanou práci a pokračuj později.",
-              "description": "Stash dočasně ukládá změny.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Stash\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Stash'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti stash.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Stash' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-08",
-          "slug": "git-08-zpětné-operace",
-          "title": "Zpětné operace",
-          "description": "reset, revert, checkout --, reflog",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Zpětné operace"
-            },
-            {
-              "type": "paragraph",
-              "text": "reset, revert, checkout --, reflog"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Zpětné operace'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Zpětné operace\n# Zde bude váš kód...\nprint('Začínáme s Zpětné operace!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-08-ex-01",
-              "title": "Cvičení: Zpětné operace",
-              "type": "code",
-              "task": "'Ups' scénáře — oprava chyb.",
-              "description": "Git umožňuje opravit chyby v historii.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Zpětné operace\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Zpětné operace'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti zpětné operace.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Zpětné operace' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-09",
-          "slug": "git-09-rebase",
-          "title": "Rebase",
-          "description": "Interaktivní rebase, squash, reword",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Rebase"
-            },
-            {
-              "type": "paragraph",
-              "text": "Interaktivní rebase, squash, reword"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Rebase'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Rebase\n# Zde bude váš kód...\nprint('Začínáme s Rebase!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-09-ex-01",
-              "title": "Cvičení: Rebase",
-              "type": "code",
-              "task": "Uprav historii — squash 5 commitů do 1.",
-              "description": "Rebase čistí historii commitů.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Rebase\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Rebase'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti rebase.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Rebase' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-10",
-          "slug": "git-10-github-základy",
-          "title": "GitHub — základy",
-          "description": "Repo, clone, push, pull, remote",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "GitHub — základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Repo, clone, push, pull, remote"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'GitHub — základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: GitHub — základy\n# Zde bude váš kód...\nprint('Začínáme s GitHub — základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-10-ex-01",
-              "title": "Cvičení: GitHub — základy",
-              "type": "code",
-              "task": "Publikuj svůj první projekt.",
-              "description": "GitHub je největší platforma pro spolupráci.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: GitHub — základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'GitHub — základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti github — základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'GitHub — základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-11",
-          "slug": "git-11-github-spolupráce",
-          "title": "GitHub — spolupráce",
-          "description": "Fork, PR, code review, issues",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "GitHub — spolupráce"
-            },
-            {
-              "type": "paragraph",
-              "text": "Fork, PR, code review, issues"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'GitHub — spolupráce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: GitHub — spolupráce\n# Zde bude váš kód...\nprint('Začínáme s GitHub — spolupráce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-11-ex-01",
-              "title": "Cvičení: GitHub — spolupráce",
-              "type": "code",
-              "task": "Simulace týmového PR workflow.",
-              "description": "Pull requests jsou základem týmové práce.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: GitHub — spolupráce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'GitHub — spolupráce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti github — spolupráce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'GitHub — spolupráce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-12",
-          "slug": "git-12-github-pokročilé",
-          "title": "GitHub — pokročilé",
-          "description": "Actions, Pages, Releases, Gist",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "GitHub — pokročilé"
-            },
-            {
-              "type": "paragraph",
-              "text": "Actions, Pages, Releases, Gist"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'GitHub — pokročilé'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: GitHub — pokročilé\n# Zde bude váš kód...\nprint('Začínáme s GitHub — pokročilé!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-12-ex-01",
-              "title": "Cvičení: GitHub — pokročilé",
-              "type": "code",
-              "task": "Nastav CI/CD pipeline.",
-              "description": "GitHub Actions automatizují workflow.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: GitHub — pokročilé\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'GitHub — pokročilé'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti github — pokročilé.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'GitHub — pokročilé' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-13",
-          "slug": "git-13-tagy-a-verze",
-          "title": "Tagy a verze",
-          "description": "tag, annotated, lightweight, semver",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Tagy a verze"
-            },
-            {
-              "type": "paragraph",
-              "text": "tag, annotated, lightweight, semver"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Tagy a verze'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Tagy a verze\n# Zde bude váš kód...\nprint('Začínáme s Tagy a verze!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-13-ex-01",
-              "title": "Cvičení: Tagy a verze",
-              "type": "code",
-              "task": "Vydání verze v1.0.0.",
-              "description": "Tagy označují významné verze.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Tagy a verze\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Tagy a verze'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti tagy a verze.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Tagy a verze' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-14",
-          "slug": "git-14-gitignore",
-          "title": "Gitignore",
-          "description": "Patterny, šablony, best practices",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Gitignore"
-            },
-            {
-              "type": "paragraph",
-              "text": "Patterny, šablony, best practices"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Gitignore'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 15 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Gitignore\n# Zde bude váš kód...\nprint('Začínáme s Gitignore!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-14-ex-01",
-              "title": "Cvičení: Gitignore",
-              "type": "code",
-              "task": "Vytvoř .gitignore pro různé projekty.",
-              "description": "Gitignore určuje, co Git nesleduje.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Gitignore\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 15,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Gitignore'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti gitignore.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Gitignore' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 15,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-15",
-          "slug": "git-15-submoduly-a-worktree",
-          "title": "Submoduly a worktree",
-          "description": "Submodules, worktree, bisect",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Submoduly a worktree"
-            },
-            {
-              "type": "paragraph",
-              "text": "Submodules, worktree, bisect"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Submoduly a worktree'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Submoduly a worktree\n# Zde bude váš kód...\nprint('Začínáme s Submoduly a worktree!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-15-ex-01",
-              "title": "Cvičení: Submoduly a worktree",
-              "type": "code",
-              "task": "Bisekce — najdi commit s bugem.",
-              "description": "Pokročilé nástroje pro komplexní projekty.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Submoduly a worktree\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-15-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Submoduly a worktree'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti submoduly a worktree.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Submoduly a worktree' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "git-lesson-16",
-          "slug": "git-16-malý-projekt",
-          "title": "Malý projekt",
-          "description": "Týmový workflow simulace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "Týmový workflow simulace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 80 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "git",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "git-lesson-16-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Kompletní simulace vývoje feature.",
-              "description": "Projekt procvičuje celý Git workflow.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 80,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-git-16-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 80,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "git-lesson-01",
+     "slug": "git-01-proč-verzování",
+     "title": "Proč verzování",
+     "description": "Git vs jiné VCS, instalace, konfigurace",
+     "xp": 15,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Znáš soubory `prace_final.docx`, `prace_final2.docx`, `prace_OPRAVDU_final.docx`? Verzovací systém tohle řeší. Pamatuje si každou uloženou verzi, kdo ji udělal, kdy a proč."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "vrátíš se k libovolné starší verzi",
+        "vyzkoušíš nápad a nic nerozbiješ",
+        "víc lidí pracuje na stejném projektu zároveň"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Git a ostatní"
+      },
+      {
+       "type": "paragraph",
+       "text": "Starší systémy, například Subversion, mají historii jen na serveru. Git je **distribuovaný**: každý má u sebe celou historii, takže funguje i bez internetu. Dnes ho používá drtivá většina projektů."
+      },
+      {
+       "type": "paragraph",
+       "text": "**Git** je program v počítači. **GitHub** je web, kam se projekty ukládají a kde se na nich spolupracuje. Podobné jsou GitLab a Bitbucket."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Instalace"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Windows: git-scm.com, nainstaluje i Git Bash",
+        "Mac: `xcode-select --install`",
+        "Ubuntu: `sudo apt install git`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "První nastavení"
+      },
+      {
+       "type": "paragraph",
+       "text": "Jméno a e-mail se zapíše ke každé uložené verzi:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git config --global user.name \"Eva Malá\"\ngit config --global user.email \"eva@example.com\"\ngit config --global init.defaultBranch main\ngit config --global --list",
+       "output": "user.name=Eva Malá\nuser.email=eva@example.com\ninit.defaultbranch=main"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "E-mail bude v historii veřejného projektu vidět. GitHub nabízí skrytou adresu končící `@users.noreply.github.com`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Editor pro delší zprávy nastavíš třeba na VS Code: `git config --global core.editor \"code --wait\"`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-01-ex-01",
+       "title": "Představ se Gitu",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Nastav pro všechny projekty jméno `Jan Novák`.",
+       "xp": 5,
+       "hint": "`git config --global klíč \"hodnota\"`, klíč je `user.name`.",
+       "modelSolution": "git config --global user.name \"Jan Novák\"",
+       "accept": [
+        "/git config (set )?--global user\\.name [\"']Jan Novák[\"']/"
+       ]
+      },
+      {
+       "id": "git-lesson-01-ex-02",
+       "title": "Zjisti verzi",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který ověří, že je Git nainstalovaný, a vypíše jeho verzi.",
+       "xp": 10,
+       "hint": "Přepínač začíná dvěma pomlčkami.",
+       "modelSolution": "git --version",
+       "accept": [
+        "git --version",
+        "git version",
+        "git -v"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-01-q-1",
+       "question": "Jaký je rozdíl mezi Gitem a GitHubem?",
+       "options": [
+        "GitHub je novější verze Gitu",
+        "Žádný",
+        "Git je program, GitHub web pro sdílení projektů"
+       ],
+       "explanation": "Git funguje i úplně bez GitHubu.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-01-q-2",
+       "question": "Co znamená, že je Git distribuovaný?",
+       "options": [
+        "Každý má u sebe celou historii",
+        "Soubory jsou rozdělené mezi počítače",
+        "Vyžaduje stálé připojení"
+       ],
+       "explanation": "Většina příkazů proto nepotřebuje internet.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-01-q-3",
+       "question": "K čemu Git potřebuje tvé jméno a e-mail?",
+       "options": [
+        "Pošle ti potvrzení",
+        "K přihlášení na GitHub",
+        "Zapíše je jako autora ke každému commitu"
+       ],
+       "explanation": "Přihlášení na GitHub se řeší klíčem nebo tokenem.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 10
+    },
+    {
+     "id": "git-lesson-02",
+     "slug": "git-02-první-repozitář",
+     "title": "První repozitář",
+     "description": "init, status, add, commit, log",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Repozitář** je složka, kterou Git sleduje. Založí ji `git init`. Historie se ukládá do skryté podsložky `.git`."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q denik && cd denik\necho \"Pondělí: učím se Git\" > denik.txt\ngit status",
+       "output": "On branch main\n\nNo commits yet\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tdenik.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tři místa"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "**Pracovní složka**: soubory, které upravuješ",
+        "**Přípravná plocha** (staging): co půjde do příští verze",
+        "**Historie**: uložené verze, **commity**"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "`git add` posune změny do přípravy, `git commit` je uloží."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q denik && cd denik\necho \"Pondělí: učím se Git\" > denik.txt\ngit add denik.txt\ngit commit -m \"Založit deník\"\ngit status",
+       "output": "[main (root-commit) 6acb2c7] Založit deník\n 1 file changed, 1 insertion(+)\n create mode 100644 denik.txt\nOn branch main\nnothing to commit, working tree clean"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zkratka `6acb2c7` (u tebe bude jiná) je začátek otisku commitu, jeho jedinečného jména."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proč příprava?"
+      },
+      {
+       "type": "paragraph",
+       "text": "Upravil jsi pět souborů, ale jen dva patří k jedné opravě. Připravíš jen je a vznikne přehledný commit."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`git add soubor` jeden soubor",
+        "`git add .` vše v aktuální složce",
+        "`git add -p` vybírá po částech"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dobrá zpráva"
+      },
+      {
+       "type": "paragraph",
+       "text": "Napiš, co commit **udělá**: „Přidat vyhledávání“, „Opravit výpočet dopravy“. Jeden commit, jedna myšlenka."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho a > a.txt && git add . && git commit -q -m \"Přidat a\"\necho b > b.txt && git add . && git commit -q -m \"Přidat b\"\ngit log --oneline",
+       "output": "eece592 Přidat b\na2bf734 Přidat a"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`git add .` přidá i to, co nechceš: hesla, velké soubory. Před commitem se vždy podívej na `git status`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-02-ex-01",
+       "title": "Jen jeden soubor",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "V připraveném repozitáři jsou dva nové soubory. Commitni jen `hotovo.txt` se zprávou `Přidat hotový text`. Pak vypiš `git log --format=%s` a `git status --short`.",
+       "xp": 10,
+       "hint": "`git add hotovo.txt`, druhý soubor nech být.",
+       "starter": "git init -q p && cd p\necho \"ano\" > hotovo.txt\necho \"ne\" > rozepsane.txt",
+       "modelSolution": "git init -q p && cd p\necho \"ano\" > hotovo.txt\necho \"ne\" > rozepsane.txt\ngit add hotovo.txt\ngit commit -q -m \"Přidat hotový text\"\ngit log --format=%s\ngit status --short",
+       "expectedOutput": "Přidat hotový text\n?? rozepsane.txt"
+      },
+      {
+       "id": "git-lesson-02-ex-02",
+       "title": "Založ repozitář",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Jsi ve složce s projektem. Napiš příkaz, který z ní udělá repozitář.",
+       "xp": 10,
+       "hint": "Zkratka slova initialize.",
+       "modelSolution": "git init",
+       "accept": [
+        "/git init( \\.)?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-02-q-1",
+       "question": "Co dělá `git add`?",
+       "options": [
+        "Nahraje soubor na GitHub",
+        "Vytvoří commit",
+        "Připraví změny pro příští commit"
+       ],
+       "explanation": "Teprve `git commit` změny uloží do historie.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-02-q-2",
+       "question": "Kde Git ukládá historii?",
+       "options": [
+        "V každém souboru",
+        "Ve složce `.git`",
+        "Na GitHubu"
+       ],
+       "explanation": "Když ji smažeš, přijdeš o celou historii.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-02-q-3",
+       "question": "Jaký má být commit?",
+       "options": [
+        "Co největší",
+        "Vždy na konci dne",
+        "Jedna ucelená změna s jasnou zprávou"
+       ],
+       "explanation": "Malé commity se snáz čtou i vracejí.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "git-lesson-03",
+     "slug": "git-03-prohlížení-historie",
+     "title": "Prohlížení historie",
+     "description": "log, show, diff, blame",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho \"cena = 100\" > cenik.txt && git add . && git commit -q -m \"Přidat ceník\"\necho \"cena = 120\" > cenik.txt && git commit -q -am \"Zdražit\"\ngit log --oneline\ngit show --format=\"%h %s\" HEAD",
+       "output": "44dfe7f Zdražit\n0120938 Přidat ceník\n44dfe7f Zdražit\n\ndiff --git a/cenik.txt b/cenik.txt\nindex 034d71a..1f300da 100644\n--- a/cenik.txt\n+++ b/cenik.txt\n@@ -1 +1 @@\n-cena = 100\n+cena = 120"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`git log` historie, ukončíš ji klávesou `q`",
+        "`git log --oneline` jeden řádek na commit",
+        "`git log -p soubor` změny jednoho souboru",
+        "`git log --grep=\"cena\"` hledání ve zprávách",
+        "`git show OTISK` jeden commit i se změnami"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "**HEAD** je commit, na kterém právě jsi. `HEAD~1` je ten před ním."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Co se změnilo"
+      },
+      {
+       "type": "paragraph",
+       "text": "`git diff` ukáže úpravy, které ještě nejsou připravené. Mínus jsou odebrané řádky, plus přidané."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\nprintf 'jedna\\ndva\\ntři\\n' > a.txt && git add . && git commit -q -m \"Start\"\nprintf 'jedna\\nDVA\\ntři\\n' > a.txt\ngit diff\ngit add a.txt\necho \"po add: [$(git diff)]\"\ngit diff --staged --stat",
+       "output": "diff --git a/a.txt b/a.txt\nindex 7311a70..87588c1 100644\n--- a/a.txt\n+++ b/a.txt\n@@ -1,3 +1,3 @@\n jedna\n-dva\n+DVA\n tři\npo add: []\n a.txt | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`git diff` pracovní složka proti přípravě",
+        "`git diff --staged` příprava proti poslednímu commitu",
+        "`git diff main novinka` mezi dvěma větvemi"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kdo to napsal"
+      },
+      {
+       "type": "paragraph",
+       "text": "`git blame soubor` ukáže u každého řádku commit, autora a datum. Neslouží k obviňování, ale k nalezení **důvodu**: z commitu přečteš, proč řádek vznikl."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-03-ex-01",
+       "title": "Vypátrej změnu",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Repozitář má tři commity. Vypiš zprávu commitu, který do `a.txt` přidal slovo `chyba`.",
+       "xp": 10,
+       "hint": "`git log -S\"chyba\" --format=%s` najde commity, kde se počet výskytů změnil.",
+       "starter": "git init -q p && cd p\necho \"start\" > a.txt && git add . && git commit -q -m \"První verze\"\necho \"chyba\" >> a.txt && git commit -q -am \"Rychlá úprava\"\necho \"konec\" >> a.txt && git commit -q -am \"Dokončit\"",
+       "modelSolution": "git init -q p && cd p\necho \"start\" > a.txt && git add . && git commit -q -m \"První verze\"\necho \"chyba\" >> a.txt && git commit -q -am \"Rychlá úprava\"\necho \"konec\" >> a.txt && git commit -q -am \"Dokončit\"\ngit log -S\"chyba\" --format=%s",
+       "expectedOutput": "Rychlá úprava"
+      },
+      {
+       "id": "git-lesson-03-ex-02",
+       "title": "Co jde do commitu",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Změny jsi připravil přes `git add`. Jak si je před uložením prohlédneš?",
+       "xp": 10,
+       "hint": "`git diff` s přepínačem pro připravené změny.",
+       "modelSolution": "git diff --staged",
+       "accept": [
+        "git diff --staged",
+        "git diff --cached"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-03-q-1",
+       "question": "Co je `HEAD`?",
+       "options": [
+        "Commit, na kterém právě jsi",
+        "Hlavní větev",
+        "První commit"
+       ],
+       "explanation": "`HEAD~2` je o dva commity starší.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-03-q-2",
+       "question": "Proč `git diff` po `git add` nic nevypíše?",
+       "options": [
+        "Soubor je prázdný",
+        "Změny se smazaly",
+        "Změny už jsou připravené, ukáže je `--staged`"
+       ],
+       "explanation": "Obyčejný `git diff` ukazuje jen nepřipravené úpravy.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-03-q-3",
+       "question": "K čemu je `git blame`?",
+       "options": [
+        "Smaže cizí změny",
+        "U každého řádku ukáže commit a autora",
+        "Najde chyby v kódu"
+       ],
+       "explanation": "Díky němu zjistíš, proč řádek vznikl.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "git-github-ch2",
+   "slug": "git-github-kapitola-2",
+   "title": "Větve",
+   "lessons": [
+    {
+     "id": "git-lesson-04",
+     "slug": "git-04-větvení-základy",
+     "title": "Větvení základy",
+     "description": "branch, checkout, vytvoření, přepínání",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Větev je samostatná linie vývoje. Hlavní se obvykle jmenuje `main`. Novou věc děláš na vlastní větvi, takže hlavní verze pořád funguje."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q web && cd web\necho \"web\" > index.html && git add . && git commit -q -m \"Základ webu\"\ngit switch -c kontakt\necho \"kontakt\" > kontakt.html && git add . && git commit -q -m \"Přidat kontakt\"\nls\ngit switch main\nls\ngit branch",
+       "output": "index.html\nkontakt.html\nindex.html\n  kontakt\n* main"
+      },
+      {
+       "type": "paragraph",
+       "text": "Po přepnutí na `main` soubor `kontakt.html` zmizel. Není ztracený, patří druhé větvi."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`git branch` vypíše větve, hvězdička označí aktuální",
+        "`git switch jmeno` přepne",
+        "`git switch -c jmeno` vytvoří a přepne",
+        "`git branch -d jmeno` smaže sloučenou větev, `-D` i nesloučenou"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Ve starších návodech je `git checkout jmeno` a `git checkout -b jmeno`. Funguje stejně, jen `checkout` umí i vracet soubory, a proto se snadno splete."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Co větev opravdu je"
+      },
+      {
+       "type": "paragraph",
+       "text": "Jen jmenovka ukazující na commit. Vytvoří se okamžitě a nic nekopíruje. S každým novým commitem se jmenovka posune."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho 1 > a && git add . && git commit -q -m \"A\"\ngit switch -q -c nova\necho 2 > a && git commit -q -am \"B\"\ngit log --oneline --all --graph",
+       "output": "* 299566c B\n* 54fa3d8 A"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Máš-li neuložené změny, které by přepnutí přepsalo, Git ho odmítne. Změny commitni, nebo odlož přes `git stash`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Větve pojmenovávej podle úkolu: `oprava-prihlaseni`, `feature/kosik`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-04-ex-01",
+       "title": "Dvě větve",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Vytvoř repozitář s commitem `Start`. Z `main` založ větve `cervena` a `modra`, na každé jeden commit se souborem stejného jména. Nakonec na `main` vypiš `git branch` a `ls`.",
+       "xp": 10,
+       "hint": "Před založením druhé větve se vrať na `main`.",
+       "starter": "git init -q p && cd p\ntouch start.txt && git add . && git commit -q -m \"Start\"",
+       "modelSolution": "git init -q p && cd p\ntouch start.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c cervena\ntouch cervena && git add . && git commit -q -m \"Červená\"\ngit switch -q main\ngit switch -q -c modra\ntouch modra && git add . && git commit -q -m \"Modrá\"\ngit switch -q main\ngit branch\nls",
+       "expectedOutput": "  cervena\n* main\n  modra\nstart.txt"
+      },
+      {
+       "id": "git-lesson-04-ex-02",
+       "title": "Smaž hotovou větev",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Větev `kontakt` je sloučená a už ji nepotřebuješ. Bezpečně ji smaž.",
+       "xp": 15,
+       "hint": "Malé písmeno smaže jen sloučenou větev.",
+       "modelSolution": "git branch -d kontakt",
+       "accept": [
+        "/git branch (-d|--delete) kontakt/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-04-q-1",
+       "question": "Co je větev?",
+       "options": [
+        "Složka v projektu",
+        "Pohyblivá jmenovka ukazující na commit",
+        "Kopie celého projektu"
+       ],
+       "explanation": "Proto se vytvoří hned a nezabere místo.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-04-q-2",
+       "question": "Co udělá `git switch -c oprava`?",
+       "options": [
+        "Smaže větev",
+        "Vytvoří větev a přepne se na ni",
+        "Sloučí větev"
+       ],
+       "explanation": "Starší zápis je `git checkout -b oprava`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-04-q-3",
+       "question": "Kam zmizí soubory jiné větve po přepnutí?",
+       "options": [
+        "Do koše",
+        "Nikam, vrátí se po přepnutí zpět",
+        "Na GitHub"
+       ],
+       "explanation": "Git jen upraví složku podle vybrané větve.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "git-lesson-05",
+     "slug": "git-05-slučování",
+     "title": "Slučování",
+     "description": "merge, fast-forward, merge commit",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Hotovou větev připojíš do hlavní příkazem `git merge`. Nejdřív se přepni tam, **kam** chceš změny dostat."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Fast-forward"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když se `main` mezitím nezměnil, Git jen posune jmenovku dopředu:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho 1 > a.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c novinka\necho 2 > b.txt && git add . && git commit -q -m \"Přidat b\"\ngit switch -q main\ngit merge novinka\ngit log --oneline --graph",
+       "output": "Updating 66b2fd3..21473ad\nFast-forward\n b.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 b.txt\n* 21473ad Přidat b\n* 66b2fd3 Start"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Slučovací commit"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když se posunuly obě větve, vznikne commit se dvěma rodiči:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho 1 > a.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c novinka\necho 2 > b.txt && git add . && git commit -q -m \"Přidat b\"\ngit switch -q main\necho 3 > c.txt && git add . && git commit -q -m \"Přidat c\"\ngit merge -m \"Sloučit novinku\" novinka\ngit log --format=%s --graph",
+       "output": "Merge made by the 'ort' strategy.\n b.txt | 1 +\n 1 file changed, 1 insertion(+)\n create mode 100644 b.txt\n*   Sloučit novinku\n|\\  \n| * Přidat b\n* | Přidat c\n|/  \n* Start"
+      },
+      {
+       "type": "paragraph",
+       "text": "Změny v různých souborech nebo na různých místech souboru spojí Git sám."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`--no-ff` vytvoří slučovací commit vždy. V historii je pak vidět, co patřilo k sobě.",
+        "`--squash` změny větve připraví jako jediný commit",
+        "`git merge --abort` rozpracované slučování zruší"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Než větev sloučíš, dostaň do ní nejnovější `main` a spusť testy. Problém se vyřeší na větvi, ne v hlavní verzi."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-05-ex-01",
+       "title": "Zachovej stopu větve",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Slouč větev `oprava` do `main` tak, aby vznikl slučovací commit se zprávou `Sloučit opravu`, i když by stačil fast-forward. Vypiš `git log --format=%s --graph`.",
+       "xp": 10,
+       "hint": "`git merge --no-ff -m \"…\" oprava`",
+       "starter": "git init -q p && cd p\necho 1 > a.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c oprava\necho 2 > a.txt && git commit -q -am \"Opravit číslo\"\ngit switch -q main",
+       "modelSolution": "git init -q p && cd p\necho 1 > a.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c oprava\necho 2 > a.txt && git commit -q -am \"Opravit číslo\"\ngit switch -q main\ngit merge -q --no-ff -m \"Sloučit opravu\" oprava\ngit log --format=%s --graph",
+       "expectedOutput": "*   Sloučit opravu\n|\\  \n| * Opravit číslo\n|/  \n* Start"
+      },
+      {
+       "id": "git-lesson-05-ex-02",
+       "title": "Směr slučování",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Jsi na větvi `main` a chceš do ní dostat změny z větve `kosik`. Napiš příkaz.",
+       "xp": 15,
+       "hint": "Píšeš jméno větve, **ze které** změny bereš.",
+       "modelSolution": "git merge kosik",
+       "accept": [
+        "/git merge (--no-ff )?kosik/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-05-q-1",
+       "question": "Kdy proběhne fast-forward?",
+       "options": [
+        "Cílová větev se od rozdělení nezměnila",
+        "Vždy",
+        "Při konfliktu"
+       ],
+       "explanation": "Git jen posune jmenovku, nový commit nevznikne.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-05-q-2",
+       "question": "Kolik rodičů má slučovací commit?",
+       "options": [
+        "Jednoho",
+        "Dva",
+        "Žádného"
+       ],
+       "explanation": "Proto se v grafu obě linie zase spojí.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-05-q-3",
+       "question": "Na které větvi máš být při `git merge novinka`?",
+       "options": [
+        "Na té, která má změny dostat",
+        "Nezáleží na tom",
+        "Na `novinka`"
+       ],
+       "explanation": "Obvykle je to `main`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "git-lesson-06",
+     "slug": "git-06-řešení-konfliktů",
+     "title": "Řešení konfliktů",
+     "description": "Co je konflikt, jak ho řešit, nástroje",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Konflikt nastane, když dvě větve změní **stejné místo**. Git neví, která verze platí, a zeptá se tebe. Není to chyba ani nic hrozného."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho \"barva: bílá\" > styl.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c tmava\necho \"barva: černá\" > styl.txt && git commit -q -am \"Tmavá\"\ngit switch -q main\necho \"barva: modrá\" > styl.txt && git commit -q -am \"Modrá\"\ngit merge tmava || true\ncat styl.txt\ngit status --short",
+       "output": "Auto-merging styl.txt\nCONFLICT (content): Merge conflict in styl.txt\nAutomatic merge failed; fix conflicts and then commit the result.\n<<<<<<< HEAD\nbarva: modrá\n=======\nbarva: černá\n>>>>>>> tmava\nUU styl.txt"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "mezi `<<<<<<<` a `=======` je verze větve, na které jsi",
+        "mezi `=======` a `>>>>>>>` verze slučované větve",
+        "`UU` ve stavu značí nevyřešený konflikt"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "`git status` ukáže soubory s konfliktem.",
+        "Soubor otevři, napiš výslednou podobu a **smaž všechny značky**.",
+        "`git add soubor` označí konflikt za vyřešený.",
+        "`git commit` slučování dokončí."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Výsledek nemusí být jedna z verzí. Často je správně kombinace obou."
+      },
+      {
+       "type": "paragraph",
+       "text": "Zmatek? `git merge --abort` vrátí vše před slučování."
+      },
+      {
+       "type": "paragraph",
+       "text": "Když chceš celou jednu verzi, stačí `git checkout --ours soubor` (tvoje větev) nebo `--theirs` (slučovaná)."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "VS Code konflikty zvýrazní a nabídne tlačítka pro obě verze."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Po vyřešení program spusť. I konflikt vyřešený bez značek může být logicky špatně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jak jich mít méně"
+      },
+      {
+       "type": "paragraph",
+       "text": "Krátké větve, časté slučování s `main` a domluva, kdo na čem pracuje."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-06-ex-01",
+       "title": "Vyřeš konflikt",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Slučování skončí konfliktem. Vyřeš ho tak, aby v souboru byl jediný řádek `cena: 120 Kč, sleva 10 %`, a dokonči ho commitem `Sloučit slevu`. Vypiš obsah souboru a `git log --format=%s -n 1`.",
+       "xp": 15,
+       "hint": "Soubor přepiš přes `echo \"…\" > cena.txt`, pak `git add` a `git commit`.",
+       "starter": "git init -q p && cd p\necho \"cena: 100 Kč\" > cena.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c sleva\necho \"cena: 100 Kč, sleva 10 %\" > cena.txt && git commit -q -am \"Sleva\"\ngit switch -q main\necho \"cena: 120 Kč\" > cena.txt && git commit -q -am \"Zdražit\"\ngit merge sleva > /dev/null || true",
+       "modelSolution": "git init -q p && cd p\necho \"cena: 100 Kč\" > cena.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c sleva\necho \"cena: 100 Kč, sleva 10 %\" > cena.txt && git commit -q -am \"Sleva\"\ngit switch -q main\necho \"cena: 120 Kč\" > cena.txt && git commit -q -am \"Zdražit\"\ngit merge sleva > /dev/null || true\necho \"cena: 120 Kč, sleva 10 %\" > cena.txt\ngit add cena.txt\ngit commit -q -m \"Sloučit slevu\"\ncat cena.txt\ngit log --format=%s -n 1",
+       "expectedOutput": "cena: 120 Kč, sleva 10 %\nSloučit slevu"
+      },
+      {
+       "id": "git-lesson-06-ex-02",
+       "title": "Zpátky na začátek",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Slučování skončilo konfliktem a chceš ho celé zrušit. Napiš příkaz.",
+       "xp": 15,
+       "hint": "`git merge` s přepínačem od slova přerušit.",
+       "modelSolution": "git merge --abort",
+       "accept": [
+        "git merge --abort"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-06-q-1",
+       "question": "Kdy vznikne konflikt?",
+       "options": [
+        "Když obě větve změní stejné místo",
+        "Při každém slučování",
+        "Když větve mají různé soubory"
+       ],
+       "explanation": "Změny na různých místech spojí Git sám.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-06-q-2",
+       "question": "Co znamená část mezi `=======` a `>>>>>>>`?",
+       "options": [
+        "Původní verze",
+        "Verze ze slučované větve",
+        "Verze z tvojí větve"
+       ],
+       "explanation": "Tvoje je nad rovnítky.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-06-q-3",
+       "question": "Jak řekneš Gitu, že je konflikt vyřešený?",
+       "options": [
+        "Smažeš soubor",
+        "`git add` na opravený soubor",
+        "`git merge` podruhé"
+       ],
+       "explanation": "Potom slučování dokončí `git commit`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "git-lesson-07",
+     "slug": "git-07-stash",
+     "title": "Stash",
+     "description": "stash, pop, list, apply, drop",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Máš rozdělanou práci a najednou musíš opravit něco na jiné větvi. `git stash` změny odloží stranou a složku uklidí."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho \"hotové\" > a.txt && git add . && git commit -q -m \"Start\"\necho \"rozdělané\" >> a.txt\ngit stash push -q -m \"rozepsaný odstavec\"\ncat a.txt\ngit stash list\ngit stash pop -q\ncat a.txt",
+       "output": "hotové\nstash@{0}: On main: rozepsaný odstavec\nhotové\nrozdělané"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`git stash` odloží změny",
+        "`git stash list` vypíše odložené, `stash@{0}` je nejnovější",
+        "`git stash pop` vrátí poslední a ze seznamu ho odebere",
+        "`git stash apply` vrátí, ale v seznamu ponechá",
+        "`git stash drop` odebere bez vrácení",
+        "`git stash show -p` ukáže obsah"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Konkrétní položku vybereš číslem: `git stash apply stash@{1}`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nové soubory, které Git ještě nesleduje, `stash` vynechá. Přidej `-u`: `git stash -u`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kdy ne"
+      },
+      {
+       "type": "paragraph",
+       "text": "Schránka se snadno zapomene. Na víc než pár hodin je lepší větev s commitem `Rozpracováno`. Commity jdou později upravit a neztratí se."
+      },
+      {
+       "type": "paragraph",
+       "text": "Když se vrácené změny střetnou s novými, vznikne konflikt a vyřešíš ho jako při slučování. Odložená položka v tom případě v seznamu zůstane."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-07-ex-01",
+       "title": "Rychlá oprava",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "V `text.txt` je rozdělaná práce. Odlož ji, commitni opravu souboru `verze.txt` na hodnotu `2` se zprávou `Opravit verzi` a práci vrať. Vypiš `git log --format=%s -n 1`, `git status --short` a `git stash list | wc -l`.",
+       "xp": 10,
+       "hint": "`git stash`, oprava s commitem, `git stash pop`.",
+       "starter": "git init -q p && cd p\necho 1 > verze.txt; echo \"text\" > text.txt\ngit add . && git commit -q -m \"Start\"\necho \"rozdělané\" >> text.txt",
+       "modelSolution": "git init -q p && cd p\necho 1 > verze.txt; echo \"text\" > text.txt\ngit add . && git commit -q -m \"Start\"\necho \"rozdělané\" >> text.txt\ngit stash -q\necho 2 > verze.txt\ngit commit -q -am \"Opravit verzi\"\ngit stash pop -q\ngit log --format=%s -n 1\ngit status --short\ngit stash list | wc -l",
+       "expectedOutput": "Opravit verzi\n M text.txt\n0"
+      },
+      {
+       "id": "git-lesson-07-ex-02",
+       "title": "I nové soubory",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Odlož všechny rozdělané změny včetně nových, dosud nesledovaných souborů.",
+       "xp": 10,
+       "hint": "Přepínač znamená untracked.",
+       "modelSolution": "git stash -u",
+       "accept": [
+        "/git stash (push )?(-u|--include-untracked)/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-07-q-1",
+       "question": "Čím se liší `pop` a `apply`?",
+       "options": [
+        "`pop` vrací jen nové soubory",
+        "`pop` položku po vrácení odebere ze seznamu",
+        "`apply` změny smaže"
+       ],
+       "explanation": "Po `apply` ji musíš smazat sám přes `drop`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-07-q-2",
+       "question": "Které soubory `git stash` bez přepínače vynechá?",
+       "options": [
+        "Smazané",
+        "Nové, které Git ještě nesleduje",
+        "Všechny textové"
+       ],
+       "explanation": "Přidáš je pomocí `-u`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-07-q-3",
+       "question": "Co je lepší na práci odloženou na týden?",
+       "options": [
+        "Kopie složky",
+        "Větev s commitem",
+        "`git stash`"
+       ],
+       "explanation": "Na schránku se snadno zapomene.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "git-lesson-08",
+     "slug": "git-08-zpětné-operace",
+     "title": "Zpětné operace",
+     "description": "reset, revert, checkout --, reflog",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Skoro všechno jde v Gitu vrátit. Důležité je vědět, **co** vracíš."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Neuložené změny"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho \"dobré\" > a.txt && git add . && git commit -q -m \"Start\"\necho \"špatné\" > a.txt\ngit restore a.txt\ncat a.txt\necho \"nové\" > b.txt && git add b.txt\ngit restore --staged b.txt\ngit status --short",
+       "output": "dobré\n?? b.txt"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`git restore soubor` zahodí úpravy (starší zápis `git checkout -- soubor`)",
+        "`git restore --staged soubor` jen vyjme z přípravy, úpravy zůstanou"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`git restore soubor` je jeden z mála příkazů, po kterých změny opravdu zmizí. Nikdy nebyly uložené."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Oprava posledního commitu"
+      },
+      {
+       "type": "paragraph",
+       "text": "`git commit --amend` přidá připravené změny do posledního commitu nebo změní jeho zprávu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "reset a revert"
+      },
+      {
+       "type": "paragraph",
+       "text": "**`git reset`** posune větev zpátky, jako by commity nebyly:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`--soft HEAD~1` commit zruší, změny zůstanou připravené",
+        "`--mixed` (výchozí) změny zůstanou ve složce",
+        "`--hard` zahodí i změny"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "**`git revert`** nic nemaže. Přidá nový commit, který ten starý vyruší."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho \"a\" > a.txt && git add . && git commit -q -m \"Přidat a\"\necho \"b\" > b.txt && git add . && git commit -q -m \"Přidat b\"\ngit revert --no-edit HEAD > /dev/null\ngit log --format=%s\nls",
+       "output": "Revert \"Přidat b\"\nPřidat b\nPřidat a\na.txt"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pravidlo: co už mají ostatní, vracej přes `revert`. `reset` jen na commity, které jsi ještě neposlal."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Záchranná síť"
+      },
+      {
+       "type": "paragraph",
+       "text": "`git reflog` si pamatuje, kde všude `HEAD` byl, i po smazání. Commity tak zachráníš i po `reset --hard`:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho 1 > a.txt && git add . && git commit -q -m \"Důležitá práce\"\necho 2 > b.txt && git add . && git commit -q -m \"Ještě důležitější\"\ngit reset -q --hard HEAD~1\nls\ngit reset -q --hard \"HEAD@{1}\"\nls",
+       "output": "a.txt\na.txt\nb.txt"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-08-ex-01",
+       "title": "Rozděl commit",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Poslední commit `Vše` omylem obsahuje dva soubory. Zruš ho tak, aby soubory zůstaly, a ulož je zvlášť: nejdřív `Přidat a`, potom `Přidat b`. Vypiš `git log --format=%s`.",
+       "xp": 15,
+       "hint": "`git reset HEAD~1` commit zruší a soubory nechá ve složce.",
+       "starter": "git init -q p && cd p\ntouch start && git add . && git commit -q -m \"Start\"\ntouch a.txt b.txt && git add . && git commit -q -m \"Vše\"",
+       "modelSolution": "git init -q p && cd p\ntouch start && git add . && git commit -q -m \"Start\"\ntouch a.txt b.txt && git add . && git commit -q -m \"Vše\"\ngit reset -q HEAD~1\ngit add a.txt && git commit -q -m \"Přidat a\"\ngit add b.txt && git commit -q -m \"Přidat b\"\ngit log --format=%s",
+       "expectedOutput": "Přidat b\nPřidat a\nStart"
+      },
+      {
+       "id": "git-lesson-08-ex-02",
+       "title": "Vrať zveřejněnou změnu",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Commit `a1b2c3d` už mají všichni kolegové a rozbil web. Napiš příkaz, který ho bezpečně vyruší.",
+       "xp": 15,
+       "hint": "Historii nepřepisuj, přidej opačný commit.",
+       "modelSolution": "git revert a1b2c3d",
+       "accept": [
+        "/git revert (--no-edit )?a1b2c3d( --no-edit)?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-08-q-1",
+       "question": "Co udělá `git reset --hard HEAD~1`?",
+       "options": [
+        "Vrátí jen zprávu commitu",
+        "Zruší poslední commit i jeho změny",
+        "Přidá opačný commit"
+       ],
+       "explanation": "Změny ponechá `--soft` nebo výchozí `--mixed`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-08-q-2",
+       "question": "Kdy použít `revert` místo `reset`?",
+       "options": [
+        "Když změny nejsou uložené",
+        "Vždy u posledního commitu",
+        "Když commit už mají ostatní"
+       ],
+       "explanation": "`reset` přepisuje historii a ostatním by se rozešla.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-08-q-3",
+       "question": "Kde najdeš commit ztracený po `reset --hard`?",
+       "options": [
+        "V `git reflog`",
+        "V `git stash list`",
+        "V koši"
+       ],
+       "explanation": "Git ho drží ještě několik týdnů.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "git-lesson-09",
+     "slug": "git-09-rebase",
+     "title": "Rebase",
+     "description": "Interaktivní rebase, squash, reword",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "`git rebase main` vezme commity tvé větve a **přeskládá** je na konec `main`. Historie pak vypadá, jako bys začal až teď, a zůstane rovná."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho 1 > a.txt && git add . && git commit -q -m \"Start\"\ngit switch -q -c novinka\necho 2 > b.txt && git add . && git commit -q -m \"Novinka\"\ngit switch -q main\necho 3 > c.txt && git add . && git commit -q -m \"Práce kolegy\"\ngit switch -q novinka\ngit rebase -q main\ngit log --format=%s --graph",
+       "output": "* Novinka\n* Práce kolegy\n* Start"
+      },
+      {
+       "type": "paragraph",
+       "text": "Žádný slučovací commit. Původní commity ale nahradily nové s jiným otiskem."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "**Zlaté pravidlo:** nepřeskládávej commity, které už používá někdo jiný. Jejich kopie by se s tvými rozešla."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Interaktivní rebase"
+      },
+      {
+       "type": "paragraph",
+       "text": "`git rebase -i HEAD~3` otevře seznam posledních tří commitů, nejstarší nahoře:"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "pick a1b2c3d Přidat košík\npick b2c3d4e oprava\npick c3d4e5f překlep"
+      },
+      {
+       "type": "paragraph",
+       "text": "Slovo na začátku řádku změníš:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`pick` ponechat",
+        "`reword` změnit zprávu",
+        "`squash` spojit s předchozím a zprávy sloučit",
+        "`fixup` spojit a zprávu zahodit",
+        "`drop` vynechat"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Přehozením řádků změníš pořadí. Z rozházené práce tak před odesláním uděláš přehledné commity."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Opravný commit"
+      },
+      {
+       "type": "paragraph",
+       "text": "Commit s `--fixup=OTISK` se při `--autosquash` sám zařadí ke správnému místu:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho 1 > a.txt && git add . && git commit -q -m \"Start\"\necho 2 > b.txt && git add . && git commit -q -m \"Přidat b\"\necho 3 > c.txt && git add . && git commit -q -m \"Přidat c\"\necho 22 > b.txt && git commit -q -a --fixup=HEAD~1\ngit log --format=%s\necho \"---\"\nGIT_SEQUENCE_EDITOR=true git rebase -q -i --autosquash HEAD~3\ngit log --format=%s",
+       "output": "fixup! Přidat b\nPřidat c\nPřidat b\nStart\n---\nPřidat c\nPřidat b\nStart"
+      },
+      {
+       "type": "paragraph",
+       "text": "`GIT_SEQUENCE_EDITOR=true` jen přeskočí otevření editoru, aby šla ukázka spustit celá."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Konflikty"
+      },
+      {
+       "type": "paragraph",
+       "text": "Řeší se commit po commitu: oprav soubor, `git add`, `git rebase --continue`. Zpátky vede `git rebase --abort`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-09-ex-01",
+       "title": "Přeskládej větev",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Na `main` přibyl commit. Přenes na něj větev `menu` pomocí rebase, pak ji do `main` slouč (proběhne fast-forward) a na `main` vypiš `git log --format=%s --graph`.",
+       "xp": 15,
+       "hint": "`git switch menu`, `git rebase main`, `git switch main`, `git merge menu`.",
+       "starter": "git init -q p && cd p\ntouch a && git add . && git commit -q -m \"Start\"\ngit switch -q -c menu\ntouch menu && git add . && git commit -q -m \"Přidat menu\"\ngit switch -q main\ntouch b && git add . && git commit -q -m \"Opravit logo\"",
+       "modelSolution": "git init -q p && cd p\ntouch a && git add . && git commit -q -m \"Start\"\ngit switch -q -c menu\ntouch menu && git add . && git commit -q -m \"Přidat menu\"\ngit switch -q main\ntouch b && git add . && git commit -q -m \"Opravit logo\"\ngit switch -q menu\ngit rebase -q main\ngit switch -q main\ngit merge -q menu\ngit log --format=%s --graph",
+       "expectedOutput": "* Přidat menu\n* Opravit logo\n* Start"
+      },
+      {
+       "id": "git-lesson-09-ex-02",
+       "title": "Uprav poslední čtyři",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Otevři seznam posledních čtyř commitů k úpravě.",
+       "xp": 20,
+       "hint": "Interaktivní režim je `-i` a počet se počítá od `HEAD`.",
+       "modelSolution": "git rebase -i HEAD~4",
+       "accept": [
+        "/git rebase (-i|--interactive) HEAD~4/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-09-q-1",
+       "question": "Co udělá `squash`?",
+       "options": [
+        "Smaže commit i změny",
+        "Spojí commit s předchozím",
+        "Přejmenuje větev"
+       ],
+       "explanation": "Bez zachování zprávy totéž udělá `fixup`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-09-q-2",
+       "question": "Kdy se rebase vyhnout?",
+       "options": [
+        "Na vlastní neodeslané větvi",
+        "Před odesláním práce",
+        "Na commitech, které už používá někdo jiný"
+       ],
+       "explanation": "Přeskládané commity mají nový otisk a historie se rozejde.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-09-q-3",
+       "question": "Čím se liší historie po rebase a po merge?",
+       "options": [
+        "Ničím",
+        "Po rebase je rovná, bez slučovacího commitu",
+        "Po rebase chybí změny"
+       ],
+       "explanation": "Merge naopak zachová, jak práce skutečně probíhala.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 15
+    }
+   ]
+  },
+  {
+   "id": "git-github-ch3",
+   "slug": "git-github-kapitola-3",
+   "title": "GitHub",
+   "lessons": [
+    {
+     "id": "git-lesson-10",
+     "slug": "git-10-github-základy",
+     "title": "GitHub — základy",
+     "description": "Repo, clone, push, pull, remote",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "GitHub uchovává kopii repozitáře na internetu. Té kopii se říká **remote** a obvykle se jmenuje `origin`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nový projekt"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na webu klikni na **New repository**, zadej jméno a nic dalšího nezaškrtávej. V počítači pak:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git remote add origin git@github.com:eva/web.git\ngit push -u origin main"
+      },
+      {
+       "type": "paragraph",
+       "text": "`-u` propojí tvou větev se vzdálenou. Příště stačí `git push`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Existující projekt"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git clone git@github.com:eva/web.git\ncd web"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přihlášení"
+      },
+      {
+       "type": "paragraph",
+       "text": "GitHub při práci z terminálu heslo nepřijímá. Možnosti:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**SSH klíč**: vytvoř ho (`ssh-keygen -t ed25519`) a veřejnou část vlož do Settings → SSH and GPG keys",
+        "**GitHub CLI**: `gh auth login` tě provede v prohlížeči"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Odeslat a stáhnout"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vyzkoušíme bez internetu. Roli GitHubu hraje obyčejná složka:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q --bare server.git\ngit clone -q server.git eva 2> /dev/null\ncd eva && echo \"web\" > index.html && git add . && git commit -q -m \"Začátek\" && git push -q origin main\ncd .. && git clone -q server.git jan\ncd jan && echo \"jan\" > jan.txt && git add . && git commit -q -m \"Práce Jana\" && git push -q\ncd ../eva && git pull -q\ngit log --format=%s",
+       "output": "Práce Jana\nZačátek"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`git fetch` stáhne novinky, ale do tvých souborů nesáhne",
+        "`git pull` je `fetch` a hned `merge`"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Hlášení `rejected … fetch first` znamená, že na serveru je něco, co nemáš. Udělej `git pull` a pošli znovu. Nesahej po `--force`, smazal bys cizí práci."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Soubor `README.md` GitHub zobrazí na úvodní stránce projektu. Napiš do něj, co projekt dělá a jak se spouští."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-10-ex-01",
+       "title": "Dva počítače",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Ze složky `server.git` naklonuj `doma` a `skola`. V `doma` vytvoř commit `Napsat úvod` se souborem `uvod.txt` a odešli ho. V `skola` ho stáhni a vypiš `ls`.",
+       "xp": 10,
+       "hint": "V `doma` končí `git push -q origin main`, ve `skola` začíná `git pull -q`.",
+       "starter": "git init -q --bare server.git\ngit clone -q server.git doma 2> /dev/null\ngit clone -q server.git skola 2> /dev/null",
+       "modelSolution": "git init -q --bare server.git\ngit clone -q server.git doma 2> /dev/null\ngit clone -q server.git skola 2> /dev/null\ncd doma\necho \"Úvod\" > uvod.txt\ngit add . && git commit -q -m \"Napsat úvod\"\ngit push -q origin main\ncd ../skola\ngit pull -q\nls",
+       "expectedOutput": "uvod.txt"
+      },
+      {
+       "id": "git-lesson-10-ex-02",
+       "title": "Propoj s GitHubem",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "K repozitáři přidej vzdálenou adresu `git@github.com:eva/hra.git` pod obvyklým jménem.",
+       "xp": 15,
+       "hint": "`git remote add jméno adresa`",
+       "modelSolution": "git remote add origin git@github.com:eva/hra.git",
+       "accept": [
+        "git remote add origin git@github.com:eva/hra.git"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-10-q-1",
+       "question": "Co je `origin`?",
+       "options": [
+        "Hlavní větev",
+        "Obvyklé jméno vzdáleného repozitáře",
+        "První commit"
+       ],
+       "explanation": "Můžeš mít i víc vzdálených repozitářů s různými jmény.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-10-q-2",
+       "question": "Čím se liší `fetch` a `pull`?",
+       "options": [
+        "`pull` jen stáhne",
+        "Ničím",
+        "`fetch` jen stáhne, `pull` i sloučí"
+       ],
+       "explanation": "Po `fetch` si změny můžeš nejdřív prohlédnout.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-10-q-3",
+       "question": "Server odmítl `git push`, protože má novější commity. Co teď?",
+       "options": [
+        "Smazat repozitář",
+        "`git push --force`",
+        "`git pull` a poslat znovu"
+       ],
+       "explanation": "Vynucené odeslání by přepsalo práci ostatních.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "git-lesson-11",
+     "slug": "git-11-github-spolupráce",
+     "title": "GitHub — spolupráce",
+     "description": "Fork, PR, code review, issues",
+     "xp": 30,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pull request"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pull request (PR) je návrh: „tady je moje větev, prosím o zařazení“. Ostatní změny projdou, okomentují a teprve pak se sloučí."
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Z aktuálního `main` vytvoř větev.",
+        "Udělej commity a odešli ji: `git push -u origin oprava-menu`.",
+        "Na GitHubu klikni na **Compare & pull request**.",
+        "Popiš, co se mění, proč a jak to vyzkoušet.",
+        "Zapracuj připomínky dalšími commity do stejné větve, PR se sám aktualizuje.",
+        "Po schválení **Merge** a větev smaž."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "GitHub nabízí tři způsoby sloučení: slučovací commit, **squash** (celá větev jako jeden commit) a rebase."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Cizí projekt: fork"
+      },
+      {
+       "type": "paragraph",
+       "text": "Do cizího repozitáře zapisovat nesmíš. **Fork** vytvoří tvou kopii na GitHubu, do ní pošleš větev a z ní otevřeš PR do originálu. Aby kopie nezastarala, přidej si originál jako druhý remote:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git remote add upstream git@github.com:original/projekt.git\ngit fetch upstream\ngit merge upstream/main"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Code review"
+      },
+      {
+       "type": "paragraph",
+       "text": "Při kontrole cizího kódu:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "komentuj **kód**, ne člověka: „Tady chybí ošetření prázdného pole“",
+        "odliš nutnost od nápadu",
+        "pochval, co je dobré"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Malý PR projde rychle. Do dvou set řádků si ho někdo opravdu přečte."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Issues"
+      },
+      {
+       "type": "paragraph",
+       "text": "Seznam úkolů a chyb. Dobré hlášení chyby má postup, co se stalo a co se mělo stát. Když do PR napíšeš `Closes #12`, issue číslo 12 se po sloučení samo zavře."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Hledáš, kde začít s open source? Zkus štítek **good first issue**."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-11-ex-01",
+       "title": "Odešli větev poprvé",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Vytvořil jsi větev `tmavy-rezim`. Odešli ji na `origin` a rovnou ji propoj.",
+       "xp": 15,
+       "hint": "Propojení zařídí přepínač `-u`.",
+       "modelSolution": "git push -u origin tmavy-rezim",
+       "accept": [
+        "/git push (-u|--set-upstream) origin (tmavy-rezim|HEAD)/"
+       ]
+      },
+      {
+       "id": "git-lesson-11-ex-02",
+       "title": "Aktualizuj větev z hlavní",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "V `eva` máš větev `menu`, mezitím Jan poslal na server commit do `main`. Stáhni novinky a zařaď je do své větve slučovacím commitem `Aktualizovat z main`. Vypiš `git log --format=%s --graph`.",
+       "xp": 15,
+       "hint": "`git fetch -q` a `git merge -q -m \"…\" origin/main`",
+       "starter": "git init -q --bare server.git\ngit clone -q server.git eva 2> /dev/null\ncd eva && touch a && git add . && git commit -q -m \"Start\" && git push -q origin main\ncd .. && git clone -q server.git jan\ncd jan && touch jan && git add . && git commit -q -m \"Práce Jana\" && git push -q\ncd ../eva && git switch -q -c menu\ntouch menu && git add . && git commit -q -m \"Přidat menu\"",
+       "modelSolution": "git init -q --bare server.git\ngit clone -q server.git eva 2> /dev/null\ncd eva && touch a && git add . && git commit -q -m \"Start\" && git push -q origin main\ncd .. && git clone -q server.git jan\ncd jan && touch jan && git add . && git commit -q -m \"Práce Jana\" && git push -q\ncd ../eva && git switch -q -c menu\ntouch menu && git add . && git commit -q -m \"Přidat menu\"\ngit fetch -q\ngit merge -q -m \"Aktualizovat z main\" origin/main\ngit log --format=%s --graph",
+       "expectedOutput": "*   Aktualizovat z main\n|\\  \n| * Práce Jana\n* | Přidat menu\n|/  \n* Start"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-11-q-1",
+       "question": "Co je fork?",
+       "options": [
+        "Větev v projektu",
+        "Tvoje vlastní kopie cizího repozitáře na GitHubu",
+        "Smazaný repozitář"
+       ],
+       "explanation": "Do něj zapisovat smíš a navrhneš z něj změny originálu.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-11-q-2",
+       "question": "Jak do otevřeného PR doplníš opravu?",
+       "options": [
+        "Otevřeš nový PR",
+        "Napíšeš e-mail",
+        "Pošleš další commit do stejné větve"
+       ],
+       "explanation": "Pull request ukazuje vždy aktuální stav větve.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-11-q-3",
+       "question": "Co udělá `Closes #12` v popisu PR?",
+       "options": [
+        "Smaže 12 commitů",
+        "Zavře PR",
+        "Po sloučení zavře issue číslo 12"
+       ],
+       "explanation": "Funguje při sloučení do výchozí větve.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "git-lesson-12",
+     "slug": "git-12-github-pokročilé",
+     "title": "GitHub — pokročilé",
+     "description": "Actions, Pages, Releases, Gist",
+     "xp": 35,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Actions"
+      },
+      {
+       "type": "paragraph",
+       "text": "GitHub Actions spouští příkazy samy, třeba testy při každém odeslání. Popis je v souboru `.github/workflows/testy.yml`:"
+      },
+      {
+       "type": "code",
+       "language": "yaml",
+       "code": "name: Testy\non:\n  push:\n    branches: [main]\n  pull_request:\n\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - run: npm ci\n      - run: npm test"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`on`: kdy se spustí",
+        "`jobs`: úlohy, každá na čerstvém počítači",
+        "`steps`: kroky popořadě. `uses` použije hotovou akci, `run` spustí příkaz."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Výsledek uvidíš u pull requestu jako zelenou fajfku nebo červený křížek. V nastavení jde sloučení bez zelené zakázat (branch protection)."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Hesla a klíče patří do Settings → Secrets. V souboru je přečteš jako `${{ secrets.API_KLIC }}`. Přímo do YAML je nikdy nepiš."
+      },
+      {
+       "type": "paragraph",
+       "text": "Kontrolám při každé změně se říká **CI**, automatickému nasazení **CD**."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pages"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zdarma zveřejní statický web z repozitáře. Zapneš ho v Settings → Pages, adresa bude `https://eva.github.io/web/`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Releases"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vydání verze: značka v historii, popis změn a soubory ke stažení."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Gist"
+      },
+      {
+       "type": "paragraph",
+       "text": "Malý samostatný útržek kódu s vlastní adresou, hodí se na sdílení. „Secret“ gist není soukromý, otevře ho každý, kdo zná odkaz."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-12-ex-01",
+       "title": "Kdy spustit",
+       "type": "code",
+       "language": "yaml",
+       "run": "fill",
+       "task": "Napiš řádek, který workflow spustí při každém odeslání do kterékoli větve. Jiné události nechceš.",
+       "xp": 15,
+       "hint": "Klíč je `on`, událost `push`.",
+       "modelSolution": "on: push",
+       "accept": [
+        "/on: ?(push|\\[ ?push ?\\])/",
+        "/on: push:/"
+       ]
+      },
+      {
+       "id": "git-lesson-12-ex-02",
+       "title": "Krok s testy",
+       "type": "code",
+       "language": "yaml",
+       "run": "fill",
+       "task": "Napiš krok, který spustí `npm test`.",
+       "xp": 20,
+       "hint": "Krok je položka seznamu, začíná pomlčkou.",
+       "modelSolution": "- run: npm test",
+       "accept": [
+        "/- run: ?[\"']?npm (run )?test[\"']?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-12-q-1",
+       "question": "K čemu je CI?",
+       "options": [
+        "K ukládání hesel",
+        "K psaní kódu",
+        "Každou změnu automaticky sestaví a otestuje"
+       ],
+       "explanation": "Chyba se ukáže dřív, než se dostane do hlavní větve.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-12-q-2",
+       "question": "Kam patří přístupový klíč pro workflow?",
+       "options": [
+        "Do Secrets v nastavení repozitáře",
+        "Do README",
+        "Do YAML souboru"
+       ],
+       "explanation": "Hodnota se pak ve výpisu skryje.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-12-q-3",
+       "question": "Co zveřejní GitHub Pages?",
+       "options": [
+        "Program v Pythonu",
+        "Statický web",
+        "Databázi"
+       ],
+       "explanation": "Na programy běžící na serveru potřebuješ jinou službu.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "git-github-ch4",
+   "slug": "git-github-kapitola-4",
+   "title": "Do praxe",
+   "lessons": [
+    {
+     "id": "git-lesson-13",
+     "slug": "git-13-tagy-a-verze",
+     "title": "Tagy a verze",
+     "description": "tag, annotated, lightweight, semver",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Tag** je trvalá jmenovka commitu. Na rozdíl od větve se neposouvá. Používá se na vydané verze."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho 1 > a.txt && git add . && git commit -q -m \"První verze\"\ngit tag -a v1.0.0 -m \"První vydání\"\necho 2 > a.txt && git commit -q -am \"Přidat hledání\"\ngit tag v1.1.0\ngit tag\ngit describe --tags",
+       "output": "v1.0.0\nv1.1.0\nv1.1.0"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**anotovaný** (`-a`) má autora, datum a zprávu. Na vydání.",
+        "**jednoduchý** (lightweight) je jen jméno, na osobní poznámky"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Tag se sám neodešle:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git push origin v1.0.0\ngit push --follow-tags"
+      },
+      {
+       "type": "paragraph",
+       "text": "`git switch --detach v1.0.0` tě vrátí k vydané verzi. Hlášení „detached HEAD“ znamená, že nejsi na žádné větvi. Chceš-li tam pracovat, vytvoř si ji."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čísla verzí"
+      },
+      {
+       "type": "paragraph",
+       "text": "**Sémantické verzování** má tvar `HLAVNÍ.VEDLEJŠÍ.OPRAVA`:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`1.4.2 → 1.4.3` oprava chyby",
+        "`1.4.2 → 1.5.0` nová funkce, staré věci fungují dál",
+        "`1.4.2 → 2.0.0` změna, která může něco rozbít"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Při zvýšení čísla se všechna čísla za ním vynulují. Verze `0.x` znamená, že se může změnit cokoli."
+      },
+      {
+       "type": "paragraph",
+       "text": "Odtud pocházejí i zápisy v `package.json`: `^1.4.2` dovolí vše do 2.0.0, `~1.4.2` jen opravy 1.4.x."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Zveřejněný tag nepřesouvej. Lidé už mohou mít staženou původní verzi. Vydej raději novou opravu."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-13-ex-01",
+       "title": "Vydej verzi",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Commit označ anotovaným tagem `v2.0.0` se zprávou `Nový vzhled`. Vypiš `git tag -n`.",
+       "xp": 10,
+       "hint": "`git tag -a jméno -m \"zpráva\"`",
+       "starter": "git init -q p && cd p\ntouch a && git add . && git commit -q -m \"Předělat vzhled\"",
+       "modelSolution": "git init -q p && cd p\ntouch a && git add . && git commit -q -m \"Předělat vzhled\"\ngit tag -a v2.0.0 -m \"Nový vzhled\"\ngit tag -n",
+       "expectedOutput": "v2.0.0          Nový vzhled"
+      },
+      {
+       "id": "git-lesson-13-ex-02",
+       "title": "Jaké číslo?",
+       "type": "code",
+       "language": "text",
+       "run": "fill",
+       "task": "Knihovna má verzi `2.3.7`. Přidal jsi novou funkci a vše staré funguje dál. Jaká bude další verze?",
+       "xp": 10,
+       "hint": "Zvyš prostřední číslo a poslední vynuluj.",
+       "modelSolution": "2.4.0",
+       "accept": [
+        "/v?2\\.4\\.0/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-13-q-1",
+       "question": "Čím se tag liší od větve?",
+       "options": [
+        "Neposouvá se s novými commity",
+        "Je rychlejší",
+        "Může být jen jeden"
+       ],
+       "explanation": "Proto se hodí na označení vydané verze.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-13-q-2",
+       "question": "Co znamená změna z 1.9.3 na 2.0.0?",
+       "options": [
+        "Oprava překlepu",
+        "Desátá verze",
+        "Změna, která může rozbít stávající použití"
+       ],
+       "explanation": "Před takovou aktualizací si přečti popis změn.",
+       "correctIndex": 2
+      },
+      {
+       "id": "git-lesson-13-q-3",
+       "question": "Odešle `git push` i tagy?",
+       "options": [
+        "Ne, musíš je poslat zvlášť",
+        "Jen anotované",
+        "Ano, vždy"
+       ],
+       "explanation": "Například `git push origin v1.0.0`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "git-lesson-14",
+     "slug": "git-14-gitignore",
+     "title": "Gitignore",
+     "description": "Patterny, šablony, best practices",
+     "xp": 15,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Soubor `.gitignore` vyjmenuje, co má Git přehlížet. Patří do kořene projektu a commituje se."
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "# závislosti a výsledky sestavení\nnode_modules/\ndist/\n\n# tajné údaje\n.env\n.env.*\n!.env.example\n\n# systém a editor\n.DS_Store\n*.log"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`slozka/` složka kdekoli v projektu",
+        "`*.log` podle přípony",
+        "`/build` jen v kořeni",
+        "`docs/**/*.pdf` v libovolné hloubce",
+        "`!soubor` výjimka, tenhle sleduj"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\nprintf '*.log\\n!dulezity.log\\ntmp/\\n' > .gitignore\nmkdir tmp && touch a.log dulezity.log tmp/x kod.js\ngit status --short -uall\ngit check-ignore -v a.log",
+       "output": "?? .gitignore\n?? dulezity.log\n?? kod.js\n.gitignore:1:*.log\ta.log"
+      },
+      {
+       "type": "paragraph",
+       "text": "`git check-ignore -v` ukáže, které pravidlo soubor skrylo."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Už je pozdě?"
+      },
+      {
+       "type": "paragraph",
+       "text": "`.gitignore` nepůsobí na soubory, které Git už sleduje. Musíš je přestat sledovat:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho \"HESLO=1\" > .env && git add . && git commit -q -m \"Start\"\necho \".env\" > .gitignore\ngit rm -q --cached .env\ngit add .gitignore && git commit -q -m \"Přestat sledovat .env\"\ngit ls-files\nls -A | grep env",
+       "output": ".gitignore\n.env"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Z **historie** tím heslo nezmizelo. Jestli jsi ho odeslal, považuj ho za prozrazené a hned ho změň. Roboti hledají klíče na GitHubu nepřetržitě."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Šablony"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hotové soubory pro každý jazyk najdeš na github.com/github/gitignore nebo gitignore.io. Osobní věci (například složku svého editoru) dej do globálního souboru: `git config --global core.excludesFile ~/.gitignore`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-14-ex-01",
+       "title": "Sestav pravidla",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Napiš `.gitignore`, který přehlíží složku `node_modules`, všechny soubory `.env` i `.env.něco`, ale sleduje `.env.example`. Vypiš `git status --short -uall`.",
+       "xp": 5,
+       "hint": "Výjimka s vykřičníkem musí být až **za** pravidlem, které ruší.",
+       "starter": "git init -q p && cd p\nmkdir node_modules && touch node_modules/x.js .env .env.local .env.example app.js",
+       "modelSolution": "git init -q p && cd p\nmkdir node_modules && touch node_modules/x.js .env .env.local .env.example app.js\ncat > .gitignore << 'KONEC'\nnode_modules/\n.env\n.env.*\n!.env.example\nKONEC\ngit status --short -uall",
+       "expectedOutput": "?? .env.example\n?? .gitignore\n?? app.js"
+      },
+      {
+       "id": "git-lesson-14-ex-02",
+       "title": "Přestaň sledovat",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Složku `dist` Git omylem sleduje. Přestaň ji sledovat, ale na disku ji nech.",
+       "xp": 10,
+       "hint": "`git rm` s `-r` kvůli složce a `--cached`.",
+       "modelSolution": "git rm -r --cached dist",
+       "accept": [
+        "/git rm (-r --cached|--cached -r) dist\\/?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-14-q-1",
+       "question": "Proč `.gitignore` nepůsobí na soubor, který už je v repozitáři?",
+       "options": [
+        "Chybí mu přípona",
+        "Git už ho sleduje",
+        "Soubor je moc velký"
+       ],
+       "explanation": "Pomůže `git rm --cached`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-14-q-2",
+       "question": "Heslo jsi poslal na GitHub a pak smazal. Co teď?",
+       "options": [
+        "Heslo okamžitě změnit",
+        "Nic, je smazané",
+        "Přidat `.gitignore`"
+       ],
+       "explanation": "Ve starších commitech zůstalo a kdokoli ho přečte.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-14-q-3",
+       "question": "Co patří do `.gitignore`?",
+       "options": [
+        "README",
+        "Zdrojový kód",
+        "Závislosti, výsledky sestavení a tajné údaje"
+       ],
+       "explanation": "Vše, co jde znovu vytvořit nebo co nesmí ven.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "git-lesson-15",
+     "slug": "git-15-submoduly-a-worktree",
+     "title": "Submoduly a worktree",
+     "description": "Submodules, worktree, bisect",
+     "xp": 30,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Worktree: dvě větve naráz"
+      },
+      {
+       "type": "paragraph",
+       "text": "Druhá složka pro stejný repozitář, na jiné větvi. Nemusíš nic odkládat ani přepínat."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q web && cd web\ntouch index.html && git add . && git commit -q -m \"Start\"\ngit worktree add -q -b oprava ../web-oprava\ncd ../web-oprava\ngit branch --show-current\ntouch oprava.txt && git add . && git commit -q -m \"Oprava\"\ncd ../web\ngit merge -q oprava && ls\ngit worktree remove ../web-oprava\ngit worktree list | wc -l",
+       "output": "oprava\nindex.html\noprava.txt\n1"
+      },
+      {
+       "type": "paragraph",
+       "text": "Historie je společná. Jednu větev ale nejde mít otevřenou ve dvou složkách zároveň."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Bisect: kdo to rozbil?"
+      },
+      {
+       "type": "paragraph",
+       "text": "Před sto commity program fungoval, teď ne. `git bisect` půlí historii a najde viníka zhruba na sedm pokusů. S testovacím příkazem to zvládne sám:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\nfor i in 1 2 3 4 5 6 7 8; do\n  if (( i < 6 )); then echo ok > stav; else echo chyba > stav; fi\n  echo \"$i\" > cislo; git add . && git commit -q -m \"Změna $i\"\ndone\ngit bisect start HEAD HEAD~7 > /dev/null 2>&1\ngit bisect run grep -q ok stav > /dev/null 2>&1\ngit show -s --format=%s refs/bisect/bad\ngit bisect reset > /dev/null 2>&1",
+       "output": "Změna 6"
+      },
+      {
+       "type": "paragraph",
+       "text": "Ručně: `git bisect start`, `git bisect bad`, `git bisect good v1.0`. Git tě pak přepíná mezi commity a ty jen odpovídáš `good` nebo `bad`. Skončíš přes `git bisect reset`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Submoduly"
+      },
+      {
+       "type": "paragraph",
+       "text": "Repozitář uvnitř repozitáře, zafixovaný na přesný commit:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git submodule add https://github.com/eva/knihovna.git libs/knihovna\ngit clone --recurse-submodules https://github.com/eva/projekt.git\ngit submodule update --init"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Submoduly se snadno rozejdou a kolegové zapomínají na `update`. Když to jde, použij raději balíčky (npm, pip) nebo jeden společný repozitář."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-15-ex-01",
+       "title": "Najdi rozbitý commit",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Soubor `soucet.sh` měl vypisovat 4. Pomocí `git bisect run` zjisti, který commit ho rozbil, a vypiš jeho zprávu.",
+       "xp": 15,
+       "hint": "Dobrý je první commit (`HEAD~4`), test: `bash -c '[[ $(bash soucet.sh) == 4 ]]'`.",
+       "starter": "git init -q p && cd p\necho 'echo $((2 + 2))' > soucet.sh && git add . && git commit -q -m \"Přidat součet\"\ntouch a && git add . && git commit -q -m \"Přidat a\"\necho 'echo $((2 * 3))' > soucet.sh && git commit -q -am \"Zjednodušit výpočet\"\ntouch b && git add . && git commit -q -m \"Přidat b\"\ntouch c && git add . && git commit -q -m \"Přidat c\"",
+       "modelSolution": "git init -q p && cd p\necho 'echo $((2 + 2))' > soucet.sh && git add . && git commit -q -m \"Přidat součet\"\ntouch a && git add . && git commit -q -m \"Přidat a\"\necho 'echo $((2 * 3))' > soucet.sh && git commit -q -am \"Zjednodušit výpočet\"\ntouch b && git add . && git commit -q -m \"Přidat b\"\ntouch c && git add . && git commit -q -m \"Přidat c\"\ngit bisect start HEAD HEAD~4 > /dev/null 2>&1\ngit bisect run bash -c '[[ $(bash soucet.sh) == 4 ]]' > /dev/null 2>&1\ngit show -s --format=%s refs/bisect/bad\ngit bisect reset > /dev/null 2>&1",
+       "expectedOutput": "Zjednodušit výpočet"
+      },
+      {
+       "id": "git-lesson-15-ex-02",
+       "title": "Druhá složka",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Vytvoř ve složce `../projekt-test` druhou pracovní kopii s existující větví `test`.",
+       "xp": 15,
+       "hint": "`git worktree add cesta větev`",
+       "modelSolution": "git worktree add ../projekt-test test",
+       "accept": [
+        "git worktree add ../projekt-test test"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-15-q-1",
+       "question": "K čemu je `git worktree`?",
+       "options": [
+        "K práci na dvou větvích zároveň ve dvou složkách",
+        "K zálohování",
+        "K mazání větví"
+       ],
+       "explanation": "Na rozdíl od druhého klonu sdílí celou historii.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-15-q-2",
+       "question": "Kolik kroků potřebuje `bisect` na 1000 commitů?",
+       "options": [
+        "Asi 10",
+        "500",
+        "1000"
+       ],
+       "explanation": "Každý krok vyřadí polovinu zbývajících.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-15-q-3",
+       "question": "Na co ukazuje submodul?",
+       "options": [
+        "Na jeden přesný commit",
+        "Na nejnovější verzi knihovny",
+        "Na větev `main`"
+       ],
+       "explanation": "Novější verzi musíš převzít a commitnout ručně.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "git-lesson-16",
+     "slug": "git-16-malý-projekt",
+     "title": "Malý projekt",
+     "description": "Týmový workflow simulace",
+     "xp": 80,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Vyzkoušíš si práci v týmu. Budeš střídat role Evy a Jana, roli GitHubu převezme složka `server.git`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dohoda týmu"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "`main` vždy funguje, přímo do něj nikdo necommituje.",
+        "Každý úkol má vlastní větev.",
+        "Před odesláním si větev aktualizuj podle `main`.",
+        "Slučuje se přes pull request po kontrole druhým.",
+        "Vydání se označí tagem."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Tomuto postupu se říká **GitHub Flow**. Je jednoduchý a stačí většině projektů."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jeden úkol od začátku do konce"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git switch main && git pull\ngit switch -c feature/hledani\n# práce, commity\ngit fetch && git rebase origin/main\ngit push -u origin feature/hledani\ngh pr create --fill\n# kontrola, schválení, sloučení na GitHubu\ngit switch main && git pull\ngit branch -d feature/hledani"
+      },
+      {
+       "type": "paragraph",
+       "text": "Příkaz `gh` je GitHub CLI. Totéž uděláš i na webu."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Po rebase už odeslané větve musíš použít `git push --force-with-lease`. Na rozdíl od `--force` neproběhne, když do ní mezitím přidal něco někdo jiný."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Commituj často, odesílej denně, slučuj malé kusy. Větev stará tři týdny je zaručený konflikt."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "git-lesson-16-ex-01",
+       "title": "1. Celý oběh",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Připravený začátek založí server a klon Evy. Jako Eva vytvoř větev `kontakt`, commitni `kontakt.html` (`Přidat kontakt`) a odešli ji. Jako Jan projekt naklonuj, slouč větev `origin/kontakt` do `main` s `--no-ff` a zprávou `Sloučit kontakt`, odešli a označ tagem `v1.0.0`, který také odešli. Jako Eva stáhni `main` a vypiš `git log --format=%s --graph` a `git tag`.",
+       "xp": 40,
+       "hint": "Jan: `git merge -q --no-ff -m \"Sloučit kontakt\" origin/kontakt`. Eva: `git switch -q main && git pull -q`, tagy přijdou s ním.",
+       "starter": "git init -q --bare server.git\ngit clone -q server.git eva 2> /dev/null\ncd eva\ntouch index.html && git add . && git commit -q -m \"Základ\" && git push -q origin main",
+       "modelSolution": "git init -q --bare server.git\ngit clone -q server.git eva 2> /dev/null\ncd eva\ntouch index.html && git add . && git commit -q -m \"Základ\" && git push -q origin main\ngit switch -q -c kontakt\ntouch kontakt.html && git add . && git commit -q -m \"Přidat kontakt\"\ngit push -q -u origin kontakt\ncd ..\ngit clone -q server.git jan\ncd jan\ngit merge -q --no-ff -m \"Sloučit kontakt\" origin/kontakt\ngit push -q origin main\ngit tag -a v1.0.0 -m \"První vydání\"\ngit push -q origin v1.0.0\ncd ../eva\ngit switch -q main\ngit pull -q\ngit log --format=%s --graph\ngit tag",
+       "expectedOutput": "*   Sloučit kontakt\n|\\  \n| * Přidat kontakt\n|/  \n* Základ\nv1.0.0"
+      },
+      {
+       "id": "git-lesson-16-ex-02",
+       "title": "2. Konflikt v týmu",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Eva i Jan změnili stejný řádek. Janova verze už je na serveru. Jako Eva stáhni novinky, udělej rebase své práce na `origin/main`, vyřeš konflikt na `Ahoj od Evy a Jana`, dokonči ho a odešli. Vypiš soubor a `git log --format=%s`.",
+       "xp": 40,
+       "hint": "Po konfliktu: přepiš soubor, `git add`, `GIT_EDITOR=true git rebase --continue`.",
+       "starter": "git init -q --bare server.git\ngit clone -q server.git eva 2> /dev/null\ncd eva && echo \"Ahoj\" > a.txt && git add . && git commit -q -m \"Start\" && git push -q origin main\ncd .. && git clone -q server.git jan\ncd jan && echo \"Ahoj od Jana\" > a.txt && git commit -q -am \"Jan\" && git push -q\ncd ../eva && echo \"Ahoj od Evy\" > a.txt && git commit -q -am \"Eva\"",
+       "modelSolution": "git init -q --bare server.git\ngit clone -q server.git eva 2> /dev/null\ncd eva && echo \"Ahoj\" > a.txt && git add . && git commit -q -m \"Start\" && git push -q origin main\ncd .. && git clone -q server.git jan\ncd jan && echo \"Ahoj od Jana\" > a.txt && git commit -q -am \"Jan\" && git push -q\ncd ../eva && echo \"Ahoj od Evy\" > a.txt && git commit -q -am \"Eva\"\ngit fetch -q\ngit rebase origin/main > /dev/null 2>&1 || true\necho \"Ahoj od Evy a Jana\" > a.txt\ngit add a.txt\nGIT_EDITOR=true git rebase --continue > /dev/null 2>&1\ngit push -q origin main\ncat a.txt\ngit log --format=%s",
+       "expectedOutput": "Ahoj od Evy a Jana\nEva\nJan\nStart"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "git-lesson-16-q-1",
+       "question": "Proč necommitovat přímo do `main`?",
+       "options": [
+        "Git to nedovolí",
+        "Hlavní větev má být vždy funkční a změny zkontrolované",
+        "Je to pomalejší"
+       ],
+       "explanation": "Na GitHubu jde přímé odesílání zakázat.",
+       "correctIndex": 1
+      },
+      {
+       "id": "git-lesson-16-q-2",
+       "question": "Čím je `--force-with-lease` bezpečnější než `--force`?",
+       "options": [
+        "Neproběhne, když na serveru přibyla cizí práce",
+        "Zeptá se na heslo",
+        "Vytvoří zálohu"
+       ],
+       "explanation": "Obyčejné `--force` ji bez varování přepíše.",
+       "correctIndex": 0
+      },
+      {
+       "id": "git-lesson-16-q-3",
+       "question": "Co udělat před začátkem nového úkolu?",
+       "options": [
+        "Pokračovat na staré větvi",
+        "Smazat `main`",
+        "Aktualizovat `main` a vytvořit z něj novou větev"
+       ],
+       "explanation": "Začneš z nejnovější verze a předejdeš konfliktům.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }

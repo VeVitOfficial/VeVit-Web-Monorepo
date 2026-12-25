@@ -891,12 +891,32 @@
   "totalXP": 515,
   "totalLessons": 18,
   "language": "Bash",
-  "chapterCount": 1,
+  "chapterCount": 5,
   "chapters": [
    {
-    "id": "bash-ch1",
-    "slug": "bash-kurz",
-    "title": "Kompletní kurz Terminál & Bash"
+    "id": "terminal-bash-ch1",
+    "slug": "terminal-bash-kapitola-1",
+    "title": "První kroky"
+   },
+   {
+    "id": "terminal-bash-ch2",
+    "slug": "terminal-bash-kapitola-2",
+    "title": "Systém"
+   },
+   {
+    "id": "terminal-bash-ch3",
+    "slug": "terminal-bash-kapitola-3",
+    "title": "Skripty"
+   },
+   {
+    "id": "terminal-bash-ch4",
+    "slug": "terminal-bash-kapitola-4",
+    "title": "Užitečné nástroje"
+   },
+   {
+    "id": "terminal-bash-ch5",
+    "slug": "terminal-bash-kapitola-5",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [
@@ -1170,12 +1190,27 @@
   "totalXP": 455,
   "totalLessons": 16,
   "language": "Git",
-  "chapterCount": 1,
+  "chapterCount": 4,
   "chapters": [
    {
-    "id": "git-ch1",
-    "slug": "git-kurz",
-    "title": "Kompletní kurz Git & GitHub"
+    "id": "git-github-ch1",
+    "slug": "git-github-kapitola-1",
+    "title": "Základy Gitu"
+   },
+   {
+    "id": "git-github-ch2",
+    "slug": "git-github-kapitola-2",
+    "title": "Větve"
+   },
+   {
+    "id": "git-github-ch3",
+    "slug": "git-github-kapitola-3",
+    "title": "GitHub"
+   },
+   {
+    "id": "git-github-ch4",
+    "slug": "git-github-kapitola-4",
+    "title": "Do praxe"
    }
   ],
   "lessons": [
