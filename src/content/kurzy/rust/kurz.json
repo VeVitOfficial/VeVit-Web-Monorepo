@@ -1,0 +1,114 @@
+{
+ "id": "prog-rust",
+ "slug": "rust",
+ "title": "Rust",
+ "description": "Systémový jazyk s paměť bezpečností — ownership, traits, async a Tauri.",
+ "longDescription": "Rust nabízí výkon C++ bez bezpečnostních děr.",
+ "category": "programovani",
+ "color": "#dea584",
+ "icon": "Cog",
+ "difficulty": "expert",
+ "totalXP": 540,
+ "totalLessons": 14,
+ "language": "Rust",
+ "lessons": [
+  {
+   "id": "rust-lesson-01",
+   "slug": "rust-01-úvod-do-rustu",
+   "title": "Úvod do Rustu",
+   "description": "Proč Rust, cargo, první program",
+   "xp": 20
+  },
+  {
+   "id": "rust-lesson-02",
+   "slug": "rust-02-ownership",
+   "title": "Ownership",
+   "description": "Vlastnictví, move, copy trait",
+   "xp": 35
+  },
+  {
+   "id": "rust-lesson-03",
+   "slug": "rust-03-borrowing",
+   "title": "Borrowing",
+   "description": "References, mutable refs, dangling refs",
+   "xp": 30
+  },
+  {
+   "id": "rust-lesson-04",
+   "slug": "rust-04-slices",
+   "title": "Slices",
+   "description": "String slices, array slices, range",
+   "xp": 25
+  },
+  {
+   "id": "rust-lesson-05",
+   "slug": "rust-05-structs-a-metody",
+   "title": "Structs a metody",
+   "description": "Definice, impl, associated functions",
+   "xp": 30
+  },
+  {
+   "id": "rust-lesson-06",
+   "slug": "rust-06-enums-a-pattern-matching",
+   "title": "Enums a pattern matching",
+   "description": "enum, match, Option, Result",
+   "xp": 35
+  },
+  {
+   "id": "rust-lesson-07",
+   "slug": "rust-07-collections",
+   "title": "Collections",
+   "description": "Vec, HashMap, String, iterators",
+   "xp": 30
+  },
+  {
+   "id": "rust-lesson-08",
+   "slug": "rust-08-error-handling",
+   "title": "Error handling",
+   "description": "Result, ?, unwrap_or, custom errors",
+   "xp": 35
+  },
+  {
+   "id": "rust-lesson-09",
+   "slug": "rust-09-generics-a-traits",
+   "title": "Generics a traits",
+   "description": "Generic funkce, trait bounds, where",
+   "xp": 40
+  },
+  {
+   "id": "rust-lesson-10",
+   "slug": "rust-10-lifetimes",
+   "title": "Lifetimes",
+   "description": "'a, lifetime elision, explicit",
+   "xp": 45
+  },
+  {
+   "id": "rust-lesson-11",
+   "slug": "rust-11-closures-a-iterátory",
+   "title": "Closures a iterátory",
+   "description": "Fn, map, filter, fold",
+   "xp": 35
+  },
+  {
+   "id": "rust-lesson-12",
+   "slug": "rust-12-smart-pointers",
+   "title": "Smart pointers",
+   "description": "Box, Rc, RefCell, Arc, Mutex",
+   "xp": 35
+  },
+  {
+   "id": "rust-lesson-13",
+   "slug": "rust-13-asyncawait",
+   "title": "Async/await",
+   "description": "async, await, tokio, futures",
+   "xp": 45
+  },
+  {
+   "id": "rust-lesson-14",
+   "slug": "rust-14-malý-projekt",
+   "title": "Malý projekt",
+   "description": "CLI nástroj",
+   "xp": 100
+  }
+ ]
+}

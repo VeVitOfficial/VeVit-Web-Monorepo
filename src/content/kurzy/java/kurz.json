@@ -1,0 +1,128 @@
+{
+ "id": "prog-java",
+ "slug": "java",
+ "title": "Java",
+ "description": "Objektově orientovaný jazyk pro backend, Android a enterprise aplikace.",
+ "longDescription": "Java je jeden z nejrozšířenějších programovacích jazyků.",
+ "category": "programovani",
+ "color": "#b07219",
+ "icon": "Coffee",
+ "difficulty": "advanced",
+ "totalXP": 560,
+ "totalLessons": 16,
+ "language": "Java",
+ "lessons": [
+  {
+   "id": "java-lesson-01",
+   "slug": "java-01-úvod-do-javy",
+   "title": "Úvod do Javy",
+   "description": "JVM, JDK, první program, kompilace",
+   "xp": 20
+  },
+  {
+   "id": "java-lesson-02",
+   "slug": "java-02-proměnné-a-typy",
+   "title": "Proměnné a typy",
+   "description": "Primitives, wrapper, String, var",
+   "xp": 20
+  },
+  {
+   "id": "java-lesson-03",
+   "slug": "java-03-operátory-a-vstup",
+   "title": "Operátory a vstup",
+   "description": "Aritmetika, Scanner, formátování",
+   "xp": 20
+  },
+  {
+   "id": "java-lesson-04",
+   "slug": "java-04-podmínky",
+   "title": "Podmínky",
+   "description": "if/else, switch, ternary",
+   "xp": 25
+  },
+  {
+   "id": "java-lesson-05",
+   "slug": "java-05-smyčky",
+   "title": "Smyčky",
+   "description": "for, while, do-while, enhanced for",
+   "xp": 25
+  },
+  {
+   "id": "java-lesson-06",
+   "slug": "java-06-pole-a-stringy",
+   "title": "Pole a Stringy",
+   "description": "Arrays, String metody, StringBuilder",
+   "xp": 25
+  },
+  {
+   "id": "java-lesson-07",
+   "slug": "java-07-oop-třídy",
+   "title": "OOP — třídy",
+   "description": "class, fields, methods, constructors",
+   "xp": 35
+  },
+  {
+   "id": "java-lesson-08",
+   "slug": "java-08-oop-dědičnost",
+   "title": "OOP — dědičnost",
+   "description": "extends, super, overriding, final",
+   "xp": 35
+  },
+  {
+   "id": "java-lesson-09",
+   "slug": "java-09-oop-polymorfismus",
+   "title": "OOP — polymorfismus",
+   "description": "Interfaces, abstract, instanceof",
+   "xp": 40
+  },
+  {
+   "id": "java-lesson-10",
+   "slug": "java-10-kolekce",
+   "title": "Kolekce",
+   "description": "ArrayList, HashMap, HashSet, Iterator",
+   "xp": 35
+  },
+  {
+   "id": "java-lesson-11",
+   "slug": "java-11-výjimky",
+   "title": "Výjimky",
+   "description": "try/catch, finally, throws, custom",
+   "xp": 30
+  },
+  {
+   "id": "java-lesson-12",
+   "slug": "java-12-stream-api",
+   "title": "Stream API",
+   "description": "filter, map, reduce, collect, optional",
+   "xp": 35
+  },
+  {
+   "id": "java-lesson-13",
+   "slug": "java-13-lambda-a-metody",
+   "title": "Lambda a metody",
+   "description": "Functional interfaces, method reference",
+   "xp": 30
+  },
+  {
+   "id": "java-lesson-14",
+   "slug": "java-14-vlákna",
+   "title": "Vlákna",
+   "description": "Thread, Runnable, synchronizace",
+   "xp": 40
+  },
+  {
+   "id": "java-lesson-15",
+   "slug": "java-15-jdbc-a-databáze",
+   "title": "JDBC a databáze",
+   "description": "Připojení, dotazy, prepared statement",
+   "xp": 45
+  },
+  {
+   "id": "java-lesson-16",
+   "slug": "java-16-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Knihovní systém",
+   "xp": 100
+  }
+ ]
+}

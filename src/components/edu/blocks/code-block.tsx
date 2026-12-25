@@ -11,9 +11,11 @@ import { Icon } from "./icon";
 export interface CodeBlockProps {
   code: string;
   language?: string;
+  // Ověřený výstup programu, zobrazí se pod kódem.
+  output?: string;
 }
 
-export function CodeBlock({ code, language }: CodeBlockProps) {
+export function CodeBlock({ code, language, output }: CodeBlockProps) {
   const lang = language || "text";
   const [copied, setCopied] = useState(false);
 
@@ -45,6 +47,12 @@ export function CodeBlock({ code, language }: CodeBlockProps) {
       <pre className="p-4 overflow-x-auto text-sm leading-relaxed font-mono text-[var(--color-foreground)]">
         <code>{code}</code>
       </pre>
+      {output !== undefined ? (
+        <div className="border-t border-[var(--color-border-subtle)] bg-[var(--color-input-bg)] px-4 py-3">
+          <p className="mb-1 text-xs text-[var(--color-muted)]">Výstup</p>
+          <pre className="overflow-x-auto text-sm leading-relaxed font-mono text-[var(--color-text-secondary)]"><samp>{output}</samp></pre>
+        </div>
+      ) : null}
     </div>
   );
 }

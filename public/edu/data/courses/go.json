@@ -1,1437 +1,2118 @@
 {
-  "id": "prog-go",
-  "slug": "go",
-  "title": "Go",
-  "description": "Jednoduchý a výkonný jazyk pro backend, CLI nástroje a cloudové systémy.",
-  "longDescription": "Go exceluje v tvorbě backend služeb, CLI nástrojů a cloudové infrastruktury.",
-  "category": "programovani",
-  "color": "#00add8",
-  "icon": "Workflow",
-  "difficulty": "advanced",
-  "totalXP": 480,
-  "totalLessons": 14,
-  "language": "Go",
-  "chapters": [
+ "id": "prog-go",
+ "slug": "go",
+ "title": "Go",
+ "description": "Jednoduchý a výkonný jazyk pro backend, CLI nástroje a cloudové systémy.",
+ "longDescription": "Go exceluje v tvorbě backend služeb, CLI nástrojů a cloudové infrastruktury.",
+ "category": "programovani",
+ "color": "#00add8",
+ "icon": "Workflow",
+ "difficulty": "advanced",
+ "totalXP": 480,
+ "totalLessons": 14,
+ "language": "Go",
+ "chapters": [
+  {
+   "id": "go-ch1",
+   "slug": "go-kapitola-1",
+   "title": "Základy",
+   "lessons": [
     {
-      "id": "go-ch1",
-      "slug": "go-kurz",
-      "title": "Kompletní kurz Go",
-      "lessons": [
-        {
-          "id": "go-lesson-01",
-          "slug": "go-01-úvod-do-go",
-          "title": "Úvod do Go",
-          "description": "Proč Go, go modules, první program",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do Go"
-            },
-            {
-              "type": "paragraph",
-              "text": "Proč Go, go modules, první program"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do Go'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Úvod do Go\n# Zde bude váš kód...\nprint('Začínáme s Úvod do Go!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do Go",
-              "type": "code",
-              "task": "Modul s více balíčky.",
-              "description": "Go je jazyk vyvinutý Googlem pro jednoduchost a výkon.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do Go\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do Go'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do go.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do Go' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-02",
-          "slug": "go-02-proměnné-a-typy",
-          "title": "Proměnné a typy",
-          "description": "var, const, :=, primitives, zero values",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proměnné a typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "var, const, :=, primitives, zero values"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proměnné a typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Proměnné a typy\n# Zde bude váš kód...\nprint('Začínáme s Proměnné a typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-02-ex-01",
-              "title": "Cvičení: Proměnné a typy",
-              "type": "code",
-              "task": "Konfigurační struct s defaults.",
-              "description": "Go má minimální syntaxi a silné typování.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proměnné a typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proměnné a typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proměnné a typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proměnné a typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-03",
-          "slug": "go-03-funkce",
-          "title": "Funkce",
-          "description": "Více návratových hodnot, named returns, defer",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Funkce"
-            },
-            {
-              "type": "paragraph",
-              "text": "Více návratových hodnot, named returns, defer"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Funkce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Funkce\n# Zde bude váš kód...\nprint('Začínáme s Funkce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-03-ex-01",
-              "title": "Cvičení: Funkce",
-              "type": "code",
-              "task": "Retry funkce s defer logging.",
-              "description": "Funkce v Go podporují více návratových hodnot.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Funkce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Funkce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti funkce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Funkce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-04",
-          "slug": "go-04-struktury",
-          "title": "Struktury",
-          "description": "struct, metody, embedding",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Struktury"
-            },
-            {
-              "type": "paragraph",
-              "text": "struct, metody, embedding"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Struktury'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Struktury\n# Zde bude váš kód...\nprint('Začínáme s Struktury!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-04-ex-01",
-              "title": "Cvičení: Struktury",
-              "type": "code",
-              "task": "E-shop model s embedded types.",
-              "description": "Structy jsou základním stavebním kamenem.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Struktury\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Struktury'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti struktury.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Struktury' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-05",
-          "slug": "go-05-interface",
-          "title": "Interface",
-          "description": "Implicitní interface, composition",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Interface"
-            },
-            {
-              "type": "paragraph",
-              "text": "Implicitní interface, composition"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Interface'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Interface\n# Zde bude váš kód...\nprint('Začínáme s Interface!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-05-ex-01",
-              "title": "Cvičení: Interface",
-              "type": "code",
-              "task": "Payment processor s více metodami.",
-              "description": "Interface v Go jsou implicitní.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Interface\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Interface'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti interface.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Interface' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-06",
-          "slug": "go-06-smyčky-a-podmínky",
-          "title": "Smyčky a podmínky",
-          "description": "for, if, switch, range",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Smyčky a podmínky"
-            },
-            {
-              "type": "paragraph",
-              "text": "for, if, switch, range"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Smyčky a podmínky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Smyčky a podmínky\n# Zde bude váš kód...\nprint('Začínáme s Smyčky a podmínky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-06-ex-01",
-              "title": "Cvičení: Smyčky a podmínky",
-              "type": "code",
-              "task": "Pattern matcher pomocí switch.",
-              "description": "Go má pouze for smyčku pro všechny účely.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Smyčky a podmínky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Smyčky a podmínky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti smyčky a podmínky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Smyčky a podmínky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-07",
-          "slug": "go-07-slice-a-map",
-          "title": "Slice a map",
-          "description": "append, make, len, cap, map operace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Slice a map"
-            },
-            {
-              "type": "paragraph",
-              "text": "append, make, len, cap, map operace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Slice a map'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Slice a map\n# Zde bude váš kód...\nprint('Začínáme s Slice a map!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-07-ex-01",
-              "title": "Cvičení: Slice a map",
-              "type": "code",
-              "task": "Resizable buffer implementace.",
-              "description": "Slice a map jsou základní kolekce.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Slice a map\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Slice a map'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti slice a map.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Slice a map' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-08",
-          "slug": "go-08-goroutines",
-          "title": "Goroutines",
-          "description": "go keyword, sync.WaitGroup",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Goroutines"
-            },
-            {
-              "type": "paragraph",
-              "text": "go keyword, sync.WaitGroup"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Goroutines'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Goroutines\n# Zde bude váš kód...\nprint('Začínáme s Goroutines!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-08-ex-01",
-              "title": "Cvičení: Goroutines",
-              "type": "code",
-              "task": "Paralelní HTTP checker.",
-              "description": "Goroutines jsou lehká vlákna.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Goroutines\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Goroutines'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti goroutines.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Goroutines' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-09",
-          "slug": "go-09-channels",
-          "title": "Channels",
-          "description": "make chan, send, receive, buffered",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Channels"
-            },
-            {
-              "type": "paragraph",
-              "text": "make chan, send, receive, buffered"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Channels'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Channels\n# Zde bude váš kód...\nprint('Začínáme s Channels!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-09-ex-01",
-              "title": "Cvičení: Channels",
-              "type": "code",
-              "task": "Worker pool pro zpracování úloh.",
-              "description": "Channels komunikují mezi goroutines.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Channels\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Channels'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti channels.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Channels' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-10",
-          "slug": "go-10-select",
-          "title": "Select",
-          "description": "select, timeout, non-blocking",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Select"
-            },
-            {
-              "type": "paragraph",
-              "text": "select, timeout, non-blocking"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Select'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Select\n# Zde bude váš kód...\nprint('Začínáme s Select!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-10-ex-01",
-              "title": "Cvičení: Select",
-              "type": "code",
-              "task": "Rate limiter pomocí select.",
-              "description": "Select multiplexuje kanály.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Select\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Select'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti select.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Select' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-11",
-          "slug": "go-11-error-handling",
-          "title": "Error handling",
-          "description": "error interface, wrapping, custom",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Error handling"
-            },
-            {
-              "type": "paragraph",
-              "text": "error interface, wrapping, custom"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Error handling'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Error handling\n# Zde bude váš kód...\nprint('Začínáme s Error handling!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-11-ex-01",
-              "title": "Cvičení: Error handling",
-              "type": "code",
-              "task": "Error chain s kontextem.",
-              "description": "Go explicitně zpracovává chyby.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Error handling\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Error handling'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti error handling.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Error handling' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-12",
-          "slug": "go-12-http-server",
-          "title": "HTTP server",
-          "description": "net/http, handlers, middleware",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "HTTP server"
-            },
-            {
-              "type": "paragraph",
-              "text": "net/http, handlers, middleware"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'HTTP server'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: HTTP server\n# Zde bude váš kód...\nprint('Začínáme s HTTP server!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-12-ex-01",
-              "title": "Cvičení: HTTP server",
-              "type": "code",
-              "task": "REST API s middleware chainem.",
-              "description": "Go má vestavěný HTTP server.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: HTTP server\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'HTTP server'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti http server.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'HTTP server' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-13",
-          "slug": "go-13-testing",
-          "title": "Testing",
-          "description": "testing package, table-driven, benchmarks",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Testing"
-            },
-            {
-              "type": "paragraph",
-              "text": "testing package, table-driven, benchmarks"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Testing'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Testing\n# Zde bude váš kód...\nprint('Začínáme s Testing!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-13-ex-01",
-              "title": "Cvičení: Testing",
-              "type": "code",
-              "task": "100% coverage pro CRUD API.",
-              "description": "Testování je součástí standardní knihovny.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Testing\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Testing'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti testing.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Testing' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "go-lesson-14",
-          "slug": "go-14-malý-projekt",
-          "title": "Malý projekt",
-          "description": "URL shortener",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "URL shortener"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "go",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "go-lesson-14-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Kompletní služba s Redis a testy.",
-              "description": "Projekt integruje všechny Go dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-go-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "go-lesson-01",
+     "slug": "go-01-úvod-do-go",
+     "title": "Úvod do Go",
+     "description": "Proč Go, go modules, první program",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Go vzniklo v Googlu pro servery a nástroje. Má málo pravidel, rychle se překládá a výsledkem je jediný spustitelný soubor. Je v něm napsaný Docker i Kubernetes."
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Ahoj, světe!\")\n}",
+       "output": "Ahoj, světe!"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`package main` a `func main()` tvoří spustitelný program",
+        "`import` připojí balíček, `fmt` je na výpis",
+        "středníky se nepíšou"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Go je přísné: nepoužitá proměnná nebo nepoužitý import je **chyba**, ne varování."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Modul"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nainstaluj Go z go.dev. Nový projekt:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir pozdrav && cd pozdrav\ngo mod init example.com/pozdrav\ngo run ."
+      },
+      {
+       "type": "paragraph",
+       "text": "`go mod init` založí soubor `go.mod` se jménem projektu a knihovnami."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`go build` vytvoří program",
+        "`go test ./...` spustí testy",
+        "`go get balíček` přidá knihovnu",
+        "`gofmt -w .` srovná formát, všichni v Go píšou stejně"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Ukázky v dalších lekcích vynechávají `package` a `import`, krátké i `func main`. Editor s podporou Go importy doplní sám."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Výpis"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "jmeno := \"Eva\"\nvek := 16\nfmt.Println(jmeno, vek)\nfmt.Printf(\"%s má %d let, %.1f, %v, %q, %T\\n\", jmeno, vek, 3.14159, true, jmeno, vek)\ns := fmt.Sprintf(\"%03d\", 7)\nfmt.Println(s)",
+       "output": "Eva 16\nEva má 16 let, 3.1, true, \"Eva\", int\n007"
+      },
+      {
+       "type": "paragraph",
+       "text": "`%s` text, `%d` celé číslo, `%.1f` desetinné, `%v` cokoli, `%q` text v uvozovkách, `%T` typ. `Sprintf` text vrátí místo vypsání."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Velké písmeno na začátku jména znamená, že je věc dostupná i z jiných balíčků. Proto `fmt.Println`, ne `fmt.println`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-01-ex-01",
+       "title": "První program",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Vypiš tři řádky: `Učím se Go`, `6 * 7 = 42` (výsledek spočítej) a `Hotovo`.",
+       "xp": 10,
+       "hint": "`fmt.Println(\"6 * 7 =\", 6*7)` vloží mezi hodnoty mezeru.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Učím se Go\")\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Učím se Go\")\n    fmt.Println(\"6 * 7 =\", 6*7)\n    fmt.Println(\"Hotovo\")\n}",
+       "expectedOutput": "Učím se Go\n6 * 7 = 42\nHotovo"
+      },
+      {
+       "id": "go-lesson-01-ex-02",
+       "title": "Nový modul",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který v aktuální složce založí modul `example.com/hra`.",
+       "xp": 10,
+       "hint": "`go mod init jméno`",
+       "modelSolution": "go mod init example.com/hra",
+       "accept": [
+        "go mod init example.com/hra"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-01-q-1",
+       "question": "Co se stane, když proměnnou nepoužiješ?",
+       "options": [
+        "Nic",
+        "Program nejde přeložit",
+        "Vypíše se varování"
+       ],
+       "explanation": "Stejně přísné je Go na importy.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-01-q-2",
+       "question": "Proč je `Println` s velkým P?",
+       "options": [
+        "Velké písmeno zpřístupní funkci ostatním balíčkům",
+        "Je to konstanta",
+        "Je to jen zvyk"
+       ],
+       "explanation": "Malé písmeno znamená „jen uvnitř balíčku“.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-01-q-3",
+       "question": "Co udělá `gofmt`?",
+       "options": [
+        "Přeloží program",
+        "Srovná formát kódu",
+        "Stáhne knihovny"
+       ],
+       "explanation": "O odsazení se v Go nikdo nehádá.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "go-lesson-02",
+     "slug": "go-02-proměnné-a-typy",
+     "title": "Proměnné a typy",
+     "description": "var, const, :=, primitives, zero values",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "go",
+       "code": "var jmeno string = \"Eva\"\nvar vek = 16\naktivni := true\nconst dph = 0.21\nfmt.Println(jmeno, vek, aktivni, dph)\n\na, b := 1, 2\na, b = b, a\nfmt.Println(a, b)",
+       "output": "Eva 16 true 0.21\n2 1"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`var` s typem nebo bez, funguje všude",
+        "`:=` vytvoří proměnnou a odvodí typ, jen uvnitř funkcí",
+        "`=` mění existující",
+        "`const` je neměnná"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`:=` uvnitř bloku vytvoří **novou** proměnnou, i když venku stejná už je. Vnější se nezmění. Na změnu použij `=`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Typy"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`int`, `int64`, `uint8` celá čísla",
+        "`float64` desetinné, `bool`, `string`",
+        "`byte` je `uint8`, `rune` je jeden znak"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nulové hodnoty"
+      },
+      {
+       "type": "paragraph",
+       "text": "Proměnná bez hodnoty není náhodná, má vždy **nulovou hodnotu**:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "var i int\nvar f float64\nvar s string\nvar b bool\nvar p *int\nfmt.Printf(\"%d %v %q %t %v\\n\", i, f, s, b, p)",
+       "output": "0 0 \"\" false <nil>"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Převody"
+      },
+      {
+       "type": "paragraph",
+       "text": "Go nikdy nepřevádí samo, ani `int` na `float64`:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "body, pocet := 7, 2\ncena := 9.99\nfmt.Println(body/pocet, float64(body)/float64(pocet), int(cena))\n\nn, err := strconv.Atoi(\"42\")\nfmt.Println(n+1, err)\n_, err = strconv.Atoi(\"abc\")\nfmt.Println(err)\nfmt.Println(strconv.Itoa(5) + \"!\")",
+       "output": "3 3.5 9\n43 <nil>\nstrconv.Atoi: parsing \"abc\": invalid syntax\n5!"
+      },
+      {
+       "type": "paragraph",
+       "text": "Podtržítko `_` hodnotu zahodí. `string(65)` nedá „65“, ale znak s číslem 65. Na čísla použij `strconv.Itoa`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Text a znaky"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "s := \"žába\"\nfmt.Println(len(s), len([]rune(s)))\nfor i, r := range s {\n    fmt.Print(i, \":\", string(r), \" \")\n}\nfmt.Println()\nfmt.Println(strings.ToUpper(s), strings.Contains(s, \"ba\"), strings.Split(\"a,b,c\", \",\"))",
+       "output": "6 4\n0:ž 2:á 4:b 5:a \nŽÁBA true [a b c]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`len` počítá **bajty**. Písmena s diakritikou mají dva, znaky spočítáš přes `[]rune`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-02-ex-01",
+       "title": "Účtenka",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Proměnné: název `Káva`, cena 45.5, kusů 3. Vypiš `Káva: 3 ks za 136.50 Kč`.",
+       "xp": 10,
+       "hint": "Kusy převeď: `cena * float64(kusu)`. Dvě desetinná místa: `%.2f`.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    nazev := \"Káva\"\n    fmt.Println(nazev)\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    nazev := \"Káva\"\n    cena := 45.5\n    kusu := 3\n    fmt.Printf(\"%s: %d ks za %.2f Kč\\n\", nazev, kusu, cena*float64(kusu))\n}",
+       "expectedOutput": "Káva: 3 ks za 136.50 Kč"
+      },
+      {
+       "id": "go-lesson-02-ex-02",
+       "title": "Součet textů",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Texty `\"15\"` a `\"27\"` převeď na čísla a vypiš jejich součet. Chyby zatím zahoď podtržítkem.",
+       "xp": 10,
+       "hint": "`a, _ := strconv.Atoi(\"15\")`",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"15\" + \"27\")\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"strconv\"\n)\n\nfunc main() {\n    a, _ := strconv.Atoi(\"15\")\n    b, _ := strconv.Atoi(\"27\")\n    fmt.Println(a + b)\n}",
+       "expectedOutput": "42"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-02-q-1",
+       "question": "Jakou hodnotu má `var s string`?",
+       "options": [
+        "Prázdný text",
+        "`nil`",
+        "Náhodnou"
+       ],
+       "explanation": "Každý typ má svou nulovou hodnotu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-02-q-2",
+       "question": "Kdy použiješ `:=`?",
+       "options": [
+        "Když vytváříš novou proměnnou uvnitř funkce",
+        "Všude",
+        "Když měníš existující"
+       ],
+       "explanation": "Změna existující se píše `=`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-02-q-3",
+       "question": "Kolik je `len(\"ž\")`?",
+       "options": [
+        "0",
+        "2",
+        "1"
+       ],
+       "explanation": "`len` počítá bajty, ne písmena.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "go-lesson-03",
+     "slug": "go-03-funkce",
+     "title": "Funkce",
+     "description": "Více návratových hodnot, named returns, defer",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func secti(a, b int) int {\n    return a + b\n}\n\nfunc vydel(a, b int) (int, int) {\n    return a / b, a % b\n}\n\nfunc main() {\n    fmt.Println(secti(2, 3))\n    podil, zbytek := vydel(17, 5)\n    fmt.Println(podil, zbytek)\n}",
+       "output": "5\n3 2"
+      },
+      {
+       "type": "paragraph",
+       "text": "Typ se píše **za** jméno. Funkce může vrátit víc hodnot. Nejčastěji je to výsledek a chyba."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pojmenované výsledky"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func rozsah(c []int) (min, max int) {\n    min, max = c[0], c[0]\n    for _, x := range c {\n        if x < min {\n            min = x\n        }\n        if x > max {\n            max = x\n        }\n    }\n    return\n}\n\nfunc main() {\n    fmt.Println(rozsah([]int{4, 9, 1}))\n}",
+       "output": "1 9"
+      },
+      {
+       "type": "paragraph",
+       "text": "Slouží hlavně jako dokumentace. Holé `return` používej jen v krátkých funkcích."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Libovolný počet argumentů"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func soucet(cisla ...int) int {\n    s := 0\n    for _, c := range cisla {\n        s += c\n    }\n    return s\n}\n\nfunc main() {\n    fmt.Println(soucet(1, 2, 3), soucet())\n    v := []int{10, 20}\n    fmt.Println(soucet(v...))\n}",
+       "output": "6 0\n30"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "defer"
+      },
+      {
+       "type": "paragraph",
+       "text": "Odloží volání na konec funkce, ať skončí jakkoli:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func prace() {\n    fmt.Println(\"otevírám\")\n    defer fmt.Println(\"zavírám\")\n    defer fmt.Println(\"ukládám\")\n    fmt.Println(\"pracuju\")\n}\n\nfunc main() {\n    prace()\n}",
+       "output": "otevírám\npracuju\nukládám\nzavírám"
+      },
+      {
+       "type": "paragraph",
+       "text": "Odložená volání běží v **opačném** pořadí. Typicky: `f, err := os.Open(…)`, kontrola chyby a hned `defer f.Close()`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`defer` čeká na konec **funkce**, ne bloku. Ve smyčce přes tisíc souborů by zůstaly všechny otevřené. Tělo smyčky dej do vlastní funkce."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Funkce jako hodnota"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func pocitadlo() func() int {\n    n := 0\n    return func() int {\n        n++\n        return n\n    }\n}\n\nfunc main() {\n    dalsi := pocitadlo()\n    dalsi()\n    fmt.Println(dalsi(), dalsi())\n}",
+       "output": "2 3"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-03-ex-01",
+       "title": "Statistika",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš `statistika(c []int) (soucet int, prumer float64)`. Pro prázdný seznam vrátí nuly. Vypiš výsledek pro `{1, 2, 6}` a pro prázdný.",
+       "xp": 10,
+       "hint": "`prumer = float64(soucet) / float64(len(c))`",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc statistika(c []int) (soucet int, prumer float64) {\n    return\n}\n\nfunc main() {\n    fmt.Println(statistika([]int{1, 2, 6}))\n    fmt.Println(statistika(nil))\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc statistika(c []int) (soucet int, prumer float64) {\n    if len(c) == 0 {\n        return 0, 0\n    }\n    for _, x := range c {\n        soucet += x\n    }\n    return soucet, float64(soucet) / float64(len(c))\n}\n\nfunc main() {\n    fmt.Println(statistika([]int{1, 2, 6}))\n    fmt.Println(statistika(nil))\n}",
+       "expectedOutput": "9 3\n0 0"
+      },
+      {
+       "id": "go-lesson-03-ex-02",
+       "title": "Použij na každý",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš `mapuj(c []int, f func(int) int) []int`, která vrátí nový seznam s funkcí použitou na každý prvek.",
+       "xp": 15,
+       "hint": "`vysledek := make([]int, len(c))`",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    c := []int{1, 2, 3}\n    fmt.Println(c)\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc mapuj(c []int, f func(int) int) []int {\n    vysledek := make([]int, len(c))\n    for i, x := range c {\n        vysledek[i] = f(x)\n    }\n    return vysledek\n}\n\nfunc main() {\n    c := []int{1, 2, 3}\n    fmt.Println(mapuj(c, func(x int) int { return x * 10 }))\n    fmt.Println(c)\n}",
+       "expectedOutput": "[10 20 30]\n[1 2 3]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-03-q-1",
+       "question": "Kdy se spustí `defer f.Close()`?",
+       "options": [
+        "Hned",
+        "Na konci bloku",
+        "Na konci funkce"
+       ],
+       "explanation": "Proběhne i po chybě.",
+       "correctIndex": 2
+      },
+      {
+       "id": "go-lesson-03-q-2",
+       "question": "V jakém pořadí běží víc `defer`?",
+       "options": [
+        "Jak jsou zapsané",
+        "Od posledního k prvnímu",
+        "Náhodně"
+       ],
+       "explanation": "Uklízí se opačně, než se otvíralo.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-03-q-3",
+       "question": "Co znamená `cisla ...int`?",
+       "options": [
+        "Libovolný počet čísel",
+        "Volitelné číslo",
+        "Právě tři čísla"
+       ],
+       "explanation": "Uvnitř funkce je to slice `[]int`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "go-ch2",
+   "slug": "go-kapitola-2",
+   "title": "Vlastní typy",
+   "lessons": [
+    {
+     "id": "go-lesson-04",
+     "slug": "go-04-struktury",
+     "title": "Struktury",
+     "description": "struct, metody, embedding",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Ucet struct {\n    Majitel  string\n    zustatek int\n}\n\nfunc NovyUcet(majitel string, pocatek int) *Ucet {\n    return &Ucet{Majitel: majitel, zustatek: pocatek}\n}\n\nfunc (u *Ucet) Vloz(kc int) {\n    u.zustatek += kc\n}\n\nfunc (u Ucet) Zustatek() int {\n    return u.zustatek\n}\n\nfunc main() {\n    u := NovyUcet(\"Eva\", 100)\n    u.Vloz(50)\n    fmt.Println(u.Majitel, u.Zustatek())\n    fmt.Printf(\"%+v\\n\", *u)\n}",
+       "output": "Eva 150\n{Majitel:Eva zustatek:150}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Go nemá třídy. Data drží `struct`, metody se píšou zvlášť s **příjemcem** v závorkách před jménem. Konstruktor je obyčejná funkce `Novy…` (anglicky `New…`)."
+      },
+      {
+       "type": "paragraph",
+       "text": "Vlastnost s malým písmenem je dostupná jen uvnitř balíčku."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hodnota, nebo ukazatel"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`(u Ucet)` metoda dostane **kopii**, změny se ztratí",
+        "`(u *Ucet)` metoda pracuje s originálem"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "`&x` vezme adresu, `*p` hodnotu na ní. U metod Go převádí samo, `u.Vloz(50)` funguje pro obojí."
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Bod struct{ X, Y int }\n\nfunc (b Bod) PosunKopii()  { b.X = 99 }\nfunc (b *Bod) Posun()      { b.X = 99 }\n\nfunc main() {\n    b := Bod{1, 2}\n    b.PosunKopii()\n    fmt.Println(b)\n    b.Posun()\n    fmt.Println(b, b == Bod{99, 2})\n}",
+       "output": "{1 2}\n{99 2} true"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Když jedna metoda potřebuje ukazatel, dej ho všem metodám toho typu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vložení (embedding)"
+      },
+      {
+       "type": "paragraph",
+       "text": "Go nemá dědičnost. Strukturu vložíš do jiné a její vlastnosti i metody jsou dostupné přímo:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Osoba struct{ Jmeno string }\n\nfunc (o Osoba) Pozdrav() string { return \"Ahoj, jsem \" + o.Jmeno }\n\ntype Zak struct {\n    Osoba\n    Trida string\n}\n\nfunc main() {\n    z := Zak{Osoba{\"Jan\"}, \"2.A\"}\n    fmt.Println(z.Pozdrav(), z.Jmeno, z.Trida)\n}",
+       "output": "Ahoj, jsem Jan Jan 2.A"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "JSON"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Kniha struct {\n    Nazev string `json:\"nazev\"`\n    Rok   int    `json:\"rok,omitempty\"`\n}\n\nfunc main() {\n    data, _ := json.Marshal([]Kniha{{\"Máj\", 1836}, {Nazev: \"Nová\"}})\n    fmt.Println(string(data))\n\n    var k Kniha\n    err := json.Unmarshal([]byte(`{\"nazev\": \"Babička\", \"rok\": 1855}`), &k)\n    fmt.Println(k.Nazev, k.Rok, err)\n}",
+       "output": "[{\"nazev\":\"Máj\",\"rok\":1836},{\"nazev\":\"Nová\"}]\nBabička 1855 <nil>"
+      },
+      {
+       "type": "paragraph",
+       "text": "Převádějí se jen vlastnosti s velkým písmenem. Jméno v JSON určí značka za typem."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-04-ex-01",
+       "title": "Obdélník",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Vytvoř `Obdelnik` s rozměry `A` a `B`, metodou `Obsah()` a metodou `Zvetsi(k int)`, která oba rozměry vynásobí.",
+       "xp": 10,
+       "hint": "`Zvetsi` potřebuje příjemce `(o *Obdelnik)`.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    o := Obdelnik{3, 4}\n    fmt.Println(o.Obsah())\n    o.Zvetsi(2)\n    fmt.Println(o.Obsah())\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\ntype Obdelnik struct {\n    A, B int\n}\n\nfunc (o *Obdelnik) Obsah() int {\n    return o.A * o.B\n}\n\nfunc (o *Obdelnik) Zvetsi(k int) {\n    o.A *= k\n    o.B *= k\n}\n\nfunc main() {\n    o := Obdelnik{3, 4}\n    fmt.Println(o.Obsah())\n    o.Zvetsi(2)\n    fmt.Println(o.Obsah())\n}",
+       "expectedOutput": "12\n48"
+      },
+      {
+       "id": "go-lesson-04-ex-02",
+       "title": "Auto s motorem",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Vlož `Motor` (metoda `Start() string`, vrátí `motor běží`) do `Auto` s vlastností `Znacka`. Zavolej `Start` přímo na autě.",
+       "xp": 15,
+       "hint": "`type Auto struct { Motor; Znacka string }`",
+       "starter": "package main\n\nimport \"fmt\"\n\ntype Motor struct{}\n\nfunc main() {\n    a := Auto{Znacka: \"Škoda\"}\n    fmt.Println(a.Znacka+\":\", a.Start())\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\ntype Motor struct{}\n\nfunc (m Motor) Start() string {\n    return \"motor běží\"\n}\n\ntype Auto struct {\n    Motor\n    Znacka string\n}\n\nfunc main() {\n    a := Auto{Znacka: \"Škoda\"}\n    fmt.Println(a.Znacka+\":\", a.Start())\n}",
+       "expectedOutput": "Škoda: motor běží"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-04-q-1",
+       "question": "Proč metoda `(u Ucet) Vloz` nic nezmění?",
+       "options": [
+        "Metody nesmějí měnit data",
+        "Pracuje s kopií",
+        "Chybí `return`"
+       ],
+       "explanation": "Příjemce musí být ukazatel `*Ucet`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-04-q-2",
+       "question": "Čím Go nahrazuje dědičnost?",
+       "options": [
+        "Třídami",
+        "Vkládáním struktur a rozhraními",
+        "Ničím, nejde to"
+       ],
+       "explanation": "Metody vložené struktury jsou dostupné přímo.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-04-q-3",
+       "question": "Proč se vlastnost `rok` neobjeví v JSON?",
+       "options": [
+        "JSON neumí čísla",
+        "Začíná malým písmenem",
+        "Je nulová"
+       ],
+       "explanation": "Balíček `json` vidí jen vlastnosti s velkým písmenem.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "go-lesson-05",
+     "slug": "go-05-interface",
+     "title": "Interface",
+     "description": "Implicitní interface, composition",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Rozhraní je seznam metod. Kdo je má, ten rozhraní splňuje. **Nikde to nepíšeš:**"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Tvar interface {\n    Obsah() float64\n}\n\ntype Ctverec struct{ A float64 }\ntype Obdelnik struct{ A, B float64 }\n\nfunc (c Ctverec) Obsah() float64  { return c.A * c.A }\nfunc (o Obdelnik) Obsah() float64 { return o.A * o.B }\n\nfunc celkem(tvary []Tvar) float64 {\n    s := 0.0\n    for _, t := range tvary {\n        s += t.Obsah()\n    }\n    return s\n}\n\nfunc main() {\n    fmt.Println(celkem([]Tvar{Ctverec{2}, Obdelnik{3, 4}}))\n}",
+       "output": "16"
+      },
+      {
+       "type": "paragraph",
+       "text": "Díky tomu můžeš rozhraní napsat i pro typ z cizí knihovny."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Malá rozhraní"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nejužitečnější mají jednu metodu:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`fmt.Stringer` s `String() string` určí, jak se typ vypíše",
+        "`error` s `Error() string`",
+        "`io.Reader` a `io.Writer` čtení a zápis čehokoli"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Teplota float64\n\nfunc (t Teplota) String() string { return fmt.Sprintf(\"%.1f °C\", float64(t)) }\n\nfunc pozdrav(w io.Writer, jmeno string) {\n    fmt.Fprintf(w, \"Ahoj, %s\\n\", jmeno)\n}\n\nfunc main() {\n    fmt.Println(Teplota(21.55))\n    pozdrav(os.Stdout, \"Evo\")\n    var sb strings.Builder\n    pozdrav(&sb, \"Jane\")\n    fmt.Println(len(sb.String()))\n}",
+       "output": "21.6 °C\nAhoj, Evo\n11"
+      },
+      {
+       "type": "paragraph",
+       "text": "`pozdrav` neví, jestli píše na obrazovku, do souboru, nebo do paměti."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Skládání"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Ctecka interface{ Cti() string }\ntype Zapisovac interface{ Zapis(s string) }\ntype CteckaZapisovac interface {\n    Ctecka\n    Zapisovac\n}\n\ntype Pamet struct{ data string }\n\nfunc (p *Pamet) Cti() string     { return p.data }\nfunc (p *Pamet) Zapis(s string) { p.data = s }\n\nfunc main() {\n    var cz CteckaZapisovac = &Pamet{}\n    cz.Zapis(\"ahoj\")\n    fmt.Println(cz.Cti())\n}",
+       "output": "ahoj"
+      },
+      {
+       "type": "paragraph",
+       "text": "Metody mají příjemce `*Pamet`, rozhraní tedy splňuje `&Pamet{}`, ne `Pamet{}`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zjištění typu"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "for _, x := range []any{42, \"ahoj\", 3.5, nil} {\n    switch v := x.(type) {\n    case int:\n        fmt.Println(\"číslo\", v+1)\n    case string:\n        fmt.Println(\"text délky\", len(v))\n    case nil:\n        fmt.Println(\"nic\")\n    default:\n        fmt.Printf(\"jiné: %T\\n\", v)\n    }\n}\nvar x any = \"text\"\ns, ok := x.(string)\nn, ok2 := x.(int)\nfmt.Println(s, ok, n, ok2)",
+       "output": "číslo 43\ntext délky 4\njiné: float64\nnic\ntext true 0 false"
+      },
+      {
+       "type": "paragraph",
+       "text": "`any` je prázdné rozhraní, splní ho vše. Ztratíš tím ale kontrolu typů, používej ho málo."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Přijímej rozhraní, vracej konkrétní typ. A rozhraní napiš, až ho opravdu potřebuješ."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-05-ex-01",
+       "title": "Upozornění",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Vytvoř rozhraní `Odesilatel` s metodou `Posli(text string) string` a typy `Email` (`E-mail: …`) a `Sms` (`SMS: …`).",
+       "xp": 15,
+       "hint": "`func (Email) Posli(text string) string { return \"E-mail: \" + text }`",
+       "starter": "package main\n\nimport \"fmt\"\n\ntype Email struct{}\ntype Sms struct{}\n\nfunc main() {\n    for _, o := range []Odesilatel{Email{}, Sms{}} {\n        fmt.Println(o.Posli(\"hotovo\"))\n    }\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\ntype Odesilatel interface {\n    Posli(text string) string\n}\n\ntype Email struct{}\ntype Sms struct{}\n\nfunc (Email) Posli(text string) string { return \"E-mail: \" + text }\nfunc (Sms) Posli(text string) string   { return \"SMS: \" + text }\n\nfunc main() {\n    for _, o := range []Odesilatel{Email{}, Sms{}} {\n        fmt.Println(o.Posli(\"hotovo\"))\n    }\n}",
+       "expectedOutput": "E-mail: hotovo\nSMS: hotovo"
+      },
+      {
+       "id": "go-lesson-05-ex-02",
+       "title": "Vlastní výpis",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Typu `Cas struct{ H, M int }` přidej metodu `String`, aby se vypisoval jako `08:05`.",
+       "xp": 15,
+       "hint": "`fmt.Sprintf(\"%02d:%02d\", c.H, c.M)`",
+       "starter": "package main\n\nimport \"fmt\"\n\ntype Cas struct{ H, M int }\n\nfunc main() {\n    fmt.Println(Cas{8, 5})\n    fmt.Println([]Cas{{12, 30}, {0, 1}})\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\ntype Cas struct{ H, M int }\n\nfunc (c Cas) String() string {\n    return fmt.Sprintf(\"%02d:%02d\", c.H, c.M)\n}\n\nfunc main() {\n    fmt.Println(Cas{8, 5})\n    fmt.Println([]Cas{{12, 30}, {0, 1}})\n}",
+       "expectedOutput": "08:05\n[12:30 00:01]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-05-q-1",
+       "question": "Jak typ oznámí, že splňuje rozhraní?",
+       "options": [
+        "Slovem `implements`",
+        "Nijak, stačí mít správné metody",
+        "Dvojtečkou"
+       ],
+       "explanation": "Kontroluje to překladač při použití.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-05-q-2",
+       "question": "Co vrátí `s, ok := x.(int)`, když `x` je text?",
+       "options": [
+        "Nulu a `false`",
+        "Program spadne",
+        "Délku textu"
+       ],
+       "explanation": "Bez `ok` by spadl.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-05-q-3",
+       "question": "K čemu je `io.Writer`?",
+       "options": [
+        "K zápisu kamkoli: soubor, síť, paměť",
+        "K tisku",
+        "K zápisu jen do souborů"
+       ],
+       "explanation": "Funkci pak snadno otestuješ zápisem do paměti.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "go-lesson-06",
+     "slug": "go-06-smyčky-a-podmínky",
+     "title": "Smyčky a podmínky",
+     "description": "for, if, switch, range",
+     "xp": 25,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "if"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "body := 76\nif body >= 90 {\n    fmt.Println(\"výborně\")\n} else if body >= 60 {\n    fmt.Println(\"prošel\")\n} else {\n    fmt.Println(\"neprošel\")\n}\n\nif n, err := strconv.Atoi(\"12\"); err == nil && n > 10 {\n    fmt.Println(\"velké\", n)\n}",
+       "output": "prošel\nvelké 12"
+      },
+      {
+       "type": "paragraph",
+       "text": "Závorky kolem podmínky se nepíšou, složené jsou povinné. Před podmínkou může být krátký příkaz a jeho proměnná platí jen uvnitř `if`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "for: jediná smyčka"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "for i := 0; i < 3; i++ {\n    fmt.Print(i, \" \")\n}\nn := 100\nfor n > 10 { // jako while\n    n /= 2\n}\nfmt.Println(n)\n\nfor i := range 3 {\n    fmt.Print(i, \" \")\n}\npokus := 0\nfor { // nekonečná\n    pokus++\n    if pokus == 2 {\n        continue\n    }\n    if pokus > 3 {\n        break\n    }\n}\nfmt.Println(pokus)",
+       "output": "0 1 2 6\n0 1 2 4"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "range"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "for i, j := range []string{\"Eva\", \"Jan\"} {\n    fmt.Print(i, \"=\", j, \" \")\n}\nfor _, j := range []string{\"Iva\"} {\n    fmt.Print(j, \" \")\n}\nfor i := range []string{\"a\", \"b\"} {\n    fmt.Print(i, \" \")\n}",
+       "output": "0=Eva 1=Jan Iva 0 1"
+      },
+      {
+       "type": "paragraph",
+       "text": "U seznamu vrací pořadí a **kopii** prvku. U mapy klíč a hodnotu, pokaždé v jiném pořadí."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Změna proměnné z `range` seznam nezmění. Piš `seznam[i] = …`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "switch"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "for _, den := range []string{\"so\", \"st\", \"pá\"} {\n    switch den {\n    case \"so\", \"ne\":\n        fmt.Print(\"víkend \")\n    case \"pá\":\n        fmt.Print(\"skoro \")\n    default:\n        fmt.Print(\"škola \")\n    }\n}\nteplota := 31\nswitch {\ncase teplota > 30:\n    fmt.Println(\"horko\")\ncase teplota > 15:\n    fmt.Println(\"příjemně\")\n}",
+       "output": "víkend škola skoro horko"
+      },
+      {
+       "type": "paragraph",
+       "text": "`break` se nepíše, další větev se nespustí. `switch` bez hodnoty nahradí dlouhou řadu `else if`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ven ze dvou smyček"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "hledani:\nfor i := 1; i <= 9; i++ {\n    for j := 1; j <= 9; j++ {\n        if i*j == 42 {\n            fmt.Println(i, j)\n            break hledani\n        }\n    }\n}",
+       "output": "6 7"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-06-ex-01",
+       "title": "FizzBuzz",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Pro 1 až 15 vypiš na jeden řádek `Fizz` u násobků tří, `Buzz` u pěti, `FizzBuzz` u obou, jinak číslo. Za každým mezera.",
+       "xp": 10,
+       "hint": "`switch { case i%15 == 0: … }`",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    for i := 1; i <= 15; i++ {\n        fmt.Print(i, \" \")\n    }\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    for i := 1; i <= 15; i++ {\n        switch {\n        case i%15 == 0:\n            fmt.Print(\"FizzBuzz \")\n        case i%3 == 0:\n            fmt.Print(\"Fizz \")\n        case i%5 == 0:\n            fmt.Print(\"Buzz \")\n        default:\n            fmt.Print(i, \" \")\n        }\n    }\n    fmt.Println()\n}",
+       "expectedOutput": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz"
+      },
+      {
+       "id": "go-lesson-06-ex-02",
+       "title": "Oprav zdražení",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Program má každou cenu zvýšit o 10, ale nic se nezmění. Oprav ho.",
+       "xp": 15,
+       "hint": "`for i := range ceny { ceny[i] += 10 }`",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ceny := []int{100, 200}\n    for _, c := range ceny {\n        c += 10\n    }\n    fmt.Println(ceny)\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ceny := []int{100, 200}\n    for i := range ceny {\n        ceny[i] += 10\n    }\n    fmt.Println(ceny)\n}",
+       "expectedOutput": "[110 210]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-06-q-1",
+       "question": "Jak se v Go píše `while`?",
+       "options": [
+        "`for podmínka`",
+        "`loop`",
+        "`while podmínka`"
+       ],
+       "explanation": "Go má jedinou smyčku, `for`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-06-q-2",
+       "question": "Potřebuje větev `switch` příkaz `break`?",
+       "options": [
+        "Ne",
+        "Jen poslední",
+        "Ano"
+       ],
+       "explanation": "Pokračování do další větve si vyžádáš slovem `fallthrough`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-06-q-3",
+       "question": "Co udělá `for i := range 3`?",
+       "options": [
+        "Nejde přeložit",
+        "Projde čísla 1, 2, 3",
+        "Projde čísla 0, 1, 2"
+       ],
+       "explanation": "Funguje od verze 1.22.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "go-lesson-07",
+     "slug": "go-07-slice-a-map",
+     "title": "Slice a map",
+     "description": "append, make, len, cap, map operace",
+     "xp": 25,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Slice"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pole `[3]int` má pevnou délku a skoro se nepoužívá. **Slice** `[]int` roste:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "s := []int{1, 2, 3}\ns = append(s, 4, 5)\nfmt.Println(s, len(s), s[0], s[len(s)-1])\nfmt.Println(s[1:3], s[:2], s[3:])\n\nprazdny := make([]int, 0, 10)\nfmt.Println(len(prazdny), cap(prazdny))",
+       "output": "[1 2 3 4 5] 5 1 5\n[2 3] [1 2] [4 5]\n0 10"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`append` vrátí nový slice, výsledek vždy **ulož**",
+        "`len` je délka, `cap` kapacita, tedy kolik se vejde bez stěhování",
+        "`make([]int, délka, kapacita)` připraví místo dopředu"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Výřez **sdílí** paměť s originálem. Změna v jednom se projeví v druhém. Vlastní kopii dá `slices.Clone`."
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "a := []int{1, 2, 3, 4}\nvyrez := a[:2]\nkopie := slices.Clone(a[:2])\nvyrez[0] = 99\nfmt.Println(a, kopie)\n\nb := []int{3, 1, 2}\nslices.Sort(b)\nfmt.Println(b, slices.Contains(b, 2), slices.Index(b, 3), slices.Max(b))\nb = slices.Delete(b, 0, 1)\nfmt.Println(b)",
+       "output": "[99 2 3 4] [1 2]\n[1 2 3] true 2 3\n[2 3]"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Mapa"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "sklad := map[string]int{\"pero\": 10, \"sešit\": 4}\nsklad[\"pero\"] += 2\nsklad[\"guma\"]++\ndelete(sklad, \"sešit\")\n\nkusu, ok := sklad[\"křída\"]\nfmt.Println(sklad[\"pero\"], kusu, ok, len(sklad))\n\nklice := slices.Sorted(maps.Keys(sklad))\nfor _, k := range klice {\n    fmt.Print(k, \"=\", sklad[k], \" \")\n}",
+       "output": "12 0 false 2\nguma=1 pero=12"
+      },
+      {
+       "type": "paragraph",
+       "text": "Chybějící klíč vrátí nulovou hodnotu. Jestli tam opravdu je, řekne druhá hodnota `ok`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Pořadí při procházení je **náhodné**. Když na něm záleží, seřaď klíče."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Do `var m map[string]int` zapsat nejde, je `nil` a program spadne. Mapu vytvoř přes `make` nebo `{}`. U slice `nil` nevadí, `append` si poradí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Množina"
+      },
+      {
+       "type": "paragraph",
+       "text": "Go ji nemá, použij mapu:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "videno := map[string]bool{}\nfor _, s := range []string{\"a\", \"b\", \"a\"} {\n    if videno[s] {\n        fmt.Println(\"znovu\", s)\n    }\n    videno[s] = true\n}\nfmt.Println(len(videno))",
+       "output": "znovu a\n2"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-07-ex-01",
+       "title": "Počet slov",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Spočítej výskyty slov ve větě a vypiš je podle abecedy jako `slovo: počet`.",
+       "xp": 10,
+       "hint": "`strings.Fields(veta)` rozdělí slova. Klíče: `slices.Sorted(maps.Keys(pocty))`.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    veta := \"pes a kocka a pes\"\n    fmt.Println(veta)\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"maps\"\n    \"slices\"\n    \"strings\"\n)\n\nfunc main() {\n    veta := \"pes a kocka a pes\"\n    pocty := map[string]int{}\n    for _, slovo := range strings.Fields(veta) {\n        pocty[slovo]++\n    }\n    for _, slovo := range slices.Sorted(maps.Keys(pocty)) {\n        fmt.Printf(\"%s: %d\\n\", slovo, pocty[slovo])\n    }\n}",
+       "expectedOutput": "a: 2\nkocka: 1\npes: 2"
+      },
+      {
+       "id": "go-lesson-07-ex-02",
+       "title": "Filtr",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš `suda(c []int) []int`, která vrátí nový slice sudých čísel a původní nezmění.",
+       "xp": 15,
+       "hint": "Začni `var vysledek []int` a přidávej přes `append`.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc suda(c []int) []int {\n    return c\n}\n\nfunc main() {\n    c := []int{5, 2, 8, 1}\n    fmt.Println(suda(c), c)\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc suda(c []int) []int {\n    var vysledek []int\n    for _, x := range c {\n        if x%2 == 0 {\n            vysledek = append(vysledek, x)\n        }\n    }\n    return vysledek\n}\n\nfunc main() {\n    c := []int{5, 2, 8, 1}\n    fmt.Println(suda(c), c)\n}",
+       "expectedOutput": "[2 8] [5 2 8 1]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-07-q-1",
+       "question": "Proč `s = append(s, x)` a ne jen `append(s, x)`?",
+       "options": [
+        "`append` vrací nový slice",
+        "`append` nic nevrací",
+        "Je to kratší"
+       ],
+       "explanation": "Bez uložení se nový prvek ztratí.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-07-q-2",
+       "question": "Co vrátí `mapa[\"chybi\"]` u `map[string]int`?",
+       "options": [
+        "0",
+        "`nil`",
+        "Chybu"
+       ],
+       "explanation": "Jestli klíč existuje, řekne druhá návratová hodnota.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-07-q-3",
+       "question": "V jakém pořadí projde `range` mapu?",
+       "options": [
+        "V náhodném",
+        "Podle abecedy",
+        "Podle vložení"
+       ],
+       "explanation": "Go ho míchá schválně, aby na něm nikdo nestavěl.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "go-ch3",
+   "slug": "go-kapitola-3",
+   "title": "Souběžnost",
+   "lessons": [
+    {
+     "id": "go-lesson-08",
+     "slug": "go-08-goroutines",
+     "title": "Goroutines",
+     "description": "go keyword, sync.WaitGroup",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Goroutine** je funkce, která běží souběžně s ostatními. Stačí před volání napsat `go`. Je tak lehká, že jich můžeš mít statisíce."
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func prace(id int, wg *sync.WaitGroup, vysledky []int) {\n    defer wg.Done()\n    vysledky[id] = id * id\n}\n\nfunc main() {\n    var wg sync.WaitGroup\n    vysledky := make([]int, 5)\n    for i := range 5 {\n        wg.Add(1)\n        go prace(i, &wg, vysledky)\n    }\n    wg.Wait()\n    fmt.Println(vysledky)\n}",
+       "output": "[0 1 4 9 16]"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Když skončí `main`, skončí celý program i s rozdělanými goroutinami. Proto na ně čekáš přes `WaitGroup`."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Add(1)` před spuštěním",
+        "`Done()` na konci goroutiny, přes `defer`",
+        "`Wait()` počká na všechny"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Od Go 1.25 to jde krátce:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "var wg sync.WaitGroup\nstart := time.Now()\nfor range 3 {\n    wg.Go(func() {\n        time.Sleep(100 * time.Millisecond)\n    })\n}\nwg.Wait()\nfmt.Println(time.Since(start) < 250*time.Millisecond)",
+       "output": "true"
+      },
+      {
+       "type": "paragraph",
+       "text": "Tři čekání proběhla zároveň. Po sobě by trvala 300 ms."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Souboj o data"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dvě goroutiny nesmějí zároveň měnit tutéž proměnnou. Ochrání ji `Mutex`:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Pocitadlo struct {\n    mu sync.Mutex\n    n  int\n}\n\nfunc (p *Pocitadlo) Zvys() {\n    p.mu.Lock()\n    defer p.mu.Unlock()\n    p.n++\n}\n\nfunc main() {\n    var p Pocitadlo\n    var wg sync.WaitGroup\n    for range 1000 {\n        wg.Go(p.Zvys)\n    }\n    wg.Wait()\n    fmt.Println(p.n)\n}",
+       "output": "1000"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na jedno číslo stačí i `atomic.Int64`. Mapa souběžný zápis nesnese a program shodí."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Souboj o data najde příkaz `go run -race .` nebo `go test -race`. Zapínej ho pravidelně."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-08-ex-01",
+       "title": "Souběžné druhé mocniny",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Spočítej souběžně druhé mocniny čísel ze seznamu a ulož je na stejné pozice. Výpis musí být ve správném pořadí.",
+       "xp": 15,
+       "hint": "Každá goroutina zapíše jen do svého `vysledky[i]`, zámek tedy není potřeba.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    cisla := []int{3, 5, 7}\n    vysledky := make([]int, len(cisla))\n    for i, c := range cisla {\n        go func() {\n            vysledky[i] = c * c\n        }()\n    }\n    fmt.Println(vysledky)\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"sync\"\n)\n\nfunc main() {\n    cisla := []int{3, 5, 7}\n    vysledky := make([]int, len(cisla))\n    var wg sync.WaitGroup\n    for i, c := range cisla {\n        wg.Add(1)\n        go func() {\n            defer wg.Done()\n            vysledky[i] = c * c\n        }()\n    }\n    wg.Wait()\n    fmt.Println(vysledky)\n}",
+       "expectedOutput": "[9 25 49]"
+      },
+      {
+       "id": "go-lesson-08-ex-02",
+       "title": "Bezpečná mapa",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Doplň typu `Sklad` zámek, aby šlo volat `Pridej` ze sta goroutin zároveň.",
+       "xp": 20,
+       "hint": "`s.mu.Lock(); defer s.mu.Unlock()`",
+       "starter": "package main\n\nimport (\n    \"fmt\"\n    \"sync\"\n)\n\ntype Sklad struct {\n    kusu map[string]int\n}\n\nfunc main() {\n    s := Sklad{kusu: map[string]int{}}\n    var wg sync.WaitGroup\n    for range 100 {\n        wg.Go(func() { s.Pridej(\"pero\", 2) })\n    }\n    wg.Wait()\n    fmt.Println(s.kusu[\"pero\"])\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"sync\"\n)\n\ntype Sklad struct {\n    mu   sync.Mutex\n    kusu map[string]int\n}\n\nfunc (s *Sklad) Pridej(co string, kolik int) {\n    s.mu.Lock()\n    defer s.mu.Unlock()\n    s.kusu[co] += kolik\n}\n\nfunc main() {\n    s := Sklad{kusu: map[string]int{}}\n    var wg sync.WaitGroup\n    for range 100 {\n        wg.Go(func() { s.Pridej(\"pero\", 2) })\n    }\n    wg.Wait()\n    fmt.Println(s.kusu[\"pero\"])\n}",
+       "expectedOutput": "200"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-08-q-1",
+       "question": "Co se stane s goroutinami, když skončí `main`?",
+       "options": [
+        "Ukončí se i ony",
+        "Program počká",
+        "Doběhnou"
+       ],
+       "explanation": "Čekání si musíš zařídit.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-08-q-2",
+       "question": "K čemu je `sync.Mutex`?",
+       "options": [
+        "Pustí k datům jen jednu goroutinu najednou",
+        "K měření času",
+        "K čekání na goroutiny"
+       ],
+       "explanation": "Na čekání je `WaitGroup`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-08-q-3",
+       "question": "Jak najdeš souboj o data?",
+       "options": [
+        "`go build`",
+        "`go test -race`",
+        "`go fmt`"
+       ],
+       "explanation": "Kontrola program zpomalí, proto se zapíná jen při testování.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "go-lesson-09",
+     "slug": "go-09-channels",
+     "title": "Channels",
+     "description": "make chan, send, receive, buffered",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Kanál** je roura mezi goroutinami. Jedna pošle, druhá přijme:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func main() {\n    zpravy := make(chan string)\n    go func() {\n        zpravy <- \"ahoj\"\n    }()\n    fmt.Println(<-zpravy)\n}",
+       "output": "ahoj"
+      },
+      {
+       "type": "paragraph",
+       "text": "`kanal <- x` pošle, `<-kanal` přijme. Obojí **čeká** na druhou stranu, tím se goroutiny samy sladí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Víc hodnot a zavření"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func cisla(n int) <-chan int {\n    c := make(chan int)\n    go func() {\n        defer close(c)\n        for i := 1; i <= n; i++ {\n            c <- i * i\n        }\n    }()\n    return c\n}\n\nfunc main() {\n    for x := range cisla(4) {\n        fmt.Print(x, \" \")\n    }\n}",
+       "output": "1 4 9 16"
+      },
+      {
+       "type": "paragraph",
+       "text": "`range` čte, dokud odesílatel kanál nezavře. Zavírá vždy **odesílatel**. Typ `<-chan int` dovolí jen číst, `chan<- int` jen posílat."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Odeslání do zavřeného kanálu program shodí. Čtení ze zavřeného vrátí hned nulovou hodnotu, rozliší to `x, ok := <-c`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kanál se zásobou"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "c := make(chan int, 2)\nc <- 1\nc <- 2\nfmt.Println(len(c), cap(c), <-c, <-c)\nclose(c)\nx, ok := <-c\nfmt.Println(x, ok)",
+       "output": "2 2 1 2\n0 false"
+      },
+      {
+       "type": "paragraph",
+       "text": "Odesílání čeká, až když je zásobník plný. Bez kapacity by už první `c <- 1` čekalo navždy."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Skupina pracovníků"
+      },
+      {
+       "type": "paragraph",
+       "text": "Několik goroutin si bere úkoly ze společného kanálu:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func main() {\n    ukoly := make(chan int)\n    vysledky := make(chan int)\n    var wg sync.WaitGroup\n    for range 3 {\n        wg.Go(func() {\n            for u := range ukoly {\n                vysledky <- u * 10\n            }\n        })\n    }\n    go func() {\n        for i := 1; i <= 5; i++ {\n            ukoly <- i\n        }\n        close(ukoly)\n        wg.Wait()\n        close(vysledky)\n    }()\n    soucet := 0\n    for v := range vysledky {\n        soucet += v\n    }\n    fmt.Println(soucet)\n}",
+       "output": "150"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když všechny goroutiny čekají, Go to pozná: `fatal error: all goroutines are asleep - deadlock!`"
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Rada autorů Go: nesdílej paměť, abys komunikoval. Komunikuj, a tím sdílej paměť."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-09-ex-01",
+       "title": "Oprav zaseknutí",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Program skončí chybou `deadlock`, protože `range` čeká na další čísla. Oprav ho.",
+       "xp": 20,
+       "hint": "Odesílatel musí po smyčce zavolat `close(c)`.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    c := make(chan int)\n    go func() {\n        for i := 1; i <= 3; i++ {\n            c <- i\n        }\n    }()\n    for x := range c {\n        fmt.Println(x)\n    }\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    c := make(chan int)\n    go func() {\n        defer close(c)\n        for i := 1; i <= 3; i++ {\n            c <- i\n        }\n    }()\n    for x := range c {\n        fmt.Println(x)\n    }\n}",
+       "expectedOutput": "1\n2\n3"
+      },
+      {
+       "id": "go-lesson-09-ex-02",
+       "title": "Potrubí",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš funkci `suda(vstup <-chan int) <-chan int`, která z kanálu propustí jen sudá čísla.",
+       "xp": 20,
+       "hint": "Uvnitř spusť goroutinu, která čte přes `range`, posílá dál a nakonec výstup zavře.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc generuj(n int) <-chan int {\n    c := make(chan int)\n    go func() {\n        defer close(c)\n        for i := 1; i <= n; i++ {\n            c <- i\n        }\n    }()\n    return c\n}\n\nfunc main() {\n    for x := range generuj(7) {\n        fmt.Println(x)\n    }\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc generuj(n int) <-chan int {\n    c := make(chan int)\n    go func() {\n        defer close(c)\n        for i := 1; i <= n; i++ {\n            c <- i\n        }\n    }()\n    return c\n}\n\nfunc suda(vstup <-chan int) <-chan int {\n    vystup := make(chan int)\n    go func() {\n        defer close(vystup)\n        for x := range vstup {\n            if x%2 == 0 {\n                vystup <- x\n            }\n        }\n    }()\n    return vystup\n}\n\nfunc main() {\n    for x := range suda(generuj(7)) {\n        fmt.Println(x)\n    }\n}",
+       "expectedOutput": "2\n4\n6"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-09-q-1",
+       "question": "Kdo má kanál zavřít?",
+       "options": [
+        "Odesílatel",
+        "Příjemce",
+        "Nikdo, zavře se sám"
+       ],
+       "explanation": "Odeslání do zavřeného kanálu by program shodilo.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-09-q-2",
+       "question": "Co udělá `c <- 1` u kanálu bez kapacity?",
+       "options": [
+        "Hned pokračuje",
+        "Čeká, až hodnotu někdo převezme",
+        "Vždy spadne"
+       ],
+       "explanation": "Proto odesílatel obvykle běží v jiné goroutině.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-09-q-3",
+       "question": "Co znamená typ `<-chan int`?",
+       "options": [
+        "Kanál jen ke čtení",
+        "Kanál jen k odesílání",
+        "Zavřený kanál"
+       ],
+       "explanation": "Překladač tak ohlídá, kdo co smí.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "go-lesson-10",
+     "slug": "go-10-select",
+     "title": "Select",
+     "description": "select, timeout, non-blocking",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "`select` čeká na **víc kanálů** a obslouží ten, který je připravený první:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "rychly := make(chan string)\npomaly := make(chan string)\ngo func() {\n    time.Sleep(20 * time.Millisecond)\n    rychly <- \"rychlý\"\n}()\ngo func() {\n    time.Sleep(150 * time.Millisecond)\n    pomaly <- \"pomalý\"\n}()\nfor range 2 {\n    select {\n    case s := <-rychly:\n        fmt.Println(s)\n    case s := <-pomaly:\n        fmt.Println(s)\n    }\n}",
+       "output": "rychlý\npomalý"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když je připravených víc, vybere se náhodně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Časový limit"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "vysledek := make(chan string, 1)\ngo func() {\n    time.Sleep(500 * time.Millisecond)\n    vysledek <- \"hotovo\"\n}()\nselect {\ncase v := <-vysledek:\n    fmt.Println(v)\ncase <-time.After(50 * time.Millisecond):\n    fmt.Println(\"vypršel čas\")\n}",
+       "output": "vypršel čas"
+      },
+      {
+       "type": "paragraph",
+       "text": "Kanál má kapacitu 1 schválně. Goroutina tak může výsledek odložit a skončit, i když ho už nikdo nečeká. Jinak by v paměti zůstala viset."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Bez čekání"
+      },
+      {
+       "type": "paragraph",
+       "text": "Větev `default` se provede, když není připravené nic:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "c := make(chan int, 1)\nfor i := range 3 {\n    select {\n    case c <- i:\n        fmt.Println(\"posláno\", i)\n    default:\n        fmt.Println(\"plno, zahazuji\", i)\n    }\n}",
+       "output": "posláno 0\nplno, zahazuji 1\nplno, zahazuji 2"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`select` s `default` v nekonečné smyčce vytíží procesor naplno. Čekej na kanálu, ne dokola."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "context: zrušení práce"
+      },
+      {
+       "type": "paragraph",
+       "text": "Standardní způsob, jak předat „už to není potřeba“ i do hlubších funkcí:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func prace(ctx context.Context) error {\n    for i := 0; ; i++ {\n        select {\n        case <-ctx.Done():\n            return ctx.Err()\n        case <-time.After(10 * time.Millisecond):\n        }\n    }\n}\n\nfunc main() {\n    ctx, zrus := context.WithTimeout(context.Background(), 50*time.Millisecond)\n    defer zrus()\n    fmt.Println(prace(ctx))\n}",
+       "output": "context deadline exceeded"
+      },
+      {
+       "type": "paragraph",
+       "text": "`context` bývá první parametr funkce. Přijímají ho databáze, HTTP klient i většina knihoven."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-10-ex-01",
+       "title": "Kdo dřív",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš `prvni(a, b <-chan string) string`, která vrátí zprávu z kanálu, jenž je připravený dřív.",
+       "xp": 15,
+       "hint": "`select { case s := <-a: return s; case s := <-b: return s }`",
+       "starter": "package main\n\nimport (\n    \"fmt\"\n    \"time\"\n)\n\nfunc posli(text string, ms int) <-chan string {\n    c := make(chan string, 1)\n    go func() {\n        time.Sleep(time.Duration(ms) * time.Millisecond)\n        c <- text\n    }()\n    return c\n}\n\nfunc prvni(a, b <-chan string) string {\n    return <-a\n}\n\nfunc main() {\n    fmt.Println(prvni(posli(\"želva\", 300), posli(\"zajíc\", 10)))\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"time\"\n)\n\nfunc posli(text string, ms int) <-chan string {\n    c := make(chan string, 1)\n    go func() {\n        time.Sleep(time.Duration(ms) * time.Millisecond)\n        c <- text\n    }()\n    return c\n}\n\nfunc prvni(a, b <-chan string) string {\n    select {\n    case s := <-a:\n        return s\n    case s := <-b:\n        return s\n    }\n}\n\nfunc main() {\n    fmt.Println(prvni(posli(\"želva\", 300), posli(\"zajíc\", 10)))\n}",
+       "expectedOutput": "zajíc"
+      },
+      {
+       "id": "go-lesson-10-ex-02",
+       "title": "S limitem",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš `sLimitem(c <-chan string, limit time.Duration) (string, bool)`. Když zpráva do limitu nepřijde, vrátí prázdný text a `false`.",
+       "xp": 20,
+       "hint": "Druhá větev je `case <-time.After(limit):`.",
+       "starter": "package main\n\nimport (\n    \"fmt\"\n    \"time\"\n)\n\nfunc sLimitem(c <-chan string, limit time.Duration) (string, bool) {\n    return <-c, true\n}\n\nfunc main() {\n    c := make(chan string, 1)\n    c <- \"data\"\n    fmt.Println(sLimitem(c, 50*time.Millisecond))\n    go func() {\n        time.Sleep(300 * time.Millisecond)\n        c <- \"pozdě\"\n    }()\n    fmt.Println(sLimitem(c, 50*time.Millisecond))\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"time\"\n)\n\nfunc sLimitem(c <-chan string, limit time.Duration) (string, bool) {\n    select {\n    case s := <-c:\n        return s, true\n    case <-time.After(limit):\n        return \"\", false\n    }\n}\n\nfunc main() {\n    c := make(chan string, 1)\n    c <- \"data\"\n    fmt.Println(sLimitem(c, 50*time.Millisecond))\n    go func() {\n        time.Sleep(300 * time.Millisecond)\n        c <- \"pozdě\"\n    }()\n    fmt.Println(sLimitem(c, 50*time.Millisecond))\n}",
+       "expectedOutput": "data true\n false"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-10-q-1",
+       "question": "Co udělá `select`, když nic není připravené a chybí `default`?",
+       "options": [
+        "Skončí",
+        "Spadne",
+        "Čeká"
+       ],
+       "explanation": "S `default` by pokračoval hned.",
+       "correctIndex": 2
+      },
+      {
+       "id": "go-lesson-10-q-2",
+       "question": "K čemu je `context`?",
+       "options": [
+        "Předá zrušení nebo časový limit do volaných funkcí",
+        "Ukládá nastavení programu",
+        "Nahrazuje kanály"
+       ],
+       "explanation": "Bývá prvním parametrem funkce.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-10-q-3",
+       "question": "Proč má kanál výsledku kapacitu 1, když hrozí vypršení času?",
+       "options": [
+        "Jinak nejde použít `select`",
+        "Goroutina může odeslat a skončit, i když nikdo nečte",
+        "Je rychlejší"
+       ],
+       "explanation": "Jinak by zůstala viset v paměti.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "go-ch4",
+   "slug": "go-kapitola-4",
+   "title": "Chyby, web a testy",
+   "lessons": [
+    {
+     "id": "go-lesson-11",
+     "slug": "go-11-error-handling",
+     "title": "Error handling",
+     "description": "error interface, wrapping, custom",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Go nemá výjimky. Funkce vrátí chybu jako poslední hodnotu a ty ji hned zkontroluješ:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func vek(t string) (int, error) {\n    n, err := strconv.Atoi(t)\n    if err != nil {\n        return 0, fmt.Errorf(\"věk %q: %w\", t, err)\n    }\n    if n < 0 {\n        return 0, errors.New(\"věk nesmí být záporný\")\n    }\n    return n, nil\n}\n\nfunc main() {\n    for _, t := range []string{\"16\", \"abc\", \"-5\"} {\n        n, err := vek(t)\n        if err != nil {\n            fmt.Println(\"chyba:\", err)\n            continue\n        }\n        fmt.Println(n)\n    }\n}",
+       "output": "16\nchyba: věk \"abc\": strconv.Atoi: parsing \"abc\": invalid syntax\nchyba: věk nesmí být záporný"
+      },
+      {
+       "type": "paragraph",
+       "text": "`nil` znamená „bez chyby“. Je to víc psaní, zato je na první pohled vidět, kde může co selhat."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Chybu nezahazuj přes `_`. Buď ji vyřeš, nebo vrať dál s doplněním, co se dělo."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zabalení"
+      },
+      {
+       "type": "paragraph",
+       "text": "`%w` přidá souvislost a původní chybu uchová uvnitř. Najdeš ji přes `errors.Is`:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "var ErrNenalezeno = errors.New(\"nenalezeno\")\n\nfunc najdi(id int) error {\n    return fmt.Errorf(\"uživatel %d: %w\", id, ErrNenalezeno)\n}\n\nfunc main() {\n    err := najdi(7)\n    fmt.Println(err)\n    fmt.Println(errors.Is(err, ErrNenalezeno), err == ErrNenalezeno)\n}",
+       "output": "uživatel 7: nenalezeno\ntrue false"
+      },
+      {
+       "type": "paragraph",
+       "text": "Porovnání `==` zabalenou chybu nepozná."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní typ"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když chyba nese data, vytvoř typ s metodou `Error()`:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type NedostatekError struct{ Chybi int }\n\nfunc (e *NedostatekError) Error() string {\n    return fmt.Sprintf(\"chybí %d Kč\", e.Chybi)\n}\n\nfunc zaplat(zustatek, cena int) error {\n    if cena > zustatek {\n        return &NedostatekError{cena - zustatek}\n    }\n    return nil\n}\n\nfunc main() {\n    err := fmt.Errorf(\"platba: %w\", zaplat(100, 250))\n    var ne *NedostatekError\n    if errors.As(err, &ne) {\n        fmt.Println(err, \"|\", ne.Chybi)\n    }\n}",
+       "output": "platba: chybí 150 Kč | 150"
+      },
+      {
+       "type": "paragraph",
+       "text": "`errors.As` najde chybu daného typu a uloží ji do proměnné."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "panic a recover"
+      },
+      {
+       "type": "paragraph",
+       "text": "`panic` je pro chyby programátora, například index mimo rozsah. Zachytit ho jde jen v `defer`:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func bezpecne(f func()) (err error) {\n    defer func() {\n        if r := recover(); r != nil {\n            err = fmt.Errorf(\"zachyceno: %v\", r)\n        }\n    }()\n    f()\n    return nil\n}\n\nfunc main() {\n    fmt.Println(bezpecne(func() {\n        var s []int\n        fmt.Println(s[3])\n    }))\n}",
+       "output": "zachyceno: runtime error: index out of range [3] with length 0"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-11-ex-01",
+       "title": "Rozměry",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš `rozmer(t string) (int, int, error)`. Z `\"3x4\"` vrátí 3 a 4. Bez `x` vrátí chybu `chybí x`, u špatného čísla `špatné číslo`.",
+       "xp": 10,
+       "hint": "`a, b, ok := strings.Cut(t, \"x\")`",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc rozmer(t string) (int, int, error) {\n    return 0, 0, nil\n}\n\nfunc main() {\n    for _, t := range []string{\"3x4\", \"34\", \"3xa\"} {\n        fmt.Println(rozmer(t))\n    }\n}",
+       "modelSolution": "package main\n\nimport (\n    \"errors\"\n    \"fmt\"\n    \"strconv\"\n    \"strings\"\n)\n\nfunc rozmer(t string) (int, int, error) {\n    a, b, ok := strings.Cut(t, \"x\")\n    if !ok {\n        return 0, 0, errors.New(\"chybí x\")\n    }\n    x, err1 := strconv.Atoi(a)\n    y, err2 := strconv.Atoi(b)\n    if err1 != nil || err2 != nil {\n        return 0, 0, errors.New(\"špatné číslo\")\n    }\n    return x, y, nil\n}\n\nfunc main() {\n    for _, t := range []string{\"3x4\", \"34\", \"3xa\"} {\n        fmt.Println(rozmer(t))\n    }\n}",
+       "expectedOutput": "3 4 <nil>\n0 0 chybí x\n0 0 špatné číslo"
+      },
+      {
+       "id": "go-lesson-11-ex-02",
+       "title": "Rozpoznej chybu",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Funkce `nacti` vrací zabalenou `ErrPrazdny`. Podle ní v `main` vypiš `použiji výchozí`, u jiné chyby `konec: …`, jinak `načteno`.",
+       "xp": 15,
+       "hint": "`errors.Is(err, ErrPrazdny)` ve `switch` bez hodnoty.",
+       "starter": "package main\n\nimport (\n    \"errors\"\n    \"fmt\"\n)\n\nvar ErrPrazdny = errors.New(\"prázdný soubor\")\n\nfunc nacti(s string) error {\n    switch s {\n    case \"a\":\n        return nil\n    case \"b\":\n        return fmt.Errorf(\"soubor %s: %w\", s, ErrPrazdny)\n    }\n    return fmt.Errorf(\"soubor %s neexistuje\", s)\n}\n\nfunc main() {\n    for _, s := range []string{\"a\", \"b\", \"c\"} {\n        fmt.Println(nacti(s))\n    }\n}",
+       "modelSolution": "package main\n\nimport (\n    \"errors\"\n    \"fmt\"\n)\n\nvar ErrPrazdny = errors.New(\"prázdný soubor\")\n\nfunc nacti(s string) error {\n    switch s {\n    case \"a\":\n        return nil\n    case \"b\":\n        return fmt.Errorf(\"soubor %s: %w\", s, ErrPrazdny)\n    }\n    return fmt.Errorf(\"soubor %s neexistuje\", s)\n}\n\nfunc main() {\n    for _, s := range []string{\"a\", \"b\", \"c\"} {\n        err := nacti(s)\n        switch {\n        case errors.Is(err, ErrPrazdny):\n            fmt.Println(\"použiji výchozí\")\n        case err != nil:\n            fmt.Println(\"konec:\", err)\n        default:\n            fmt.Println(\"načteno\")\n        }\n    }\n}",
+       "expectedOutput": "načteno\npoužiji výchozí\nkonec: soubor c neexistuje"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-11-q-1",
+       "question": "Co znamená `err == nil`?",
+       "options": [
+        "Funkce nic nevrátila",
+        "Vše proběhlo v pořádku",
+        "Chyba je neznámá"
+       ],
+       "explanation": "Proto se testuje `if err != nil`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-11-q-2",
+       "question": "K čemu je `%w` ve `fmt.Errorf`?",
+       "options": [
+        "Vypíše varování",
+        "Zabalí původní chybu, aby šla později najít",
+        "Vypíše číslo řádku"
+       ],
+       "explanation": "S `%v` by zůstal jen její text.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-11-q-3",
+       "question": "Kdy použít `panic`?",
+       "options": [
+        "Když soubor neexistuje",
+        "Při chybě v programu, po které nejde pokračovat",
+        "Místo každého `return err`"
+       ],
+       "explanation": "Běžné potíže vracej jako `error`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "go-lesson-12",
+     "slug": "go-12-http-server",
+     "title": "HTTP server",
+     "description": "net/http, handlers, middleware",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Standardní knihovna má celý webový server:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "package main\n\nimport (\n    \"fmt\"\n    \"log\"\n    \"net/http\"\n)\n\nfunc main() {\n    mux := http.NewServeMux()\n    mux.HandleFunc(\"GET /\", func(w http.ResponseWriter, r *http.Request) {\n        fmt.Fprintln(w, \"Ahoj z Go\")\n    })\n    log.Fatal(http.ListenAndServe(\":8080\", mux))\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Spusť `go run .` a otevři `http://localhost:8080`."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`w` odpověď, do které píšeš",
+        "`r` požadavek: adresa, hlavičky, tělo",
+        "každý požadavek běží ve vlastní goroutině"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vyzkoušení bez prohlížeče"
+      },
+      {
+       "type": "paragraph",
+       "text": "Balíček `httptest` pošle požadavek přímo handleru. Použijeme ho i v dalších ukázkách:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func zkus(h http.Handler, metoda, cesta, telo string) {\n    w := httptest.NewRecorder()\n    h.ServeHTTP(w, httptest.NewRequest(metoda, cesta, strings.NewReader(telo)))\n    fmt.Println(w.Code, strings.TrimSpace(w.Body.String()))\n}\n\nfunc main() {\n    mux := http.NewServeMux()\n    mux.HandleFunc(\"GET /kurzy/{id}\", func(w http.ResponseWriter, r *http.Request) {\n        fmt.Fprintf(w, \"kurz %s, jazyk %s\", r.PathValue(\"id\"), r.URL.Query().Get(\"jazyk\"))\n    })\n    zkus(mux, \"GET\", \"/kurzy/7?jazyk=cs\", \"\")\n    zkus(mux, \"POST\", \"/kurzy/7\", \"\")\n    zkus(mux, \"GET\", \"/nic\", \"\")\n}",
+       "output": "200 kurz 7, jazyk cs\n405 Method Not Allowed\n404 404 page not found"
+      },
+      {
+       "type": "paragraph",
+       "text": "Metodu i část adresy `{id}` napíšeš přímo do cesty. Nesprávná metoda dostane 405, neznámá adresa 404."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "JSON"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "type Kurz struct {\n    ID    int    `json:\"id\"`\n    Nazev string `json:\"nazev\"`\n}\n\nfunc vytvor(w http.ResponseWriter, r *http.Request) {\n    var k Kurz\n    if err := json.NewDecoder(r.Body).Decode(&k); err != nil || k.Nazev == \"\" {\n        http.Error(w, \"neplatná data\", http.StatusBadRequest)\n        return\n    }\n    k.ID = 1\n    w.Header().Set(\"Content-Type\", \"application/json\")\n    w.WriteHeader(http.StatusCreated)\n    json.NewEncoder(w).Encode(k)\n}\n\nfunc main() {\n    for _, telo := range []string{`{\"nazev\": \"Go\"}`, `{`} {\n        w := httptest.NewRecorder()\n        vytvor(w, httptest.NewRequest(\"POST\", \"/kurzy\", strings.NewReader(telo)))\n        fmt.Println(w.Code, strings.TrimSpace(w.Body.String()))\n    }\n}",
+       "output": "201 {\"id\":1,\"nazev\":\"Go\"}\n400 neplatná data"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`http.Error` handler **neukončí**, za ním musí být `return`. Hlavičky nastav před `WriteHeader`, potom už je pozdě."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Middleware"
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce, která obalí handler a přidá něco před něj nebo za něj:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func vyzadujKlic(dalsi http.Handler) http.Handler {\n    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n        if r.Header.Get(\"X-Klic\") != \"tajny\" {\n            http.Error(w, \"nepovoleno\", http.StatusUnauthorized)\n            return\n        }\n        dalsi.ServeHTTP(w, r)\n    })\n}\n\nfunc main() {\n    h := vyzadujKlic(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n        fmt.Fprint(w, \"vítej\")\n    }))\n    for _, klic := range []string{\"\", \"tajny\"} {\n        r := httptest.NewRequest(\"GET\", \"/\", nil)\n        r.Header.Set(\"X-Klic\", klic)\n        w := httptest.NewRecorder()\n        h.ServeHTTP(w, r)\n        fmt.Println(w.Code, strings.TrimSpace(w.Body.String()))\n    }\n}",
+       "output": "401 nepovoleno\n200 vítej"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hodí se na přihlášení, záznam požadavků i měření času."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-12-ex-01",
+       "title": "Pozdrav",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš handler `pozdrav`: na `/pozdrav?jmeno=Eva` odpoví `Ahoj, Eva!`, bez jména kódem 400 a textem `chybí jméno`.",
+       "xp": 20,
+       "hint": "`r.URL.Query().Get(\"jmeno\")` a `http.Error(w, \"chybí jméno\", http.StatusBadRequest)`",
+       "starter": "package main\n\nimport (\n    \"fmt\"\n    \"net/http\"\n    \"net/http/httptest\"\n    \"strings\"\n)\n\nfunc pozdrav(w http.ResponseWriter, r *http.Request) {\n}\n\nfunc main() {\n    for _, cesta := range []string{\"/pozdrav?jmeno=Eva\", \"/pozdrav\"} {\n        w := httptest.NewRecorder()\n        pozdrav(w, httptest.NewRequest(\"GET\", cesta, nil))\n        fmt.Println(w.Code, strings.TrimSpace(w.Body.String()))\n    }\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"net/http\"\n    \"net/http/httptest\"\n    \"strings\"\n)\n\nfunc pozdrav(w http.ResponseWriter, r *http.Request) {\n    jmeno := r.URL.Query().Get(\"jmeno\")\n    if jmeno == \"\" {\n        http.Error(w, \"chybí jméno\", http.StatusBadRequest)\n        return\n    }\n    fmt.Fprintf(w, \"Ahoj, %s!\", jmeno)\n}\n\nfunc main() {\n    for _, cesta := range []string{\"/pozdrav?jmeno=Eva\", \"/pozdrav\"} {\n        w := httptest.NewRecorder()\n        pozdrav(w, httptest.NewRequest(\"GET\", cesta, nil))\n        fmt.Println(w.Code, strings.TrimSpace(w.Body.String()))\n    }\n}",
+       "expectedOutput": "200 Ahoj, Eva!\n400 chybí jméno"
+      },
+      {
+       "id": "go-lesson-12-ex-02",
+       "title": "Záznam požadavků",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš middleware `zaznam`, který před každým požadavkem vypíše metodu a cestu, například `GET /kurzy`.",
+       "xp": 20,
+       "hint": "`return http.HandlerFunc(func(w, r) { fmt.Println(r.Method, r.URL.Path); dalsi.ServeHTTP(w, r) })`",
+       "starter": "package main\n\nimport (\n    \"fmt\"\n    \"net/http\"\n    \"net/http/httptest\"\n)\n\nfunc zaznam(dalsi http.Handler) http.Handler {\n    return dalsi\n}\n\nfunc main() {\n    h := zaznam(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n        w.WriteHeader(http.StatusNoContent)\n    }))\n    w := httptest.NewRecorder()\n    h.ServeHTTP(w, httptest.NewRequest(\"GET\", \"/kurzy\", nil))\n    fmt.Println(w.Code)\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"net/http\"\n    \"net/http/httptest\"\n)\n\nfunc zaznam(dalsi http.Handler) http.Handler {\n    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n        fmt.Println(r.Method, r.URL.Path)\n        dalsi.ServeHTTP(w, r)\n    })\n}\n\nfunc main() {\n    h := zaznam(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n        w.WriteHeader(http.StatusNoContent)\n    }))\n    w := httptest.NewRecorder()\n    h.ServeHTTP(w, httptest.NewRequest(\"GET\", \"/kurzy\", nil))\n    fmt.Println(w.Code)\n}",
+       "expectedOutput": "GET /kurzy\n204"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-12-q-1",
+       "question": "Co musí následovat po `http.Error` v handleru?",
+       "options": [
+        "Nic",
+        "`break`",
+        "`return`"
+       ],
+       "explanation": "Jinak handler pokračuje a připíše další odpověď.",
+       "correctIndex": 2
+      },
+      {
+       "id": "go-lesson-12-q-2",
+       "question": "Co je middleware?",
+       "options": [
+        "Funkce, která obalí handler a přidá společné chování",
+        "Databáze",
+        "Druh serveru"
+       ],
+       "explanation": "Třeba kontrola přihlášení nebo záznam.",
+       "correctIndex": 0
+      },
+      {
+       "id": "go-lesson-12-q-3",
+       "question": "Jak získáš `{id}` z adresy?",
+       "options": [
+        "`r.URL.Query().Get(\"id\")`",
+        "`r.PathValue(\"id\")`",
+        "`r.ID`"
+       ],
+       "explanation": "`Query` čte část adresy za otazníkem.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "go-lesson-13",
+     "slug": "go-13-testing",
+     "title": "Testing",
+     "description": "testing package, table-driven, benchmarks",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Testy patří do souborů s příponou `_test.go`. Funkce začíná `Test` a dostane `*testing.T`:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "// cena.go\npackage cena\n\nfunc PoSleve(cena, procent int) int {\n    return cena * (100 - procent) / 100\n}"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "// cena_test.go\npackage cena\n\nimport \"testing\"\n\nfunc TestPoSleve(t *testing.T) {\n    if v := PoSleve(200, 25); v != 150 {\n        t.Errorf(\"PoSleve(200, 25) = %d, čekáno 150\", v)\n    }\n}"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "go test ./...\ngo test -v -run PoSleve\ngo test -cover"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`t.Errorf` ohlásí chybu a pokračuje",
+        "`t.Fatalf` test ukončí"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Žádné `assert` v základu není, stačí `if`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tabulkové testy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hodně případů, jeden kód. V Go je to běžný styl:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func TestPoSleve(t *testing.T) {\n    pripady := []struct {\n        nazev         string\n        cena, procent int\n        cekam         int\n    }{\n        {\"běžná\", 200, 25, 150},\n        {\"bez slevy\", 99, 0, 99},\n        {\"zdarma\", 500, 100, 0},\n    }\n    for _, p := range pripady {\n        t.Run(p.nazev, func(t *testing.T) {\n            if v := PoSleve(p.cena, p.procent); v != p.cekam {\n                t.Errorf(\"mám %d, čekám %d\", v, p.cekam)\n            }\n        })\n    }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nový případ je jeden řádek. `t.Run` každý pojmenuje, takže hned vidíš, který selhal."
+      },
+      {
+       "type": "paragraph",
+       "text": "Stejný nápad jde vyzkoušet i v obyčejném programu:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func poSleve(cena, procent int) int { return cena * (100 - procent) / 100 }\n\nfunc main() {\n    pripady := []struct{ cena, procent, cekam int }{\n        {200, 25, 150}, {99, 0, 99}, {500, 100, 0},\n    }\n    for _, p := range pripady {\n        v := poSleve(p.cena, p.procent)\n        fmt.Println(p.cena, p.procent, v == p.cekam)\n    }\n}",
+       "output": "200 25 true\n99 0 true\n500 100 true"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Benchmark"
+      },
+      {
+       "type": "paragraph",
+       "text": "Měří rychlost. Funkce začíná `Benchmark`, spustíš ho přes `go test -bench=.`:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func BenchmarkPoSleve(b *testing.B) {\n    for b.Loop() {\n        PoSleve(200, 25)\n    }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Výstup ukáže počet opakování a čas na jedno, například `1000000000  0.25 ns/op`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Testuj chování, ne vnitřnosti. Hlavně krajní případy: nula, prázdný seznam, záporné číslo, chyba."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-13-ex-01",
+       "title": "Hlavička testu",
+       "type": "code",
+       "language": "go",
+       "run": "fill",
+       "task": "Napiš první řádek (hlavičku až po složenou závorku) testu pro funkci `Secti`.",
+       "xp": 15,
+       "hint": "`func TestJmeno(t *testing.T) {`",
+       "modelSolution": "func TestSecti(t *testing.T) {",
+       "accept": [
+        "func TestSecti(t *testing.T) {"
+       ]
+      },
+      {
+       "id": "go-lesson-13-ex-02",
+       "title": "Najdi chybu testem",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Funkce `znamka` má na hranici chybu. Doplň do tabulky případy `{90, 1}`, `{75, 2}` a `{59, 5}`, sleduj výpis a funkci oprav, aby všechny prošly.",
+       "xp": 20,
+       "hint": "Hranice patří do lepší známky, tedy `>=`.",
+       "starter": "package main\n\nimport \"fmt\"\n\nfunc znamka(body int) int {\n    switch {\n    case body > 90:\n        return 1\n    case body > 75:\n        return 2\n    case body >= 60:\n        return 3\n    }\n    return 5\n}\n\nfunc main() {\n    pripady := []struct{ body, cekam int }{\n        {100, 1},\n        {60, 3},\n    }\n    for _, p := range pripady {\n        fmt.Println(p.body, znamka(p.body) == p.cekam)\n    }\n}",
+       "modelSolution": "package main\n\nimport \"fmt\"\n\nfunc znamka(body int) int {\n    switch {\n    case body >= 90:\n        return 1\n    case body >= 75:\n        return 2\n    case body >= 60:\n        return 3\n    }\n    return 5\n}\n\nfunc main() {\n    pripady := []struct{ body, cekam int }{\n        {100, 1},\n        {60, 3},\n        {90, 1},\n        {75, 2},\n        {59, 5},\n    }\n    for _, p := range pripady {\n        fmt.Println(p.body, znamka(p.body) == p.cekam)\n    }\n}",
+       "expectedOutput": "100 true\n60 true\n90 true\n75 true\n59 true"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-13-q-1",
+       "question": "Jak se musí jmenovat soubor s testy?",
+       "options": [
+        "`neco.test`",
+        "`test.go`",
+        "`neco_test.go`"
+       ],
+       "explanation": "`go build` takové soubory vynechá.",
+       "correctIndex": 2
+      },
+      {
+       "id": "go-lesson-13-q-2",
+       "question": "Čím se liší `t.Errorf` a `t.Fatalf`?",
+       "options": [
+        "Ničím",
+        "`Fatalf` test hned ukončí",
+        "`Errorf` jen vypíše varování"
+       ],
+       "explanation": "`Fatalf` se hodí, když další kroky nemají smysl.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-13-q-3",
+       "question": "K čemu je tabulkový test?",
+       "options": [
+        "Testuje databázové tabulky",
+        "Kreslí výsledky do tabulky",
+        "Mnoho případů projde stejným kódem"
+       ],
+       "explanation": "Přidat případ znamená přidat řádek.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "go-ch5",
+   "slug": "go-kapitola-5",
+   "title": "Závěrečný projekt",
+   "lessons": [
+    {
+     "id": "go-lesson-14",
+     "slug": "go-14-malý-projekt",
+     "title": "Malý projekt",
+     "description": "URL shortener",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš zkracovač adres: `POST /zkrat` vrátí krátký kód, `GET /{kod}` přesměruje na původní adresu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návrh"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Uloziste` rozhraní: `Uloz(url) (kod, error)` a `Najdi(kod) (url, error)`",
+        "`Pamet` první verze nad mapou se zámkem",
+        "`Server` handlery, o ukládání neví nic",
+        "`main` vše spojí"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Později vyměníš `Pamet` za databázi a zbytku se nedotkneš."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Krátký kód"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pořadové číslo zapíšeš v soustavě o 62 znacích. Šest znaků pak stačí na 56 miliard adres:"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "const znaky = \"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\"\n\nfunc kod(n int) string {\n    if n == 0 {\n        return \"0\"\n    }\n    s := \"\"\n    for ; n > 0; n /= 62 {\n        s = string(znaky[n%62]) + s\n    }\n    return s\n}\n\nfunc main() {\n    fmt.Println(kod(1), kod(61), kod(62), kod(1_000_000))\n}",
+       "output": "1 Z 10 4c92"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Takové kódy jdou uhodnout po řadě. Když mají být odkazy soukromé, použij náhodné znaky z `crypto/rand`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kontrola adresy"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "for _, a := range []string{\"https://vevit.cz/edu\", \"vevit.cz\", \"javascript:alert(1)\"} {\n    u, err := url.Parse(a)\n    ok := err == nil && (u.Scheme == \"http\" || u.Scheme == \"https\") && u.Host != \"\"\n    fmt.Println(a, ok)\n}",
+       "output": "https://vevit.cz/edu true\nvevit.cz false\njavascript:alert(1) false"
+      },
+      {
+       "type": "paragraph",
+       "text": "Bez kontroly by zkracovač přesměroval i na škodlivý odkaz."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "main"
+      },
+      {
+       "type": "code",
+       "language": "go",
+       "code": "func main() {\n    s := &Server{ulozit: NovaPamet()}\n    mux := http.NewServeMux()\n    mux.HandleFunc(\"POST /zkrat\", s.zkrat)\n    mux.HandleFunc(\"GET /{kod}\", s.presmeruj)\n\n    srv := &http.Server{Addr: \":8080\", Handler: mux, ReadTimeout: 5 * time.Second}\n    log.Println(\"běžím na http://localhost:8080\")\n    log.Fatal(srv.ListenAndServe())\n}"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Úložiště (první cvičení) a handlery (druhé).",
+        "Testy přes `httptest`.",
+        "Počítání kliknutí.",
+        "SQLite nebo PostgreSQL přes `database/sql`.",
+        "Dockerfile a nasazení."
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "go-lesson-14-ex-01",
+       "title": "1. Úložiště",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš typ `Pamet` s metodami `Uloz(url string) string` a `Najdi(kod string) (string, error)`. Kódy jsou `k1`, `k2`, … Stejná adresa dostane stejný kód. Neznámý kód vrátí `ErrNenalezeno`. Chraň data zámkem.",
+       "xp": 50,
+       "hint": "Dvě mapy: kód → adresa a adresa → kód.",
+       "starter": "package main\n\nimport (\n    \"errors\"\n    \"fmt\"\n    \"sync\"\n)\n\nvar ErrNenalezeno = errors.New(\"nenalezeno\")\n\ntype Pamet struct {\n    mu sync.Mutex\n}\n\nfunc main() {\n    p := NovaPamet()\n    fmt.Println(p.Uloz(\"https://a.cz\"), p.Uloz(\"https://b.cz\"), p.Uloz(\"https://a.cz\"))\n    fmt.Println(p.Najdi(\"k2\"))\n    _, err := p.Najdi(\"k9\")\n    fmt.Println(errors.Is(err, ErrNenalezeno))\n}",
+       "modelSolution": "package main\n\nimport (\n    \"errors\"\n    \"fmt\"\n    \"sync\"\n)\n\nvar ErrNenalezeno = errors.New(\"nenalezeno\")\n\ntype Pamet struct {\n    mu     sync.Mutex\n    adresy map[string]string\n    kody   map[string]string\n}\n\nfunc NovaPamet() *Pamet {\n    return &Pamet{adresy: map[string]string{}, kody: map[string]string{}}\n}\n\nfunc (p *Pamet) Uloz(url string) string {\n    p.mu.Lock()\n    defer p.mu.Unlock()\n    if kod, ok := p.kody[url]; ok {\n        return kod\n    }\n    kod := fmt.Sprintf(\"k%d\", len(p.adresy)+1)\n    p.adresy[kod] = url\n    p.kody[url] = kod\n    return kod\n}\n\nfunc (p *Pamet) Najdi(kod string) (string, error) {\n    p.mu.Lock()\n    defer p.mu.Unlock()\n    url, ok := p.adresy[kod]\n    if !ok {\n        return \"\", ErrNenalezeno\n    }\n    return url, nil\n}\n\nfunc main() {\n    p := NovaPamet()\n    fmt.Println(p.Uloz(\"https://a.cz\"), p.Uloz(\"https://b.cz\"), p.Uloz(\"https://a.cz\"))\n    fmt.Println(p.Najdi(\"k2\"))\n    _, err := p.Najdi(\"k9\")\n    fmt.Println(errors.Is(err, ErrNenalezeno))\n}",
+       "expectedOutput": "k1 k2 k1\nhttps://b.cz <nil>\ntrue"
+      },
+      {
+       "id": "go-lesson-14-ex-02",
+       "title": "2. Přesměrování",
+       "type": "code",
+       "language": "go",
+       "run": "local",
+       "task": "Napiš handler `presmeruj`. Podle `{kod}` najde adresu v mapě a přesměruje na ni kódem 302, neznámý kód vrátí 404 s textem `nenalezeno`.",
+       "xp": 50,
+       "hint": "`http.Redirect(w, r, adresa, http.StatusFound)`",
+       "starter": "package main\n\nimport (\n    \"fmt\"\n    \"net/http\"\n    \"net/http/httptest\"\n)\n\nvar adresy = map[string]string{\"k1\": \"https://vevit.cz/edu\"}\n\nfunc presmeruj(w http.ResponseWriter, r *http.Request) {\n}\n\nfunc main() {\n    mux := http.NewServeMux()\n    mux.HandleFunc(\"GET /{kod}\", presmeruj)\n    for _, cesta := range []string{\"/k1\", \"/k9\"} {\n        w := httptest.NewRecorder()\n        mux.ServeHTTP(w, httptest.NewRequest(\"GET\", cesta, nil))\n        fmt.Println(w.Code, w.Header().Get(\"Location\"))\n    }\n}",
+       "modelSolution": "package main\n\nimport (\n    \"fmt\"\n    \"net/http\"\n    \"net/http/httptest\"\n)\n\nvar adresy = map[string]string{\"k1\": \"https://vevit.cz/edu\"}\n\nfunc presmeruj(w http.ResponseWriter, r *http.Request) {\n    adresa, ok := adresy[r.PathValue(\"kod\")]\n    if !ok {\n        http.Error(w, \"nenalezeno\", http.StatusNotFound)\n        return\n    }\n    http.Redirect(w, r, adresa, http.StatusFound)\n}\n\nfunc main() {\n    mux := http.NewServeMux()\n    mux.HandleFunc(\"GET /{kod}\", presmeruj)\n    for _, cesta := range []string{\"/k1\", \"/k9\"} {\n        w := httptest.NewRecorder()\n        mux.ServeHTTP(w, httptest.NewRequest(\"GET\", cesta, nil))\n        fmt.Println(w.Code, w.Header().Get(\"Location\"))\n    }\n}",
+       "expectedOutput": "302 https://vevit.cz/edu\n404"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "go-lesson-14-q-1",
+       "question": "Proč potřebuje `Pamet` zámek?",
+       "options": [
+        "Mapy jsou pomalé",
+        "Každý požadavek běží ve vlastní goroutině",
+        "Kvůli JSON"
+       ],
+       "explanation": "Souběžný zápis do mapy by server shodil.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-14-q-2",
+       "question": "Proč skrýt úložiště za rozhraní?",
+       "options": [
+        "Kód je kratší",
+        "Mapu pak vyměníš za databázi a handlery se nezmění",
+        "Go to vyžaduje"
+       ],
+       "explanation": "A v testech použiješ jednoduchou verzi.",
+       "correctIndex": 1
+      },
+      {
+       "id": "go-lesson-14-q-3",
+       "question": "Proč kontrolovat schéma adresy?",
+       "options": [
+        "Kvůli délce",
+        "Prohlížeč neumí `https`",
+        "Jinak by šlo uložit škodlivý odkaz jako `javascript:`"
+       ],
+       "explanation": "Povol jen `http` a `https`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }

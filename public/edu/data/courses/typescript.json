@@ -1,1437 +1,2392 @@
 {
-  "id": "prog-typescript",
-  "slug": "typescript",
-  "title": "TypeScript",
-  "description": "Statické typování pro JavaScript — typy, generika, utility types a produkční vzory.",
-  "longDescription": "TypeScript přidává do JavaScriptu statické typování.",
-  "category": "programovani",
-  "color": "#3178c6",
-  "icon": "FileType",
-  "difficulty": "advanced",
-  "totalXP": 520,
-  "totalLessons": 14,
-  "language": "TypeScript",
-  "chapters": [
+ "id": "prog-typescript",
+ "slug": "typescript",
+ "title": "TypeScript",
+ "description": "Statické typování pro JavaScript — typy, generika, utility types a produkční vzory.",
+ "longDescription": "TypeScript přidává do JavaScriptu statické typování.",
+ "category": "programovani",
+ "color": "#3178c6",
+ "icon": "FileType",
+ "difficulty": "advanced",
+ "totalXP": 520,
+ "totalLessons": 14,
+ "language": "TypeScript",
+ "chapters": [
+  {
+   "id": "typescript-ch1",
+   "slug": "typescript-kapitola-1",
+   "title": "Základy typů",
+   "lessons": [
     {
-      "id": "typescript-ch1",
-      "slug": "typescript-kurz",
-      "title": "Kompletní kurz TypeScript",
-      "lessons": [
+     "id": "typescript-lesson-01",
+     "slug": "typescript-01-proč-typescript",
+     "title": "Proč TypeScript",
+     "description": "Výhody typování, instalace, první .ts soubor",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "TypeScript je JavaScript s **typy**. U proměnných a funkcí řekneš, jaká data čekají, a překladač ohlásí chybu dřív, než program spustíš."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function pozdrav(jmeno: string): string {\n  return `Ahoj, ${jmeno.toUpperCase()}`;\n}\nconsole.log(pozdrav(\"Evo\"));",
+       "output": "Ahoj, EVO"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zápis `jmeno: string` je typová anotace. Kdyby někdo napsal `pozdrav(42)`, editor to hned podtrhne: číslo nemá `toUpperCase`. V čistém JavaScriptu by chyba vyskočila až uživateli."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Co tím získáš"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "překlepy a zapomenuté hodnoty najdeš při psaní",
+        "editor napovídá vlastnosti a parametry",
+        "typy slouží jako dokumentace, která nezastará",
+        "přejmenování ve velkém projektu je bezpečné"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jak se spouští"
+      },
+      {
+       "type": "paragraph",
+       "text": "Prohlížeč TypeScriptu nerozumí. Překladač `tsc` typy zkontroluje a **odstraní**, zbyde JavaScript."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "npm init -y\nnpm install --save-dev typescript\nnpx tsc --init\nnpx tsc\nnode app.js"
+      },
+      {
+       "type": "paragraph",
+       "text": "Soubory mají příponu `.ts`. V nových projektech překlad řeší nástroje jako Vite. Node.js od verze 23.6 umí jednoduché soubory `.ts` spustit přímo, typy ale nekontroluje."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Typy existují jen při překladu. Data ze serveru za běhu nikdo nezkontroluje, to musíš udělat sám."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "V tomhle kurzu běží překladač přímo v prohlížeči. Chyby typů uvidíš po stisku tlačítka Spustit."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-01-ex-01",
+       "title": "Doplň typy",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Funkce počítá obsah obdélníku. Doplň typy parametrů i výsledku, ať překladač přestane hlásit chybu.",
+       "xp": 10,
+       "hint": "Čísla mají typ `number`. Typ výsledku se píše za závorku s parametry.",
+       "starter": "function obsah(a, b) {\n  return a * b;\n}\nconsole.log(obsah(3, 4));",
+       "modelSolution": "function obsah(a: number, b: number): number {\n  return a * b;\n}\nconsole.log(obsah(3, 4));",
+       "tests": [
         {
-          "id": "typescript-lesson-01",
-          "slug": "typescript-01-proč-typescript",
-          "title": "Proč TypeScript",
-          "description": "Výhody typování, instalace, první .ts soubor",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proč TypeScript"
-            },
-            {
-              "type": "paragraph",
-              "text": "Výhody typování, instalace, první .ts soubor"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proč TypeScript'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Proč TypeScript\n# Zde bude váš kód...\nprint('Začínáme s Proč TypeScript!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-01-ex-01",
-              "title": "Cvičení: Proč TypeScript",
-              "type": "code",
-              "task": "Převeď 5 JS funkcí na TS.",
-              "description": "TypeScript přidává typovou bezpečnost do JavaScriptu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proč TypeScript\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proč TypeScript'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proč typescript.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proč TypeScript' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
+         "name": "Počítá obsah",
+         "code": "eq(obsah(5, 6), 30);"
         },
         {
-          "id": "typescript-lesson-02",
-          "slug": "typescript-02-základní-typy",
-          "title": "Základní typy",
-          "description": "string, number, boolean, array, tuple, enum",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Základní typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "string, number, boolean, array, tuple, enum"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Základní typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Základní typy\n# Zde bude váš kód...\nprint('Začínáme s Základní typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-02-ex-01",
-              "title": "Cvičení: Základní typy",
-              "type": "code",
-              "task": "Typuj objektovou knihovnu.",
-              "description": "Typy pomáhají chytit chyby dříve.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Základní typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Základní typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti základní typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Základní typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
+         "name": "Text odmítne",
+         "code": "obsah(\"5\", 6);",
+         "typeError": true
         },
         {
-          "id": "typescript-lesson-03",
-          "slug": "typescript-03-funkce-a-typy",
-          "title": "Funkce a typy",
-          "description": "Parametry, návratové typy, optional, default",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Funkce a typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Parametry, návratové typy, optional, default"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Funkce a typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Funkce a typy\n# Zde bude váš kód...\nprint('Začínáme s Funkce a typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-03-ex-01",
-              "title": "Cvičení: Funkce a typy",
-              "type": "code",
-              "task": "API wrapper s plnou typovou bezpečností.",
-              "description": "Typování funkcí zvyšuje spolehlivost.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Funkce a typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Funkce a typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti funkce a typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Funkce a typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-04",
-          "slug": "typescript-04-objekty-a-interface",
-          "title": "Objekty a interface",
-          "description": "interface, type, readonly, optional props",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Objekty a interface"
-            },
-            {
-              "type": "paragraph",
-              "text": "interface, type, readonly, optional props"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Objekty a interface'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Objekty a interface\n# Zde bude váš kód...\nprint('Začínáme s Objekty a interface!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-04-ex-01",
-              "title": "Cvičení: Objekty a interface",
-              "type": "code",
-              "task": "Definuj typy pro REST API odpovědi.",
-              "description": "Interface definuje tvar objektů.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Objekty a interface\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Objekty a interface'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti objekty a interface.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Objekty a interface' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-05",
-          "slug": "typescript-05-unie-a-průniky",
-          "title": "Unie a průniky",
-          "description": "Union, intersection, literal types",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Unie a průniky"
-            },
-            {
-              "type": "paragraph",
-              "text": "Union, intersection, literal types"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Unie a průniky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Unie a průniky\n# Zde bude váš kód...\nprint('Začínáme s Unie a průniky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-05-ex-01",
-              "title": "Cvičení: Unie a průniky",
-              "type": "code",
-              "task": "Stavový systém: loading | success | error.",
-              "description": "Union typy umožňují flexibilní modelování stavů.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Unie a průniky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Unie a průniky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti unie a průniky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Unie a průniky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-06",
-          "slug": "typescript-06-třídy-a-oop",
-          "title": "Třídy a OOP",
-          "description": "class, implements, access modifiers, abstract",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Třídy a OOP"
-            },
-            {
-              "type": "paragraph",
-              "text": "class, implements, access modifiers, abstract"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Třídy a OOP'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Třídy a OOP\n# Zde bude váš kód...\nprint('Začínáme s Třídy a OOP!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-06-ex-01",
-              "title": "Cvičení: Třídy a OOP",
-              "type": "code",
-              "task": "Přepiš JS třídy s plným typováním.",
-              "description": "TypeScript rozšiřuje OOP o typovou bezpečnost.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Třídy a OOP\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Třídy a OOP'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti třídy a oop.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Třídy a OOP' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-07",
-          "slug": "typescript-07-generika",
-          "title": "Generika",
-          "description": "Generic functions, constraints, defaults",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Generika"
-            },
-            {
-              "type": "paragraph",
-              "text": "Generic functions, constraints, defaults"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Generika'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 45 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Generika\n# Zde bude váš kód...\nprint('Začínáme s Generika!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-07-ex-01",
-              "title": "Cvičení: Generika",
-              "type": "code",
-              "task": "Generic fetch funkce pro libovolný endpoint.",
-              "description": "Generika umožňují psát univerzální kód.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Generika\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 45,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Generika'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti generika.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Generika' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 45,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-08",
-          "slug": "typescript-08-utility-types",
-          "title": "Utility types",
-          "description": "Partial, Required, Pick, Omit, Record",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Utility types"
-            },
-            {
-              "type": "paragraph",
-              "text": "Partial, Required, Pick, Omit, Record"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Utility types'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Utility types\n# Zde bude váš kód...\nprint('Začínáme s Utility types!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-08-ex-01",
-              "title": "Cvičení: Utility types",
-              "type": "code",
-              "task": "Transformace API typů pomocí utility.",
-              "description": "Utility types šetří psaní boilerplate.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Utility types\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Utility types'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti utility types.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Utility types' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-09",
-          "slug": "typescript-09-pokročilé-typy",
-          "title": "Pokročilé typy",
-          "description": "Mapped types, conditional types, infer",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Pokročilé typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Mapped types, conditional types, infer"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Pokročilé typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 45 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Pokročilé typy\n# Zde bude váš kód...\nprint('Začínáme s Pokročilé typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-09-ex-01",
-              "title": "Cvičení: Pokročilé typy",
-              "type": "code",
-              "task": "Auto-generované CRUD typy z entity.",
-              "description": "Pokročilé typy otevírají nové možnosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Pokročilé typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 45,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Pokročilé typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti pokročilé typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Pokročilé typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 45,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-10",
-          "slug": "typescript-10-type-guards",
-          "title": "Type guards",
-          "description": "typeof, instanceof, in, custom guards",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Type guards"
-            },
-            {
-              "type": "paragraph",
-              "text": "typeof, instanceof, in, custom guards"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Type guards'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Type guards\n# Zde bude váš kód...\nprint('Začínáme s Type guards!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-10-ex-01",
-              "title": "Cvičení: Type guards",
-              "type": "code",
-              "task": "Bezpečné zpracování union typů.",
-              "description": "Type guards zúžují typy za běhu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Type guards\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Type guards'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti type guards.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Type guards' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-11",
-          "slug": "typescript-11-decorátory",
-          "title": "Decorátory",
-          "description": "Class, method, property decorators",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Decorátory"
-            },
-            {
-              "type": "paragraph",
-              "text": "Class, method, property decorators"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Decorátory'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Decorátory\n# Zde bude váš kód...\nprint('Začínáme s Decorátory!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-11-ex-01",
-              "title": "Cvičení: Decorátory",
-              "type": "code",
-              "task": "@log, @validate, @memoize dekorátory.",
-              "description": "Decorátory rozšiřují chování tříd.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Decorátory\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Decorátory'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti decorátory.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Decorátory' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-12",
-          "slug": "typescript-12-namespaces-a-moduly",
-          "title": "Namespaces a moduly",
-          "description": "namespace, export, import, barrel",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Namespaces a moduly"
-            },
-            {
-              "type": "paragraph",
-              "text": "namespace, export, import, barrel"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Namespaces a moduly'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Namespaces a moduly\n# Zde bude váš kód...\nprint('Začínáme s Namespaces a moduly!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-12-ex-01",
-              "title": "Cvičení: Namespaces a moduly",
-              "type": "code",
-              "task": "Struktura enterprise projektu.",
-              "description": "Moduly organizují velké projekty.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Namespaces a moduly\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Namespaces a moduly'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti namespaces a moduly.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Namespaces a moduly' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-13",
-          "slug": "typescript-13-configurace",
-          "title": "Configurace",
-          "description": "tsconfig.json, strict mode, paths",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Configurace"
-            },
-            {
-              "type": "paragraph",
-              "text": "tsconfig.json, strict mode, paths"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Configurace'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Configurace\n# Zde bude váš kód...\nprint('Začínáme s Configurace!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-13-ex-01",
-              "title": "Cvičení: Configurace",
-              "type": "code",
-              "task": "Nastav projekt s absolutními importy.",
-              "description": "Správná konfigurace je klíčová.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Configurace\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Configurace'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti configurace.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Configurace' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "typescript-lesson-14",
-          "slug": "typescript-14-malý-projekt",
-          "title": "Malý projekt",
-          "description": "Typed REST API client",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "Typed REST API client"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "typescript",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "typescript-lesson-14-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Kompletní API klient s generickými typy.",
-              "description": "Projekt integruje všechny TypeScript dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-typescript-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
+         "name": "Výsledek je číslo",
+         "code": "const vysledek: number = obsah(1, 2);",
+         "typeOk": true
         }
-      ]
+       ]
+      },
+      {
+       "id": "typescript-lesson-01-ex-02",
+       "title": "Najdi chybu",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Překladač odmítá program kvůli dvěma chybám. Oprav volání i překlep, definici funkce neměň.",
+       "xp": 15,
+       "hint": "Druhý parametr má být číslo. Vlastnost textu je `length`.",
+       "starter": "function zkrat(text: string, delka: number): string {\n  return text.slice(0, delka);\n}\nconst nazev = \"TypeScript\";\nconsole.log(zkrat(nazev, \"4\"));\nconsole.log(nazev.lenght);",
+       "modelSolution": "function zkrat(text: string, delka: number): string {\n  return text.slice(0, delka);\n}\nconst nazev = \"TypeScript\";\nconsole.log(zkrat(nazev, 4));\nconsole.log(nazev.length);",
+       "tests": [
+        {
+         "name": "Vypíše zkrácený text a délku",
+         "code": "eq(logs, [\"Type\", \"10\"]);"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-01-q-1",
+       "question": "Kdy TypeScript hlídá typy?",
+       "options": [
+        "Při překladu a psaní v editoru",
+        "Při běhu v prohlížeči",
+        "Při stahování stránky"
+       ],
+       "explanation": "Ve výsledném JavaScriptu už žádné typy nejsou.",
+       "correctIndex": 0
+      },
+      {
+       "id": "typescript-lesson-01-q-2",
+       "question": "Co spustí prohlížeč?",
+       "options": [
+        "Soubor `.ts`",
+        "Obojí",
+        "Přeložený JavaScript"
+       ],
+       "explanation": "Typy odstraní `tsc` nebo nástroj jako Vite.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-01-q-3",
+       "question": "Je platný JavaScript i platným zápisem TypeScriptu?",
+       "options": [
+        "Ne, je to jiný jazyk",
+        "Jen bez funkcí",
+        "Ano, TypeScript k němu typy přidává"
+       ],
+       "explanation": "Kontrola typů ale může v takovém kódu najít chyby.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "typescript-lesson-02",
+     "slug": "typescript-02-základní-typy",
+     "title": "Základní typy",
+     "description": "string, number, boolean, array, tuple, enum",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "const jmeno: string = \"Eva\";\nconst vek: number = 16;\nconst aktivni: boolean = true;\nconst znamky: number[] = [1, 2, 1];\nconsole.log(jmeno, vek, aktivni, znamky);",
+       "output": "Eva 16 true [ 1, 2, 1 ]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Typ často psát nemusíš. TypeScript ho **odvodí** z hodnoty:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "let pocet = 5; // number\nconst mesta = [\"Brno\", \"Praha\"]; // string[]\nconsole.log(pocet + 1, mesta.map((m) => m.length));",
+       "output": "6 [ 4, 5 ]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Anotuj parametry funkcí a prázdná pole, u ostatního nech odvození pracovat."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tuple"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pole s pevným počtem a typy prvků:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "const bod: [number, number] = [50.1, 14.4];\nconst [sirka, delka] = bod;\nconst zaznam: [jmeno: string, body: number] = [\"Eva\", 87];\nconsole.log(sirka, delka, zaznam[0]);",
+       "output": "50.1 14.4 Eva"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Enum"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pojmenovaná sada hodnot:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "enum Stav {\n  Nova = \"nova\",\n  Hotova = \"hotova\",\n}\nconst s: Stav = Stav.Nova;\nconsole.log(s);",
+       "output": "nova"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dnes se místo něj častěji používá sjednocení textů `\"nova\" | \"hotova\"`, poznáš ho v lekci o uniích. Je kratší a po překladu po něm nic nezbude."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zvláštní typy"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`null` a `undefined` jsou samostatné typy. Hodnota, která může chybět, je `string | null`.",
+        "`any` kontrolu vypne. Vyhni se mu.",
+        "`unknown` je „nevím co“. Než hodnotu použiješ, musíš typ ověřit.",
+        "`void` funkce nic nevrací."
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`any` je nakažlivé: co z něj vypočítáš, je taky `any`. Když typ neznáš, použij `unknown`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-02-ex-01",
+       "title": "Správné typy",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Proměnným doplň přesné typy místo `any`: souřadnice jsou dvojice čísel, štítky pole textů a poznámka text nebo `null`.",
+       "xp": 10,
+       "hint": "`[number, number]`, `string[]` a `string | null`.",
+       "starter": "let pozice: any = [10, 20];\nlet stitky: any = [\"nové\", \"akce\"];\nlet poznamka: any = null;",
+       "modelSolution": "let pozice: [number, number] = [10, 20];\nlet stitky: string[] = [\"nové\", \"akce\"];\nlet poznamka: string | null = null;",
+       "tests": [
+        {
+         "name": "Tři souřadnice odmítne",
+         "code": "pozice = [1, 2, 3];",
+         "typeError": true
+        },
+        {
+         "name": "Číslo mezi štítky odmítne",
+         "code": "stitky.push(5);",
+         "typeError": true
+        },
+        {
+         "name": "Číselnou poznámku odmítne",
+         "code": "poznamka = 5;",
+         "typeError": true
+        },
+        {
+         "name": "Správné hodnoty projdou",
+         "code": "pozice = [0, 0]; stitky.push(\"x\"); poznamka = \"text\";",
+         "typeOk": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-02-ex-02",
+       "title": "Průměr",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš funkci `prumer`, která vezme pole čísel a vrátí jejich průměr, nebo `null` pro prázdné pole. Uveď typ parametru i výsledku.",
+       "xp": 15,
+       "hint": "Výsledek má typ `number | null`.",
+       "starter": "function prumer(cisla: any) {\n  return cisla.reduce((a: number, b: number) => a + b, 0) / cisla.length;\n}",
+       "modelSolution": "function prumer(cisla: number[]): number | null {\n  if (cisla.length === 0) return null;\n  return cisla.reduce((a, b) => a + b, 0) / cisla.length;\n}",
+       "tests": [
+        {
+         "name": "Průměr",
+         "code": "eq(prumer([1, 2, 6]), 3);"
+        },
+        {
+         "name": "Prázdné pole",
+         "code": "eq(prumer([]), null);"
+        },
+        {
+         "name": "Pole textů odmítne",
+         "code": "prumer([\"1\"]);",
+         "typeError": true
+        },
+        {
+         "name": "Výsledek může být null",
+         "code": "const x: number = prumer([1]);",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-02-q-1",
+       "question": "Jaký typ má `const x = \"ahoj\"` bez anotace?",
+       "options": [
+        "Žádný, je to chyba",
+        "TypeScript ho odvodí z hodnoty",
+        "`any`"
+       ],
+       "explanation": "U `let` by odvodil `string`, u `const` dokonce přesně `\"ahoj\"`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-02-q-2",
+       "question": "Čím se liší `unknown` od `any`?",
+       "options": [
+        "Hodnotu `unknown` musíš před použitím ověřit",
+        "Ničím",
+        "`unknown` je jen pro čísla"
+       ],
+       "explanation": "`any` kontrolu úplně vypne.",
+       "correctIndex": 0
+      },
+      {
+       "id": "typescript-lesson-02-q-3",
+       "question": "Co je tuple?",
+       "options": [
+        "Neměnný objekt",
+        "Druh smyčky",
+        "Pole s daným počtem prvků a typem každého z nich"
+       ],
+       "explanation": "Například `[string, number]`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "typescript-lesson-03",
+     "slug": "typescript-03-funkce-a-typy",
+     "title": "Funkce a typy",
+     "description": "Parametry, návratové typy, optional, default",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function cena(zaklad: number, dph: number = 21, mena?: string): string {\n  const celkem = zaklad * (1 + dph / 100);\n  return `${celkem.toFixed(0)} ${mena ?? \"Kč\"}`;\n}\nconsole.log(cena(100), cena(100, 12), cena(100, 21, \"€\"));",
+       "output": "121 Kč 112 Kč 121 €"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`dph = 21`: výchozí hodnota, typ si TypeScript odvodí",
+        "`mena?`: nepovinný parametr, uvnitř má typ `string | undefined`"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Nepovinné parametry stojí až za povinnými."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Funkce jako hodnota"
+      },
+      {
+       "type": "paragraph",
+       "text": "Typ funkce se píše šipkou:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Operace = (a: number, b: number) => number;\n\nconst secti: Operace = (a, b) => a + b;\nfunction pouzij(op: Operace, x: number, y: number): number {\n  return op(x, y);\n}\nconsole.log(pouzij(secti, 2, 3), pouzij((a, b) => a ** b, 2, 3));",
+       "output": "5 8"
+      },
+      {
+       "type": "paragraph",
+       "text": "U `secti` typy parametrů psát nemusíš, znají se z `Operace`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Libovolný počet argumentů"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function spoj(oddelovac: string, ...casti: string[]): string {\n  return casti.join(oddelovac);\n}\nconsole.log(spoj(\"-\", \"a\", \"b\", \"c\"));",
+       "output": "a-b-c"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návratový typ"
+      },
+      {
+       "type": "paragraph",
+       "text": "TypeScript ho odvodí, ale u veřejných funkcí ho napiš. Chyba se pak ukáže uvnitř funkce, ne na deseti místech, kde ji voláš. `void` znamená, že výsledek nemá smysl číst."
+      },
+      {
+       "type": "paragraph",
+       "text": "**Přetížení** umožní, aby typ výsledku závisel na typu vstupu. Nejdřív vypíšeš varianty, pak společné tělo:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function dvakrat(x: number): number;\nfunction dvakrat(x: string): string;\nfunction dvakrat(x: number | string) {\n  return typeof x === \"number\" ? x * 2 : x + x;\n}\nconsole.log(dvakrat(4), dvakrat(\"ha\"));",
+       "output": "8 haha"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-03-ex-01",
+       "title": "Uvítání",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš `uvitani(jmeno, osloveni)`. Oslovení je nepovinné, bez něj vrátí `Dobrý den, Eva`, s ním `Dobrý den, paní Eva`.",
+       "xp": 15,
+       "hint": "Nepovinný parametr má za jménem otazník.",
+       "starter": "function uvitani(jmeno: string, osloveni: string): string {\n  return `Dobrý den, ${osloveni} ${jmeno}`;\n}",
+       "modelSolution": "function uvitani(jmeno: string, osloveni?: string): string {\n  return osloveni ? `Dobrý den, ${osloveni} ${jmeno}` : `Dobrý den, ${jmeno}`;\n}",
+       "tests": [
+        {
+         "name": "Bez oslovení",
+         "code": "eq(uvitani(\"Eva\"), \"Dobrý den, Eva\");"
+        },
+        {
+         "name": "S oslovením",
+         "code": "eq(uvitani(\"Eva\", \"paní\"), \"Dobrý den, paní Eva\");"
+        },
+        {
+         "name": "Druhý argument jde vynechat",
+         "code": "uvitani(\"Jan\");",
+         "typeOk": true
+        },
+        {
+         "name": "Jméno vynechat nejde",
+         "code": "uvitani();",
+         "typeError": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-03-ex-02",
+       "title": "Typ callbacku",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš `opakuj(kolikrat, akce)`. Zavolá `akce` s pořadím 0, 1, 2… a vrátí pole výsledků. Callback bere číslo a vrací text.",
+       "xp": 15,
+       "hint": "Parametr: `akce: (i: number) => string`.",
+       "starter": "function opakuj(kolikrat: number, akce: any): string[] {\n  return [akce(0)];\n}",
+       "modelSolution": "function opakuj(kolikrat: number, akce: (i: number) => string): string[] {\n  const vysledky: string[] = [];\n  for (let i = 0; i < kolikrat; i++) {\n    vysledky.push(akce(i));\n  }\n  return vysledky;\n}",
+       "tests": [
+        {
+         "name": "Posbírá výsledky",
+         "code": "eq(opakuj(3, (i) => `č. ${i}`), [\"č. 0\", \"č. 1\", \"č. 2\"]);"
+        },
+        {
+         "name": "Nulakrát",
+         "code": "eq(opakuj(0, () => \"x\"), []);"
+        },
+        {
+         "name": "Callback musí vracet text",
+         "code": "opakuj(2, (i: number) => i);",
+         "typeError": true
+        },
+        {
+         "name": "Callback dostává číslo",
+         "code": "opakuj(2, (i: string) => i);",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-03-q-1",
+       "question": "Jaký typ má uvnitř funkce parametr `mena?: string`?",
+       "options": [
+        "`null`",
+        "`string | undefined`",
+        "`string`"
+       ],
+       "explanation": "Volající ho mohl vynechat.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-03-q-2",
+       "question": "Co znamená návratový typ `void`?",
+       "options": [
+        "Funkce vrací `null`",
+        "Funkce nikdy neskončí",
+        "Výsledek funkce se nemá používat"
+       ],
+       "explanation": "Funkce, která nikdy neskončí normálně, má typ `never`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-03-q-3",
+       "question": "Jak zapíšeš typ funkce, která bere text a vrací číslo?",
+       "options": [
+        "`string: number`",
+        "`function<string, number>`",
+        "`(s: string) => number`"
+       ],
+       "explanation": "Jméno parametru je povinné, ale na něm nezáleží.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "typescript-lesson-04",
+     "slug": "typescript-04-objekty-a-interface",
+     "title": "Objekty a interface",
+     "description": "interface, type, readonly, optional props",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Tvar objektu popisuje `interface`:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface Produkt {\n  readonly id: number;\n  nazev: string;\n  cena: number;\n  popis?: string;\n}\n\nconst pero: Produkt = { id: 1, nazev: \"Pero\", cena: 45 };\npero.cena = 50;\nconsole.log(pero.nazev, pero.cena, pero.popis ?? \"bez popisu\");",
+       "output": "Pero 50 bez popisu"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`popis?` může chybět",
+        "`readonly` jde nastavit jen při vytvoření. Hlídá to překladač, za běhu ne."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Když zapomeneš povinnou vlastnost nebo přidáš neznámou, překladač to ohlásí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rozšíření"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface Osoba {\n  jmeno: string;\n}\ninterface Zak extends Osoba {\n  trida: string;\n}\nconst eva: Zak = { jmeno: \"Eva\", trida: \"2.B\" };\nconsole.log(eva.jmeno, eva.trida);",
+       "output": "Eva 2.B"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "type, nebo interface?"
+      },
+      {
+       "type": "paragraph",
+       "text": "`type` pojmenuje **jakýkoli** typ, nejen objekt:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Id = number | string;\ntype Bod = { x: number; y: number };"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pro objekty jsou skoro rovnocenné. Obvyklá volba: `interface` pro objekty a třídy, `type` pro všechno ostatní. Hlavně buď důsledný."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Záleží na tvaru, ne na jménu"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface MaJmeno {\n  jmeno: string;\n}\nfunction vypis(x: MaJmeno) {\n  console.log(x.jmeno);\n}\nconst pes = { jmeno: \"Rek\", vek: 3 };\nvypis(pes);",
+       "output": "Rek"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pes o rozhraní `MaJmeno` neví, ale tvar mu odpovídá. Říká se tomu strukturální typování."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Slovník"
+      },
+      {
+       "type": "paragraph",
+       "text": "Objekt s předem neznámými klíči: `Record<string, number>`, nebo delší zápis `{ [klic: string]: number }`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-04-ex-01",
+       "title": "Popiš knihu",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Vytvoř rozhraní `Kniha`: neměnné `isbn` (text), `nazev`, `stran` (číslo) a nepovinné `hodnoceni` (číslo). Funkci `popis` doplň typ parametru.",
+       "xp": 15,
+       "hint": "`readonly isbn: string;` a `hodnoceni?: number;`",
+       "starter": "interface Kniha {\n}\n\nfunction popis(k: any): string {\n  return `${k.nazev} (${k.stran} s.)`;\n}",
+       "modelSolution": "interface Kniha {\n  readonly isbn: string;\n  nazev: string;\n  stran: number;\n  hodnoceni?: number;\n}\n\nfunction popis(k: Kniha): string {\n  return `${k.nazev} (${k.stran} s.)`;\n}",
+       "tests": [
+        {
+         "name": "Popis knihy",
+         "code": "eq(popis({ isbn: \"1\", nazev: \"Babička\", stran: 200 }), \"Babička (200 s.)\");"
+        },
+        {
+         "name": "Hodnocení je nepovinné",
+         "code": "const k1: Kniha = { isbn: \"1\", nazev: \"A\", stran: 1 }; const k2: Kniha = { isbn: \"1\", nazev: \"A\", stran: 1, hodnoceni: 5 };",
+         "typeOk": true
+        },
+        {
+         "name": "ISBN nejde změnit",
+         "code": "const k3: Kniha = { isbn: \"1\", nazev: \"A\", stran: 1 }; k3.isbn = \"2\";",
+         "typeError": true
+        },
+        {
+         "name": "Název je povinný",
+         "code": "popis({ isbn: \"1\", stran: 1 });",
+         "typeError": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-04-ex-02",
+       "title": "Rozšířené rozhraní",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Z `Zprava` odvoď `ObrazkovaZprava`, která má navíc `url` a nepovinný `popisek`. Funkce `nahled` vrátí popisek, a když chybí, `obrázek od AUTOR`.",
+       "xp": 15,
+       "hint": "`interface ObrazkovaZprava extends Zprava { … }`",
+       "starter": "interface Zprava {\n  autor: string;\n  cas: number;\n}\n\nfunction nahled(z: Zprava): string {\n  return `obrázek od ${z.autor}`;\n}",
+       "modelSolution": "interface Zprava {\n  autor: string;\n  cas: number;\n}\n\ninterface ObrazkovaZprava extends Zprava {\n  url: string;\n  popisek?: string;\n}\n\nfunction nahled(z: ObrazkovaZprava): string {\n  return z.popisek ?? `obrázek od ${z.autor}`;\n}",
+       "tests": [
+        {
+         "name": "S popiskem i bez",
+         "code": "eq(nahled({ autor: \"Eva\", cas: 1, url: \"a.png\", popisek: \"Pes\" }), \"Pes\");\neq(nahled({ autor: \"Eva\", cas: 1, url: \"a.png\" }), \"obrázek od Eva\");"
+        },
+        {
+         "name": "Obrázková zpráva je i zpráva",
+         "code": "const o: ObrazkovaZprava = { autor: \"E\", cas: 1, url: \"x\" }; const zp: Zprava = o;",
+         "typeOk": true
+        },
+        {
+         "name": "Adresa je povinná",
+         "code": "nahled({ autor: \"Eva\", cas: 1 });",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-04-q-1",
+       "question": "Co znamená `readonly`?",
+       "options": [
+        "Objekt je za běhu zmrazený",
+        "Vlastnost jde nastavit jen při vytvoření objektu",
+        "Vlastnost je tajná"
+       ],
+       "explanation": "Za běhu objekt chrání až `Object.freeze`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-04-q-2",
+       "question": "Co umí `type` a `interface` ne?",
+       "options": [
+        "Pojmenovat unii, třeba `number | string`",
+        "Nepovinné vlastnosti",
+        "Popsat objekt"
+       ],
+       "explanation": "Rozhraní popisuje jen tvar objektů a funkcí.",
+       "correctIndex": 0
+      },
+      {
+       "id": "typescript-lesson-04-q-3",
+       "question": "Musí objekt říct, že rozhraní splňuje?",
+       "options": [
+        "Ano, přes `implements`",
+        "Jen u tříd",
+        "Ne, stačí odpovídající tvar"
+       ],
+       "explanation": "TypeScript porovnává strukturu, ne jména.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "typescript-lesson-05",
+     "slug": "typescript-05-unie-a-průniky",
+     "title": "Unie a průniky",
+     "description": "Union, intersection, literal types",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Unie** říká „jedno z toho“, píše se svislítkem."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Velikost = \"S\" | \"M\" | \"L\";\n\nfunction cenaPotisku(v: Velikost): number {\n  return v === \"L\" ? 120 : 100;\n}\nconsole.log(cenaPotisku(\"L\"), cenaPotisku(\"S\"));",
+       "output": "120 100"
+      },
+      {
+       "type": "paragraph",
+       "text": "Typu `\"S\"` se říká **literální**: jediná povolená hodnota. Překlep `\"XL\"` editor odmítne a správné možnosti sám nabídne."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zúžení"
+      },
+      {
+       "type": "paragraph",
+       "text": "S unií `number | string` smíš dělat jen to, co umí obě možnosti. Po kontrole typu ale TypeScript ví, co přesně máš:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function delka(x: string | number): number {\n  if (typeof x === \"string\") return x.length;\n  return String(x).length;\n}\nconsole.log(delka(\"ahoj\"), delka(12345));",
+       "output": "4 5"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rozlišená unie"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nejužitečnější vzor v TypeScriptu. Varianty mají společnou vlastnost s jinou hodnotou:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Stav =\n  | { typ: \"nacita\" }\n  | { typ: \"hotovo\"; data: string[] }\n  | { typ: \"chyba\"; zprava: string };\n\nfunction ukaz(s: Stav): string {\n  switch (s.typ) {\n    case \"nacita\":\n      return \"Načítám…\";\n    case \"hotovo\":\n      return `${s.data.length} položek`;\n    case \"chyba\":\n      return `Chyba: ${s.zprava}`;\n  }\n}\nconsole.log(ukaz({ typ: \"hotovo\", data: [\"a\", \"b\"] }));\nconsole.log(ukaz({ typ: \"chyba\", zprava: \"offline\" }));",
+       "output": "2 položek\nChyba: offline"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nesmyslný stav „chyba i data zároveň“ ani nejde zapsat. A když přidáš čtvrtou variantu, překladač ukáže, kde ji zapomněl `switch` ošetřit."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Průnik"
+      },
+      {
+       "type": "paragraph",
+       "text": "`&` spojí typy dohromady, objekt musí splnit všechny:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type SCasem = { vytvoreno: number };\ntype Clanek = { nadpis: string } & SCasem;\nconst c: Clanek = { nadpis: \"Ahoj\", vytvoreno: 2027 };\nconsole.log(c);",
+       "output": "{ nadpis: \"Ahoj\", vytvoreno: 2027 }"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-05-ex-01",
+       "title": "Semafor",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Vytvoř typ `Barva` s hodnotami `\"červená\"`, `\"oranžová\"`, `\"zelená\"` a funkci `dalsi(b)`, která vrátí následující barvu: červená → zelená → oranžová → červená.",
+       "xp": 15,
+       "hint": "Unie literálů: `type Barva = \"červená\" | …`. Funkce bere i vrací `Barva`.",
+       "starter": "type Barva = string;\n\nfunction dalsi(b: Barva): Barva {\n  return b;\n}",
+       "modelSolution": "type Barva = \"červená\" | \"oranžová\" | \"zelená\";\n\nfunction dalsi(b: Barva): Barva {\n  if (b === \"červená\") return \"zelená\";\n  if (b === \"zelená\") return \"oranžová\";\n  return \"červená\";\n}",
+       "tests": [
+        {
+         "name": "Celý cyklus",
+         "code": "eq([dalsi(\"červená\"), dalsi(\"zelená\"), dalsi(\"oranžová\")], [\"zelená\", \"oranžová\", \"červená\"]);"
+        },
+        {
+         "name": "Modrá neexistuje",
+         "code": "dalsi(\"modrá\");",
+         "typeError": true
+        },
+        {
+         "name": "Volání jde řetězit",
+         "code": "dalsi(dalsi(\"zelená\"));",
+         "typeOk": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-05-ex-02",
+       "title": "Obsah tvarů",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Vytvoř rozlišenou unii `Tvar`: `{ druh: \"kruh\", polomer }` nebo `{ druh: \"obdelnik\", a, b }`. Funkce `obsah` vrátí obsah tvaru.",
+       "xp": 15,
+       "hint": "Rozhoduj přes `switch (t.druh)`. V každé větvi TypeScript ví, které vlastnosti existují.",
+       "starter": "type Tvar = { druh: string; polomer?: number; a?: number; b?: number };\n\nfunction obsah(t: Tvar): number {\n  return 0;\n}",
+       "modelSolution": "type Tvar =\n  | { druh: \"kruh\"; polomer: number }\n  | { druh: \"obdelnik\"; a: number; b: number };\n\nfunction obsah(t: Tvar): number {\n  switch (t.druh) {\n    case \"kruh\":\n      return Math.PI * t.polomer ** 2;\n    case \"obdelnik\":\n      return t.a * t.b;\n  }\n}",
+       "tests": [
+        {
+         "name": "Obdélník a kruh",
+         "code": "eq(obsah({ druh: \"obdelnik\", a: 3, b: 4 }), 12); eq(obsah({ druh: \"kruh\", polomer: 1 }).toFixed(3), \"3.142\");"
+        },
+        {
+         "name": "Kruh bez poloměru",
+         "code": "obsah({ druh: \"kruh\" });",
+         "typeError": true
+        },
+        {
+         "name": "Kruh se stranou",
+         "code": "obsah({ druh: \"kruh\", a: 1, b: 2 });",
+         "typeError": true
+        },
+        {
+         "name": "Neznámý druh",
+         "code": "obsah({ druh: \"hvězda\" });",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-05-q-1",
+       "question": "Co znamená `string | number`?",
+       "options": [
+        "Číslo zapsané jako text",
+        "Text a číslo zároveň",
+        "Text, nebo číslo"
+       ],
+       "explanation": "„Obojí zároveň“ vyjadřuje průnik `&`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-05-q-2",
+       "question": "K čemu je společná vlastnost `typ` v rozlišené unii?",
+       "options": [
+        "TypeScript podle ní pozná, o kterou variantu jde",
+        "Je povinná v každém objektu",
+        "Ke zrychlení"
+       ],
+       "explanation": "Po kontrole `s.typ === \"chyba\"` smíš číst `s.zprava`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "typescript-lesson-05-q-3",
+       "question": "Co je literální typ?",
+       "options": [
+        "Typ s jedinou konkrétní hodnotou, třeba `\"S\"`",
+        "Typ pro šablony",
+        "Dlouhý text"
+       ],
+       "explanation": "Spojením literálů přes `|` vznikne výčet povolených hodnot.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "typescript-ch2",
+   "slug": "typescript-kapitola-2",
+   "title": "Objekty a obecné typy",
+   "lessons": [
+    {
+     "id": "typescript-lesson-06",
+     "slug": "typescript-06-třídy-a-oop",
+     "title": "Třídy a OOP",
+     "description": "class, implements, access modifiers, abstract",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Vlastnosti třídy se deklarují i s typem a můžeš určit, kdo na ně smí."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "class Ucet {\n  private zustatek = 0;\n\n  constructor(public readonly majitel: string) {}\n\n  vloz(kc: number): void {\n    if (kc <= 0) throw new RangeError(\"Vklad musí být kladný\");\n    this.zustatek += kc;\n  }\n  stav(): number {\n    return this.zustatek;\n  }\n}\nconst u = new Ucet(\"Eva\");\nu.vloz(500);\nconsole.log(u.majitel, u.stav());",
+       "output": "Eva 500"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`public`: přístupné všude (výchozí)",
+        "`private`: jen uvnitř třídy",
+        "`protected`: i v potomcích"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Slovo `public` přímo v parametru konstruktoru vytvoří vlastnost a rovnou ji naplní."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`private` hlídá jen překladač. Skutečně nedostupná je až vlastnost s mřížkou: `#zustatek`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Splnění rozhraní"
+      },
+      {
+       "type": "paragraph",
+       "text": "`implements` ověří, že třída má vše, co rozhraní slibuje:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface Tisknutelne {\n  vytiskni(): string;\n}\nclass Faktura implements Tisknutelne {\n  constructor(private cislo: number) {}\n  vytiskni(): string {\n    return `Faktura č. ${this.cislo}`;\n  }\n}\nconst veci: Tisknutelne[] = [new Faktura(7)];\nconsole.log(veci.map((v) => v.vytiskni()));",
+       "output": "[ \"Faktura č. 7\" ]"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Abstraktní třída"
+      },
+      {
+       "type": "paragraph",
+       "text": "Rozpracovaný základ. Nejde z ní vytvořit objekt a potomci musí doplnit označené metody."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "abstract class Zvire {\n  constructor(protected jmeno: string) {}\n  abstract zvuk(): string;\n  predstav(): string {\n    return `${this.jmeno} dělá ${this.zvuk()}`;\n  }\n}\nclass Pes extends Zvire {\n  override zvuk(): string {\n    return \"haf\";\n  }\n}\nconsole.log(new Pes(\"Rek\").predstav());",
+       "output": "Rek dělá haf"
+      },
+      {
+       "type": "paragraph",
+       "text": "Slovo `override` ohlídá, že metodu rodiče opravdu přepisuješ a neudělal jsi překlep."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-06-ex-01",
+       "title": "Teploměr",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš třídu `Teplomer` s neměnným veřejným `misto` (z konstruktoru), soukromým seznamem měření, metodou `zapis(c)` a `maximum()`, která vrátí nejvyšší hodnotu nebo `null`.",
+       "xp": 20,
+       "hint": "`constructor(public readonly misto: string) {}` a `private mereni: number[] = [];`",
+       "starter": "class Teplomer {\n  misto = \"\";\n  mereni: number[] = [];\n}",
+       "modelSolution": "class Teplomer {\n  private mereni: number[] = [];\n\n  constructor(public readonly misto: string) {}\n\n  zapis(c: number): void {\n    this.mereni.push(c);\n  }\n  maximum(): number | null {\n    return this.mereni.length ? Math.max(...this.mereni) : null;\n  }\n}",
+       "tests": [
+        {
+         "name": "Najde maximum",
+         "code": "const t = new Teplomer(\"Brno\"); eq(t.maximum(), null); t.zapis(-5); t.zapis(-2); eq([t.maximum(), t.misto], [-2, \"Brno\"]);"
+        },
+        {
+         "name": "Měření jsou soukromá",
+         "code": "new Teplomer(\"x\").mereni;",
+         "typeError": true
+        },
+        {
+         "name": "Místo nejde změnit",
+         "code": "new Teplomer(\"x\").misto = \"y\";",
+         "typeError": true
+        },
+        {
+         "name": "Místo jde číst",
+         "code": "const m: string = new Teplomer(\"x\").misto;",
+         "typeOk": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-06-ex-02",
+       "title": "Platby",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Doplň abstraktní třídu `Platba` s metodou `poplatek(castka)` a hotovou metodou `celkem(castka)`. Potomci: `Kartou` má poplatek 1 % z částky, `Dobirka` vždy 40.",
+       "xp": 20,
+       "hint": "`abstract poplatek(castka: number): number;` a `celkem` ji zavolá přes `this`.",
+       "starter": "class Platba {\n  celkem(castka: number): number {\n    return castka;\n  }\n}",
+       "modelSolution": "abstract class Platba {\n  abstract poplatek(castka: number): number;\n\n  celkem(castka: number): number {\n    return castka + this.poplatek(castka);\n  }\n}\n\nclass Kartou extends Platba {\n  override poplatek(castka: number): number {\n    return castka * 0.01;\n  }\n}\n\nclass Dobirka extends Platba {\n  override poplatek(): number {\n    return 40;\n  }\n}",
+       "tests": [
+        {
+         "name": "Celkové ceny",
+         "code": "eq([new Kartou().celkem(1000), new Dobirka().celkem(1000)], [1010, 1040]);"
+        },
+        {
+         "name": "Abstraktní třídu nejde vytvořit",
+         "code": "new Platba();",
+         "typeError": true
+        },
+        {
+         "name": "Obě jsou platby",
+         "code": "const p: Platba[] = [new Kartou(), new Dobirka()];",
+         "typeOk": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-06-q-1",
+       "question": "Kde je dostupná vlastnost `protected`?",
+       "options": [
+        "Jen ve třídě",
+        "Ve třídě a jejích potomcích",
+        "Všude"
+       ],
+       "explanation": "Jen ve třídě samotné je `private`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-06-q-2",
+       "question": "Co dělá `constructor(public jmeno: string) {}`?",
+       "options": [
+        "Vytvoří vlastnost `jmeno` a uloží do ní argument",
+        "Jen přijme parametr",
+        "Vytvoří statickou proměnnou"
+       ],
+       "explanation": "Ušetří deklaraci i přiřazení.",
+       "correctIndex": 0
+      },
+      {
+       "id": "typescript-lesson-06-q-3",
+       "question": "Co jde s abstraktní třídou?",
+       "options": [
+        "Vytvořit z ní objekt",
+        "Odvodit od ní potomka",
+        "Nic, je to komentář"
+       ],
+       "explanation": "Potomek musí doplnit všechny abstraktní metody.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "typescript-lesson-07",
+     "slug": "typescript-07-generika",
+     "title": "Generika",
+     "description": "Generic functions, constraints, defaults",
+     "xp": 45,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Funkce vrátí první prvek pole. Jaký typ má výsledek? Záleží na poli. **Generikum** je typ jako parametr, píše se do lomených závorek:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function prvni<T>(pole: T[]): T | undefined {\n  return pole[0];\n}\nconst a = prvni([10, 20]); // number | undefined\nconst b = prvni([\"x\", \"y\"]); // string | undefined\nconsole.log(a?.toFixed(1), b?.toUpperCase());",
+       "output": "10.0 X"
+      },
+      {
+       "type": "paragraph",
+       "text": "`T` doplní TypeScript sám podle argumentu. S `any` by se informace o typu ztratila."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Víc parametrů"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function dvojice<A, B>(a: A, b: B): [A, B] {\n  return [a, b];\n}\nconst [jmeno, vek] = dvojice(\"Eva\", 16);\nconsole.log(jmeno.length, vek + 1);",
+       "output": "3 17"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Omezení"
+      },
+      {
+       "type": "paragraph",
+       "text": "Uvnitř funkce o `T` nic nevíš. Když od něj něco potřebuješ, řekni si o to přes `extends`:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function nejdelsi<T extends { length: number }>(a: T, b: T): T {\n  return a.length >= b.length ? a : b;\n}\nconsole.log(nejdelsi(\"kočka\", \"pes\"), nejdelsi([1], [1, 2]));",
+       "output": "kočka [ 1, 2 ]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Častý případ je klíč objektu:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function hodnoty<T, K extends keyof T>(pole: T[], klic: K): T[K][] {\n  return pole.map((x) => x[klic]);\n}\nconst lide = [{ jmeno: \"Eva\", vek: 16 }, { jmeno: \"Jan\", vek: 20 }];\nconsole.log(hodnoty(lide, \"jmeno\"), hodnoty(lide, \"vek\"));",
+       "output": "[ \"Eva\", \"Jan\" ] [ 16, 20 ]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`keyof T` je unie názvů vlastností. Neexistující klíč překladač odmítne."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Generické typy a výchozí hodnota"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface Odpoved<T = string> {\n  ok: boolean;\n  data: T;\n}\nconst text: Odpoved = { ok: true, data: \"ahoj\" };\nconst cisla: Odpoved<number[]> = { ok: true, data: [1, 2] };\nconsole.log(text.data, cisla.data.length);",
+       "output": "ahoj 2"
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Generikum použij, když typ spojuje víc míst, třeba vstup a výstup. Pokud se `T` objeví jen jednou, nejspíš ho nepotřebuješ."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-07-ex-01",
+       "title": "Poslední prvek",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš generickou funkci `posledni`, která vrátí poslední prvek pole, nebo `undefined`. Typ prvku musí zůstat zachovaný.",
+       "xp": 20,
+       "hint": "`function posledni<T>(pole: T[]): T | undefined`",
+       "starter": "function posledni(pole: any[]): any {\n  return pole[0];\n}",
+       "modelSolution": "function posledni<T>(pole: T[]): T | undefined {\n  return pole[pole.length - 1];\n}",
+       "tests": [
+        {
+         "name": "Poslední prvek",
+         "code": "eq([posledni([1, 2, 3]), posledni([\"a\"]), posledni([])], [3, \"a\", undefined]);"
+        },
+        {
+         "name": "Typ zůstane zachovaný",
+         "code": "const s: string | undefined = posledni([\"a\", \"b\"]);",
+         "typeOk": true
+        },
+        {
+         "name": "Z pole textů není číslo",
+         "code": "const n: number | undefined = posledni([\"a\", \"b\"]);",
+         "typeError": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-07-ex-02",
+       "title": "Seskupení",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš `seskup(pole, klic)`. Dostane pole objektů a název vlastnosti a vrátí `Map`, kde pod každou hodnotou je pole objektů. Neexistující vlastnost musí překladač odmítnout.",
+       "xp": 25,
+       "hint": "`<T, K extends keyof T>(pole: T[], klic: K): Map<T[K], T[]>`",
+       "starter": "function seskup(pole: any[], klic: string): Map<any, any[]> {\n  return new Map();\n}",
+       "modelSolution": "function seskup<T, K extends keyof T>(pole: T[], klic: K): Map<T[K], T[]> {\n  const skupiny = new Map<T[K], T[]>();\n  for (const x of pole) {\n    const skupina = skupiny.get(x[klic]) ?? [];\n    skupina.push(x);\n    skupiny.set(x[klic], skupina);\n  }\n  return skupiny;\n}",
+       "tests": [
+        {
+         "name": "Roztřídí podle vlastnosti",
+         "code": "const m = seskup([{ j: \"Eva\", t: \"A\" }, { j: \"Jan\", t: \"B\" }, { j: \"Iva\", t: \"A\" }], \"t\");\neq(m.get(\"A\").map((x) => x.j), [\"Eva\", \"Iva\"]); eq(m.size, 2);"
+        },
+        {
+         "name": "Neznámá vlastnost",
+         "code": "seskup([{ a: 1 }], \"b\");",
+         "typeError": true
+        },
+        {
+         "name": "Klíče mají typ vlastnosti",
+         "code": "seskup([{ a: 1 }], \"a\").get(\"text\");",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-07-q-1",
+       "question": "Kdo obvykle doplní konkrétní typ za `T`?",
+       "options": [
+        "Prohlížeč",
+        "Vždy programátor",
+        "TypeScript podle argumentů"
+       ],
+       "explanation": "Ručně ho zapíšeš, jen když ho není z čeho odvodit.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-07-q-2",
+       "question": "Co znamená `T extends { length: number }`?",
+       "options": [
+        "`T` je potomek třídy",
+        "`T` je pole",
+        "`T` musí mít číselnou vlastnost `length`"
+       ],
+       "explanation": "Vyhoví text, pole i vlastní objekt s délkou.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-07-q-3",
+       "question": "Co je `keyof Osoba`?",
+       "options": [
+        "První vlastnost",
+        "Pole hodnot",
+        "Unie názvů vlastností typu `Osoba`"
+       ],
+       "explanation": "Pro `{ jmeno, vek }` je to `\"jmeno\" | \"vek\"`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "typescript-lesson-08",
+     "slug": "typescript-08-utility-types",
+     "title": "Utility types",
+     "description": "Partial, Required, Pick, Omit, Record",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "TypeScript má hotové typy, které z jednoho typu odvodí jiný. Nemusíš tak popisovat totéž dvakrát."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface Uzivatel {\n  id: number;\n  jmeno: string;\n  email: string;\n  telefon?: string;\n}\n\nfunction uprav(u: Uzivatel, zmeny: Partial<Uzivatel>): Uzivatel {\n  return { ...u, ...zmeny };\n}\nconsole.log(uprav({ id: 1, jmeno: \"Eva\", email: \"e@x.cz\" }, { jmeno: \"Eva Malá\" }));",
+       "output": "{ id: 1, jmeno: \"Eva Malá\", email: \"e@x.cz\" }"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Partial<T>`: všechny vlastnosti nepovinné",
+        "`Required<T>`: všechny povinné",
+        "`Readonly<T>`: všechny jen pro čtení",
+        "`Pick<T, \"a\" | \"b\">`: jen vybrané",
+        "`Omit<T, \"a\">`: všechny kromě uvedených",
+        "`Record<K, V>`: objekt s klíči `K` a hodnotami `V`"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface Uzivatel {\n  id: number;\n  jmeno: string;\n  email: string;\n}\ntype NovyUzivatel = Omit<Uzivatel, \"id\">;\ntype Vizitka = Pick<Uzivatel, \"jmeno\" | \"email\">;\n\nlet dalsiId = 1;\nconst vytvor = (u: NovyUzivatel): Uzivatel => ({ id: dalsiId++, ...u });\nconst v: Vizitka = vytvor({ jmeno: \"Jan\", email: \"j@x.cz\" });\nconsole.log(v);",
+       "output": "{ id: 1, jmeno: \"Jan\", email: \"j@x.cz\" }"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Vizitka` při vypsání ukáže i `id`. Typy nic nemažou, jen omezují, co smíš použít."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Record"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Den = \"po\" | \"ut\" | \"st\";\nconst hodin: Record<Den, number> = { po: 6, ut: 7, st: 5 };\nconsole.log(hodin.ut);",
+       "output": "7"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zapomenutý den překladač ohlásí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Práce s uniemi a funkcemi"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Exclude<\"a\" | \"b\", \"a\">` je `\"b\"`",
+        "`NonNullable<string | null>` je `string`",
+        "`ReturnType<typeof f>` typ výsledku funkce, `Parameters<typeof f>` jejích parametrů",
+        "`Awaited<Promise<number>>` je `number`"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "`typeof hodnota` v místě typu znamená „typ této hodnoty“."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-08-ex-01",
+       "title": "Úprava článku",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Z rozhraní `Clanek` odvoď `NovyClanek` (bez `id` a `vytvoreno`) a `ZmenaClanku` (nepovinný `nadpis` a `text`, nic jiného). Nevypisuj vlastnosti znovu.",
+       "xp": 15,
+       "hint": "`Omit<Clanek, \"id\" | \"vytvoreno\">` a `Partial<Pick<…>>` nebo `Partial<NovyClanek>`.",
+       "starter": "interface Clanek {\n  id: number;\n  nadpis: string;\n  text: string;\n  vytvoreno: string;\n}\ntype NovyClanek = Clanek;\ntype ZmenaClanku = Clanek;",
+       "modelSolution": "interface Clanek {\n  id: number;\n  nadpis: string;\n  text: string;\n  vytvoreno: string;\n}\ntype NovyClanek = Omit<Clanek, \"id\" | \"vytvoreno\">;\ntype ZmenaClanku = Partial<NovyClanek>;",
+       "tests": [
+        {
+         "name": "Nový článek bez id",
+         "code": "const n: NovyClanek = { nadpis: \"A\", text: \"B\" };",
+         "typeOk": true
+        },
+        {
+         "name": "Text je u nového článku povinný",
+         "code": "const n2: NovyClanek = { nadpis: \"A\" };",
+         "typeError": true
+        },
+        {
+         "name": "Změna může být částečná",
+         "code": "const z: ZmenaClanku = { text: \"C\" }; const z2: ZmenaClanku = {};",
+         "typeOk": true
+        },
+        {
+         "name": "Id měnit nejde",
+         "code": "const z3: ZmenaClanku = { id: 5 };",
+         "typeError": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-08-ex-02",
+       "title": "Překlady",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Vytvoř typ `Jazyk` (`\"cs\"`, `\"en\"`, `\"de\"`) a objekt `pozdravy` typu `Record`, který má text pro každý jazyk. Funkce `pozdrav(j)` ho vrátí.",
+       "xp": 15,
+       "hint": "`const pozdravy: Record<Jazyk, string> = { … }`",
+       "starter": "type Jazyk = string;\nconst pozdravy: Record<Jazyk, string> = { cs: \"Ahoj\" };\n\nfunction pozdrav(j: Jazyk): string {\n  return pozdravy[j];\n}",
+       "modelSolution": "type Jazyk = \"cs\" | \"en\" | \"de\";\nconst pozdravy: Record<Jazyk, string> = { cs: \"Ahoj\", en: \"Hello\", de: \"Hallo\" };\n\nfunction pozdrav(j: Jazyk): string {\n  return pozdravy[j];\n}",
+       "tests": [
+        {
+         "name": "Každý jazyk má pozdrav",
+         "code": "eq([\"cs\", \"en\", \"de\"].every((j) => typeof pozdrav(j) === \"string\" && pozdrav(j).length > 0), true);"
+        },
+        {
+         "name": "Neznámý jazyk",
+         "code": "pozdrav(\"fr\");",
+         "typeError": true
+        },
+        {
+         "name": "Chybějící jazyk",
+         "code": "const p: typeof pozdravy = { cs: \"a\", en: \"b\" };",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-08-q-1",
+       "question": "Co udělá `Partial<T>`?",
+       "options": [
+        "Udělá všechny vlastnosti nepovinné",
+        "Odstraní `null`",
+        "Vybere polovinu vlastností"
+       ],
+       "explanation": "Hodí se na funkce, které upravují jen část objektu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "typescript-lesson-08-q-2",
+       "question": "Jak získáš typ bez vlastnosti `heslo`?",
+       "options": [
+        "`Omit<Uzivatel, \"heslo\">`",
+        "`Pick<Uzivatel, \"heslo\">`",
+        "`Exclude<Uzivatel, \"heslo\">`"
+       ],
+       "explanation": "`Exclude` pracuje s uniemi, ne s vlastnostmi objektu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "typescript-lesson-08-q-3",
+       "question": "Odstraní `Omit` vlastnost i z objektu za běhu?",
+       "options": [
+        "Ne, mění jen typ",
+        "Ano",
+        "Jen u `const`"
+       ],
+       "explanation": "Z dat ji musíš odebrat sám, například přes `const { heslo, ...zbytek } = u`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 12
+    }
+   ]
+  },
+  {
+   "id": "typescript-ch3",
+   "slug": "typescript-kapitola-3",
+   "title": "Pokročilé typy",
+   "lessons": [
+    {
+     "id": "typescript-lesson-09",
+     "slug": "typescript-09-pokročilé-typy",
+     "title": "Pokročilé typy",
+     "description": "Mapped types, conditional types, infer",
+     "xp": 45,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Typy se dají i počítat. Většinou je jen používáš z knihoven, ale vyplatí se umět je přečíst."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Mapované typy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Projdou vlastnosti jednoho typu a vyrobí jiný. Takhle je napsaný `Partial`:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Volitelny<T> = { [K in keyof T]?: T[K] };\ntype Prepinace<T> = { [K in keyof T]: boolean };\n\ninterface Nastaveni {\n  tema: string;\n  hlasitost: number;\n}\nconst zmena: Volitelny<Nastaveni> = { hlasitost: 5 };\nconst upraveno: Prepinace<Nastaveni> = { tema: false, hlasitost: true };\nconsole.log(zmena, upraveno);",
+       "output": "{ hlasitost: 5 } { tema: false, hlasitost: true }"
+      },
+      {
+       "type": "paragraph",
+       "text": "Znaménkem modifikátor odebereš: `-readonly` nebo `-?`. Klíče jde i přejmenovat:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Gettery<T> = { [K in keyof T & string as `get${Capitalize<K>}`]: () => T[K] };\nconst g: Gettery<{ jmeno: string; vek: number }> = {\n  getJmeno: () => \"Eva\",\n  getVek: () => 16,\n};\nconsole.log(g.getJmeno(), g.getVek());",
+       "output": "Eva 16"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Podmíněné typy"
+      },
+      {
+       "type": "paragraph",
+       "text": "`A extends B ? X : Y` je podmínka v typech."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Prvek<T> = T extends (infer U)[] ? U : T;\n\nconst a: Prvek<string[]> = \"text\";\nconst b: Prvek<number> = 5;\nconsole.log(a, b);",
+       "output": "text 5"
+      },
+      {
+       "type": "paragraph",
+       "text": "`infer U` znamená „zjisti tento typ a pojmenuj ho `U`“. Stejně funguje `ReturnType`:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Vysledek<F> = F extends (...args: any[]) => infer R ? R : never;"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na unii se podmínka použije pro každou část zvlášť. `never` z ní zmizí, proto `Exclude<T, U>` je jen `T extends U ? never : T`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kdy přestat"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Typ, kterému po měsíci nerozumíš ani ty, víc škodí než pomáhá. Nejdřív zkus obyčejné rozhraní nebo unii."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-09-ex-01",
+       "title": "Nullable",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš mapovaný typ `Nullable<T>`, ve kterém každá vlastnost smí být i `null`, a funkci `prazdny`, která ze seznamu klíčů udělá objekt se samými `null`.",
+       "xp": 20,
+       "hint": "`{ [K in keyof T]: T[K] | null }`",
+       "starter": "type Nullable<T> = T;\n\nfunction prazdny(klice: string[]): Record<string, null> {\n  return {};\n}",
+       "modelSolution": "type Nullable<T> = { [K in keyof T]: T[K] | null };\n\nfunction prazdny(klice: string[]): Record<string, null> {\n  const o: Record<string, null> = {};\n  for (const k of klice) o[k] = null;\n  return o;\n}",
+       "tests": [
+        {
+         "name": "Objekt samých null",
+         "code": "eq(prazdny([\"a\", \"b\"]), { a: null, b: null });"
+        },
+        {
+         "name": "Vlastnost smí být null",
+         "code": "const f: Nullable<{ jmeno: string; vek: number }> = { jmeno: null, vek: 5 };",
+         "typeOk": true
+        },
+        {
+         "name": "Vlastnost nesmí chybět",
+         "code": "const f2: Nullable<{ jmeno: string; vek: number }> = { jmeno: null };",
+         "typeError": true
+        },
+        {
+         "name": "Jiný typ neprojde",
+         "code": "const f3: Nullable<{ vek: number }> = { vek: \"5\" };",
+         "typeError": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-09-ex-02",
+       "title": "Rozbal Promise",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš podmíněný typ `Rozbal<T>`: z `Promise<X>` vrátí `X`, jiný typ nechá být.",
+       "xp": 25,
+       "hint": "`T extends Promise<infer X> ? X : T`",
+       "starter": "type Rozbal<T> = T;",
+       "modelSolution": "type Rozbal<T> = T extends Promise<infer X> ? X : T;",
+       "tests": [
+        {
+         "name": "Z Promise zbude hodnota",
+         "code": "const a: Rozbal<Promise<number>> = 5; const b: Rozbal<string> = \"x\";",
+         "typeOk": true
+        },
+        {
+         "name": "Promise s číslem není text",
+         "code": "const c: Rozbal<Promise<number>> = \"x\";",
+         "typeError": true
+        },
+        {
+         "name": "Obyčejný typ zůstane",
+         "code": "const d: Rozbal<string> = 5;",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-09-q-1",
+       "question": "Co dělá `[K in keyof T]`?",
+       "options": [
+        "Vytvoří pole klíčů",
+        "Projde názvy vlastností typu `T`",
+        "Projde hodnoty objektu za běhu"
+       ],
+       "explanation": "Výsledkem je nový typ, za běhu se neděje nic.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-09-q-2",
+       "question": "K čemu je `infer`?",
+       "options": [
+        "Vytvoří proměnnou",
+        "Uvnitř podmínky pojmenuje typ, který TypeScript zjistí",
+        "Vypne kontrolu"
+       ],
+       "explanation": "Používá se jen v podmíněných typech.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-09-q-3",
+       "question": "Co je `Exclude<\"a\" | \"b\" | \"c\", \"a\">`?",
+       "options": [
+        "`\"b\" | \"c\"`",
+        "`never`",
+        "`\"a\"`"
+       ],
+       "explanation": "Části, které vyhoví podmínce, se změní na `never` a z unie zmizí.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "typescript-lesson-10",
+     "slug": "typescript-10-type-guards",
+     "title": "Type guards",
+     "description": "typeof, instanceof, in, custom guards",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Zúžení typu (type guard) je kontrola za běhu, které rozumí i překladač."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function popis(x: string | number | Date | string[]): string {\n  if (typeof x === \"string\") return `text o ${x.length} znacích`;\n  if (typeof x === \"number\") return `číslo ${x.toFixed(1)}`;\n  if (x instanceof Date) return `rok ${x.getFullYear()}`;\n  return `pole s ${x.length} prvky`;\n}\nconsole.log(popis(\"ahoj\"), popis(3), popis(new Date(2027, 0, 1)), popis([\"a\"]));",
+       "output": "text o 4 znacích číslo 3.0 rok 2027 pole s 1 prvky"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`typeof` pro základní typy",
+        "`instanceof` pro třídy",
+        "`Array.isArray(x)` pro pole",
+        "`\"klic\" in x` podle vlastnosti"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Kocka = { mnoukni(): string };\ntype Pes = { stekni(): string };\nconst ozvi = (z: Kocka | Pes) => (\"mnoukni\" in z ? z.mnoukni() : z.stekni());\nconsole.log(ozvi({ stekni: () => \"haf\" }));",
+       "output": "haf"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`typeof null` je `\"object\"`. Při ověřování objektu vždy přidej `x !== null`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní kontrola"
+      },
+      {
+       "type": "paragraph",
+       "text": "Návratový typ `x is Typ` řekne překladači, co znamená `true`:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface Uzivatel {\n  jmeno: string;\n  vek: number;\n}\nfunction jeUzivatel(x: unknown): x is Uzivatel {\n  return (\n    typeof x === \"object\" && x !== null &&\n    \"jmeno\" in x && typeof x.jmeno === \"string\" &&\n    \"vek\" in x && typeof x.vek === \"number\"\n  );\n}\nconst data: unknown = JSON.parse('{\"jmeno\":\"Eva\",\"vek\":16}');\nif (jeUzivatel(data)) console.log(data.jmeno.toUpperCase());",
+       "output": "EVA"
+      },
+      {
+       "type": "paragraph",
+       "text": "Tohle patří na hranici programu: na data ze serveru, z formuláře, z `localStorage`. Uvnitř už se na typy můžeš spolehnout. Na větší data existuje knihovna Zod, která z jednoho popisu udělá kontrolu i typ."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Zápis `data as Uzivatel` nic nekontroluje. Jen překladači řekneš „věř mi“. Když se pleteš, program spadne později a jinde."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nic nezapomenout"
+      },
+      {
+       "type": "paragraph",
+       "text": "Proměnná typu `never` nemůže mít žádnou hodnotu. V poslední větvi tak hlídá, že jsi ošetřil vše: `const zbytek: never = x;`. Po přidání nové varianty překladač ukáže přesně sem."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-10-ex-01",
+       "title": "Součet čehokoli",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš `soucet(x)`, kde `x` je číslo, text s číslem nebo pole čísel. Vrátí číslo. Neplatný text dá 0.",
+       "xp": 15,
+       "hint": "`typeof x === \"number\"`, `typeof x === \"string\"` a zbývá pole. `Number(\"abc\")` je `NaN`.",
+       "starter": "function soucet(x: number | string | number[]): number {\n  return Number(x);\n}",
+       "modelSolution": "function soucet(x: number | string | number[]): number {\n  if (typeof x === \"number\") return x;\n  if (typeof x === \"string\") {\n    const n = Number(x);\n    return Number.isNaN(n) ? 0 : n;\n  }\n  return x.reduce((a, b) => a + b, 0);\n}",
+       "tests": [
+        {
+         "name": "Číslo a text",
+         "code": "eq([soucet(5), soucet(\"7\"), soucet(\"abc\")], [5, 7, 0]);"
+        },
+        {
+         "name": "Pole",
+         "code": "eq([soucet([1, 2, 3]), soucet([])], [6, 0]);"
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-10-ex-02",
+       "title": "Ověř data ze serveru",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš type guard `jeProdukt(x)` pro rozhraní `Produkt` a funkci `nacti(json)`, která text převede a vrátí produkt. Neplatná data vyhodí `Error`.",
+       "xp": 15,
+       "hint": "`function jeProdukt(x: unknown): x is Produkt`. Nezapomeň na `null`.",
+       "starter": "interface Produkt {\n  nazev: string;\n  cena: number;\n}\n\nfunction jeProdukt(x: unknown): boolean {\n  return true;\n}\n\nfunction nacti(json: string): Produkt {\n  return JSON.parse(json) as Produkt;\n}",
+       "modelSolution": "interface Produkt {\n  nazev: string;\n  cena: number;\n}\n\nfunction jeProdukt(x: unknown): x is Produkt {\n  return (\n    typeof x === \"object\" && x !== null &&\n    \"nazev\" in x && typeof x.nazev === \"string\" &&\n    \"cena\" in x && typeof x.cena === \"number\"\n  );\n}\n\nfunction nacti(json: string): Produkt {\n  const data: unknown = JSON.parse(json);\n  if (!jeProdukt(data)) throw new Error(\"Neplatný produkt\");\n  return data;\n}",
+       "tests": [
+        {
+         "name": "Platný produkt",
+         "code": "eq(nacti('{\"nazev\":\"Pero\",\"cena\":5}'), { nazev: \"Pero\", cena: 5 });"
+        },
+        {
+         "name": "Neplatná data",
+         "code": "for (const j of [\"null\", \"5\", \"{}\", '{\"nazev\":\"A\",\"cena\":\"5\"}']) throws(() => nacti(j));"
+        },
+        {
+         "name": "Po kontrole zná vlastnosti",
+         "code": "const x: unknown = 1; if (jeProdukt(x)) { const c: number = x.cena; }",
+         "typeOk": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-10-q-1",
+       "question": "Co znamená návratový typ `x is Uzivatel`?",
+       "options": [
+        "Když funkce vrátí `true`, je `x` typu `Uzivatel`",
+        "`x` se převede na uživatele",
+        "Funkce vrací uživatele"
+       ],
+       "explanation": "Překladač pak uvnitř podmínky typ zná.",
+       "correctIndex": 0
+      },
+      {
+       "id": "typescript-lesson-10-q-2",
+       "question": "Co udělá `data as Uzivatel` za běhu?",
+       "options": [
+        "Převede je",
+        "Nic",
+        "Zkontroluje data"
+       ],
+       "explanation": "Je to jen tvrzení pro překladač.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-10-q-3",
+       "question": "Jak ověříš, že je hodnota pole?",
+       "options": [
+        "`typeof x === \"array\"`",
+        "`Array.isArray(x)`",
+        "`x is array`"
+       ],
+       "explanation": "`typeof` pro pole vrátí `\"object\"`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "typescript-lesson-11",
+     "slug": "typescript-11-decorátory",
+     "title": "Decorátory",
+     "description": "Class, method, property decorators",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Dekorátor je funkce, která upraví třídu nebo její část. Zapisuje se zavináčem nad ni. Potkáš je hlavně ve frameworcích Angular a NestJS."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function loguj<This, Args extends unknown[], R>(\n  puvodni: (this: This, ...args: Args) => R,\n  kontext: ClassMethodDecoratorContext,\n) {\n  return function (this: This, ...args: Args): R {\n    console.log(`→ ${String(kontext.name)}(${args.join(\", \")})`);\n    return puvodni.apply(this, args);\n  };\n}\n\nclass Kalkulacka {\n  @loguj\n  secti(a: number, b: number): number {\n    return a + b;\n  }\n}\nconsole.log(new Kalkulacka().secti(2, 3));",
+       "output": "→ secti(2, 3)\n5"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dekorátor dostane původní metodu a `kontext` s jejím jménem a druhem. Co vrátí, to metodu nahradí. Typové parametry zařídí, že nová funkce má stejný tvar jako stará."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "S nastavením"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když má dekorátor parametry, napiš funkci, která ho **vrátí**:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "function predpona(text: string) {\n  return function <This>(puvodni: (this: This) => string, _k: ClassMethodDecoratorContext) {\n    return function (this: This): string {\n      return text + puvodni.call(this);\n    };\n  };\n}\nclass Uzivatel {\n  constructor(private jmeno: string) {}\n  @predpona(\"Ahoj, \")\n  pozdrav(): string {\n    return this.jmeno;\n  }\n}\nconsole.log(new Uzivatel(\"Evo\").pozdrav());",
+       "output": "Ahoj, Evo"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastnost a třída"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "const registr: string[] = [];\nfunction registruj(_trida: unknown, kontext: ClassDecoratorContext) {\n  registr.push(String(kontext.name));\n}\nfunction minimum(min: number) {\n  return (_: undefined, _k: ClassFieldDecoratorContext) => (hodnota: number) => Math.max(min, hodnota);\n}\n\n@registruj\nclass Hrac {\n  @minimum(1) uroven = -5;\n}\nconsole.log(registr, new Hrac().uroven);",
+       "output": "[ \"Hrac\" ] 1"
+      },
+      {
+       "type": "paragraph",
+       "text": "U vlastnosti dekorátor vrací funkci, která upraví počáteční hodnotu."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Existují dvě verze. Tahle je standardní, od TypeScriptu 5. Angular a NestJS používají starší s volbou `experimentalDecorators` a jinými parametry. Návody z internetu proto často nesedí."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-11-ex-01",
+       "title": "Počítadlo volání",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš dekorátor metody `pocitej`, který při každém zavolání zvýší hodnotu v objektu `volani` pod jménem metody. Metoda má jinak fungovat stejně.",
+       "xp": 20,
+       "hint": "`volani[jmeno] = (volani[jmeno] ?? 0) + 1` a potom `return puvodni.apply(this, args)`.",
+       "starter": "const volani: Record<string, number> = {};\n\nfunction pocitej<This, Args extends unknown[], R>(\n  puvodni: (this: This, ...args: Args) => R,\n  kontext: ClassMethodDecoratorContext,\n) {\n  return puvodni;\n}\n\nclass Hra {\n  body = 0;\n  @pocitej\n  skoruj(n: number): number {\n    this.body += n;\n    return this.body;\n  }\n}",
+       "modelSolution": "const volani: Record<string, number> = {};\n\nfunction pocitej<This, Args extends unknown[], R>(\n  puvodni: (this: This, ...args: Args) => R,\n  kontext: ClassMethodDecoratorContext,\n) {\n  const jmeno = String(kontext.name);\n  return function (this: This, ...args: Args): R {\n    volani[jmeno] = (volani[jmeno] ?? 0) + 1;\n    return puvodni.apply(this, args);\n  };\n}\n\nclass Hra {\n  body = 0;\n  @pocitej\n  skoruj(n: number): number {\n    this.body += n;\n    return this.body;\n  }\n}",
+       "tests": [
+        {
+         "name": "Metoda funguje a volání se počítají",
+         "code": "const h = new Hra(); eq([h.skoruj(2), h.skoruj(3)], [2, 5]); eq(volani.skoruj, 2);"
+        },
+        {
+         "name": "Typy metody zůstaly",
+         "code": "new Hra().skoruj(\"5\");",
+         "typeError": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-11-ex-02",
+       "title": "Zaokrouhlení",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš dekorátor vlastnosti `zaokrouhli(mist)`, který počáteční číslo zaokrouhlí na daný počet desetinných míst.",
+       "xp": 20,
+       "hint": "Stejná stavba jako `minimum`. Zaokrouhlení: `Number(hodnota.toFixed(mist))`.",
+       "starter": "function zaokrouhli(mist: number) {\n  return (_: undefined, _k: ClassFieldDecoratorContext) => (hodnota: number) => hodnota;\n}\n\nclass Mereni {\n  @zaokrouhli(2) teplota = 21.4567;\n  @zaokrouhli(0) vlhkost = 54.6;\n}",
+       "modelSolution": "function zaokrouhli(mist: number) {\n  return (_: undefined, _k: ClassFieldDecoratorContext) => (hodnota: number) => Number(hodnota.toFixed(mist));\n}\n\nclass Mereni {\n  @zaokrouhli(2) teplota = 21.4567;\n  @zaokrouhli(0) vlhkost = 54.6;\n}",
+       "tests": [
+        {
+         "name": "Hodnoty jsou zaokrouhlené",
+         "code": "const m = new Mereni(); eq([m.teplota, m.vlhkost], [21.46, 55]);"
+        },
+        {
+         "name": "Dekorátor zůstal použitý",
+         "code": "assert((kod.match(/@zaokrouhli/g) || []).length === 2);"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-11-q-1",
+       "question": "Co je dekorátor?",
+       "options": [
+        "Komentář nad třídou",
+        "Funkce, která upraví třídu, metodu nebo vlastnost",
+        "Druh dědičnosti"
+       ],
+       "explanation": "Zavináč ji na dané místo použije.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-11-q-2",
+       "question": "Jak napsat dekorátor s parametrem `@limit(5)`?",
+       "options": [
+        "Parametr se předá metodě",
+        "Funkce `limit` vrátí samotný dekorátor",
+        "Nejde to"
+       ],
+       "explanation": "Nejdřív se zavolá `limit(5)` a její výsledek se použije jako dekorátor.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-11-q-3",
+       "question": "Proč dekorátor z návodu pro NestJS nemusí fungovat jinde?",
+       "options": [
+        "Používá starší verzi zapnutou přes `experimentalDecorators`",
+        "Je placený",
+        "Funguje jen na serveru"
+       ],
+       "explanation": "Obě verze mají jiné parametry.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "typescript-lesson-12",
+     "slug": "typescript-12-namespaces-a-moduly",
+     "title": "Namespaces a moduly",
+     "description": "namespace, export, import, barrel",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Každý soubor s `import` nebo `export` je modul. Typy se exportují stejně jako hodnoty."
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "// tvary.ts\nexport interface Bod {\n  x: number;\n  y: number;\n}\nexport const vzdalenost = (a: Bod, b: Bod): number => Math.hypot(a.x - b.x, a.y - b.y);"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "// app.ts\nimport { vzdalenost, type Bod } from \"./tvary.js\";"
+      },
+      {
+       "type": "paragraph",
+       "text": "Slovo `type` říká, že jde jen o typ a po překladu má import zmizet. Nástroje, které překládají soubory po jednom, ho potřebují."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "V Node.js se v importu píše přípona **výsledného** souboru, tedy `.js`, i když zdroj je `.ts`. Nástroje jako Vite příponu nevyžadují."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Barrel"
+      },
+      {
+       "type": "paragraph",
+       "text": "Soubor `index.ts`, který znovu vyveze obsah složky:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "// tvary/index.ts\nexport * from \"./bod.js\";\nexport { Kruh } from \"./kruh.js\";\nexport type { Barva } from \"./barva.js\";"
+      },
+      {
+       "type": "paragraph",
+       "text": "Jinde pak stačí `import { Kruh, vzdalenost } from \"./tvary/index.js\"`. Barrely nepřeháněj, ve velkých projektech zpomalují překlad."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Namespace"
+      },
+      {
+       "type": "paragraph",
+       "text": "Starší způsob seskupení, ještě z doby před moduly:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "namespace Matematika {\n  export const PI2 = Math.PI * 2;\n  const tajne = 42;\n  export function obvod(r: number): number {\n    return PI2 * r;\n  }\n}\nconsole.log(Matematika.obvod(1).toFixed(2));",
+       "output": "6.28"
+      },
+      {
+       "type": "paragraph",
+       "text": "Co není exportované, zvenku nevidíš. V novém kódu používej moduly. Namespace uvidíš v souborech s popisem starších knihoven."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Typy pro knihovny"
+      },
+      {
+       "type": "paragraph",
+       "text": "Knihovny napsané v JavaScriptu mají typy v souborech `.d.ts`. Buď je dodávají samy, nebo se instalují zvlášť: `npm i -D @types/express`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-12-ex-01",
+       "title": "Import typu",
+       "type": "code",
+       "language": "typescript",
+       "run": "fill",
+       "task": "Soubor `uzivatel.js` ve stejné složce exportuje rozhraní `Uzivatel`. Napiš řádek, který importuje **jen typ**.",
+       "xp": 10,
+       "hint": "`import type { … } from \"…\";`",
+       "modelSolution": "import type { Uzivatel } from \"./uzivatel.js\";",
+       "accept": [
+        "/import type ?\\{ ?Uzivatel ?\\} ?from ?[\"']\\.\\/uzivatel(\\.js|\\.ts)?[\"'];?/",
+        "/import ?\\{ ?type Uzivatel ?\\} ?from ?[\"']\\.\\/uzivatel(\\.js|\\.ts)?[\"'];?/"
+       ]
+      },
+      {
+       "id": "typescript-lesson-12-ex-02",
+       "title": "Jmenný prostor",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Zabal obě funkce do `namespace Text`. Zvenku má být vidět `Text.nadpis` a `Text.zkrat`, pomocná `velke` ne.",
+       "xp": 15,
+       "hint": "Co má být vidět, dostane `export`.",
+       "starter": "function velke(s: string): string {\n  return s.charAt(0).toUpperCase() + s.slice(1);\n}\nfunction nadpis(s: string): string {\n  return `== ${velke(s)} ==`;\n}\nfunction zkrat(s: string, n: number): string {\n  return s.length > n ? s.slice(0, n) + \"…\" : s;\n}",
+       "modelSolution": "namespace Text {\n  function velke(s: string): string {\n    return s.charAt(0).toUpperCase() + s.slice(1);\n  }\n  export function nadpis(s: string): string {\n    return `== ${velke(s)} ==`;\n  }\n  export function zkrat(s: string, n: number): string {\n    return s.length > n ? s.slice(0, n) + \"…\" : s;\n  }\n}",
+       "tests": [
+        {
+         "name": "Funkce v prostoru",
+         "code": "eq([Text.nadpis(\"ahoj\"), Text.zkrat(\"abcdef\", 3)], [\"== Ahoj ==\", \"abc…\"]);"
+        },
+        {
+         "name": "Pomocná funkce není vidět",
+         "code": "Text.velke(\"a\");",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-12-q-1",
+       "question": "Co udělá `import type`?",
+       "options": [
+        "Načte soubor dvakrát",
+        "Převede hodnotu na typ",
+        "Naimportuje jen typ a po překladu zmizí"
+       ],
+       "explanation": "Do výsledného JavaScriptu se nic nedostane.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-12-q-2",
+       "question": "Co je barrel?",
+       "options": [
+        "Knihovna s typy",
+        "Zkomprimovaný balíček",
+        "Soubor, který znovu exportuje obsah jiných modulů"
+       ],
+       "explanation": "Obvykle `index.ts` ve složce.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-12-q-3",
+       "question": "Co použít v novém projektu?",
+       "options": [
+        "Moduly s `import` a `export`",
+        "`namespace`",
+        "Globální proměnné"
+       ],
+       "explanation": "Moduly jsou standard JavaScriptu.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "typescript-lesson-13",
+     "slug": "typescript-13-configurace",
+     "title": "Configurace",
+     "description": "tsconfig.json, strict mode, paths",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Nastavení překladače je v souboru `tsconfig.json`. Vytvoří ho `npx tsc --init`."
+      },
+      {
+       "type": "code",
+       "language": "json",
+       "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"NodeNext\",\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\",\n    \"sourceMap\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src\"]\n}"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`target`: do jaké verze JavaScriptu překládat",
+        "`module`: jaké moduly vytvořit. Pro Node.js `NodeNext`, s Vite `ESNext` a `\"moduleResolution\": \"bundler\"`.",
+        "`outDir`: kam uložit výsledek",
+        "`noEmit`: jen kontrolovat, překlad obstará jiný nástroj"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přísný režim"
+      },
+      {
+       "type": "paragraph",
+       "text": "`strict` zapne několik kontrol najednou. Dvě nejdůležitější:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`strictNullChecks`: `null` a `undefined` se musí ošetřit",
+        "`noImplicitAny`: parametr bez typu je chyba"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "const lide = [{ jmeno: \"Eva\" }];\nconst nalezeny = lide.find((x) => x.jmeno === \"Jan\");\nconsole.log(nalezeny?.jmeno ?? \"nenalezen\");",
+       "output": "nenalezen"
+      },
+      {
+       "type": "paragraph",
+       "text": "Bez otazníku by přísný režim program odmítl: `find` nemusí nic najít."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nový projekt začni vždy se `strict`. Zapínat ho dodatečně ve velkém projektu znamená opravit stovky chyb najednou."
+      },
+      {
+       "type": "paragraph",
+       "text": "`noUncheckedIndexedAccess` jde ještě dál: `pole[0]` má typ `T | undefined`, protože pole může být prázdné. Součástí `strict` není."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zkratky cest"
+      },
+      {
+       "type": "code",
+       "language": "json",
+       "code": "{\n  \"compilerOptions\": {\n    \"paths\": { \"@/*\": [\"./src/*\"] }\n  }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Místo `../../../lib/cena` napíšeš `@/lib/cena`. Zkratku musí znát i nástroj, který projekt sestavuje, `tsc` cesty ve výsledku nepřepisuje."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Kontrolu spusť i v CI: `npx tsc --noEmit`. Vite a podobné nástroje typy jen odstraní a chyby neohlásí."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-13-ex-01",
+       "title": "Zapni kontroly",
+       "type": "code",
+       "language": "typescript",
+       "run": "fill",
+       "task": "Napiš řádek do `compilerOptions`, který zapne celou sadu přísných kontrol.",
+       "xp": 10,
+       "hint": "Klíč ve dvojitých uvozovkách, hodnota `true`.",
+       "modelSolution": "\"strict\": true",
+       "accept": [
+        "/\"strict\" ?: ?true ?,?/"
+       ]
+      },
+      {
+       "id": "typescript-lesson-13-ex-02",
+       "title": "Přežij přísný režim",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Program v přísném režimu neprojde. Uprav ho tak, aby pro neznámé id vrátil `neznámý` a pro uživatele bez e-mailu `bez e-mailu`. Nepoužívej `!` ani `any`.",
+       "xp": 15,
+       "hint": "`find` může vrátit `undefined`. Pomůže `if` a operátor `??`.",
+       "starter": "interface Uzivatel {\n  id: number;\n  email?: string;\n}\nconst uzivatele: Uzivatel[] = [{ id: 1, email: \"EVA@x.cz\" }, { id: 2 }];\n\nfunction email(id): string {\n  const u = uzivatele.find((x) => x.id === id);\n  return u.email.toLowerCase();\n}",
+       "modelSolution": "interface Uzivatel {\n  id: number;\n  email?: string;\n}\nconst uzivatele: Uzivatel[] = [{ id: 1, email: \"EVA@x.cz\" }, { id: 2 }];\n\nfunction email(id: number): string {\n  const u = uzivatele.find((x) => x.id === id);\n  if (!u) return \"neznámý\";\n  return u.email?.toLowerCase() ?? \"bez e-mailu\";\n}",
+       "tests": [
+        {
+         "name": "Všechny tři případy",
+         "code": "eq([email(1), email(2), email(3)], [\"eva@x.cz\", \"bez e-mailu\", \"neznámý\"]);"
+        },
+        {
+         "name": "Bez obcházení kontroly",
+         "code": "assert(!/\\bany\\b|\\w!\\.|\\)!/.test(kod), \"Nepoužívej any ani vykřičník.\");"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-13-q-1",
+       "question": "Co zapíná `strict`?",
+       "options": [
+        "Kontrolu pravopisu",
+        "Sadu přísných kontrol typů",
+        "Rychlejší překlad"
+       ],
+       "explanation": "Mimo jiné `strictNullChecks` a `noImplicitAny`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-13-q-2",
+       "question": "Kontroluje typy Vite při sestavení?",
+       "options": [
+        "Jen v produkci",
+        "Ne, jen je odstraní",
+        "Ano"
+       ],
+       "explanation": "Proto se zvlášť spouští `tsc --noEmit`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "typescript-lesson-13-q-3",
+       "question": "Co určuje `target`?",
+       "options": [
+        "Verzi JavaScriptu ve výsledku",
+        "Složku s výsledkem",
+        "Prohlížeč, který se otevře"
+       ],
+       "explanation": "Složku nastavuje `outDir`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 12
+    }
+   ]
+  },
+  {
+   "id": "typescript-ch4",
+   "slug": "typescript-kapitola-4",
+   "title": "Závěrečný projekt",
+   "lessons": [
+    {
+     "id": "typescript-lesson-14",
+     "slug": "typescript-14-malý-projekt",
+     "title": "Malý projekt",
+     "description": "Typed REST API client",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš klienta pro REST API, který zná typy všech adres. Špatná cesta nebo zapomenutá data budou chyba už v editoru."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Cíl"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "const api = vytvorKlienta(fetch);\nconst ukoly = await api.get(\"/ukoly\"); // Ukol[]\nawait api.post(\"/ukoly\", { text: \"Nákup\" }); // správná data\nawait api.get(\"/ukly\"); // chyba při překladu"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Mapa adres"
+      },
+      {
+       "type": "paragraph",
+       "text": "Celé API popíše jeden typ. Klíče jsou cesty, hodnoty říkají, co se posílá a co vrací:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "interface Ukol {\n  id: number;\n  text: string;\n  hotovo: boolean;\n}\ninterface Api {\n  \"/ukoly\": { get: Ukol[]; post: Omit<Ukol, \"id\" | \"hotovo\"> };\n  \"/statistiky\": { get: { celkem: number }; post: never };\n}\ntype Cesta = keyof Api;\nconst c: Cesta = \"/ukoly\";\nconst s: Api[\"/statistiky\"][\"get\"] = { celkem: 3 };\nconsole.log(c, s.celkem);",
+       "output": "/ukoly 3"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Api[C][\"get\"]` pak v generické funkci vybere typ odpovědi podle cesty."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Chyby jako hodnota"
+      },
+      {
+       "type": "paragraph",
+       "text": "Klient nebude chyby vyhazovat, ale vracet rozlišenou unii. Volající je tak nemůže přehlédnout:"
+      },
+      {
+       "type": "code",
+       "language": "typescript",
+       "code": "type Vysledek<T> = { ok: true; data: T } | { ok: false; chyba: string };"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Typ odpovědi je slib serveru, ne záruka. V opravdovém projektu data na hranici ověř, jak ses učil u type guards."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "typescript-lesson-14-ex-01",
+       "title": "1. Výsledek",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš generický typ `Vysledek<T>` a funkci `zpracuj(res)`. Pro úspěšnou odpověď vrátí `{ ok: true, data }`, jinak `{ ok: false, chyba: \"Chyba 404\" }` se skutečným číslem.",
+       "xp": 50,
+       "hint": "Funkce je `async function zpracuj<T>(res: Response): Promise<Vysledek<T>>`.",
+       "starter": "type Vysledek<T> = any;\n\nasync function zpracuj<T>(res: Response): Promise<Vysledek<T>> {\n  return { ok: true, data: await res.json() };\n}",
+       "modelSolution": "type Vysledek<T> = { ok: true; data: T } | { ok: false; chyba: string };\n\nasync function zpracuj<T>(res: Response): Promise<Vysledek<T>> {\n  if (!res.ok) return { ok: false, chyba: `Chyba ${res.status}` };\n  return { ok: true, data: (await res.json()) as T };\n}",
+       "tests": [
+        {
+         "name": "Úspěch",
+         "code": "eq(await zpracuj(Response.json([1])), { ok: true, data: [1] });"
+        },
+        {
+         "name": "Chyba",
+         "code": "eq(await zpracuj(new Response(\"\", { status: 404 })), { ok: false, chyba: \"Chyba 404\" });"
+        },
+        {
+         "name": "Data bez kontroly číst nejde",
+         "code": "const v = {} as Vysledek<number>; v.data;",
+         "typeError": true
+        },
+        {
+         "name": "Po kontrole ano",
+         "code": "const v2 = {} as Vysledek<number>; if (v2.ok) { const n: number = v2.data; } else { const s: string = v2.chyba; }",
+         "typeOk": true
+        }
+       ]
+      },
+      {
+       "id": "typescript-lesson-14-ex-02",
+       "title": "2. Typovaný klient",
+       "type": "code",
+       "language": "typescript",
+       "run": "browser",
+       "task": "Napiš `vytvorKlienta(stahni)`. Vrátí objekt s metodami `get(cesta)` a `post(cesta, telo)`. Typ odpovědi i těla určuje mapa `Api`. Základ adresy je `https://api.test`, POST posílá JSON.",
+       "xp": 50,
+       "hint": "`get<C extends keyof Api>(cesta: C): Promise<Api[C][\"get\"]>`. V těle `(await stahni(…)).json()`.",
+       "starter": "interface Ukol {\n  id: number;\n  text: string;\n}\ninterface Api {\n  \"/ukoly\": { get: Ukol[]; post: { text: string } };\n  \"/pocet\": { get: number; post: { reset: boolean } };\n}\ntype Stahni = (url: string, init?: RequestInit) => Promise<Response>;\n\nfunction vytvorKlienta(stahni: Stahni) {\n  return {\n    async get(cesta: string): Promise<any> {\n      return null;\n    },\n    async post(cesta: string, telo: any): Promise<boolean> {\n      return false;\n    },\n  };\n}",
+       "modelSolution": "interface Ukol {\n  id: number;\n  text: string;\n}\ninterface Api {\n  \"/ukoly\": { get: Ukol[]; post: { text: string } };\n  \"/pocet\": { get: number; post: { reset: boolean } };\n}\ntype Stahni = (url: string, init?: RequestInit) => Promise<Response>;\n\nfunction vytvorKlienta(stahni: Stahni) {\n  const zaklad = \"https://api.test\";\n  return {\n    async get<C extends keyof Api>(cesta: C): Promise<Api[C][\"get\"]> {\n      const res = await stahni(zaklad + cesta);\n      return res.json();\n    },\n    async post<C extends keyof Api>(cesta: C, telo: Api[C][\"post\"]): Promise<boolean> {\n      const res = await stahni(zaklad + cesta, {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify(telo),\n      });\n      return res.ok;\n    },\n  };\n}",
+       "tests": [
+        {
+         "name": "GET zavolá správnou adresu",
+         "code": "let url1; const k1 = vytvorKlienta(async (u) => { url1 = u; return Response.json([{ id: 1, text: \"A\" }]); });\neq(await k1.get(\"/ukoly\"), [{ id: 1, text: \"A\" }]); eq(url1, \"https://api.test/ukoly\");"
+        },
+        {
+         "name": "POST pošle JSON",
+         "code": "let o2; const k2 = vytvorKlienta(async (_, o) => { o2 = o; return new Response(null, { status: 201 }); });\neq(await k2.post(\"/ukoly\", { text: \"B\" }), true); eq([o2.method, JSON.parse(o2.body)], [\"POST\", { text: \"B\" }]);"
+        },
+        {
+         "name": "Neznámá adresa",
+         "code": "vytvorKlienta(fetch).get(\"/ukly\");",
+         "typeError": true
+        },
+        {
+         "name": "Tělo patří k jiné adrese",
+         "code": "vytvorKlienta(fetch).post(\"/ukoly\", { reset: true });",
+         "typeError": true
+        },
+        {
+         "name": "Typ odpovědi podle adresy",
+         "code": "async () => { const k = vytvorKlienta(fetch); const n: number = await k.get(\"/pocet\"); const t: string | undefined = (await k.get(\"/ukoly\"))[0]?.text; };",
+         "typeOk": true
+        },
+        {
+         "name": "Počet není text",
+         "code": "async () => { const s: string = await vytvorKlienta(fetch).get(\"/pocet\"); };",
+         "typeError": true
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "typescript-lesson-14-q-1",
+       "question": "Co vybere `Api[\"/ukoly\"][\"get\"]`?",
+       "options": [
+        "Funkci `get`",
+        "Hodnotu z objektu za běhu",
+        "Typ zapsaný v mapě pod touto cestou"
+       ],
+       "explanation": "Hranaté závorky fungují i na typech.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-14-q-2",
+       "question": "Jakou výhodu má `Vysledek<T>` proti výjimce?",
+       "options": [
+        "Je rychlejší",
+        "Nepotřebuje `async`",
+        "Překladač donutí volajícího zkontrolovat `ok`"
+       ],
+       "explanation": "Na výjimku se v místě volání snadno zapomene.",
+       "correctIndex": 2
+      },
+      {
+       "id": "typescript-lesson-14-q-3",
+       "question": "Zaručí typy, že server pošle správná data?",
+       "options": [
+        "Ne, data je potřeba ověřit za běhu",
+        "Ano",
+        "Jen s `strict`"
+       ],
+       "explanation": "Typy po překladu neexistují.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,100 @@
+{
+ "id": "prog-kotlin",
+ "slug": "kotlin",
+ "title": "Kotlin",
+ "description": "Moderní JVM jazyk pro Android, backend (Ktor) a multiplatformní aplikace.",
+ "longDescription": "Kotlin nabízí concise syntaxi, null-safety, extension funkce a coroutines.",
+ "category": "programovani",
+ "color": "#a97bff",
+ "icon": "Smartphone",
+ "difficulty": "advanced",
+ "totalXP": 420,
+ "totalLessons": 12,
+ "language": "Kotlin",
+ "lessons": [
+  {
+   "id": "kotlin-lesson-01",
+   "slug": "kotlin-01-úvod-do-kotlinu",
+   "title": "Úvod do Kotlinu",
+   "description": "Proč Kotlin, první program, playground",
+   "xp": 20
+  },
+  {
+   "id": "kotlin-lesson-02",
+   "slug": "kotlin-02-proměnné-a-typy",
+   "title": "Proměnné a typy",
+   "description": "val/var, nullable, type inference, smart cast",
+   "xp": 20
+  },
+  {
+   "id": "kotlin-lesson-03",
+   "slug": "kotlin-03-funkce",
+   "title": "Funkce",
+   "description": "Named params, default values, vararg, Unit",
+   "xp": 25
+  },
+  {
+   "id": "kotlin-lesson-04",
+   "slug": "kotlin-04-collections",
+   "title": "Collections",
+   "description": "List, Map, Set, mutable vs immutable",
+   "xp": 25
+  },
+  {
+   "id": "kotlin-lesson-05",
+   "slug": "kotlin-05-oop-třídy",
+   "title": "OOP — třídy",
+   "description": "Data class, sealed class, object, companion",
+   "xp": 30
+  },
+  {
+   "id": "kotlin-lesson-06",
+   "slug": "kotlin-06-oop-pokročilé",
+   "title": "OOP — pokročilé",
+   "description": "Inheritance, interfaces, abstract",
+   "xp": 30
+  },
+  {
+   "id": "kotlin-lesson-07",
+   "slug": "kotlin-07-funkcionální-prvky",
+   "title": "Funkcionální prvky",
+   "description": "Higher-order, lambda, inline, extension",
+   "xp": 35
+  },
+  {
+   "id": "kotlin-lesson-08",
+   "slug": "kotlin-08-scope-funkce",
+   "title": "Scope funkce",
+   "description": "let, run, with, apply, also",
+   "xp": 25
+  },
+  {
+   "id": "kotlin-lesson-09",
+   "slug": "kotlin-09-coroutines-základy",
+   "title": "Coroutines základy",
+   "description": "suspend, launch, async/await, delay",
+   "xp": 40
+  },
+  {
+   "id": "kotlin-lesson-10",
+   "slug": "kotlin-10-flow",
+   "title": "Flow",
+   "description": "StateFlow, SharedFlow, operators",
+   "xp": 35
+  },
+  {
+   "id": "kotlin-lesson-11",
+   "slug": "kotlin-11-ktor-základy",
+   "title": "Ktor základy",
+   "description": "Routing, serialization, DI",
+   "xp": 35
+  },
+  {
+   "id": "kotlin-lesson-12",
+   "slug": "kotlin-12-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Note-taking API",
+   "xp": 100
+  }
+ ]
+}

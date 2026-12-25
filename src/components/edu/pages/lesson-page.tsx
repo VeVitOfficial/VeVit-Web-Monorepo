@@ -73,17 +73,12 @@ export function EduLessonPage({ locale, id }: { locale: string; id: string }) {
   // Breadcrumbs.
   useEffect(() => {
     if (ctx && ctx !== "loading" && ctx !== "error") {
-      const isProgramming = ctx.course.category === "programovani";
-      setBreadcrumbs([
-        { label: "Dashboard", href: eduPath(lang, "dashboard/") },
-        ...(isProgramming ? [{ label: t("nav.programming"), href: eduPath(lang, "programovani/") }] : []),
-        { label: ctx.course.title, href: eduPath(lang, `kurzy/${ctx.course.slug}/`) },
-        { label: ctx.chapter.title },
-      ]);
+      // Lekce má vlastní drobečky pod hlavičkou, do hlavičky se vedle menu nevejdou.
+      setBreadcrumbs([]);
     } else {
       setBreadcrumbs([{ label: "Dashboard", href: eduPath(lang, "dashboard/") }, { label: "Lekce" }]);
     }
-  }, [ctx, lang, t, setBreadcrumbs]);
+  }, [ctx, lang, setBreadcrumbs]);
 
   void tick;
 
@@ -132,7 +127,10 @@ export function EduLessonPage({ locale, id }: { locale: string; id: string }) {
   }
 
   function handleExerciseComplete(exId: string) {
-    if (!getProgress().completedExercises[exId]) completeExercise(exId);
+    if (!getProgress().completedExercises[exId]) {
+      completeExercise(exId);
+      bump();
+    }
     const fresh = getProgress();
     const allDone = exercises.length > 0 && exercises.every((e) => fresh.completedExercises[e.id]);
     if (allDone && !isLessonCompleted(id)) {
@@ -206,13 +204,16 @@ export function EduLessonPage({ locale, id }: { locale: string; id: string }) {
             <ExerciseList
               exercises={exercises}
               completedIds={completedExercises}
-              courseLanguage={course.language}
               onComplete={handleExerciseComplete}
             />
           </div>
         ) : null}
 
-        {!isCompleted ? (
+        {!isCompleted && exercises.length > 0 && exercises.some((e) => e.run) ? (
+          <p className="max-w-3xl mx-auto px-6 mt-10 text-sm text-[var(--color-text-secondary)]">
+            Lekce se dokončí sama, jakmile splníš všechna cvičení ({completedExercises.length} z {exercises.length}).
+          </p>
+        ) : !isCompleted ? (
           <div className="max-w-3xl mx-auto px-6 mt-10">
             <button
               type="button"

@@ -1,1841 +1,2564 @@
 {
-  "id": "prog-bash",
-  "slug": "terminal-bash",
-  "title": "Terminál & Bash",
-  "description": "Ovládání terminálu, Bash skripty, SSH, Git workflow a automatizace na Linuxu.",
-  "longDescription": "Terminál je superpower každého vývojáře — umožňuje ti ovládat počítač rychleji než jakékoli GUI.",
-  "category": "programovani",
-  "color": "#22c55e",
-  "icon": "Terminal",
-  "difficulty": "beginner",
-  "totalXP": 515,
-  "totalLessons": 18,
-  "language": "Bash",
-  "chapters": [
+ "id": "prog-bash",
+ "slug": "terminal-bash",
+ "title": "Terminál & Bash",
+ "description": "Ovládání terminálu, Bash skripty, SSH, Git workflow a automatizace na Linuxu.",
+ "longDescription": "Terminál je superpower každého vývojáře — umožňuje ti ovládat počítač rychleji než jakékoli GUI.",
+ "category": "programovani",
+ "color": "#22c55e",
+ "icon": "Terminal",
+ "difficulty": "beginner",
+ "totalXP": 515,
+ "totalLessons": 18,
+ "language": "Bash",
+ "chapters": [
+  {
+   "id": "terminal-bash-ch1",
+   "slug": "terminal-bash-kapitola-1",
+   "title": "První kroky",
+   "lessons": [
     {
-      "id": "bash-ch1",
-      "slug": "bash-kurz",
-      "title": "Kompletní kurz Terminál & Bash",
-      "lessons": [
-        {
-          "id": "bash-lesson-01",
-          "slug": "bash-01-úvod-do-terminálu",
-          "title": "Úvod do terminálu",
-          "description": "Shell, prompt, příkazy, manuál",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do terminálu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Shell, prompt, příkazy, manuál"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do terminálu'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Úvod do terminálu\n# Zde bude váš kód...\nprint('Začínáme s Úvod do terminálu!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do terminálu",
-              "type": "code",
-              "task": "Prozkoumej 10 základních příkazů.",
-              "description": "Terminál je superpower každého vývojáře.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do terminálu\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do terminálu'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do terminálu.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do terminálu' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-02",
-          "slug": "bash-02-navigace-souborů",
-          "title": "Navigace souborů",
-          "description": "ls, cd, pwd, tree, cesty",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Navigace souborů"
-            },
-            {
-              "type": "paragraph",
-              "text": "ls, cd, pwd, tree, cesty"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Navigace souborů'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Navigace souborů\n# Zde bude váš kód...\nprint('Začínáme s Navigace souborů!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-02-ex-01",
-              "title": "Cvičení: Navigace souborů",
-              "type": "code",
-              "task": "Orientační běh: najdi cestu k cíli.",
-              "description": "Pohyb v souborovém systému je základ.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Navigace souborů\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Navigace souborů'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti navigace souborů.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Navigace souborů' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-03",
-          "slug": "bash-03-manipulace-souborů",
-          "title": "Manipulace souborů",
-          "description": "touch, mkdir, rm, cp, mv",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Manipulace souborů"
-            },
-            {
-              "type": "paragraph",
-              "text": "touch, mkdir, rm, cp, mv"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Manipulace souborů'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Manipulace souborů\n# Zde bude váš kód...\nprint('Začínáme s Manipulace souborů!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-03-ex-01",
-              "title": "Cvičení: Manipulace souborů",
-              "type": "code",
-              "task": "Přestavuj virtuální adresářovou strukturu.",
-              "description": "Základní operace se soubory a adresáři.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Manipulace souborů\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Manipulace souborů'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti manipulace souborů.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Manipulace souborů' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-04",
-          "slug": "bash-04-prohlížení-obsahu",
-          "title": "Prohlížení obsahu",
-          "description": "cat, less, head, tail, nl",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Prohlížení obsahu"
-            },
-            {
-              "type": "paragraph",
-              "text": "cat, less, head, tail, nl"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Prohlížení obsahu'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Prohlížení obsahu\n# Zde bude váš kód...\nprint('Začínáme s Prohlížení obsahu!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-04-ex-01",
-              "title": "Cvičení: Prohlížení obsahu",
-              "type": "code",
-              "task": "Analýza logovacího souboru.",
-              "description": "Prohlížení obsahu souborů rychle a efektivně.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Prohlížení obsahu\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Prohlížení obsahu'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti prohlížení obsahu.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Prohlížení obsahu' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-05",
-          "slug": "bash-05-hledání",
-          "title": "Hledání",
-          "description": "find, grep, locate, which",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Hledání"
-            },
-            {
-              "type": "paragraph",
-              "text": "find, grep, locate, which"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Hledání'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Hledání\n# Zde bude váš kód...\nprint('Začínáme s Hledání!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-05-ex-01",
-              "title": "Cvičení: Hledání",
-              "type": "code",
-              "task": "Šerlock: najdi všechny .log soubory s chybou.",
-              "description": "Hledání je klíčové pro orientaci v projektech.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Hledání\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Hledání'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti hledání.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Hledání' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-06",
-          "slug": "bash-06-redirekce-a-pipy",
-          "title": "Redirekce a pipy",
-          "description": ">, >>, <, |, 2>, /dev/null",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Redirekce a pipy"
-            },
-            {
-              "type": "paragraph",
-              "text": ">, >>, <, |, 2>, /dev/null"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Redirekce a pipy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Redirekce a pipy\n# Zde bude váš kód...\nprint('Začínáme s Redirekce a pipy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-06-ex-01",
-              "title": "Cvičení: Redirekce a pipy",
-              "type": "code",
-              "task": "Pipeline: filtruj, seřaď a ulož výsledky.",
-              "description": "Pipes umožňují spojovat příkazy.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Redirekce a pipy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Redirekce a pipy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti redirekce a pipy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Redirekce a pipy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-07",
-          "slug": "bash-07-práva-a-vlastnictví",
-          "title": "Práva a vlastnictví",
-          "description": "chmod, chown, rwx, číselná notace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Práva a vlastnictví"
-            },
-            {
-              "type": "paragraph",
-              "text": "chmod, chown, rwx, číselná notace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Práva a vlastnictví'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Práva a vlastnictví\n# Zde bude váš kód...\nprint('Začínáme s Práva a vlastnictví!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-07-ex-01",
-              "title": "Cvičení: Práva a vlastnictví",
-              "type": "code",
-              "task": "Oprav bezpečnostní nastavení souborů.",
-              "description": "Práva chrání soubory před neautorizovaným přístupem.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Práva a vlastnictví\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Práva a vlastnictví'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti práva a vlastnictví.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Práva a vlastnictví' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-08",
-          "slug": "bash-08-procesy",
-          "title": "Procesy",
-          "description": "ps, top, kill, nohup, &",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Procesy"
-            },
-            {
-              "type": "paragraph",
-              "text": "ps, top, kill, nohup, &"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Procesy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Procesy\n# Zde bude váš kód...\nprint('Začínáme s Procesy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-08-ex-01",
-              "title": "Cvičení: Procesy",
-              "type": "code",
-              "task": "Ulož a ukonči zombie procesy.",
-              "description": "Správa procesů je důležitá na serverech.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Procesy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Procesy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti procesy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Procesy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-09",
-          "slug": "bash-09-proměnné-prostředí",
-          "title": "Proměnné prostředí",
-          "description": "env, export, PATH, .bashrc",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proměnné prostředí"
-            },
-            {
-              "type": "paragraph",
-              "text": "env, export, PATH, .bashrc"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proměnné prostředí'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Proměnné prostředí\n# Zde bude váš kód...\nprint('Začínáme s Proměnné prostředí!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-09-ex-01",
-              "title": "Cvičení: Proměnné prostředí",
-              "type": "code",
-              "task": "Nastav vlastní aliasy a proměnné.",
-              "description": "Proměnné prostředí ovlivňují chování shellu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proměnné prostředí\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proměnné prostředí'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proměnné prostředí.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proměnné prostředí' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-10",
-          "slug": "bash-10-bash-skripty-základy",
-          "title": "Bash skripty základy",
-          "description": "Shebang, proměnné, podmínky, spuštění",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Bash skripty základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Shebang, proměnné, podmínky, spuštění"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Bash skripty základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Bash skripty základy\n# Zde bude váš kód...\nprint('Začínáme s Bash skripty základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-10-ex-01",
-              "title": "Cvičení: Bash skripty základy",
-              "type": "code",
-              "task": "Skript na zálohování adresáře.",
-              "description": "Skripty automatizují opakované úkoly.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Bash skripty základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Bash skripty základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti bash skripty základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Bash skripty základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-11",
-          "slug": "bash-11-skripty-smyčky",
-          "title": "Skripty — smyčky",
-          "description": "for, while, until, break",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Skripty — smyčky"
-            },
-            {
-              "type": "paragraph",
-              "text": "for, while, until, break"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Skripty — smyčky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Skripty — smyčky\n# Zde bude váš kód...\nprint('Začínáme s Skripty — smyčky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-11-ex-01",
-              "title": "Cvičení: Skripty — smyčky",
-              "type": "code",
-              "task": "Hromadný převod obrázků do jiného formátu.",
-              "description": "Smyčky v bashu umožňují batch processing.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Skripty — smyčky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Skripty — smyčky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti skripty — smyčky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Skripty — smyčky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-12",
-          "slug": "bash-12-skripty-funkce",
-          "title": "Skripty — funkce",
-          "description": "Definice, parametry, návratové hodnoty",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Skripty — funkce"
-            },
-            {
-              "type": "paragraph",
-              "text": "Definice, parametry, návratové hodnoty"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Skripty — funkce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Skripty — funkce\n# Zde bude váš kód...\nprint('Začínáme s Skripty — funkce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-12-ex-01",
-              "title": "Cvičení: Skripty — funkce",
-              "type": "code",
-              "task": "Utilitka pro generování projektové struktury.",
-              "description": "Funkce v bashu organizují skripty.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Skripty — funkce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Skripty — funkce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti skripty — funkce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Skripty — funkce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-13",
-          "slug": "bash-13-textové-nástroje",
-          "title": "Textové nástroje",
-          "description": "sed, awk, cut, sort, uniq",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Textové nástroje"
-            },
-            {
-              "type": "paragraph",
-              "text": "sed, awk, cut, sort, uniq"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Textové nástroje'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Textové nástroje\n# Zde bude váš kód...\nprint('Začínáme s Textové nástroje!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-13-ex-01",
-              "title": "Cvičení: Textové nástroje",
-              "type": "code",
-              "task": "Analyzátor nejčastějších slov v textu.",
-              "description": "Textové nástroje zpracovávají data v terminálu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Textové nástroje\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Textové nástroje'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti textové nástroje.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Textové nástroje' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-14",
-          "slug": "bash-14-archivace",
-          "title": "Archivace",
-          "description": "tar, gzip, zip, unzip",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Archivace"
-            },
-            {
-              "type": "paragraph",
-              "text": "tar, gzip, zip, unzip"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Archivace'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Archivace\n# Zde bude váš kód...\nprint('Začínáme s Archivace!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-14-ex-01",
-              "title": "Cvičení: Archivace",
-              "type": "code",
-              "task": "Vytvoř záložní skript s kompresí.",
-              "description": "Archivace a komprese šetří místo.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Archivace\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Archivace'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti archivace.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Archivace' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-15",
-          "slug": "bash-15-ssh-základy",
-          "title": "SSH základy",
-          "description": "Připojení, klíče, config, scp",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "SSH základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Připojení, klíče, config, scp"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'SSH základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: SSH základy\n# Zde bude váš kód...\nprint('Začínáme s SSH základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-15-ex-01",
-              "title": "Cvičení: SSH základy",
-              "type": "code",
-              "task": "Bezpečné připojení a přenos souborů.",
-              "description": "SSH umožňuje vzdálenou správu serverů.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: SSH základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-15-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'SSH základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti ssh základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'SSH základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-16",
-          "slug": "bash-16-git-v-terminálu",
-          "title": "Git v terminálu",
-          "description": "init, add, commit, push, pull, branch",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Git v terminálu"
-            },
-            {
-              "type": "paragraph",
-              "text": "init, add, commit, push, pull, branch"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Git v terminálu'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Git v terminálu\n# Zde bude váš kód...\nprint('Začínáme s Git v terminálu!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-16-ex-01",
-              "title": "Cvičení: Git v terminálu",
-              "type": "code",
-              "task": "Kompletní workflow z příkazové řádky.",
-              "description": "Git z terminálu je rychlejší než GUI.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Git v terminálu\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-16-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Git v terminálu'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti git v terminálu.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Git v terminálu' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-17",
-          "slug": "bash-17-cron-a-automatizace",
-          "title": "Cron a automatizace",
-          "description": "crontab, plánování úloh",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Cron a automatizace"
-            },
-            {
-              "type": "paragraph",
-              "text": "crontab, plánování úloh"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Cron a automatizace'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Cron a automatizace\n# Zde bude váš kód...\nprint('Začínáme s Cron a automatizace!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-17-ex-01",
-              "title": "Cvičení: Cron a automatizace",
-              "type": "code",
-              "task": "Nastav automatickou zálohu každý den.",
-              "description": "Cron automatizuje úkoly v čase.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Cron a automatizace\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-17-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Cron a automatizace'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti cron a automatizace.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Cron a automatizace' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "bash-lesson-18",
-          "slug": "bash-18-malý-projekt",
-          "title": "Malý projekt",
-          "description": "DevOps startup skript",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "DevOps startup skript"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 80 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "bash",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "bash-lesson-18-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Skript co nastaví celé vývojové prostředí.",
-              "description": "Finální projekt spojuje všechny dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 80,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-bash-18-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 80,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "bash-lesson-01",
+     "slug": "bash-01-úvod-do-terminálu",
+     "title": "Úvod do terminálu",
+     "description": "Shell, prompt, příkazy, manuál",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Terminál je okno, do kterého píšeš příkazy. **Shell** je program, který jim rozumí a spouští je. Nejrozšířenější je Bash, na Macu je výchozí velmi podobný Zsh."
+      },
+      {
+       "type": "paragraph",
+       "text": "Proč se ho učit? Servery obvykle žádná okna nemají, příkazy jdou zapsat do skriptu a zopakovat tisíckrát a spousta nástrojů pro vývojáře jiné ovládání nenabízí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kde ho najdeš"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Linux, Mac**: aplikace Terminál",
+        "**Windows**: nainstaluj WSL příkazem `wsl --install` v PowerShellu, nebo použij Git Bash"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Příkaz"
+      },
+      {
+       "type": "paragraph",
+       "text": "Řádek jako `eva@pc:~$` je **prompt**: kdo jsi, na jakém počítači a v jaké složce. Znak `$` nepíšeš, jen ukazuje, že terminál čeká."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "echo \"Ahoj, světe\"\necho -n \"bez odřádkování\"",
+       "output": "Ahoj, světe\nbez odřádkování"
+      },
+      {
+       "type": "paragraph",
+       "text": "Příkaz má tvar **jméno, přepínače, argumenty**. V `ls -l dokumenty` je `ls` jméno, `-l` přepínač a `dokumenty` argument. Části odděluje mezera, proto text s mezerami patří do uvozovek."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nápověda"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`man ls` otevře příručku, ukončíš ji klávesou `q`",
+        "`ls --help` vypíše krátký přehled"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Klávesy, které ušetří hodiny"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Tab** doplní název příkazu nebo souboru",
+        "**šipka nahoru** vrátí předchozí příkaz",
+        "**Ctrl+R** hledá v historii",
+        "**Ctrl+C** ukončí běžící program",
+        "**Ctrl+L** vyčistí obrazovku"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nikdy nespouštěj příkaz z internetu, kterému nerozumíš. Terminál se neptá „opravdu?“ a nemá koš."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-01-ex-01",
+       "title": "První skript",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Vytvoř soubor `ahoj.sh` s příkazy, které vypíšou na první řádek `Učím se Bash` a na druhý `3 + 4 = 7`. Součet nech spočítat shell. Spusť ho přes `bash ahoj.sh` a vlož výstup.",
+       "xp": 10,
+       "hint": "Výpočet se píše do `$(( … ))`, třeba `echo \"3 + 4 = $((3 + 4))\"`.",
+       "starter": "echo \"Učím se Bash\"",
+       "modelSolution": "echo \"Učím se Bash\"\necho \"3 + 4 = $((3 + 4))\"",
+       "expectedOutput": "Učím se Bash\n3 + 4 = 7"
+      },
+      {
+       "id": "bash-lesson-01-ex-02",
+       "title": "Nápověda k příkazu",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který otevře příručku k programu `grep`.",
+       "xp": 10,
+       "hint": "Příručka je anglicky manual.",
+       "modelSolution": "man grep",
+       "accept": [
+        "man grep"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-01-q-1",
+       "question": "Co je shell?",
+       "options": [
+        "Program, který čte a spouští příkazy",
+        "Okno terminálu",
+        "Druh souboru"
+       ],
+       "explanation": "Terminál je okno, shell běží uvnitř.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-01-q-2",
+       "question": "Jak ukončíš program, který běží v terminálu?",
+       "options": [
+        "Ctrl+Z ho vždy ukončí",
+        "Ctrl+C",
+        "Ctrl+S"
+       ],
+       "explanation": "Ctrl+Z ho jen pozastaví.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-01-q-3",
+       "question": "Co je `-l` v příkazu `ls -l`?",
+       "options": [
+        "Přepínač",
+        "Jméno souboru",
+        "Argument"
+       ],
+       "explanation": "Přepínače mění chování příkazu a obvykle začínají pomlčkou.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 10
+    },
+    {
+     "id": "bash-lesson-02",
+     "slug": "bash-02-navigace-souborů",
+     "title": "Navigace souborů",
+     "description": "ls, cd, pwd, tree, cesty",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Soubory tvoří strom, který začíná v kořenu `/`. Vždy se nacházíš v některé složce, té se říká **pracovní**."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`pwd` vypíše, kde jsi",
+        "`ls` vypíše obsah složky",
+        "`cd složka` přejde jinam"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir -p projekt/src projekt/docs\ncd projekt\ntouch src/app.js docs/navod.md .env\nls\nls -A\nls src",
+       "output": "docs\nsrc\n.env\ndocs\nsrc\napp.js"
+      },
+      {
+       "type": "paragraph",
+       "text": "Soubory začínající tečkou jsou skryté, ukáže je `ls -A`. Podrobnosti s velikostí a datem vypíše `ls -l`, čitelné velikosti `ls -lh`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Cesty"
+      },
+      {
+       "type": "paragraph",
+       "text": "**Absolutní** cesta začíná lomítkem a platí odkudkoli: `/home/eva/projekt`. **Relativní** se počítá od pracovní složky: `src/app.js`."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`.` tato složka",
+        "`..` nadřazená složka",
+        "`~` domovská složka",
+        "`-` předchozí složka, jen u `cd -`"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir -p a/b/c\ncd a/b/c\ncd ../..\nbasename \"$PWD\"\ncd b && basename \"$PWD\"",
+       "output": "a\nb"
+      },
+      {
+       "type": "paragraph",
+       "text": "Samotné `cd` tě vrátí domů."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Strom"
+      },
+      {
+       "type": "paragraph",
+       "text": "Příkaz `tree` nakreslí celou strukturu. Bývá potřeba doinstalovat. Bez něj pomůže `ls -R` nebo `find .`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Linux rozlišuje velikost písmen: `Fotky` a `fotky` jsou dvě složky. Mezerám v názvech se vyhýbej. Když tam jsou, dej název do uvozovek: `cd \"Moje fotky\"`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-02-ex-01",
+       "title": "O dvě patra výš",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Jsi ve složce `/home/eva/projekt/src/lib`. Napiš jeden příkaz s **relativní** cestou, který tě přesune do `/home/eva/projekt`.",
+       "xp": 10,
+       "hint": "Dvě tečky znamenají o složku výš a jdou spojovat lomítkem.",
+       "modelSolution": "cd ../..",
+       "accept": [
+        "cd ../..",
+        "cd ../../"
+       ]
+      },
+      {
+       "id": "bash-lesson-02-ex-02",
+       "title": "Struktura webu",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Skriptem vytvoř složku `web` a v ní `css`, `js` a `obrazky/male`. Přejdi do `web` a vypiš všechny složky příkazem `find . -type d | sort`. Vlož výstup.",
+       "xp": 10,
+       "hint": "`mkdir -p` vytvoří i chybějící nadřazené složky a zvládne víc cest najednou.",
+       "starter": "mkdir web\ncd web",
+       "modelSolution": "mkdir -p web/css web/js web/obrazky/male\ncd web\nfind . -type d | sort",
+       "expectedOutput": ".\n./css\n./js\n./obrazky\n./obrazky/male"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-02-q-1",
+       "question": "Která cesta je absolutní?",
+       "options": [
+        "`src/app.js`",
+        "`/etc/hosts`",
+        "`../docs`"
+       ],
+       "explanation": "Začíná lomítkem, tedy v kořenu.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-02-q-2",
+       "question": "Co znamená `~`?",
+       "options": [
+        "Předchozí složku",
+        "Domovskou složku",
+        "Kořen disku"
+       ],
+       "explanation": "Předchozí složka je `cd -`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-02-q-3",
+       "question": "Jak uvidíš soubor `.env`?",
+       "options": [
+        "`ls -l`",
+        "`ls`",
+        "`ls -A`"
+       ],
+       "explanation": "Soubory s tečkou na začátku `ls` normálně nevypíše.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "bash-lesson-03",
+     "slug": "bash-03-manipulace-souborů",
+     "title": "Manipulace souborů",
+     "description": "touch, mkdir, rm, cp, mv",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir cviceni && cd cviceni\ntouch poznamky.txt\ncp poznamky.txt zaloha.txt\nmv poznamky.txt denik.txt\nmkdir stare\nmv zaloha.txt stare/\nls\nls stare",
+       "output": "denik.txt\nstare\nzaloha.txt"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`touch` vytvoří prázdný soubor, u existujícího změní datum",
+        "`mkdir -p a/b/c` vytvoří celou cestu",
+        "`cp zdroj cíl` kopíruje, složku s obsahem `cp -r`",
+        "`mv zdroj cíl` přesune, nebo přejmenuje. Je to totéž."
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Mazání"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`rm soubor` smaže soubor",
+        "`rm -r složka` smaže složku s obsahem",
+        "`rmdir složka` smaže jen prázdnou"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`rm` nemá koš. Co smažeš, je pryč. Před `rm -r` si obsah vypiš přes `ls` a cestu zkontroluj dvakrát. Mezera navíc v `rm -r projekt /` umí smazat celý disk."
+      },
+      {
+       "type": "paragraph",
+       "text": "Přepínač `-i` se u každého souboru zeptá. `cp` a `mv` cílový soubor bez ptaní přepíšou, i tam pomůže `-i`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hvězdička"
+      },
+      {
+       "type": "paragraph",
+       "text": "Shell umí doplnit názvy sám:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir w && cd w\ntouch a1.txt a2.txt b1.txt foto.png\necho *.txt\necho a?.txt\ntouch cast-{1..3}.md\nls *.md",
+       "output": "a1.txt a2.txt b1.txt\na1.txt a2.txt\ncast-1.md\ncast-2.md\ncast-3.md"
+      },
+      {
+       "type": "paragraph",
+       "text": "`*` je cokoli, `?` jeden znak, `{1..3}` vyrobí řadu. Doplní se ještě **před** spuštěním příkazu. Proto si vzor nejdřív vyzkoušej s `echo` a teprve pak ho dej do `rm`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-03-ex-01",
+       "title": "Roztřiď soubory",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Ve skriptu vytvoř složku `trideni` a v ní soubory `a.jpg b.jpg c.txt d.txt e.txt`. Obrázky přesuň do podsložky `foto`, texty do `texty` a nakonec vypiš `ls foto texty`.",
+       "xp": 10,
+       "hint": "`mkdir foto texty`, potom `mv *.jpg foto/`.",
+       "starter": "mkdir trideni && cd trideni\ntouch a.jpg b.jpg c.txt d.txt e.txt",
+       "modelSolution": "mkdir trideni && cd trideni\ntouch a.jpg b.jpg c.txt d.txt e.txt\nmkdir foto texty\nmv *.jpg foto/\nmv *.txt texty/\nls foto texty",
+       "expectedOutput": "foto:\na.jpg\nb.jpg\n\ntexty:\nc.txt\nd.txt\ne.txt"
+      },
+      {
+       "id": "bash-lesson-03-ex-02",
+       "title": "Kopie složky",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Zkopíruj složku `projekt` i s obsahem do nové složky `projekt-zaloha`.",
+       "xp": 10,
+       "hint": "Na složky potřebuje `cp` přepínač `-r`.",
+       "modelSolution": "cp -r projekt projekt-zaloha",
+       "accept": [
+        "/cp -(r|R|a|rp|pr) projekt\\/? projekt-zaloha\\/?/",
+        "cp --recursive projekt projekt-zaloha"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-03-q-1",
+       "question": "Jak přejmenuješ soubor?",
+       "options": [
+        "`mv a b`",
+        "`rename a b`",
+        "`cp a b`"
+       ],
+       "explanation": "Přejmenování je přesun na jiné jméno.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-03-q-2",
+       "question": "Kam se přesune soubor smazaný přes `rm`?",
+       "options": [
+        "Nikam, je pryč",
+        "Do koše",
+        "Do `/tmp`"
+       ],
+       "explanation": "Vrátit ho jde jen ze zálohy.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-03-q-3",
+       "question": "Co vypíše `echo *.txt`?",
+       "options": [
+        "Názvy souborů s příponou txt",
+        "Text `*.txt` pokaždé",
+        "Obsah souborů"
+       ],
+       "explanation": "Hvězdičku nahradí shell, ještě než `echo` spustí.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "bash-lesson-04",
+     "slug": "bash-04-prohlížení-obsahu",
+     "title": "Prohlížení obsahu",
+     "description": "cat, less, head, tail, nl",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "printf 'první\\ndruhý\\ntřetí\\nčtvrtý\\npátý\\n' > radky.txt\ncat radky.txt\necho \"--- první dva\"\nhead -n 2 radky.txt\necho \"--- poslední\"\ntail -n 1 radky.txt",
+       "output": "první\ndruhý\ntřetí\nčtvrtý\npátý\n--- první dva\nprvní\ndruhý\n--- poslední\npátý"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`cat` vypíše celý soubor, i několik za sebou",
+        "`head -n 5` prvních pět řádků, `tail -n 5` posledních pět",
+        "`tail -n +3` vše od třetího řádku"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dlouhé soubory"
+      },
+      {
+       "type": "paragraph",
+       "text": "`less soubor` otevře prohlížeč. Mezerník posune o stránku, `/slovo` hledá, `n` přejde na další výskyt, `G` na konec a `q` ho zavře."
+      },
+      {
+       "type": "paragraph",
+       "text": "Záznamy programů (logy) sleduj živě přes `tail -f server.log`. Nové řádky se objevují samy, ukončíš ho Ctrl+C."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čísla řádků a počty"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "printf 'jablko\\nhruška\\nšvestka\\n' > ovoce.txt\nnl ovoce.txt\nwc -l ovoce.txt\nwc -w < ovoce.txt",
+       "output": "     1\tjablko\n     2\thruška\n     3\tšvestka\n3 ovoce.txt\n3"
+      },
+      {
+       "type": "paragraph",
+       "text": "`wc` počítá: `-l` řádky, `-w` slova, `-c` bajty."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kousek zprostředka"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "seq 1 100 > cisla.txt\nhead -n 52 cisla.txt | tail -n 3",
+       "output": "50\n51\n52"
+      },
+      {
+       "type": "paragraph",
+       "text": "Svislá čára předá výstup prvního příkazu druhému, víc o ní za dvě lekce."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`cat` na obrázek nebo program vypíše nesmysly a může rozhodit terminál. Spraví ho příkaz `reset`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-04-ex-01",
+       "title": "Prostřední řádky",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Příkazem `seq 10 10 200 > data.txt` vytvoř soubor. Vypiš z něj řádky 5 až 7 a potom počet řádků (`wc -l < data.txt`).",
+       "xp": 10,
+       "hint": "Prvních sedm řádků a z nich poslední tři.",
+       "starter": "seq 10 10 200 > data.txt",
+       "modelSolution": "seq 10 10 200 > data.txt\nhead -n 7 data.txt | tail -n 3\nwc -l < data.txt",
+       "expectedOutput": "50\n60\n70\n20"
+      },
+      {
+       "id": "bash-lesson-04-ex-02",
+       "title": "Sleduj log",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který bude průběžně ukazovat nové řádky souboru `server.log`.",
+       "xp": 10,
+       "hint": "`tail` s přepínačem od slova follow.",
+       "modelSolution": "tail -f server.log",
+       "accept": [
+        "/tail (-n ?\\d+ )?(-f|-F|--follow)( -n ?\\d+)? server\\.log/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-04-q-1",
+       "question": "Čím otevřeš dlouhý soubor po stránkách?",
+       "options": [
+        "`cat`",
+        "`less`",
+        "`head`"
+       ],
+       "explanation": "Ukončíš ho klávesou `q`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-04-q-2",
+       "question": "Co vypíše `wc -l soubor`?",
+       "options": [
+        "Počet řádků",
+        "Poslední řádek",
+        "Délku názvu"
+       ],
+       "explanation": "Písmeno `l` znamená lines.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-04-q-3",
+       "question": "Co udělá `tail -n +3`?",
+       "options": [
+        "Přeskočí poslední tři",
+        "Vypíše poslední tři řádky",
+        "Vypíše vše od třetího řádku dál"
+       ],
+       "explanation": "Plus znamená číslo řádku od začátku.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "bash-lesson-05",
+     "slug": "bash-05-hledání",
+     "title": "Hledání",
+     "description": "find, grep, locate, which",
+     "xp": 25,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hledání v textu"
+      },
+      {
+       "type": "paragraph",
+       "text": "`grep` vypíše řádky, které obsahují vzor."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "printf 'INFO start\\nERROR disk\\nINFO konec\\nerror sit\\n' > log.txt\ngrep ERROR log.txt\necho \"---\"\ngrep -i -n error log.txt\necho \"---\"\ngrep -c INFO log.txt",
+       "output": "ERROR disk\n---\n2:ERROR disk\n4:error sit\n---\n2"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`-i` nerozlišuje velikost písmen",
+        "`-n` čísla řádků, `-c` jen počet",
+        "`-v` řádky, které vzor **neobsahují**",
+        "`-r` prohledá celou složku",
+        "`-l` jen názvy souborů",
+        "`-E` rozšířené regulární výrazy: `grep -E 'chyba|varování'`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hledání souborů"
+      },
+      {
+       "type": "paragraph",
+       "text": "`find` projde složku i podsložky:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir -p p/src p/test && cd p\ntouch src/a.js src/b.css test/a.test.js README.md\nfind . -name \"*.js\" | sort\necho \"---\"\nfind . -type d | sort",
+       "output": "./src/a.js\n./test/a.test.js\n---\n.\n./src\n./test"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`-name \"*.js\"` podle jména, `-iname` bez ohledu na velikost písmen",
+        "`-type f` soubory, `-type d` složky",
+        "`-size +10M` větší než 10 MB",
+        "`-mtime -7` změněné za posledních 7 dní"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Vzor u `find` dej vždy do uvozovek. Jinak ho shell nahradí názvy z aktuální složky."
+      },
+      {
+       "type": "paragraph",
+       "text": "S nalezenými soubory jde rovnou něco udělat:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir f && cd f\necho \"ahoj\" > a.txt; echo \"nazdar\" > b.txt\nfind . -name \"*.txt\" -exec wc -c {} + | sort",
+       "output": " 5 ./a.txt\n 7 ./b.txt\n12 total"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kde je program"
+      },
+      {
+       "type": "paragraph",
+       "text": "`which node` nebo `command -v node` ukáže cestu k programu. `locate jmeno` hledá soubory v předem připraveném seznamu, je rychlý, ale nemusí znát nové soubory."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-05-ex-01",
+       "title": "Najdi TODO",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Vytvoř složku `kod` se soubory `a.js` (řádky `let x = 1;` a `// TODO opravit`), `b.js` (`let y = 2;`) a `c.js` (`// TODO smazat`). Přejdi do ní a vypiš názvy souborů, které obsahují `TODO`, seřazené.",
+       "xp": 10,
+       "hint": "`grep -l TODO *.js`",
+       "starter": "mkdir kod && cd kod\nprintf 'let x = 1;\\n// TODO opravit\\n' > a.js\necho 'let y = 2;' > b.js\necho '// TODO smazat' > c.js",
+       "modelSolution": "mkdir kod && cd kod\nprintf 'let x = 1;\\n// TODO opravit\\n' > a.js\necho 'let y = 2;' > b.js\necho '// TODO smazat' > c.js\ngrep -l TODO *.js",
+       "expectedOutput": "a.js\nc.js"
+      },
+      {
+       "id": "bash-lesson-05-ex-02",
+       "title": "Velké soubory",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který v aktuální složce a podsložkách najde **soubory** větší než 100 MB.",
+       "xp": 15,
+       "hint": "`find . -type f -size …`",
+       "modelSolution": "find . -type f -size +100M",
+       "accept": [
+        "/find (\\. )?(-type f -size \\+100M|-size \\+100M -type f)( -print)?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-05-q-1",
+       "question": "Čím hledáš text uvnitř souborů?",
+       "options": [
+        "`which`",
+        "`grep`",
+        "`find`"
+       ],
+       "explanation": "`find` hledá soubory podle jména, velikosti nebo data.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-05-q-2",
+       "question": "Co dělá `grep -v chyba`?",
+       "options": [
+        "Vypíše jen řádky s chybou",
+        "Vypíše verzi programu",
+        "Vypíše řádky bez slova chyba"
+       ],
+       "explanation": "Přepínač výběr obrací.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-05-q-3",
+       "question": "Proč psát `find . -name \"*.js\"` s uvozovkami?",
+       "options": [
+        "Uvozovky jsou povinné vždy",
+        "Aby hvězdičku nenahradil shell",
+        "Kvůli mezerám"
+       ],
+       "explanation": "Vzor má dostat až program `find`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "bash-lesson-06",
+     "slug": "bash-06-redirekce-a-pipy",
+     "title": "Redirekce a pipy",
+     "description": ">, >>, <, |, 2>, /dev/null",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Každý program má tři proudy: **vstup** (0), **výstup** (1) a **chybový výstup** (2). Normálně vedou na obrazovku a z klávesnice, dají se ale přesměrovat."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "echo \"první\" > soubor.txt\necho \"druhý\" >> soubor.txt\ncat soubor.txt\nsort -r < soubor.txt",
+       "output": "první\ndruhý\nprvní\ndruhý"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`>` zapíše do souboru a původní obsah **přepíše**",
+        "`>>` přidá na konec",
+        "`<` vezme vstup ze souboru"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Chyby zvlášť"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "ls neexistuje 2> chyby.txt\nwc -l < chyby.txt\nls neexistuje 2> /dev/null || echo \"nenalezeno\"",
+       "output": "1\nnenalezeno"
+      },
+      {
+       "type": "paragraph",
+       "text": "`2>` přesměruje jen chyby. `/dev/null` je černá díra, co do ní pošleš, zmizí. Obojí do jednoho souboru: `prikaz > vse.log 2>&1`, v Bashi zkráceně `&> vse.log`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Roura"
+      },
+      {
+       "type": "paragraph",
+       "text": "Svislítko `|` pošle výstup jednoho programu na vstup dalšího. Malé programy tak skládáš do velkých:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "printf 'Eva\\nJan\\nEva\\nIva\\nEva\\nJan\\n' | sort | uniq -c | sort -rn | head -n 2",
+       "output": "      3 Eva\n      2 Jan"
+      },
+      {
+       "type": "paragraph",
+       "text": "Čti zleva: seřaď jména, spočítej stejná za sebou, seřaď podle počtu, vezmi dvě."
+      },
+      {
+       "type": "paragraph",
+       "text": "`tee` výstup zapíše do souboru a zároveň pošle dál:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "echo \"test ok\" | tee zaznam.log | tr a-z A-Z\ncat zaznam.log",
+       "output": "TEST OK\ntest ok"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`sort data.txt > data.txt` soubor vymaže. Shell ho vyprázdní dřív, než ho `sort` stihne přečíst. Zapiš do jiného souboru, nebo použij `sort -o data.txt data.txt`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-06-ex-01",
+       "title": "Nejčastější slova",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Vytvoř `text.txt` příkazem ze začátku a vypiš dvě nejčastější slova s počty. Pro přehlednost výsledek uprav přes `awk '{print $1, $2}'`.",
+       "xp": 10,
+       "hint": "`tr ' ' '\\n'` dá každé slovo na vlastní řádek. Pak `sort | uniq -c | sort -rn | head -n 2`.",
+       "starter": "echo \"pes kočka pes myš pes kočka\" > text.txt",
+       "modelSolution": "echo \"pes kočka pes myš pes kočka\" > text.txt\ntr ' ' '\\n' < text.txt | sort | uniq -c | sort -rn | head -n 2 | awk '{print $1, $2}'",
+       "expectedOutput": "3 pes\n2 kočka"
+      },
+      {
+       "id": "bash-lesson-06-ex-02",
+       "title": "Zahoď chyby",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Spusť `find / -name nginx.conf` tak, aby se chybová hlášení nezobrazila.",
+       "xp": 15,
+       "hint": "Chybový výstup má číslo 2 a zahazuje se do `/dev/null`.",
+       "modelSolution": "find / -name nginx.conf 2> /dev/null",
+       "accept": [
+        "/find \\/ -name [\"']?nginx\\.conf[\"']? 2> ?\\/dev\\/null/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-06-q-1",
+       "question": "Čím se liší `>` a `>>`?",
+       "options": [
+        "`>` soubor přepíše, `>>` přidá na konec",
+        "`>>` je rychlejší",
+        "`>>` přesměruje chyby"
+       ],
+       "explanation": "Omylem použité `>` je častý způsob, jak přijít o data.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-06-q-2",
+       "question": "Co dělá `|`?",
+       "options": [
+        "Spustí příkazy po sobě",
+        "Výstup prvního předá na vstup druhého",
+        "Zapíše do souboru"
+       ],
+       "explanation": "Po sobě se příkazy spouští středníkem nebo `&&`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-06-q-3",
+       "question": "Co znamená `2>&1`?",
+       "options": [
+        "Chyby pošle stejnou cestou jako běžný výstup",
+        "Zahodí chyby",
+        "Spustí příkaz dvakrát"
+       ],
+       "explanation": "Zahodil by je zápis `2> /dev/null`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "terminal-bash-ch2",
+   "slug": "terminal-bash-kapitola-2",
+   "title": "Systém",
+   "lessons": [
+    {
+     "id": "bash-lesson-07",
+     "slug": "bash-07-práva-a-vlastnictví",
+     "title": "Práva a vlastnictví",
+     "description": "chmod, chown, rwx, číselná notace",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "U každého souboru systém ví, kdo ho smí číst (**r**), měnit (**w**) a spouštět (**x**). Práva platí zvlášť pro vlastníka, skupinu a ostatní."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "touch skript.sh\nchmod 754 skript.sh\nstat -c '%A %a %n' skript.sh",
+       "output": "-rwxr-xr-- 754 skript.sh"
+      },
+      {
+       "type": "paragraph",
+       "text": "`-rwxr-xr--` čti po částech: první znak je druh (`-` soubor, `d` složka), pak tři trojice."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "vlastník `rwx`: vše",
+        "skupina `r-x`: číst a spouštět",
+        "ostatní `r--`: jen číst"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čísla"
+      },
+      {
+       "type": "paragraph",
+       "text": "Každé právo má hodnotu: r = 4, w = 2, x = 1. Sečti je pro každou trojici: `rwx` je 7, `r-x` je 5, `r--` je 4."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`644` běžný soubor",
+        "`755` program nebo složka",
+        "`600` tajný soubor, třeba klíč"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Slovy"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "touch a.sh && chmod 644 a.sh\nchmod u+x a.sh && stat -c %a a.sh\nchmod go-r a.sh && stat -c %a a.sh\nchmod a+r a.sh && stat -c %a a.sh",
+       "output": "744\n700\n744"
+      },
+      {
+       "type": "paragraph",
+       "text": "`u` vlastník, `g` skupina, `o` ostatní, `a` všichni. `+` přidá, `-` odebere."
+      },
+      {
+       "type": "paragraph",
+       "text": "U složky znamená `x` právo do ní vstoupit a `w` právo v ní vytvářet a mazat soubory."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastník a sudo"
+      },
+      {
+       "type": "paragraph",
+       "text": "`chown eva:vyvojari soubor` změní vlastníka a skupinu. Potřebuje práva správce, která na jeden příkaz získáš přes `sudo`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`chmod 777` není řešení. Dovolí měnit soubor úplně všem. Hledej, který uživatel práva skutečně potřebuje."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-07-ex-01",
+       "title": "Tajný klíč",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Vytvoř soubor `klic.txt`, nastav práva tak, aby ho mohl číst a měnit jen vlastník, a vypiš je přes `stat -c '%a %A' klic.txt` (na Macu `stat -f '%Lp %Sp' klic.txt`).",
+       "xp": 10,
+       "hint": "Vlastník 4 + 2, ostatní nic.",
+       "starter": "touch klic.txt",
+       "modelSolution": "touch klic.txt\nchmod 600 klic.txt\nstat -c '%a %A' klic.txt",
+       "expectedOutput": "600 -rw-------"
+      },
+      {
+       "id": "bash-lesson-07-ex-02",
+       "title": "Spustitelný skript",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Přidej vlastníkovi právo spouštět soubor `deploy.sh`. Ostatní práva neměň.",
+       "xp": 15,
+       "hint": "Zápis slovy: `u+…`",
+       "modelSolution": "chmod u+x deploy.sh",
+       "accept": [
+        "/chmod (u\\+x|\\+x|a\\+x) (\\.\\/)?deploy\\.sh/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-07-q-1",
+       "question": "Která číselná hodnota odpovídá `rw-r--r--`?",
+       "options": [
+        "755",
+        "644",
+        "600"
+       ],
+       "explanation": "Vlastník 4 + 2, skupina 4, ostatní 4.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-07-q-2",
+       "question": "Co znamená `x` u složky?",
+       "options": [
+        "Složka je program",
+        "Složku nejde smazat",
+        "Do složky jde vstoupit"
+       ],
+       "explanation": "Vypsat její obsah dovoluje právo `r`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-07-q-3",
+       "question": "Proč nepoužívat `chmod 777`?",
+       "options": [
+        "Soubor přestane fungovat",
+        "Je to pomalé",
+        "Soubor pak může kdokoli změnit"
+       ],
+       "explanation": "Práva mají být co nejmenší, která ještě stačí.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "bash-lesson-08",
+     "slug": "bash-08-procesy",
+     "title": "Procesy",
+     "description": "ps, top, kill, nohup, &",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Každý spuštěný program je **proces** a má číslo, PID."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`ps aux` vypíše všechny procesy",
+        "`ps aux | grep node` najde konkrétní",
+        "`top` ukazuje živě, co zatěžuje počítač, končí klávesou `q`. Přehlednější je `htop`."
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Na pozadí"
+      },
+      {
+       "type": "paragraph",
+       "text": "Znak `&` na konci spustí program na pozadí a terminál zůstane volný."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "sleep 0.2 &\necho \"pokračuju\"\nwait\necho \"hotovo\"",
+       "output": "pokračuju\nhotovo"
+      },
+      {
+       "type": "paragraph",
+       "text": "`$!` je PID posledního procesu na pozadí, `wait` počká na jeho konec. Běžící program přesuneš do pozadí takhle: Ctrl+Z ho pozastaví, `bg` pustí dál, `fg` vrátí do popředí, `jobs` vypíše seznam."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ukončení"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "sleep 100 &\npid=$!\nkill \"$pid\"\nwait \"$pid\" 2> /dev/null\necho \"kód ukončení: $?\"",
+       "output": "kód ukončení: 143"
+      },
+      {
+       "type": "paragraph",
+       "text": "`kill PID` program slušně požádá, aby skončil (signál TERM). Stihne si uložit data. `kill -9 PID` ho utne hned, použij to až jako poslední možnost. `pkill node` ukončuje podle jména."
+      },
+      {
+       "type": "paragraph",
+       "text": "Kód 143 je 128 + 15, kde 15 je číslo signálu TERM."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Po odhlášení"
+      },
+      {
+       "type": "paragraph",
+       "text": "Program spuštěný přes SSH skončí s odpojením. `nohup ./skript.sh &` ho nechá běžet dál. Pohodlnější je `tmux`, ke kterému se můžeš vrátit."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Port je obsazený? `ss -ltnp` nebo `lsof -i :3000` ukáže, který proces ho drží."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-08-ex-01",
+       "title": "Dva úkoly naráz",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Spusť na pozadí dva příkazy: první po 0.4 s vypíše `pomalý`, druhý po 0.1 s `rychlý`. Hned potom vypiš `čekám`, počkej na oba a vypiš `konec`.",
+       "xp": 10,
+       "hint": "Skupina příkazů na pozadí: `(sleep 0.4; echo \"pomalý\") &`",
+       "starter": "(sleep 0.4; echo \"pomalý\")\necho \"čekám\"",
+       "modelSolution": "(sleep 0.4; echo \"pomalý\") &\n(sleep 0.1; echo \"rychlý\") &\necho \"čekám\"\nwait\necho \"konec\"",
+       "expectedOutput": "čekám\nrychlý\npomalý\nkonec"
+      },
+      {
+       "id": "bash-lesson-08-ex-02",
+       "title": "Slušné ukončení",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Proces s číslem 4321 neodpovídá. Napiš příkaz, který ho **slušně** požádá o ukončení.",
+       "xp": 15,
+       "hint": "Bez přepínače pošle `kill` signál TERM.",
+       "modelSolution": "kill 4321",
+       "accept": [
+        "kill 4321",
+        "/kill (-15|-TERM|-SIGTERM|-s TERM) 4321/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-08-q-1",
+       "question": "Co je PID?",
+       "options": [
+        "Velikost paměti",
+        "Název programu",
+        "Číslo procesu"
+       ],
+       "explanation": "Podle něj se na proces odkazuješ, třeba v `kill`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-08-q-2",
+       "question": "Kdy použít `kill -9`?",
+       "options": [
+        "Nikdy nejde použít",
+        "Vždy",
+        "Až když na obyčejný `kill` program nereaguje"
+       ],
+       "explanation": "Program nedostane šanci uložit data.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-08-q-3",
+       "question": "Co udělá `&` na konci příkazu?",
+       "options": [
+        "Spustí ho na pozadí",
+        "Spustí ho jako správce",
+        "Spojí ho s dalším příkazem"
+       ],
+       "explanation": "Spojení „když se povede, pokračuj“ je `&&`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "bash-lesson-09",
+     "slug": "bash-09-proměnné-prostředí",
+     "title": "Proměnné prostředí",
+     "description": "env, export, PATH, .bashrc",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Proměnná se nastaví bez mezer kolem `=` a čte se s dolarem."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "jmeno=\"Eva\"\necho \"Ahoj, $jmeno\"\necho 'Ahoj, $jmeno'\necho \"${jmeno}nka\"",
+       "output": "Ahoj, Eva\nAhoj, $jmeno\nEvanka"
+      },
+      {
+       "type": "paragraph",
+       "text": "V dvojitých uvozovkách se proměnná doplní, v jednoduchých ne. Složené závorky ukážou, kde jméno končí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Export"
+      },
+      {
+       "type": "paragraph",
+       "text": "Obyčejnou proměnnou zná jen tento shell. Programům, které z něj spustíš, ji předá `export`:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "A=\"jen tady\"\nexport B=\"i pro ostatní\"\nbash -c 'echo \"A=[$A] B=[$B]\"'\nC=jednou bash -c 'echo \"C=$C\"'\necho \"C=[$C]\"",
+       "output": "A=[] B=[i pro ostatní]\nC=jednou\nC=[]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Poslední zápis nastaví proměnnou jen pro ten jeden příkaz. Uvidíš ho často: `PORT=4000 npm start`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Všechny proměnné prostředí vypíše `env`. Běžně narazíš na `HOME`, `USER`, `SHELL` a `PATH`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "PATH"
+      },
+      {
+       "type": "paragraph",
+       "text": "Seznam složek oddělených dvojtečkou, ve kterých shell hledá programy. Chyba `command not found` znamená, že program v žádné z nich není."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir -p bin\nprintf '#!/bin/bash\\necho \"můj program\"\\n' > bin/pozdrav\nchmod +x bin/pozdrav\nexport PATH=\"$PWD/bin:$PATH\"\npozdrav",
+       "output": "můj program"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Natrvalo"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nastavení zmizí se zavřením okna. Aby zůstalo, zapiš ho do `~/.bashrc` (na Macu `~/.zshrc`). Načte se při otevření nového okna, nebo hned přes `source ~/.bashrc`. Patří tam i zkratky: `alias gs=\"git status\"`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Hesla a klíče k API ukládej do proměnných prostředí nebo do souboru `.env`, ne do kódu. A `.env` nikdy nedávej do gitu."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-09-ex-01",
+       "title": "Pozdrav s výchozí hodnotou",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Skript vypíše `Ahoj, Evo!`, když je nastavená proměnná `JMENO=Evo`, jinak `Ahoj, světe!`. Ulož ho jako `pozdrav.sh` pomocí připraveného začátku a spusť oba způsoby.",
+       "xp": 10,
+       "hint": "`${JMENO:-světe}` vrátí náhradní hodnotu, když je proměnná prázdná.",
+       "starter": "cat > pozdrav.sh << 'KONEC'\necho \"Ahoj, $JMENO!\"\nKONEC\nbash pozdrav.sh\nJMENO=Evo bash pozdrav.sh",
+       "modelSolution": "cat > pozdrav.sh << 'KONEC'\necho \"Ahoj, ${JMENO:-světe}!\"\nKONEC\nbash pozdrav.sh\nJMENO=Evo bash pozdrav.sh",
+       "expectedOutput": "Ahoj, světe!\nAhoj, Evo!"
+      },
+      {
+       "id": "bash-lesson-09-ex-02",
+       "title": "Rozšíř PATH",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Přidej složku `$HOME/bin` na **začátek** proměnné `PATH` tak, aby ji viděly i spuštěné programy.",
+       "xp": 10,
+       "hint": "`export PATH=\"nová složka:$PATH\"`",
+       "modelSolution": "export PATH=\"$HOME/bin:$PATH\"",
+       "accept": [
+        "/export PATH=\"?(\\$HOME|\\$\\{HOME\\}|~)\\/bin:(\\$PATH|\\$\\{PATH\\})\"?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-09-q-1",
+       "question": "Co je špatně na `jmeno = \"Eva\"`?",
+       "options": [
+        "Text musí být v jednoduchých uvozovkách",
+        "Kolem rovnítka nesmí být mezery",
+        "Chybí dolar"
+       ],
+       "explanation": "Shell by hledal program jménem `jmeno`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-09-q-2",
+       "question": "Co udělá `export`?",
+       "options": [
+        "Vypíše proměnnou",
+        "Předá proměnnou i spuštěným programům",
+        "Uloží proměnnou do souboru"
+       ],
+       "explanation": "Bez něj zůstane jen v aktuálním shellu.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-09-q-3",
+       "question": "Co znamená `command not found`?",
+       "options": [
+        "Program má chybu",
+        "Shell ho nenašel v žádné složce z `PATH`",
+        "Chybí práva"
+       ],
+       "explanation": "Buď není nainstalovaný, nebo jeho složka v `PATH` chybí.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    }
+   ]
+  },
+  {
+   "id": "terminal-bash-ch3",
+   "slug": "terminal-bash-kapitola-3",
+   "title": "Skripty",
+   "lessons": [
+    {
+     "id": "bash-lesson-10",
+     "slug": "bash-10-bash-skripty-základy",
+     "title": "Bash skripty základy",
+     "description": "Shebang, proměnné, podmínky, spuštění",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Skript je soubor s příkazy. První řádek, **shebang**, říká, kdo ho má spustit."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "#!/usr/bin/env bash\nset -euo pipefail\n\njmeno=\"${1:-světe}\"\ndnes_je=\"pondělí\"\necho \"Ahoj, $jmeno, je $dnes_je\"\necho \"Soubor má $(printf 'a\\nb\\n' | wc -l) řádky\"",
+       "output": "Ahoj, světe, je pondělí\nSoubor má 2 řádky"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`$1`, `$2` jsou argumenty, `$#` jejich počet, `\"$@\"` všechny",
+        "`$(příkaz)` vloží výstup příkazu",
+        "`set -euo pipefail` skript ukončí při první chybě nebo neznámé proměnné. Bez něj po chybě klidně pokračuje."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Spuštění: `bash skript.sh`, nebo `chmod +x skript.sh` a `./skript.sh`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Podmínky"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "vek=17\nif [[ $vek -ge 18 ]]; then\n  echo \"dospělý\"\nelif [[ $vek -ge 15 ]]; then\n  echo \"skoro\"\nelse\n  echo \"dítě\"\nfi",
+       "output": "skoro"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "čísla: `-eq`, `-ne`, `-lt`, `-le`, `-gt`, `-ge`, nebo `(( vek >= 18 ))`",
+        "texty: `==`, `!=`, `-z` je prázdný, `-n` není prázdný",
+        "soubory: `-f` je soubor, `-d` je složka, `-e` existuje"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Uvnitř `[[ … ]]` musí být kolem všeho mezery."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návratový kód"
+      },
+      {
+       "type": "paragraph",
+       "text": "Každý příkaz vrátí číslo: 0 znamená úspěch, jiné chybu. Přečteš ho v `$?`. Podle něj se rozhoduje `if`, `&&` i `||`:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "echo \"a b\" > data.txt\nif grep -q b data.txt; then echo \"našel jsem\"; fi\ngrep -q x data.txt && echo \"je tam x\" || echo \"není tam x\"",
+       "output": "našel jsem\nnení tam x"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vlastní skript ukončíš kódem přes `exit 1`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Proměnné vždy dávej do uvozovek: `\"$soubor\"`. Bez nich se název s mezerou rozpadne na dva a `rm $soubor` smaže něco jiného."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-10-ex-01",
+       "title": "Kontrola souboru",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Napiš skript `kontrola.sh`, který pro argument vypíše `JMÉNO: soubor`, `JMÉNO: složka`, nebo `JMÉNO: neexistuje`. Spuštění na konci začátku ponech.",
+       "xp": 15,
+       "hint": "`if [[ -f \"$1\" ]]; then … elif [[ -d \"$1\" ]]; then …`",
+       "starter": "cat > kontrola.sh << 'KONEC'\n#!/usr/bin/env bash\necho \"$1: neexistuje\"\nKONEC\ntouch \"muj soubor.txt\"; mkdir data\nbash kontrola.sh \"muj soubor.txt\"\nbash kontrola.sh data\nbash kontrola.sh nic",
+       "modelSolution": "cat > kontrola.sh << 'KONEC'\n#!/usr/bin/env bash\nif [[ -f \"$1\" ]]; then\n  echo \"$1: soubor\"\nelif [[ -d \"$1\" ]]; then\n  echo \"$1: složka\"\nelse\n  echo \"$1: neexistuje\"\nfi\nKONEC\ntouch \"muj soubor.txt\"; mkdir data\nbash kontrola.sh \"muj soubor.txt\"\nbash kontrola.sh data\nbash kontrola.sh nic",
+       "expectedOutput": "muj soubor.txt: soubor\ndata: složka\nnic: neexistuje"
+      },
+      {
+       "id": "bash-lesson-10-ex-02",
+       "title": "Správný počet argumentů",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Skript `soucet.sh` má sečíst dva argumenty. Když jich nedostane přesně dva, vypíše `Použití: soucet.sh A B` a skončí kódem 2.",
+       "xp": 15,
+       "hint": "Počet je v `$#`. `(( $# != 2 ))`, potom `exit 2`.",
+       "starter": "cat > soucet.sh << 'KONEC'\n#!/usr/bin/env bash\necho $(($1 + $2))\nKONEC\nbash soucet.sh 5 7; echo \"kód $?\"\nbash soucet.sh 5; echo \"kód $?\"",
+       "modelSolution": "cat > soucet.sh << 'KONEC'\n#!/usr/bin/env bash\nif (( $# != 2 )); then\n  echo \"Použití: soucet.sh A B\"\n  exit 2\nfi\necho $(($1 + $2))\nKONEC\nbash soucet.sh 5 7; echo \"kód $?\"\nbash soucet.sh 5; echo \"kód $?\"",
+       "expectedOutput": "12\nkód 0\nPoužití: soucet.sh A B\nkód 2"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-10-q-1",
+       "question": "K čemu je shebang?",
+       "options": [
+        "Zapíná práva správce",
+        "Určuje program, který skript spustí",
+        "Je to komentář s autorem"
+       ],
+       "explanation": "Například `#!/usr/bin/env bash`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-10-q-2",
+       "question": "Který návratový kód znamená úspěch?",
+       "options": [
+        "0",
+        "-1",
+        "1"
+       ],
+       "explanation": "Každé jiné číslo znamená druh chyby.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-10-q-3",
+       "question": "Proč psát `\"$soubor\"` s uvozovkami?",
+       "options": [
+        "Název s mezerou by se rozpadl na víc argumentů",
+        "Bez nich proměnná nefunguje",
+        "Kvůli barvám"
+       ],
+       "explanation": "Totéž platí pro `\"$@\"`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "bash-lesson-11",
+     "slug": "bash-11-skripty-smyčky",
+     "title": "Skripty — smyčky",
+     "description": "for, while, until, break",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "for ovoce in jablko hruška švestka; do\n  echo \"- $ovoce\"\ndone\n\nfor i in {1..3}; do\n  echo -n \"$i \"\ndone\necho",
+       "output": "- jablko\n- hruška\n- švestka\n1 2 3"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přes soubory"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir s && cd s\ntouch \"a.txt\" \"dva slova.txt\" \"c.txt\"\nfor soubor in *.txt; do\n  echo \"[$soubor] → ${soubor%.txt}.md\"\ndone",
+       "output": "[a.txt] → a.md\n[c.txt] → c.md\n[dva slova.txt] → dva slova.md"
+      },
+      {
+       "type": "paragraph",
+       "text": "`${soubor%.txt}` odřízne příponu. Uvnitř smyčky by následovalo `mv \"$soubor\" \"${soubor%.txt}.md\"`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nepoužívej `for f in $(ls)`. Názvy s mezerou se rozpadnou. Vzor `*.txt` je kratší a funguje správně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "while a until"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "n=3\nwhile (( n > 0 )); do\n  echo \"odpočet $n\"\n  n=$((n - 1))\ndone\n\nuntil (( n == 2 )); do\n  n=$((n + 1))\ndone\necho \"n je $n\"",
+       "output": "odpočet 3\nodpočet 2\nodpočet 1\nn je 2"
+      },
+      {
+       "type": "paragraph",
+       "text": "`while` běží, dokud podmínka platí, `until`, dokud **neplatí**. `break` smyčku ukončí, `continue` přeskočí na další kolo."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Řádek po řádku"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "printf 'Eva;12\\nJan;9\\n' > body.csv\nwhile IFS=';' read -r jmeno body; do\n  echo \"$jmeno má $body bodů\"\ndone < body.csv",
+       "output": "Eva má 12 bodů\nJan má 9 bodů"
+      },
+      {
+       "type": "paragraph",
+       "text": "`IFS` je oddělovač, `-r` ponechá zpětná lomítka."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-11-ex-01",
+       "title": "Hromadné přejmenování",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Ve složce `fotky` jsou soubory `IMG 1.jpeg`, `IMG 2.jpeg` a `mapa.png`. Všem `.jpeg` změň příponu na `.jpg` a vypiš obsah přes `ls -1`.",
+       "xp": 15,
+       "hint": "`mv \"$f\" \"${f%.jpeg}.jpg\"`, uvozovky jsou kvůli mezerám.",
+       "starter": "mkdir fotky && cd fotky\ntouch \"IMG 1.jpeg\" \"IMG 2.jpeg\" mapa.png",
+       "modelSolution": "mkdir fotky && cd fotky\ntouch \"IMG 1.jpeg\" \"IMG 2.jpeg\" mapa.png\nfor f in *.jpeg; do\n  mv \"$f\" \"${f%.jpeg}.jpg\"\ndone\nls -1",
+       "expectedOutput": "IMG 1.jpg\nIMG 2.jpg\nmapa.png"
+      },
+      {
+       "id": "bash-lesson-11-ex-02",
+       "title": "FizzBuzz",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Pro čísla 1 až 15 vypiš `Fizz` u násobků 3, `Buzz` u násobků 5, `FizzBuzz` u násobků obou, jinak číslo.",
+       "xp": 15,
+       "hint": "Zbytek po dělení: `(( i % 15 == 0 ))`. Nejpřísnější podmínku dej první.",
+       "starter": "for i in {1..15}; do\n  echo \"$i\"\ndone",
+       "modelSolution": "for i in {1..15}; do\n  if (( i % 15 == 0 )); then\n    echo \"FizzBuzz\"\n  elif (( i % 3 == 0 )); then\n    echo \"Fizz\"\n  elif (( i % 5 == 0 )); then\n    echo \"Buzz\"\n  else\n    echo \"$i\"\n  fi\ndone",
+       "expectedOutput": "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-11-q-1",
+       "question": "Jak projdeš všechny soubory `.log`?",
+       "options": [
+        "`for f in $(ls *.log)`",
+        "`for f in *.log; do …; done`",
+        "`while *.log`"
+       ],
+       "explanation": "Zápis s `ls` se rozbije na názvech s mezerou.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-11-q-2",
+       "question": "Kdy skončí smyčka `until`?",
+       "options": [
+        "Když podmínka začne platit",
+        "Když podmínka přestane platit",
+        "Po deseti kolech"
+       ],
+       "explanation": "Je to opak `while`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-11-q-3",
+       "question": "Co udělá `continue`?",
+       "options": [
+        "Ukončí skript",
+        "Ukončí smyčku",
+        "Přeskočí na další kolo"
+       ],
+       "explanation": "Smyčku ukončuje `break`, skript `exit`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "bash-lesson-12",
+     "slug": "bash-12-skripty-funkce",
+     "title": "Skripty — funkce",
+     "description": "Definice, parametry, návratové hodnoty",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "pozdrav() {\n  local jmeno=\"$1\"\n  echo \"Ahoj, $jmeno\"\n}\npozdrav \"Evo\"\npozdrav \"Jane\"",
+       "output": "Ahoj, Evo\nAhoj, Jane"
+      },
+      {
+       "type": "paragraph",
+       "text": "Parametry uvnitř funkce čteš stejně jako argumenty skriptu: `$1`, `$2`, `$#`, `\"$@\"`. V závorkách za jménem nikdy nic není."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Bez `local` je proměnná vidět v celém skriptu a funkce může přepsat cizí hodnotu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vrácení hodnoty"
+      },
+      {
+       "type": "paragraph",
+       "text": "`return` vrací jen kód 0 až 255, tedy úspěch nebo chybu. Text vrať přes `echo` a zachyť ho:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "secti() {\n  echo $(($1 + $2))\n}\nvysledek=$(secti 20 22)\necho \"Výsledek: $vysledek\"",
+       "output": "Výsledek: 42"
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce, která odpovídá ano nebo ne, jde rovnou do `if`:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "je_sude() {\n  (( $1 % 2 == 0 ))\n}\nfor n in 3 4; do\n  if je_sude \"$n\"; then echo \"$n je sudé\"; else echo \"$n je liché\"; fi\ndone",
+       "output": "3 je liché\n4 je sudé"
+      },
+      {
+       "type": "paragraph",
+       "text": "Návratový kód funkce je kód jejího posledního příkazu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Chybová hlášení"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hlášení posílej na chybový výstup, aby se nepletla do výsledku:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "chyba() {\n  echo \"Chyba: $*\" >&2\n  return 1\n}\nobsah=$(chyba \"soubor chybí\" 2> /dev/null) || echo \"funkce selhala, obsah je [$obsah]\"",
+       "output": "funkce selhala, obsah je []"
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Skript delší než sto řádků nebo s poli a výpočty už raději napiš v Pythonu."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-12-ex-01",
+       "title": "Větší ze dvou",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Napiš funkci `max`, která vypíše větší ze dvou čísel, a s její pomocí najdi největší z čísel 7, 31, 12, 5.",
+       "xp": 15,
+       "hint": "Průběžné maximum: `nejvic=$(max \"$nejvic\" \"$n\")`.",
+       "starter": "max() {\n  echo \"$1\"\n}\nnejvic=0\nfor n in 7 31 12 5; do\n  nejvic=$n\ndone\necho \"Největší: $nejvic\"",
+       "modelSolution": "max() {\n  if (( $1 > $2 )); then echo \"$1\"; else echo \"$2\"; fi\n}\nnejvic=0\nfor n in 7 31 12 5; do\n  nejvic=$(max \"$nejvic\" \"$n\")\ndone\necho \"Největší: $nejvic\"",
+       "expectedOutput": "Největší: 31"
+      },
+      {
+       "id": "bash-lesson-12-ex-02",
+       "title": "Záloha s kontrolou",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Napiš funkci `zalohuj`, která soubor zkopíruje do `JMENO.bak` a vypíše `Záloha: JMENO.bak`. Když soubor neexistuje, vypíše na chybový výstup `Není: JMENO` a vrátí 1.",
+       "xp": 15,
+       "hint": "`[[ -f \"$1\" ]] || { echo \"Není: $1\" >&2; return 1; }`",
+       "starter": "zalohuj() {\n  cp \"$1\" \"$1.bak\"\n}\necho \"data\" > a.txt\nzalohuj a.txt 2>&1; echo \"kód $?\"\nzalohuj b.txt 2>&1; echo \"kód $?\"\ncat a.txt.bak",
+       "modelSolution": "zalohuj() {\n  [[ -f \"$1\" ]] || { echo \"Není: $1\" >&2; return 1; }\n  cp \"$1\" \"$1.bak\"\n  echo \"Záloha: $1.bak\"\n}\necho \"data\" > a.txt\nzalohuj a.txt 2>&1; echo \"kód $?\"\nzalohuj b.txt 2>&1; echo \"kód $?\"\ncat a.txt.bak",
+       "expectedOutput": "Záloha: a.txt.bak\nkód 0\nNení: b.txt\nkód 1\ndata"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-12-q-1",
+       "question": "Jak funkce v Bashi vrátí text?",
+       "options": [
+        "`return \"text\"`",
+        "Nejde to",
+        "Vypíše ho a volající ho zachytí přes `$(…)`"
+       ],
+       "explanation": "`return` umí jen číslo od 0 do 255.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-12-q-2",
+       "question": "K čemu je `local`?",
+       "options": [
+        "Uloží proměnnou na disk",
+        "Zrychlí funkci",
+        "Proměnná platí jen uvnitř funkce"
+       ],
+       "explanation": "Bez něj by se změnila i mimo funkci.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-12-q-3",
+       "question": "Kam patří chybová hlášení?",
+       "options": [
+        "Do `/dev/null`",
+        "Na chybový výstup přes `>&2`",
+        "Na běžný výstup"
+       ],
+       "explanation": "Výsledek pak jde bezpečně zachytit nebo poslat rourou dál.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "terminal-bash-ch4",
+   "slug": "terminal-bash-kapitola-4",
+   "title": "Užitečné nástroje",
+   "lessons": [
+    {
+     "id": "bash-lesson-13",
+     "slug": "bash-13-textové-nástroje",
+     "title": "Textové nástroje",
+     "description": "sed, awk, cut, sort, uniq",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Data ve sloupcích, logy a exporty z Excelu často vyřešíš jedním řádkem."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "cut, sort, uniq"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "printf 'Eva;Brno;12\\nJan;Praha;9\\nIva;Brno;15\\n' > lide.csv\ncut -d';' -f1,3 lide.csv\necho \"---\"\nsort -t';' -k3 -rn lide.csv | head -n 1\necho \"---\"\ncut -d';' -f2 lide.csv | sort | uniq -c | awk '{print $2 \": \" $1}'",
+       "output": "Eva;12\nJan;9\nIva;15\n---\nIva;Brno;15\n---\nBrno: 2\nPraha: 1"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`cut -d';' -f1` vybere sloupec",
+        "`sort`: `-n` jako čísla, `-r` obráceně, `-k3` podle třetího sloupce, `-t` oddělovač, `-u` bez opakování",
+        "`uniq` slučuje jen řádky **za sebou**, proto před ním bývá `sort`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "sed: nahrazování"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "echo \"kočka a kočka\" | sed 's/kočka/pes/'\necho \"kočka a kočka\" | sed 's/kočka/pes/g'\nprintf 'a\\n# poznámka\\nb\\n' | sed '/^#/d'\nseq 1 10 | sed -n '4,6p'",
+       "output": "pes a kočka\npes a pes\na\nb\n4\n5\n6"
+      },
+      {
+       "type": "paragraph",
+       "text": "`s/co/čím/g` nahradí všechny výskyty na řádku, `/vzor/d` řádky smaže, `-n '4,6p'` vypíše jen čtvrtý až šestý. Přímo v souboru mění `sed -i`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`sed -i` přepisuje soubor. Nejdřív příkaz spusť bez `-i` a prohlédni si výsledek. Na Macu se píše `sed -i ''`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "awk: počítání se sloupci"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "printf 'Eva 12\\nJan 9\\nIva 15\\n' > b.txt\nawk '$2 > 10 {print $1}' b.txt\nawk '{s += $2} END {print \"součet\", s, \"průměr\", s / NR}' b.txt",
+       "output": "Eva\nIva\nsoučet 36 průměr 12"
+      },
+      {
+       "type": "paragraph",
+       "text": "`$1` je první sloupec, `$0` celý řádek, `NR` číslo řádku. `END` se provede nakonec. Oddělovač nastaví `-F';'`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-13-ex-01",
+       "title": "Útrata podle kategorie",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Ze souboru `utrata.csv` spočítej součet za kategorii `jídlo` a vypiš `jídlo: SOUČET`.",
+       "xp": 15,
+       "hint": "`awk -F';' '$1 == \"jídlo\" {s += $2} END {print \"jídlo: \" s}'`",
+       "starter": "printf 'jídlo;120\\ndoprava;40\\njídlo;85\\nkino;200\\njídlo;60\\n' > utrata.csv",
+       "modelSolution": "printf 'jídlo;120\\ndoprava;40\\njídlo;85\\nkino;200\\njídlo;60\\n' > utrata.csv\nawk -F';' '$1 == \"jídlo\" {s += $2} END {print \"jídlo: \" s}' utrata.csv",
+       "expectedOutput": "jídlo: 265"
+      },
+      {
+       "id": "bash-lesson-13-ex-02",
+       "title": "Nejčastější adresy v logu",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Z logu vypiš dvě IP adresy s nejvíce požadavky ve tvaru `ADRESA POČET`.",
+       "xp": 20,
+       "hint": "První sloupec, `sort | uniq -c | sort -rn | head -n 2` a prohození sloupců přes `awk`.",
+       "starter": "cat > access.log << 'KONEC'\n10.0.0.1 GET /\n10.0.0.2 GET /kurzy\n10.0.0.1 GET /kurzy\n10.0.0.3 GET /\n10.0.0.1 GET /blog\n10.0.0.2 GET /\nKONEC",
+       "modelSolution": "cat > access.log << 'KONEC'\n10.0.0.1 GET /\n10.0.0.2 GET /kurzy\n10.0.0.1 GET /kurzy\n10.0.0.3 GET /\n10.0.0.1 GET /blog\n10.0.0.2 GET /\nKONEC\ncut -d' ' -f1 access.log | sort | uniq -c | sort -rn | head -n 2 | awk '{print $2, $1}'",
+       "expectedOutput": "10.0.0.1 3\n10.0.0.2 2"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-13-q-1",
+       "question": "Proč před `uniq` patří `sort`?",
+       "options": [
+        "Kvůli rychlosti",
+        "`uniq` slučuje jen stejné řádky za sebou",
+        "`uniq` neumí text"
+       ],
+       "explanation": "Jednodušší je `sort -u`, když nepotřebuješ počty.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-13-q-2",
+       "question": "Co dělá `sed 's/a/b/g'`?",
+       "options": [
+        "Smaže řádky s `a`",
+        "Nahradí první `a` v souboru",
+        "Nahradí všechna `a` za `b`"
+       ],
+       "explanation": "Bez `g` by na každém řádku nahradil jen první výskyt.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-13-q-3",
+       "question": "Co je v `awk` proměnná `$2`?",
+       "options": [
+        "Druhý sloupec",
+        "Druhý soubor",
+        "Druhý řádek"
+       ],
+       "explanation": "Číslo řádku je v `NR`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "bash-lesson-14",
+     "slug": "bash-14-archivace",
+     "title": "Archivace",
+     "description": "tar, gzip, zip, unzip",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Archiv** spojí víc souborů do jednoho, **komprese** ho zmenší. Linux to dělá dvěma programy: `tar` spojí, `gzip` zmenší. Výsledek má příponu `.tar.gz`."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir projekt && echo \"ahoj\" > projekt/a.txt && echo \"světe\" > projekt/b.txt\ntar -czf projekt.tar.gz projekt\ntar -tzf projekt.tar.gz | sort\nrm -r projekt\ntar -xzf projekt.tar.gz\ncat projekt/a.txt projekt/b.txt",
+       "output": "projekt/\nprojekt/a.txt\nprojekt/b.txt\nahoj\nsvěte"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`c` vytvoř, `x` rozbal, `t` jen vypiš obsah",
+        "`z` komprimuj přes gzip",
+        "`f` následuje jméno souboru, proto je poslední",
+        "`-C složka` rozbal jinam (složka musí existovat)",
+        "`--exclude=node_modules` vynech"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Pomůcka: **c**reate, e**x**tract, lis**t**."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Cizí archiv si nejdřív vypiš přes `-t`. Některé vysypou stovky souborů přímo do aktuální složky. Rozbaluj do nové prázdné."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jeden soubor"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "seq 1 10000 > cisla.txt\ngzip -k cisla.txt\n[[ $(wc -c < cisla.txt.gz) -lt $(wc -c < cisla.txt) ]] && echo \"zmenšeno\"\nzcat cisla.txt.gz | tail -n 1",
+       "output": "zmenšeno\n10000"
+      },
+      {
+       "type": "paragraph",
+       "text": "`gzip` původní soubor nahradí, s `-k` ho ponechá. Zpět ho rozbalí `gunzip`. Obrázky a videa už zmenšené jsou, tam nepomůže."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "ZIP"
+      },
+      {
+       "type": "paragraph",
+       "text": "Formát pro výměnu s Windows. `zip -r web.zip web` zabalí, `unzip web.zip` rozbalí, `unzip -l web.zip` vypíše obsah."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-14-ex-01",
+       "title": "Záloha bez zbytečností",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Vytvoř archiv `zaloha.tar.gz` ze složky `web`, ale bez podsložky `node_modules`. Nakonec vypiš jeho obsah seřazený.",
+       "xp": 10,
+       "hint": "`tar --exclude=node_modules -czf …`",
+       "starter": "mkdir -p web/node_modules web/src\ntouch web/index.html web/src/app.js web/node_modules/velke.js",
+       "modelSolution": "mkdir -p web/node_modules web/src\ntouch web/index.html web/src/app.js web/node_modules/velke.js\ntar --exclude=node_modules -czf zaloha.tar.gz web\ntar -tzf zaloha.tar.gz | sort",
+       "expectedOutput": "web/\nweb/index.html\nweb/src/\nweb/src/app.js"
+      },
+      {
+       "id": "bash-lesson-14-ex-02",
+       "title": "Rozbal jinam",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Rozbal `data.tar.gz` do existující složky `cil`.",
+       "xp": 15,
+       "hint": "Složku určuje přepínač `-C`.",
+       "modelSolution": "tar -xzf data.tar.gz -C cil",
+       "accept": [
+        "/tar -?(xzf|xf|xvf|xzvf|zxf|zxvf|xvzf) data\\.tar\\.gz -C (\\.\\/)?cil\\/?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-14-q-1",
+       "question": "Co dělá `tar -tzf archiv.tar.gz`?",
+       "options": [
+        "Otestuje rychlost",
+        "Vypíše jeho obsah",
+        "Rozbalí archiv"
+       ],
+       "explanation": "Hodí se udělat před každým rozbalením.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-14-q-2",
+       "question": "Čím se liší `tar` a `gzip`?",
+       "options": [
+        "`tar` spojuje soubory, `gzip` zmenšuje",
+        "`gzip` je jen pro Windows",
+        "Ničím"
+       ],
+       "explanation": "Společně vytvoří soubor `.tar.gz`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-14-q-3",
+       "question": "Proč se zipem nezmenší fotka JPEG?",
+       "options": [
+        "Zip neumí obrázky",
+        "Je už komprimovaná",
+        "Je moc velká"
+       ],
+       "explanation": "Stejně dopadne video nebo hudba v MP3.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "bash-lesson-15",
+     "slug": "bash-15-ssh-základy",
+     "title": "SSH základy",
+     "description": "Připojení, klíče, config, scp",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "SSH je šifrované připojení k jinému počítači. Dostaneš na něm terminál, jako bys u něj seděl."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "ssh eva@server.example.com\nssh -p 2222 eva@server.example.com\nssh eva@server.example.com \"df -h\""
+      },
+      {
+       "type": "paragraph",
+       "text": "Třetí zápis spustí jeden příkaz a hned se odpojí. Jinak se odpojíš přes `exit`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Při prvním připojení se SSH zeptá, jestli věříš otisku serveru. Když se později změní, varuje tě. Může to být přeinstalovaný server, nebo někdo, kdo se za něj vydává."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Klíče místo hesla"
+      },
+      {
+       "type": "paragraph",
+       "text": "Klíče jsou dva: **soukromý** zůstává u tebe, **veřejný** dáš na server."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "ssh-keygen -q -t ed25519 -f ./klic -N \"\" -C \"eva@notebook\"\nls klic*\ncut -d' ' -f1,3 klic.pub",
+       "output": "klic\nklic.pub\nssh-ed25519 eva@notebook"
+      },
+      {
+       "type": "paragraph",
+       "text": "Doma stačí `ssh-keygen -t ed25519`, uloží je do `~/.ssh/`. Heslo ke klíči si nastav, chrání ho při ztrátě počítače. Veřejný klíč na server zkopíruje:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "ssh-copy-id eva@server.example.com"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Soukromý klíč (soubor **bez** přípony `.pub`) nikdy nikomu neposílej a nedávej do gitu. Musí mít práva 600, jinak ho SSH odmítne."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zkratky v config"
+      },
+      {
+       "type": "paragraph",
+       "text": "Do souboru `~/.ssh/config`:"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "Host web\n  HostName server.example.com\n  User eva\n  Port 2222\n  IdentityFile ~/.ssh/id_ed25519"
+      },
+      {
+       "type": "paragraph",
+       "text": "Potom stačí `ssh web`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kopírování souborů"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "scp foto.jpg web:/var/www/obrazky/\nscp web:/var/log/app.log .\nscp -r dist web:/var/www/\nrsync -avz dist/ web:/var/www/"
+      },
+      {
+       "type": "paragraph",
+       "text": "`rsync` pošle jen to, co se změnilo, takže opakované nahrávání je rychlé."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-15-ex-01",
+       "title": "Stáhni log",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Ze serveru `server.cz` (uživatel `eva`) stáhni soubor `/var/log/app.log` do aktuální složky přes `scp`.",
+       "xp": 15,
+       "hint": "Nejdřív odkud, pak kam. Aktuální složka je tečka.",
+       "modelSolution": "scp eva@server.cz:/var/log/app.log .",
+       "accept": [
+        "/scp eva@server\\.cz:\\/var\\/log\\/app\\.log (\\.|\\.\\/|app\\.log|\\.\\/app\\.log)/"
+       ]
+      },
+      {
+       "id": "bash-lesson-15-ex-02",
+       "title": "Vytvoř klíč",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Vytvoř pár klíčů typu `ed25519` do souboru `test_klic` bez hesla a s poznámkou `kurz`. Vypiš typ a poznámku veřejného klíče a potom práva soukromého přes `stat -c %a test_klic` (na Macu `stat -f %Lp test_klic`).",
+       "xp": 15,
+       "hint": "`ssh-keygen -q -t ed25519 -f ./test_klic -N \"\" -C \"kurz\"`, dál jako v ukázce.",
+       "starter": "# vytvoř klíč",
+       "modelSolution": "ssh-keygen -q -t ed25519 -f ./test_klic -N \"\" -C \"kurz\"\ncut -d' ' -f1,3 test_klic.pub\nstat -c %a test_klic",
+       "expectedOutput": "ssh-ed25519 kurz\n600"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-15-q-1",
+       "question": "Který klíč patří na server?",
+       "options": [
+        "Soukromý",
+        "Oba",
+        "Veřejný"
+       ],
+       "explanation": "Soukromý nikdy neopouští tvůj počítač.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-15-q-2",
+       "question": "K čemu je `~/.ssh/config`?",
+       "options": [
+        "Je to seznam přihlášení",
+        "Ukládá hesla",
+        "Uchovává zkratky a nastavení serverů"
+       ],
+       "explanation": "Místo dlouhého příkazu pak stačí `ssh web`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-15-q-3",
+       "question": "Výhoda `rsync` proti `scp`?",
+       "options": [
+        "Přenese jen změněné soubory",
+        "Nepotřebuje SSH",
+        "Umí jen složky"
+       ],
+       "explanation": "Při opakovaném nahrávání ušetří spoustu času.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "bash-lesson-16",
+     "slug": "bash-16-git-v-terminálu",
+     "title": "Git v terminálu",
+     "description": "init, add, commit, push, pull, branch",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Git ukládá historii projektu. Tady jsou příkazy na každý den, podrobně je rozebírá kurz Git a GitHub."
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q projekt && cd projekt\necho \"# Můj projekt\" > README.md\ngit status --short\ngit add README.md\ngit commit -q -m \"Založení projektu\"\ngit log --oneline",
+       "output": "?? README.md\n870205b Založení projektu"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`git init` začne sledovat složku",
+        "`git status` co se změnilo",
+        "`git add soubor` připraví změny k uložení",
+        "`git commit -m \"zpráva\"` uloží je",
+        "`git log` historie"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Poprvé Gitu řekni, kdo jsi: `git config --global user.name \"Tvé Jméno\"` a stejně `user.email`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Větev"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git init -q p && cd p\necho \"a\" > a.txt && git add . && git commit -q -m \"Začátek\"\ngit switch -q -c novinka\necho \"b\" > b.txt && git add . && git commit -q -m \"Přidat b\"\ngit switch -q main\nls\ngit merge -q novinka\nls",
+       "output": "a.txt\na.txt\nb.txt"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na větvi si vyzkoušíš změnu a hlavní verze zatím zůstane beze změny."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vzdálený repozitář"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "git clone git@github.com:eva/projekt.git\ngit pull\ngit push\ngit push -u origin novinka"
+      },
+      {
+       "type": "paragraph",
+       "text": "`clone` stáhne celý projekt, `pull` novinky ostatních, `push` pošle tvoje. U nové větve použij poprvé `-u`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Commituj malé celky a zprávou řekni, co změna dělá: „Opravit výpočet dopravy“, ne „změny“."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-16-ex-01",
+       "title": "Dva commity",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Založ repozitář `web`. První commit `Přidat stránku` obsahuje `index.html`, druhý `Přidat styly` soubor `styl.css`. Nakonec vypiš historii příkazem `git log --format=%s`.",
+       "xp": 15,
+       "hint": "Pokaždé `git add` jen toho jednoho souboru a pak `git commit -q -m \"…\"`.",
+       "starter": "git init -q web && cd web\necho \"<h1>Web</h1>\" > index.html\necho \"h1 { color: red }\" > styl.css",
+       "modelSolution": "git init -q web && cd web\necho \"<h1>Web</h1>\" > index.html\necho \"h1 { color: red }\" > styl.css\ngit add index.html\ngit commit -q -m \"Přidat stránku\"\ngit add styl.css\ngit commit -q -m \"Přidat styly\"\ngit log --format=%s",
+       "expectedOutput": "Přidat styly\nPřidat stránku"
+      },
+      {
+       "id": "bash-lesson-16-ex-02",
+       "title": "Nová větev",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Jedním příkazem vytvoř větev `oprava-menu` a přepni se na ni.",
+       "xp": 15,
+       "hint": "`git switch` s přepínačem pro vytvoření.",
+       "modelSolution": "git switch -c oprava-menu",
+       "accept": [
+        "/git (switch (-c|--create)|checkout -b) oprava-menu/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-16-q-1",
+       "question": "Co udělá `git add`?",
+       "options": [
+        "Připraví změny pro příští commit",
+        "Pošle změny na server",
+        "Uloží změny do historie"
+       ],
+       "explanation": "Do historie je uloží až `git commit`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-16-q-2",
+       "question": "Který příkaz stáhne změny ostatních?",
+       "options": [
+        "`git add`",
+        "`git push`",
+        "`git pull`"
+       ],
+       "explanation": "`push` posílá opačným směrem.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-16-q-3",
+       "question": "Která zpráva commitu je nejlepší?",
+       "options": [
+        "Opravit výpočet dopravy v košíku",
+        "změny",
+        "oprava2 final"
+       ],
+       "explanation": "Za půl roku podle ní poznáš, co se stalo.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "bash-lesson-17",
+     "slug": "bash-17-cron-a-automatizace",
+     "title": "Cron a automatizace",
+     "description": "crontab, plánování úloh",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Program `cron` spouští příkazy v daný čas. Seznam úloh upravíš přes `crontab -e` a vypíšeš přes `crontab -l`."
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "┌ minuta (0–59)\n│ ┌ hodina (0–23)\n│ │ ┌ den v měsíci (1–31)\n│ │ │ ┌ měsíc (1–12)\n│ │ │ │ ┌ den v týdnu (0–7, neděle je 0 i 7)\n│ │ │ │ │\n30 2 * * * /home/eva/zaloha.sh"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hvězdička znamená „každý“. Tahle úloha běží každý den ve 2:30."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`*/15 * * * *` každých 15 minut",
+        "`0 8 * * 1-5` v osm ráno od pondělí do pátku",
+        "`0 0 1 * *` první den v měsíci",
+        "`@reboot` po startu počítače"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Zápis si ověř na crontab.guru, přeloží ho do lidské řeči."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proč úloha neběží"
+      },
+      {
+       "type": "paragraph",
+       "text": "Cron má skoro prázdné prostředí. Skript, který v terminálu funguje, tam může selhat."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Piš **úplné cesty** k souborům i programům, `PATH` je krátká.",
+        "Výstup ukládej do logu, jinak ho neuvidíš:"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "30 2 * * * /home/eva/zaloha.sh >> /home/eva/zaloha.log 2>&1"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Počítej s tím, že počítač může být v tu chvíli vypnutý. Zmeškanou úlohu cron nedožene, `anacron` nebo časovače systemd ano."
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Skript pro cron"
+      },
+      {
+       "type": "paragraph",
+       "text": "Úklid starých záloh je typická úloha:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "mkdir zalohy && cd zalohy\nfor i in 1 2 3 4 5; do touch -d \"2027-01-0$i\" \"zaloha-$i.tar.gz\"; done\nls -1t | tail -n +4 | while read -r stara; do\n  echo \"mažu $stara\"\n  rm \"$stara\"\ndone\nls -1",
+       "output": "mažu zaloha-2.tar.gz\nmažu zaloha-1.tar.gz\nzaloha-3.tar.gz\nzaloha-4.tar.gz\nzaloha-5.tar.gz"
+      },
+      {
+       "type": "paragraph",
+       "text": "`ls -1t` řadí od nejnovějších, `tail -n +4` přeskočí tři, které chceš nechat."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-17-ex-01",
+       "title": "Každé pondělí",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš řádek do crontabu, který spustí `/home/eva/tyden.sh` každé pondělí v 7:00.",
+       "xp": 10,
+       "hint": "Pořadí: minuta, hodina, den, měsíc, den v týdnu.",
+       "modelSolution": "0 7 * * 1 /home/eva/tyden.sh",
+       "accept": [
+        "/0?0 0?7 \\* \\* (1|mon|MON|Mon) \\/home\\/eva\\/tyden\\.sh/"
+       ]
+      },
+      {
+       "id": "bash-lesson-17-ex-02",
+       "title": "Rotace logu",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Dopiš skript: když má `app.log` víc než 3 řádky, přejmenuj ho na `app.log.1` a vytvoř prázdný nový. Nakonec vypiš počty řádků obou souborů.",
+       "xp": 15,
+       "hint": "`(( $(wc -l < app.log) > 3 ))`, potom `mv` a `touch`.",
+       "starter": "printf '1\\n2\\n3\\n4\\n5\\n' > app.log\n# sem doplň podmínku",
+       "modelSolution": "printf '1\\n2\\n3\\n4\\n5\\n' > app.log\nif (( $(wc -l < app.log) > 3 )); then\n  mv app.log app.log.1\n  touch app.log\nfi\necho \"nový: $(wc -l < app.log)\"\necho \"starý: $(wc -l < app.log.1)\"",
+       "expectedOutput": "nový: 0\nstarý: 5"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-17-q-1",
+       "question": "Kdy běží `0 */6 * * *`?",
+       "options": [
+        "Každých šest minut",
+        "V šest hodin ráno",
+        "Každých šest hodin, v celou"
+       ],
+       "explanation": "Tedy v 0, 6, 12 a 18 hodin.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-17-q-2",
+       "question": "Proč skript v cronu nenajde program, který v terminálu funguje?",
+       "options": [
+        "Má jinou, mnohem kratší `PATH`",
+        "Cron nemá internet",
+        "Cron neumí Bash"
+       ],
+       "explanation": "Pomůžou úplné cesty k programům.",
+       "correctIndex": 0
+      },
+      {
+       "id": "bash-lesson-17-q-3",
+       "question": "Kam přijde výstup úlohy bez přesměrování?",
+       "options": [
+        "Do `~/.bashrc`",
+        "Na obrazovce ho neuvidíš, cron ho nanejvýš pošle místní poštou",
+        "Na obrazovku"
+       ],
+       "explanation": "Proto si ho ukládej do logu.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    }
+   ]
+  },
+  {
+   "id": "terminal-bash-ch5",
+   "slug": "terminal-bash-kapitola-5",
+   "title": "Závěrečný projekt",
+   "lessons": [
+    {
+     "id": "bash-lesson-18",
+     "slug": "bash-18-malý-projekt",
+     "title": "Malý projekt",
+     "description": "DevOps startup skript",
+     "xp": 80,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Napíšeš skript `start.sh`, který připraví projekt ke spuštění: zkontroluje potřebné programy, doplní nastavení, udělá zálohu a vše zapíše do logu. Podobný má skoro každý firemní projekt."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zásady"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "**Začni s `set -euo pipefail`.** Raději skončit než pokračovat v rozbitém stavu.",
+        "**Opakovatelnost.** Druhé spuštění nesmí nic pokazit. Používej `mkdir -p` a před zápisem ověř, jestli už něco neexistuje.",
+        "**Srozumitelná hlášení.** Co se děje a co s chybou.",
+        "**Úklid.** `trap` spustí příkaz, ať skript skončí jakkoli."
+       ]
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "set -euo pipefail\ndocasny=$(mktemp)\ntrap 'rm -f \"$docasny\"; echo \"uklizeno\"' EXIT\n\necho \"pracuji\" > \"$docasny\"\ncat \"$docasny\"",
+       "output": "pracuji\nuklizeno"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kontrola programů"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "for program in bash git neexistujici-program; do\n  if command -v \"$program\" > /dev/null; then\n    echo \"✓ $program\"\n  else\n    echo \"✗ $program chybí\"\n  fi\ndone",
+       "output": "✓ bash\n✓ git\n✗ neexistujici-program chybí"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přepínače"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "zpracuj() {\n  local rezim=\"vývoj\" ukecany=ne\n  while (( $# )); do\n    case \"$1\" in\n      --prod) rezim=\"produkce\" ;;\n      -v | --verbose) ukecany=ano ;;\n      *) echo \"Neznámý přepínač: $1\"; return 2 ;;\n    esac\n    shift\n  done\n  echo \"režim=$rezim ukecaný=$ukecany\"\n}\nzpracuj --prod -v\nzpracuj --xyz || echo \"kód $?\"",
+       "output": "režim=produkce ukecaný=ano\nNeznámý přepínač: --xyz\nkód 2"
+      },
+      {
+       "type": "paragraph",
+       "text": "`case` porovná hodnotu se vzory, `shift` posune argumenty o jeden."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Hotový skript prožeň nástrojem ShellCheck. Najde chybějící uvozovky a desítky dalších chyb."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "bash-lesson-18-ex-01",
+       "title": "1. Příprava prostředí",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Doplň skript `priprav.sh`. Vytvoří složky `logs` a `data`. Když chybí `.env`, zkopíruje ho z `.env.example` a vypíše `Vytvořen .env`, jinak vypíše `.env už existuje`. Spusť ho dvakrát a potom vypiš `ls -A`.",
+       "xp": 40,
+       "hint": "`if [[ ! -f .env ]]; then cp … fi`",
+       "starter": "mkdir projekt && cd projekt\necho \"PORT=3000\" > .env.example\ncat > priprav.sh << 'KONEC'\n#!/usr/bin/env bash\nset -euo pipefail\nmkdir logs\nKONEC\nbash priprav.sh\nbash priprav.sh\nls -A",
+       "modelSolution": "mkdir projekt && cd projekt\necho \"PORT=3000\" > .env.example\ncat > priprav.sh << 'KONEC'\n#!/usr/bin/env bash\nset -euo pipefail\nmkdir -p logs data\nif [[ ! -f .env ]]; then\n  cp .env.example .env\n  echo \"Vytvořen .env\"\nelse\n  echo \".env už existuje\"\nfi\nKONEC\nbash priprav.sh\nbash priprav.sh\nls -A",
+       "expectedOutput": "Vytvořen .env\n.env už existuje\n.env\n.env.example\ndata\nlogs\npriprav.sh"
+      },
+      {
+       "id": "bash-lesson-18-ex-02",
+       "title": "2. Celý startovací skript",
+       "type": "code",
+       "language": "bash",
+       "run": "local",
+       "task": "Napiš `start.sh` s přepínačem `--port ČÍSLO` (výchozí 3000). Skript ověří, že existuje program `bash`, zálohuje složku `data` do `zaloha.tar.gz`, zapíše do `start.log` řádek `start na portu ČÍSLO` a vypíše `Běžím na portu ČÍSLO`. Neznámý přepínač skončí kódem 2 a hlášením `Neznámý přepínač: …`.",
+       "xp": 40,
+       "hint": "Ve smyčce `case \"$1\" in --port) port=\"$2\"; shift ;;` a za `esac` ještě jeden `shift`.",
+       "starter": "mkdir app && cd app && mkdir data && echo \"x\" > data/a.txt\ncat > start.sh << 'KONEC'\n#!/usr/bin/env bash\nset -euo pipefail\nport=3000\necho \"Běžím na portu $port\"\nKONEC\nbash start.sh\nbash start.sh --port 8080\nbash start.sh --co || echo \"kód $?\"\ncat start.log\ntar -tzf zaloha.tar.gz | sort",
+       "modelSolution": "mkdir app && cd app && mkdir data && echo \"x\" > data/a.txt\ncat > start.sh << 'KONEC'\n#!/usr/bin/env bash\nset -euo pipefail\nport=3000\nwhile (( $# )); do\n  case \"$1\" in\n    --port) port=\"$2\"; shift ;;\n    *) echo \"Neznámý přepínač: $1\"; exit 2 ;;\n  esac\n  shift\ndone\ncommand -v bash > /dev/null || { echo \"Chybí bash\"; exit 1; }\ntar -czf zaloha.tar.gz data\necho \"start na portu $port\" >> start.log\necho \"Běžím na portu $port\"\nKONEC\nbash start.sh\nbash start.sh --port 8080\nbash start.sh --co || echo \"kód $?\"\ncat start.log\ntar -tzf zaloha.tar.gz | sort",
+       "expectedOutput": "Běžím na portu 3000\nBěžím na portu 8080\nNeznámý přepínač: --co\nkód 2\nstart na portu 3000\nstart na portu 8080\ndata/\ndata/a.txt"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "bash-lesson-18-q-1",
+       "question": "K čemu je `trap '…' EXIT`?",
+       "options": [
+        "Zachytí heslo",
+        "Spustí úklid, ať skript skončí jakkoli",
+        "Zakáže ukončení skriptu"
+       ],
+       "explanation": "Provede se i po chybě nebo přerušení.",
+       "correctIndex": 1
+      },
+      {
+       "id": "bash-lesson-18-q-2",
+       "question": "Co znamená, že je skript opakovatelný?",
+       "options": [
+        "Jde spustit na každém počítači",
+        "Běží ve smyčce",
+        "Druhé spuštění nic nepokazí"
+       ],
+       "explanation": "Pomáhá například `mkdir -p` nebo kontrola, jestli soubor už existuje.",
+       "correctIndex": 2
+      },
+      {
+       "id": "bash-lesson-18-q-3",
+       "question": "Co ve smyčce s přepínači dělá `shift`?",
+       "options": [
+        "Zahodí první argument a posune ostatní",
+        "Seřadí argumenty",
+        "Ukončí smyčku"
+       ],
+       "explanation": "Proto se další kolo dívá zase na `$1`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,114 @@
+{
+ "id": "prog-go",
+ "slug": "go",
+ "title": "Go",
+ "description": "Jednoduchý a výkonný jazyk pro backend, CLI nástroje a cloudové systémy.",
+ "longDescription": "Go exceluje v tvorbě backend služeb, CLI nástrojů a cloudové infrastruktury.",
+ "category": "programovani",
+ "color": "#00add8",
+ "icon": "Workflow",
+ "difficulty": "advanced",
+ "totalXP": 480,
+ "totalLessons": 14,
+ "language": "Go",
+ "lessons": [
+  {
+   "id": "go-lesson-01",
+   "slug": "go-01-úvod-do-go",
+   "title": "Úvod do Go",
+   "description": "Proč Go, go modules, první program",
+   "xp": 20
+  },
+  {
+   "id": "go-lesson-02",
+   "slug": "go-02-proměnné-a-typy",
+   "title": "Proměnné a typy",
+   "description": "var, const, :=, primitives, zero values",
+   "xp": 20
+  },
+  {
+   "id": "go-lesson-03",
+   "slug": "go-03-funkce",
+   "title": "Funkce",
+   "description": "Více návratových hodnot, named returns, defer",
+   "xp": 25
+  },
+  {
+   "id": "go-lesson-04",
+   "slug": "go-04-struktury",
+   "title": "Struktury",
+   "description": "struct, metody, embedding",
+   "xp": 25
+  },
+  {
+   "id": "go-lesson-05",
+   "slug": "go-05-interface",
+   "title": "Interface",
+   "description": "Implicitní interface, composition",
+   "xp": 30
+  },
+  {
+   "id": "go-lesson-06",
+   "slug": "go-06-smyčky-a-podmínky",
+   "title": "Smyčky a podmínky",
+   "description": "for, if, switch, range",
+   "xp": 25
+  },
+  {
+   "id": "go-lesson-07",
+   "slug": "go-07-slice-a-map",
+   "title": "Slice a map",
+   "description": "append, make, len, cap, map operace",
+   "xp": 25
+  },
+  {
+   "id": "go-lesson-08",
+   "slug": "go-08-goroutines",
+   "title": "Goroutines",
+   "description": "go keyword, sync.WaitGroup",
+   "xp": 35
+  },
+  {
+   "id": "go-lesson-09",
+   "slug": "go-09-channels",
+   "title": "Channels",
+   "description": "make chan, send, receive, buffered",
+   "xp": 40
+  },
+  {
+   "id": "go-lesson-10",
+   "slug": "go-10-select",
+   "title": "Select",
+   "description": "select, timeout, non-blocking",
+   "xp": 35
+  },
+  {
+   "id": "go-lesson-11",
+   "slug": "go-11-error-handling",
+   "title": "Error handling",
+   "description": "error interface, wrapping, custom",
+   "xp": 25
+  },
+  {
+   "id": "go-lesson-12",
+   "slug": "go-12-http-server",
+   "title": "HTTP server",
+   "description": "net/http, handlers, middleware",
+   "xp": 40
+  },
+  {
+   "id": "go-lesson-13",
+   "slug": "go-13-testing",
+   "title": "Testing",
+   "description": "testing package, table-driven, benchmarks",
+   "xp": 35
+  },
+  {
+   "id": "go-lesson-14",
+   "slug": "go-14-malý-projekt",
+   "title": "Malý projekt",
+   "description": "URL shortener",
+   "xp": 100
+  }
+ ]
+}

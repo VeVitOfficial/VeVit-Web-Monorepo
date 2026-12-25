@@ -1,0 +1,128 @@
+{
+ "id": "prog-php",
+ "slug": "php",
+ "title": "PHP",
+ "description": "PHP 8.x pro backend — PDO, OOP, REST API, bezpečnost a moderní architektura.",
+ "longDescription": "PHP je stále jedním z nejpoužívanějších jazyků pro webový backend.",
+ "category": "programovani",
+ "color": "#777bb4",
+ "icon": "Server",
+ "difficulty": "advanced",
+ "totalXP": 580,
+ "totalLessons": 16,
+ "language": "PHP",
+ "lessons": [
+  {
+   "id": "php-lesson-01",
+   "slug": "php-01-úvod-do-php",
+   "title": "Úvod do PHP",
+   "description": "Syntaxe, proměnné, echo, komentáře",
+   "xp": 20
+  },
+  {
+   "id": "php-lesson-02",
+   "slug": "php-02-datové-typy-a-operátory",
+   "title": "Datové typy a operátory",
+   "description": "string, int, array, operátory",
+   "xp": 20
+  },
+  {
+   "id": "php-lesson-03",
+   "slug": "php-03-podmínky-a-smyčky",
+   "title": "Podmínky a smyčky",
+   "description": "if, switch, for, foreach, while",
+   "xp": 25
+  },
+  {
+   "id": "php-lesson-04",
+   "slug": "php-04-pole-a-funkce",
+   "title": "Pole a funkce",
+   "description": "Asociativní pole, array funkce, vlastní funkce",
+   "xp": 25
+  },
+  {
+   "id": "php-lesson-05",
+   "slug": "php-05-superglobální-proměnné",
+   "title": "Superglobální proměnné",
+   "description": "$_GET, $_POST, $_SERVER, $_SESSION",
+   "xp": 25
+  },
+  {
+   "id": "php-lesson-06",
+   "slug": "php-06-oop-základy",
+   "title": "OOP základy",
+   "description": "Třídy, objekty, vlastnosti, metody",
+   "xp": 35
+  },
+  {
+   "id": "php-lesson-07",
+   "slug": "php-07-oop-pokročilé",
+   "title": "OOP pokročilé",
+   "description": "Dědičnost, interface, traits, namespace",
+   "xp": 35
+  },
+  {
+   "id": "php-lesson-08",
+   "slug": "php-08-práce-s-databází-pdo",
+   "title": "Práce s databází — PDO",
+   "description": "Připojení, prepared statements, fetch",
+   "xp": 40
+  },
+  {
+   "id": "php-lesson-09",
+   "slug": "php-09-relace-a-dotazy",
+   "title": "Relace a dotazy",
+   "description": "JOIN, agregace, transakce v PDO",
+   "xp": 40
+  },
+  {
+   "id": "php-lesson-10",
+   "slug": "php-10-sessions-a-cookies",
+   "title": "Sessions a cookies",
+   "description": "$_SESSION, setcookie, bezpečnost",
+   "xp": 30
+  },
+  {
+   "id": "php-lesson-11",
+   "slug": "php-11-rest-api-základy",
+   "title": "REST API základy",
+   "description": "JSON, HTTP metody, status kódy",
+   "xp": 35
+  },
+  {
+   "id": "php-lesson-12",
+   "slug": "php-12-router-a-mvc",
+   "title": "Router a MVC",
+   "description": "Routing, Controller, View separation",
+   "xp": 40
+  },
+  {
+   "id": "php-lesson-13",
+   "slug": "php-13-autentizace",
+   "title": "Autentizace",
+   "description": "JWT, hashování hesel, middleware",
+   "xp": 40
+  },
+  {
+   "id": "php-lesson-14",
+   "slug": "php-14-bezpečnost",
+   "title": "Bezpečnost",
+   "description": "XSS, SQL injection, CSRF, validace",
+   "xp": 40
+  },
+  {
+   "id": "php-lesson-15",
+   "slug": "php-15-error-handling",
+   "title": "Error handling",
+   "description": "Exceptions, logging, custom errors",
+   "xp": 30
+  },
+  {
+   "id": "php-lesson-16",
+   "slug": "php-16-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Blogový CMS",
+   "xp": 100
+  }
+ ]
+}

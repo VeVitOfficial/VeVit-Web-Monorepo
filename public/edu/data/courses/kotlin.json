@@ -1,1235 +1,1827 @@
 {
-  "id": "prog-kotlin",
-  "slug": "kotlin",
-  "title": "Kotlin",
-  "description": "Moderní JVM jazyk pro Android, backend (Ktor) a multiplatformní aplikace.",
-  "longDescription": "Kotlin nabízí concise syntaxi, null-safety, extension funkce a coroutines.",
-  "category": "programovani",
-  "color": "#a97bff",
-  "icon": "Smartphone",
-  "difficulty": "advanced",
-  "totalXP": 420,
-  "totalLessons": 12,
-  "language": "Kotlin",
-  "chapters": [
+ "id": "prog-kotlin",
+ "slug": "kotlin",
+ "title": "Kotlin",
+ "description": "Moderní JVM jazyk pro Android, backend (Ktor) a multiplatformní aplikace.",
+ "longDescription": "Kotlin nabízí concise syntaxi, null-safety, extension funkce a coroutines.",
+ "category": "programovani",
+ "color": "#a97bff",
+ "icon": "Smartphone",
+ "difficulty": "advanced",
+ "totalXP": 420,
+ "totalLessons": 12,
+ "language": "Kotlin",
+ "chapters": [
+  {
+   "id": "kotlin-ch1",
+   "slug": "kotlin-kapitola-1",
+   "title": "Základy",
+   "lessons": [
     {
-      "id": "kotlin-ch1",
-      "slug": "kotlin-kurz",
-      "title": "Kompletní kurz Kotlin",
-      "lessons": [
-        {
-          "id": "kotlin-lesson-01",
-          "slug": "kotlin-01-úvod-do-kotlinu",
-          "title": "Úvod do Kotlinu",
-          "description": "Proč Kotlin, první program, playground",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do Kotlinu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Proč Kotlin, první program, playground"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do Kotlinu'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Úvod do Kotlinu\n# Zde bude váš kód...\nprint('Začínáme s Úvod do Kotlinu!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do Kotlinu",
-              "type": "code",
-              "task": "Script s println a readln.",
-              "description": "Kotlin je moderní jazyk pro JVM a Android.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do Kotlinu\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do Kotlinu'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do kotlinu.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do Kotlinu' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-02",
-          "slug": "kotlin-02-proměnné-a-typy",
-          "title": "Proměnné a typy",
-          "description": "val/var, nullable, type inference, smart cast",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proměnné a typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "val/var, nullable, type inference, smart cast"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proměnné a typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Proměnné a typy\n# Zde bude váš kód...\nprint('Začínáme s Proměnné a typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-02-ex-01",
-              "title": "Cvičení: Proměnné a typy",
-              "type": "code",
-              "task": "Evidence osob s null safety.",
-              "description": "Null safety je klíčová vlastnost Kotlinu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proměnné a typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proměnné a typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proměnné a typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proměnné a typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-03",
-          "slug": "kotlin-03-funkce",
-          "title": "Funkce",
-          "description": "Named params, default values, vararg, Unit",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Funkce"
-            },
-            {
-              "type": "paragraph",
-              "text": "Named params, default values, vararg, Unit"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Funkce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Funkce\n# Zde bude váš kód...\nprint('Začínáme s Funkce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-03-ex-01",
-              "title": "Cvičení: Funkce",
-              "type": "code",
-              "task": "Builder funkce s defaults.",
-              "description": "Funkce v Kotlinu jsou flexibilní.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Funkce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Funkce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti funkce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Funkce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-04",
-          "slug": "kotlin-04-collections",
-          "title": "Collections",
-          "description": "List, Map, Set, mutable vs immutable",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Collections"
-            },
-            {
-              "type": "paragraph",
-              "text": "List, Map, Set, mutable vs immutable"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Collections'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Collections\n# Zde bude váš kód...\nprint('Začínáme s Collections!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-04-ex-01",
-              "title": "Cvičení: Collections",
-              "type": "code",
-              "task": "Inventory systém.",
-              "description": "Kotlin rozlišuje mutable a immutable kolekce.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Collections\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Collections'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti collections.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Collections' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-05",
-          "slug": "kotlin-05-oop-třídy",
-          "title": "OOP — třídy",
-          "description": "Data class, sealed class, object, companion",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — třídy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Data class, sealed class, object, companion"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — třídy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: OOP — třídy\n# Zde bude váš kód...\nprint('Začínáme s OOP — třídy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-05-ex-01",
-              "title": "Cvičení: OOP — třídy",
-              "type": "code",
-              "task": "Model rodinného stromu.",
-              "description": "Třídy v Kotlinu jsou stručné a výkonné.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — třídy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — třídy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — třídy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — třídy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-06",
-          "slug": "kotlin-06-oop-pokročilé",
-          "title": "OOP — pokročilé",
-          "description": "Inheritance, interfaces, abstract",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — pokročilé"
-            },
-            {
-              "type": "paragraph",
-              "text": "Inheritance, interfaces, abstract"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — pokročilé'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: OOP — pokročilé\n# Zde bude váš kód...\nprint('Začínáme s OOP — pokročilé!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-06-ex-01",
-              "title": "Cvičení: OOP — pokročilé",
-              "type": "code",
-              "task": "Pluginový systém pro app.",
-              "description": "OOP v Kotlinu je elegantní.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — pokročilé\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — pokročilé'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — pokročilé.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — pokročilé' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-07",
-          "slug": "kotlin-07-funkcionální-prvky",
-          "title": "Funkcionální prvky",
-          "description": "Higher-order, lambda, inline, extension",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Funkcionální prvky"
-            },
-            {
-              "type": "paragraph",
-              "text": "Higher-order, lambda, inline, extension"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Funkcionální prvky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Funkcionální prvky\n# Zde bude váš kód...\nprint('Začínáme s Funkcionální prvky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-07-ex-01",
-              "title": "Cvičení: Funkcionální prvky",
-              "type": "code",
-              "task": "DSL pro HTML generování.",
-              "description": "Kotlin podporuje funkcionální styl.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Funkcionální prvky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Funkcionální prvky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti funkcionální prvky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Funkcionální prvky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-08",
-          "slug": "kotlin-08-scope-funkce",
-          "title": "Scope funkce",
-          "description": "let, run, with, apply, also",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Scope funkce"
-            },
-            {
-              "type": "paragraph",
-              "text": "let, run, with, apply, also"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Scope funkce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Scope funkce\n# Zde bude váš kód...\nprint('Začínáme s Scope funkce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-08-ex-01",
-              "title": "Cvičení: Scope funkce",
-              "type": "code",
-              "task": "Refaktoring s scope funkcemi.",
-              "description": "Scope funkce zjednodušují práci s objekty.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Scope funkce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Scope funkce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti scope funkce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Scope funkce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-09",
-          "slug": "kotlin-09-coroutines-základy",
-          "title": "Coroutines základy",
-          "description": "suspend, launch, async/await, delay",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Coroutines základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "suspend, launch, async/await, delay"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Coroutines základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Coroutines základy\n# Zde bude váš kód...\nprint('Začínáme s Coroutines základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-09-ex-01",
-              "title": "Cvičení: Coroutines základy",
-              "type": "code",
-              "task": "Paralelní stahování dat.",
-              "description": "Coroutines jsou lehká asynchronní řešení.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Coroutines základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Coroutines základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti coroutines základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Coroutines základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-10",
-          "slug": "kotlin-10-flow",
-          "title": "Flow",
-          "description": "StateFlow, SharedFlow, operators",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Flow"
-            },
-            {
-              "type": "paragraph",
-              "text": "StateFlow, SharedFlow, operators"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Flow'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Flow\n# Zde bude váš kód...\nprint('Začínáme s Flow!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-10-ex-01",
-              "title": "Cvičení: Flow",
-              "type": "code",
-              "task": "Reactive UI s Flow.",
-              "description": "Flow řeší streamy dat asynchronně.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Flow\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Flow'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti flow.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Flow' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-11",
-          "slug": "kotlin-11-ktor-základy",
-          "title": "Ktor základy",
-          "description": "Routing, serialization, DI",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Ktor základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Routing, serialization, DI"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Ktor základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Ktor základy\n# Zde bude váš kód...\nprint('Začínáme s Ktor základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-11-ex-01",
-              "title": "Cvičení: Ktor základy",
-              "type": "code",
-              "task": "Jednoduchý REST endpoint.",
-              "description": "Ktor je moderní framework pro Kotlin backend.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Ktor základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Ktor základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti ktor základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Ktor základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "kotlin-lesson-12",
-          "slug": "kotlin-12-malý-projekt",
-          "title": "Malý projekt",
-          "description": "Note-taking API",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "Note-taking API"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "kotlin",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "kotlin-lesson-12-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "CRUD API s Ktor a databází.",
-              "description": "Projekt integruje všechny Kotlin dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-kotlin-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "kotlin-lesson-01",
+     "slug": "kotlin-01-úvod-do-kotlinu",
+     "title": "Úvod do Kotlinu",
+     "description": "Proč Kotlin, první program, playground",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Kotlin je moderní jazyk od firmy JetBrains a hlavní jazyk pro aplikace na Android. Běží na stejném virtuálním stroji jako Java a umí používat její knihovny. Kódu je ale napíšeš mnohem méně."
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun main() {\n    println(\"Ahoj, světe!\")\n}",
+       "output": "Ahoj, světe!"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`fun` je funkce, `main` začátek programu",
+        "`println` vypíše řádek, `print` nepřejde na nový",
+        "středníky se nepíšou"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kde psát"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**play.kotlinlang.org** běží v prohlížeči, bez instalace",
+        "**IntelliJ IDEA** na běžné programy",
+        "**Android Studio** na mobilní aplikace"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "V terminálu:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "kotlinc pozdrav.kt -include-runtime -d pozdrav.jar\njava -jar pozdrav.jar"
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Ukázky v dalších lekcích často vynechávají `fun main()`. Když si je zkoušíš, vlož je dovnitř."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hodnoty v textu"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val jmeno = \"Eva\"\nval vek = 16\nprintln(\"$jmeno má $vek let, za rok ${vek + 1}\")\nprintln(\"Jméno má ${jmeno.length} písmena\")",
+       "output": "Eva má 16 let, za rok 17\nJméno má 3 písmena"
+      },
+      {
+       "type": "paragraph",
+       "text": "Samotnou proměnnou vloží `$jmeno`, výraz patří do `${…}`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Podmínky a smyčky"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val body = 76\nval vysledek = if (body >= 60) \"prošel\" else \"neprošel\"\nprintln(vysledek)\n\nval znamka = when {\n    body >= 90 -> 1\n    body in 75..89 -> 2\n    else -> 3\n}\nprintln(znamka)\n\nfor (i in 1..3) print(\"$i \")\nfor (i in 10 downTo 0 step 5) print(\"$i \")",
+       "output": "prošel\n2\n1 2 3 10 5 0"
+      },
+      {
+       "type": "paragraph",
+       "text": "`if` i `when` vracejí hodnotu. `when` nahrazuje `switch` a `break` nepotřebuje. Rozsah `1..3` obsahuje i trojku, `1..<3` ne."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-01-ex-01",
+       "title": "První program",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Vypiš tři řádky: `Učím se Kotlin`, `6 * 7 = 42` (výsledek spočítej uvnitř textu) a `Hotovo`.",
+       "xp": 10,
+       "hint": "`println(\"6 * 7 = ${6 * 7}\")`",
+       "starter": "fun main() {\n    println(\"Učím se Kotlin\")\n}",
+       "modelSolution": "fun main() {\n    println(\"Učím se Kotlin\")\n    println(\"6 * 7 = ${6 * 7}\")\n    println(\"Hotovo\")\n}",
+       "expectedOutput": "Učím se Kotlin\n6 * 7 = 42\nHotovo"
+      },
+      {
+       "id": "kotlin-lesson-01-ex-02",
+       "title": "FizzBuzz",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Pro 1 až 15 vypiš na jeden řádek `Fizz` u násobků tří, `Buzz` u pěti, `FizzBuzz` u obou, jinak číslo. Za každým mezera.",
+       "xp": 10,
+       "hint": "`when { i % 15 == 0 -> \"FizzBuzz\" … else -> i }`",
+       "starter": "fun main() {\n    for (i in 1..15) {\n        print(\"$i \")\n    }\n}",
+       "modelSolution": "fun main() {\n    for (i in 1..15) {\n        val text = when {\n            i % 15 == 0 -> \"FizzBuzz\"\n            i % 3 == 0 -> \"Fizz\"\n            i % 5 == 0 -> \"Buzz\"\n            else -> i.toString()\n        }\n        print(\"$text \")\n    }\n    println()\n}",
+       "expectedOutput": "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-01-q-1",
+       "question": "Na čem běží Kotlin na Androidu a na serveru?",
+       "options": [
+        "Přímo v Pythonu",
+        "Na virtuálním stroji jako Java",
+        "Jen v prohlížeči"
+       ],
+       "explanation": "Proto může používat knihovny napsané v Javě.",
+       "correctIndex": 1
+      },
+      {
+       "id": "kotlin-lesson-01-q-2",
+       "question": "Jak vložíš do textu výraz `a + b`?",
+       "options": [
+        "`$a + b`",
+        "`{a + b}`",
+        "`${a + b}`"
+       ],
+       "explanation": "Bez závorek jde vložit jen samotná proměnná.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-01-q-3",
+       "question": "Co vrátí `if (true) \"a\" else \"b\"`?",
+       "options": [
+        "`\"a\"`",
+        "Nic, `if` hodnotu nevrací",
+        "`true`"
+       ],
+       "explanation": "Kotlin proto nepotřebuje zápis `? :`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 10
+    },
+    {
+     "id": "kotlin-lesson-02",
+     "slug": "kotlin-02-proměnné-a-typy",
+     "title": "Proměnné a typy",
+     "description": "val/var, nullable, type inference, smart cast",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val jmeno = \"Eva\"\nvar vek = 16\nvek += 1\nval cena: Double = 99.5\nval velke = 8_200_000_000L\nprintln(\"$jmeno $vek $cena $velke ${'A'} ${vek > 15}\")",
+       "output": "Eva 17 99.5 8200000000 A true"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`val` nejde přiřadit znovu, `var` ano",
+        "typ se odvodí, nebo ho napíšeš za dvojtečku",
+        "`Int`, `Long`, `Double`, `Boolean`, `Char`, `String`"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Začínej vždy s `val`. Na `var` změň, až když je potřeba."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Převody"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "println(7 / 2)\nprintln(7 / 2.0)\nprintln(\"42\".toInt() + 1)\nprintln(\"abc\".toIntOrNull())\nprintln(9.99.toInt())",
+       "output": "3\n3.5\n43\nnull\n9"
+      },
+      {
+       "type": "paragraph",
+       "text": "Čísla se sama nepřevádějí, z `Int` na `Double` slouží `toDouble()`. `toInt()` u neplatného textu skončí výjimkou, `toIntOrNull()` vrátí `null`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Bezpečí před null"
+      },
+      {
+       "type": "paragraph",
+       "text": "Běžná proměnná `null` obsahovat **nesmí**. Povolí to otazník za typem:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "var prezdivka: String? = null\nprintln(prezdivka?.length)\nprintln(prezdivka?.length ?: 0)\nprezdivka = \"Evka\"\nprintln(prezdivka.length)",
+       "output": "null\n0\n4"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`?.` když je hodnota `null`, volání přeskočí",
+        "`?:` náhradní hodnota (kvůli tvaru se mu říká Elvis)",
+        "`!!` „určitě tam je“, jinak program spadne"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`!!` skoro nikdy nepotřebuješ. Vracíš si jím chyby, před kterými tě Kotlin chrání."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Chytré přetypování"
+      },
+      {
+       "type": "paragraph",
+       "text": "Po kontrole si překladač typ pamatuje:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun popis(x: Any?): String = when (x) {\n    null -> \"nic\"\n    is String -> \"text délky ${x.length}\"\n    is Int -> \"číslo, dvojnásobek ${x * 2}\"\n    else -> \"něco jiného\"\n}\n\nfun main() {\n    println(popis(\"ahoj\"))\n    println(popis(21))\n    println(popis(null))\n    println(popis(3.5))\n}",
+       "output": "text délky 4\nčíslo, dvojnásobek 42\nnic\nněco jiného"
+      },
+      {
+       "type": "paragraph",
+       "text": "Uvnitř větve `is String` je `x` rovnou `String`, nic nepřevádíš."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-02-ex-01",
+       "title": "Účtenka",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Vytvoř název `Káva`, cenu 45 a kusů 3. Vypiš `Káva: 3 ks za 135 Kč`.",
+       "xp": 10,
+       "hint": "Výpočet dej do `${cena * kusu}`.",
+       "starter": "fun main() {\n    val nazev = \"Káva\"\n    println(nazev)\n}",
+       "modelSolution": "fun main() {\n    val nazev = \"Káva\"\n    val cena = 45\n    val kusu = 3\n    println(\"$nazev: $kusu ks za ${cena * kusu} Kč\")\n}",
+       "expectedOutput": "Káva: 3 ks za 135 Kč"
+      },
+      {
+       "id": "kotlin-lesson-02-ex-02",
+       "title": "Bezpečný dvojnásobek",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Napiš funkci `dvojnasobek(text: String?): Int`, která vrátí dvojnásobek čísla v textu, nebo 0, když text chybí či není číslo.",
+       "xp": 10,
+       "hint": "`(text?.toIntOrNull() ?: 0) * 2`",
+       "starter": "fun dvojnasobek(text: String?): Int {\n    return text!!.toInt() * 2\n}\n\nfun main() {\n    println(dvojnasobek(\"21\"))\n    println(dvojnasobek(\"abc\"))\n    println(dvojnasobek(null))\n}",
+       "modelSolution": "fun dvojnasobek(text: String?): Int {\n    return (text?.toIntOrNull() ?: 0) * 2\n}\n\nfun main() {\n    println(dvojnasobek(\"21\"))\n    println(dvojnasobek(\"abc\"))\n    println(dvojnasobek(null))\n}",
+       "expectedOutput": "42\n0\n0"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-02-q-1",
+       "question": "Čím se liší `val` a `var`?",
+       "options": [
+        "`var` je rychlejší",
+        "`val` je jen pro čísla",
+        "`val` nejde přiřadit znovu"
+       ],
+       "explanation": "Neměnné hodnoty se lépe hlídají.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-02-q-2",
+       "question": "Co udělá `text ?: \"nic\"`?",
+       "options": [
+        "Spojí texty",
+        "Porovná texty",
+        "Když je `text` null, použije `\"nic\"`"
+       ],
+       "explanation": "Náhradní hodnota se často spojuje s `?.`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-02-q-3",
+       "question": "Co znamená typ `String?`?",
+       "options": [
+        "Text, který se neví, jak je dlouhý",
+        "Otázku",
+        "Text, nebo `null`"
+       ],
+       "explanation": "Bez otazníku překladač `null` nedovolí.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "kotlin-lesson-03",
+     "slug": "kotlin-03-funkce",
+     "title": "Funkce",
+     "description": "Named params, default values, vararg, Unit",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun secti(a: Int, b: Int): Int {\n    return a + b\n}\n\nfun naDruhou(x: Int) = x * x\n\nfun pozdrav(jmeno: String, osloveni: String = \"Ahoj\", hlasite: Boolean = false) {\n    val text = \"$osloveni, $jmeno\"\n    println(if (hlasite) text.uppercase() + \"!\" else text)\n}\n\nfun main() {\n    println(secti(2, 3) + naDruhou(4))\n    pozdrav(\"Evo\")\n    pozdrav(\"Jane\", \"Dobrý den\")\n    pozdrav(\"Ivo\", hlasite = true)\n}",
+       "output": "21\nAhoj, Evo\nDobrý den, Jane\nAHOJ, IVO!"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "typ výsledku je za dvojtečkou",
+        "jednořádkovou funkci zapíšeš přes `=`",
+        "parametr může mít výchozí hodnotu",
+        "argument jde předat **jménem** a přeskočit tak ostatní"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce, která nic nevrací, má typ `Unit`. Psát ho nemusíš."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Libovolný počet"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun soucet(vararg cisla: Int): Int {\n    var s = 0\n    for (c in cisla) s += c\n    return s\n}\n\nfun main() {\n    val pole = intArrayOf(10, 20)\n    println(\"${soucet(1, 2, 3)} ${soucet()} ${soucet(*pole, 5)}\")\n}",
+       "output": "6 0 35"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hvězdička rozbalí pole na jednotlivé argumenty."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Funkce uvnitř funkce"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun faktorial(n: Int): Long {\n    require(n >= 0) { \"n nesmí být záporné\" }\n    fun krok(k: Int): Long = if (k <= 1) 1 else k * krok(k - 1)\n    return krok(n)\n}\n\nfun main() {\n    println(faktorial(10))\n    try {\n        faktorial(-1)\n    } catch (e: IllegalArgumentException) {\n        println(e.message)\n    }\n}",
+       "output": "3628800\nn nesmí být záporné"
+      },
+      {
+       "type": "paragraph",
+       "text": "`require` ověří parametr a při nesplnění vyhodí výjimku."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Víc hodnot"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun rozsah(c: List<Int>) = Pair(c.min(), c.max())\n\nfun main() {\n    val (min, max) = rozsah(listOf(4, 9, 1))\n    println(\"$min až $max\")\n}",
+       "output": "1 až 9"
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Když má dvojice trvalý význam, udělej místo `Pair` vlastní datovou třídu. `bod.x` řekne víc než `bod.first`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-03-ex-01",
+       "title": "Cena s daní",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Napiš `cenaSDani(cena: Int, dph: Int = 21): Int`. Vypiš cenu 100 se základní sazbou, se sazbou 12 a cenu 200 s `dph` předaným jménem 0.",
+       "xp": 10,
+       "hint": "`= cena * (100 + dph) / 100`",
+       "starter": "fun main() {\n    println(100)\n}",
+       "modelSolution": "fun cenaSDani(cena: Int, dph: Int = 21): Int = cena * (100 + dph) / 100\n\nfun main() {\n    println(cenaSDani(100))\n    println(cenaSDani(100, 12))\n    println(cenaSDani(200, dph = 0))\n}",
+       "expectedOutput": "121\n112\n200"
+      },
+      {
+       "id": "kotlin-lesson-03-ex-02",
+       "title": "Nejdelší slovo",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Napiš `nejdelsi(vararg slova: String): String?`, která vrátí nejdelší slovo, bez argumentů `null`.",
+       "xp": 15,
+       "hint": "Začni `var vysledek: String? = null` a porovnávej délky, `vysledek == null ||` napřed.",
+       "starter": "fun nejdelsi(vararg slova: String): String? {\n    return slova[0]\n}\n\nfun main() {\n    println(nejdelsi(\"pes\", \"velbloud\", \"kočka\"))\n    println(nejdelsi())\n}",
+       "modelSolution": "fun nejdelsi(vararg slova: String): String? {\n    var vysledek: String? = null\n    for (s in slova) {\n        if (vysledek == null || s.length > vysledek.length) {\n            vysledek = s\n        }\n    }\n    return vysledek\n}\n\nfun main() {\n    println(nejdelsi(\"pes\", \"velbloud\", \"kočka\"))\n    println(nejdelsi())\n}",
+       "expectedOutput": "velbloud\nnull"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-03-q-1",
+       "question": "K čemu jsou pojmenované argumenty?",
+       "options": [
+        "Přeskočíš parametry s výchozí hodnotou a volání se lépe čte",
+        "Funkce je rychlejší",
+        "Jsou povinné"
+       ],
+       "explanation": "`pozdrav(\"Ivo\", hlasite = true)` je jasné na první pohled.",
+       "correctIndex": 0
+      },
+      {
+       "id": "kotlin-lesson-03-q-2",
+       "question": "Co je `Unit`?",
+       "options": [
+        "Jednotkový test",
+        "Číslo 1",
+        "Typ funkce, která nic užitečného nevrací"
+       ],
+       "explanation": "Odpovídá `void` z Javy.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-03-q-3",
+       "question": "Co udělá `soucet(*pole)`?",
+       "options": [
+        "Vynásobí pole",
+        "Předá ukazatel",
+        "Předá prvky pole jako jednotlivé argumenty"
+       ],
+       "explanation": "Funguje u parametrů `vararg`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "kotlin-lesson-04",
+     "slug": "kotlin-04-collections",
+     "title": "Collections",
+     "description": "List, Map, Set, mutable vs immutable",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val jmena = listOf(\"Eva\", \"Jan\", \"Iva\")\nprintln(\"${jmena[0]} ${jmena.size} ${\"Jan\" in jmena} ${jmena.last()}\")\n\nval ukoly = mutableListOf(\"nákup\")\nukoly.add(\"úklid\")\nukoly += \"běh\"\nukoly.remove(\"nákup\")\nprintln(ukoly)\nfor ((i, u) in ukoly.withIndex()) print(\"$i:$u \")",
+       "output": "Eva 3 true Iva\n[úklid, běh]\n0:úklid 1:běh"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`listOf` je jen ke čtení",
+        "`mutableListOf` jde měnit"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Stejně fungují `setOf` a `mapOf` s verzemi `mutable…`. Ber nejdřív ty ke čtení."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`val seznam = mutableListOf(1)` znamená, že nejde přiřadit **jiný** seznam. Obsah měnit jde."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Map a Set"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val sklad = mutableMapOf(\"pero\" to 10, \"sešit\" to 4)\nsklad[\"pero\"] = 12\nsklad[\"guma\"] = (sklad[\"guma\"] ?: 0) + 1\nprintln(\"${sklad[\"pero\"]} ${sklad[\"křída\"]} ${sklad.getOrDefault(\"křída\", 0)}\")\nfor ((nazev, kusu) in sklad) print(\"$nazev=$kusu \")\nprintln()\nprintln(setOf(3, 1, 3, 2))",
+       "output": "12 null 0\npero=12 sešit=4 guma=1 \n[3, 1, 2]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Chybějící klíč vrátí `null`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zpracování"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val c = listOf(5, 2, 8, 1, 9, 4)\nprintln(c.filter { it % 2 == 0 }.map { it * 10 }.sorted())\nprintln(\"${c.sum()} ${c.max()} ${c.average()} ${c.count { it > 4 }}\")\nprintln(\"${c.first { it > 5 }} ${c.firstOrNull { it > 50 }}\")\nprintln(\"${c.any { it > 8 }} ${c.all { it > 0 }}\")\nprintln(c.take(2) + c.drop(4))\nprintln(c.joinToString(\" | \") { \"<$it>\" })",
+       "output": "[20, 40, 80]\n29 9 4.833333333333333 3\n8 null\ntrue true\n[5, 2, 9, 4]\n<5> | <2> | <8> | <1> | <9> | <4>"
+      },
+      {
+       "type": "paragraph",
+       "text": "`it` je právě zpracovávaný prvek. Původní seznam se nezmění."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Seskupení"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "data class Nakup(val druh: String, val cena: Int)\n\nval nakupy = listOf(Nakup(\"jídlo\", 120), Nakup(\"kino\", 200), Nakup(\"jídlo\", 85))\nprintln(nakupy.groupBy { it.druh }.mapValues { (_, n) -> n.sumOf { it.cena } })\nprintln(nakupy.sortedByDescending { it.cena }.map { it.druh })\nprintln(nakupy.partition { it.cena > 100 }.first.size)\nprintln(listOf(\"a\", \"bb\").associateWith { it.length })",
+       "output": "{jídlo=205, kino=200}\n[kino, jídlo, jídlo]\n2\n{a=1, bb=2}"
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "U velmi dlouhých seznamů vlož na začátek `.asSequence()`. Mezikroky pak nevytvářejí nové seznamy."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-04-ex-01",
+       "title": "Počet slov",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Spočítej výskyty slov ve větě a vypiš je podle abecedy jako `slovo: počet`.",
+       "xp": 10,
+       "hint": "`veta.split(\" \").groupingBy { it }.eachCount().toSortedMap()`",
+       "starter": "fun main() {\n    val veta = \"pes a kocka a pes\"\n    println(veta)\n}",
+       "modelSolution": "fun main() {\n    val veta = \"pes a kocka a pes\"\n    val pocty = veta.split(\" \").groupingBy { it }.eachCount().toSortedMap()\n    for ((slovo, pocet) in pocty) {\n        println(\"$slovo: $pocet\")\n    }\n}",
+       "expectedOutput": "a: 2\nkocka: 1\npes: 2"
+      },
+      {
+       "id": "kotlin-lesson-04-ex-02",
+       "title": "Nejlepší žáci",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Z mapy jmen a bodů vypiš jména žáků s aspoň 80 body, od nejlepšího, oddělená čárkou a mezerou.",
+       "xp": 15,
+       "hint": "`body.filter { it.value >= 80 }.entries.sortedByDescending { it.value }`",
+       "starter": "fun main() {\n    val body = mapOf(\"Jan\" to 70, \"Eva\" to 85, \"Iva\" to 95)\n    println(body)\n}",
+       "modelSolution": "fun main() {\n    val body = mapOf(\"Jan\" to 70, \"Eva\" to 85, \"Iva\" to 95)\n    println(\n        body.filter { it.value >= 80 }\n            .entries\n            .sortedByDescending { it.value }\n            .joinToString(\", \") { it.key }\n    )\n}",
+       "expectedOutput": "Iva, Eva"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-04-q-1",
+       "question": "Co je `it`?",
+       "options": [
+        "Celý seznam",
+        "Index prvku",
+        "Jediný parametr lambdy, když ho nepojmenuješ"
+       ],
+       "explanation": "Vlastní jméno zapíšeš `{ zak -> … }`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-04-q-2",
+       "question": "Jde přidat prvek do `listOf(1, 2)`?",
+       "options": [
+        "Jen čísla",
+        "Ne, na to je `mutableListOf`",
+        "Ano, přes `add`"
+       ],
+       "explanation": "`listOf` nabízí jen čtení.",
+       "correctIndex": 1
+      },
+      {
+       "id": "kotlin-lesson-04-q-3",
+       "question": "Co vrátí `mapa[\"chybi\"]`?",
+       "options": [
+        "Výjimku",
+        "`null`",
+        "0"
+       ],
+       "explanation": "Doplň náhradu přes `?:`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "kotlin-ch2",
+   "slug": "kotlin-kapitola-2",
+   "title": "Objekty",
+   "lessons": [
+    {
+     "id": "kotlin-lesson-05",
+     "slug": "kotlin-05-oop-třídy",
+     "title": "OOP — třídy",
+     "description": "Data class, sealed class, object, companion",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "class Ucet(val majitel: String, pocatek: Int = 0) {\n    var zustatek = pocatek\n        private set\n\n    val jePrazdny: Boolean\n        get() = zustatek == 0\n\n    init {\n        require(pocatek >= 0) { \"Záporný počátek\" }\n    }\n\n    fun vloz(kc: Int) {\n        zustatek += kc\n    }\n}\n\nfun main() {\n    val u = Ucet(\"Eva\")\n    println(u.jePrazdny)\n    u.vloz(50)\n    println(\"${u.majitel} ${u.zustatek}\")\n}",
+       "output": "true\nEva 50"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "konstruktor je rovnou za jménem třídy",
+        "`val` nebo `var` u parametru z něj udělá vlastnost",
+        "`init` proběhne při vytvoření",
+        "`private set` dovolí měnit jen uvnitř třídy",
+        "`new` se nepíše"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Datová třída"
+      },
+      {
+       "type": "paragraph",
+       "text": "Porovnání podle obsahu, výpis i kopii dostaneš zadarmo:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "data class Kniha(val nazev: String, val rok: Int)\n\nval a = Kniha(\"Máj\", 1836)\nval b = a.copy(rok = 2027)\nprintln(b)\nprintln(\"${a == Kniha(\"Máj\", 1836)} ${a == b}\")\nval (nazev, rok) = a\nprintln(\"$nazev $rok\")",
+       "output": "Kniha(nazev=Máj, rok=2027)\ntrue false\nMáj 1836"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Uzavřená třída"
+      },
+      {
+       "type": "paragraph",
+       "text": "`sealed` vyjmenuje všechny možnosti. `when` pak nepotřebuje `else` a na zapomenutou tě překladač upozorní:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "sealed interface Stav\ndata object Nacitam : Stav\ndata class Hotovo(val data: String) : Stav\ndata class Chyba(val zprava: String) : Stav\n\nfun zobraz(s: Stav) = when (s) {\n    Nacitam -> \"točí se kolečko\"\n    is Hotovo -> \"data: ${s.data}\"\n    is Chyba -> \"chyba: ${s.zprava}\"\n}\n\nfun main() {\n    for (s in listOf(Nacitam, Hotovo(\"3 kurzy\"), Chyba(\"síť\"))) println(zobraz(s))\n}",
+       "output": "točí se kolečko\ndata: 3 kurzy\nchyba: síť"
+      },
+      {
+       "type": "paragraph",
+       "text": "Takhle se v aplikacích pro Android popisuje stav obrazovky. Když možnosti nenesou data, stačí `enum class`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "object a companion"
+      },
+      {
+       "type": "paragraph",
+       "text": "`object` je třída s jedinou instancí. `companion object` drží věci patřící třídě, ne konkrétnímu objektu:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "object Nastaveni {\n    var jazyk = \"cs\"\n}\n\nclass Hrac private constructor(val id: Int) {\n    companion object {\n        private var posledni = 0\n        fun novy() = Hrac(++posledni)\n    }\n}\n\nfun main() {\n    Nastaveni.jazyk = \"en\"\n    Hrac.novy()\n    println(\"${Nastaveni.jazyk} ${Hrac.novy().id}\")\n}",
+       "output": "en 2"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-05-ex-01",
+       "title": "Produkt",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Vytvoř datovou třídu `Produkt(nazev, cena)` s metodou `seSlevou(procent)`, která vrátí nový produkt.",
+       "xp": 15,
+       "hint": "`fun seSlevou(procent: Int) = copy(cena = cena * (100 - procent) / 100)`",
+       "starter": "fun main() {\n    val p = Produkt(\"Batoh\", 800)\n    println(p.seSlevou(25))\n    println(p)\n}",
+       "modelSolution": "data class Produkt(val nazev: String, val cena: Int) {\n    fun seSlevou(procent: Int) = copy(cena = cena * (100 - procent) / 100)\n}\n\nfun main() {\n    val p = Produkt(\"Batoh\", 800)\n    println(p.seSlevou(25))\n    println(p)\n}",
+       "expectedOutput": "Produkt(nazev=Batoh, cena=600)\nProdukt(nazev=Batoh, cena=800)"
+      },
+      {
+       "id": "kotlin-lesson-05-ex-02",
+       "title": "Platby",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Vytvoř `sealed interface Platba` s možnostmi `Hotove` (object), `Karta(konec: String)` a `Prevod(symbol: Int)`. Funkce `popis` vrátí `hotově`, `karta *4242`, `převod VS 77`.",
+       "xp": 15,
+       "hint": "`when (p) { Hotove -> …; is Karta -> … }`",
+       "starter": "fun main() {\n    for (p in listOf(Hotove, Karta(\"4242\"), Prevod(77))) {\n        println(popis(p))\n    }\n}",
+       "modelSolution": "sealed interface Platba\ndata object Hotove : Platba\ndata class Karta(val konec: String) : Platba\ndata class Prevod(val symbol: Int) : Platba\n\nfun popis(p: Platba) = when (p) {\n    Hotove -> \"hotově\"\n    is Karta -> \"karta *${p.konec}\"\n    is Prevod -> \"převod VS ${p.symbol}\"\n}\n\nfun main() {\n    for (p in listOf(Hotove, Karta(\"4242\"), Prevod(77))) {\n        println(popis(p))\n    }\n}",
+       "expectedOutput": "hotově\nkarta *4242\npřevod VS 77"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-05-q-1",
+       "question": "Co přidá slovo `data` před třídou?",
+       "options": [
+        "Ukládání do databáze",
+        "Porovnání podle obsahu, výpis a `copy`",
+        "Rychlejší běh"
+       ],
+       "explanation": "Hodí se na třídy, které jen nesou data.",
+       "correctIndex": 1
+      },
+      {
+       "id": "kotlin-lesson-05-q-2",
+       "question": "Výhoda `sealed` ve `when`?",
+       "options": [
+        "Možnosti jdou přidávat odkudkoli",
+        "Je kratší",
+        "Překladač ohlídá, že řešíš všechny možnosti"
+       ],
+       "explanation": "Proto není potřeba `else`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-05-q-3",
+       "question": "Co je `companion object`?",
+       "options": [
+        "Rodičovská třída",
+        "Druhá kopie objektu",
+        "Místo pro členy patřící celé třídě"
+       ],
+       "explanation": "Volají se přes jméno třídy: `Hrac.novy()`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "kotlin-lesson-06",
+     "slug": "kotlin-06-oop-pokročilé",
+     "title": "OOP — pokročilé",
+     "description": "Inheritance, interfaces, abstract",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Třídy v Kotlinu dědit **nejdou**, dokud to nepovolíš slovem `open`:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "open class Zvire(val jmeno: String) {\n    open fun zvuk() = \"...\"\n    fun predstav() = \"$jmeno dělá ${zvuk()}\"\n}\n\nclass Pes(jmeno: String) : Zvire(jmeno) {\n    override fun zvuk() = \"haf\"\n}\n\nclass Stene(jmeno: String) : Zvire(jmeno) {\n    override fun zvuk() = super.zvuk() + \"kňu\"\n}\n\nfun main() {\n    for (z in listOf(Zvire(\"Něco\"), Pes(\"Rek\"), Stene(\"Bob\"))) println(z.predstav())\n}",
+       "output": "Něco dělá ...\nRek dělá haf\nBob dělá ...kňu"
+      },
+      {
+       "type": "paragraph",
+       "text": "`override` je povinné. Konstruktor rodiče voláš za dvojtečkou."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rozhraní"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "interface Tvar {\n    val obsah: Double\n    fun popis() = \"${this::class.simpleName}: $obsah\"\n}\n\nclass Ctverec(a: Double) : Tvar {\n    override val obsah = a * a\n}\n\nclass Obdelnik(private val a: Double, private val b: Double) : Tvar {\n    override val obsah get() = a * b\n    override fun popis() = \"obdélník $a × $b\"\n}\n\nfun main() {\n    val tvary: List<Tvar> = listOf(Ctverec(2.0), Obdelnik(3.0, 4.0))\n    tvary.forEach { println(it.popis()) }\n    println(tvary.sumOf { it.obsah })\n}",
+       "output": "Ctverec: 4.0\nobdélník 3.0 × 4.0\n16.0"
+      },
+      {
+       "type": "paragraph",
+       "text": "Rozhraní může mít i hotové metody a vlastnosti. Třída jich splní, kolik chce, rodiče má jen jednoho."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Abstraktní třída"
+      },
+      {
+       "type": "paragraph",
+       "text": "Základ, který drží společná data a část kódu, ale samostatně nejde vytvořit:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "abstract class Doprava(val nazev: String) {\n    abstract fun cena(kg: Int): Int\n    fun nabidka(kg: Int) = \"$nazev: ${cena(kg)} Kč\"\n}\n\nclass Posta : Doprava(\"Pošta\") {\n    override fun cena(kg: Int) = 60 + 10 * kg\n}\n\nfun main() {\n    println(Posta().nabidka(5))\n}",
+       "output": "Pošta: 110 Kč"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Delegování"
+      },
+      {
+       "type": "paragraph",
+       "text": "Místo dědění můžeš práci předat jinému objektu. Slovem `by` to Kotlin zařídí sám:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "interface Zapisovac {\n    fun zapis(s: String)\n}\n\nclass Konzole : Zapisovac {\n    override fun zapis(s: String) = println(s)\n}\n\nclass Sluzba(z: Zapisovac) : Zapisovac by z {\n    fun pracuj() = zapis(\"pracuju\")\n}\n\nfun main() {\n    Sluzba(Konzole()).pracuj()\n    val draha by lazy {\n        println(\"počítám\")\n        42\n    }\n    println(\"start\")\n    println(draha + draha)\n}",
+       "output": "pracuju\nstart\npočítám\n84"
+      },
+      {
+       "type": "paragraph",
+       "text": "`by lazy` spočítá hodnotu až při prvním použití, a jen jednou."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Nejdřív zvaž rozhraní a delegování. Dědění nech na případy, kdy potomek opravdu **je** druhem rodiče."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-06-ex-01",
+       "title": "Zaměstnanci",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Umožni od třídy `Zamestnanec` dědit a vytvoř `Vedouci` s prémií. Jeho `plat()` je plat rodiče plus prémie.",
+       "xp": 15,
+       "hint": "`open class`, `open fun`, `override fun plat() = super.plat() + premie`",
+       "starter": "class Zamestnanec(val jmeno: String, private val zaklad: Int) {\n    fun plat() = zaklad\n}\n\nfun main() {\n    for (z in listOf(Zamestnanec(\"Jan\", 30000), Vedouci(\"Eva\", 40000, 5000))) {\n        println(\"${z.jmeno} ${z.plat()}\")\n    }\n}",
+       "modelSolution": "open class Zamestnanec(val jmeno: String, private val zaklad: Int) {\n    open fun plat() = zaklad\n}\n\nclass Vedouci(jmeno: String, zaklad: Int, private val premie: Int) : Zamestnanec(jmeno, zaklad) {\n    override fun plat() = super.plat() + premie\n}\n\nfun main() {\n    for (z in listOf(Zamestnanec(\"Jan\", 30000), Vedouci(\"Eva\", 40000, 5000))) {\n        println(\"${z.jmeno} ${z.plat()}\")\n    }\n}",
+       "expectedOutput": "Jan 30000\nEva 45000"
+      },
+      {
+       "id": "kotlin-lesson-06-ex-02",
+       "title": "Upozornění",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Rozhraní `Odesilatel` má vlastnost `nazev` a hotovou metodu `posli(text)`, která vrátí `název: text`. Splň ho třídami `Email` a `Sms`. `Sms` text zkrátí na 5 znaků.",
+       "xp": 15,
+       "hint": "V `Sms`: `override fun posli(text: String) = super.posli(text.take(5))`",
+       "starter": "fun main() {\n    for (o in listOf(Email(), Sms())) println(o.posli(\"Objednávka\"))\n}",
+       "modelSolution": "interface Odesilatel {\n    val nazev: String\n    fun posli(text: String) = \"$nazev: $text\"\n}\n\nclass Email : Odesilatel {\n    override val nazev = \"E-mail\"\n}\n\nclass Sms : Odesilatel {\n    override val nazev = \"SMS\"\n    override fun posli(text: String) = super.posli(text.take(5))\n}\n\nfun main() {\n    for (o in listOf(Email(), Sms())) println(o.posli(\"Objednávka\"))\n}",
+       "expectedOutput": "E-mail: Objednávka\nSMS: Objed"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-06-q-1",
+       "question": "Co musí mít třída, aby z ní šlo dědit?",
+       "options": [
+        "`data`",
+        "`open` nebo `abstract`",
+        "`public`"
+       ],
+       "explanation": "Ve výchozím stavu jsou třídy uzavřené.",
+       "correctIndex": 1
+      },
+      {
+       "id": "kotlin-lesson-06-q-2",
+       "question": "Co udělá `by lazy { … }`?",
+       "options": [
+        "Spustí kód na pozadí",
+        "Zpomalí program",
+        "Spočítá hodnotu při prvním použití"
+       ],
+       "explanation": "Další použití vezmou uložený výsledek.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-06-q-3",
+       "question": "Může mít rozhraní metodu s tělem?",
+       "options": [
+        "Ne",
+        "Ano",
+        "Jen jednu"
+       ],
+       "explanation": "Třída ji převezme, nebo přepíše.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "kotlin-ch3",
+   "slug": "kotlin-kapitola-3",
+   "title": "Kotlin naplno",
+   "lessons": [
+    {
+     "id": "kotlin-lesson-07",
+     "slug": "kotlin-07-funkcionální-prvky",
+     "title": "Funkcionální prvky",
+     "description": "Higher-order, lambda, inline, extension",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Lambda** je funkce, kterou můžeš uložit nebo předat:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val secti: (Int, Int) -> Int = { a, b -> a + b }\nval naDruhou = { x: Int -> x * x }\nprintln(\"${secti(2, 3)} ${naDruhou(5)}\")",
+       "output": "5 25"
+      },
+      {
+       "type": "paragraph",
+       "text": "`(Int, Int) -> Int` je typ: bere dvě čísla, vrátí číslo. Výsledkem lambdy je její poslední výraz."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Funkce vyššího řádu"
+      },
+      {
+       "type": "paragraph",
+       "text": "Berou nebo vracejí jinou funkci:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun opakuj(kolikrat: Int, akce: (Int) -> Unit) {\n    for (i in 1..kolikrat) akce(i)\n}\n\nfun nasobic(n: Int): (Int) -> Int = { it * n }\n\nfun jeSude(x: Int) = x % 2 == 0\n\nfun main() {\n    opakuj(3) { print(\"$it \") }\n    println(nasobic(5)(4))\n    println(listOf(1, 2, 3, 4).filter(::jeSude))\n}",
+       "output": "1 2 3 20\n[2, 4]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Je-li lambda poslední argument, píše se **za závorky**. `::jeSude` je odkaz na existující funkci."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rozšíření"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přidáš funkci cizímu typu, aniž bys ho měnil:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun String.zkrat(max: Int) = if (length <= max) this else take(max) + \"…\"\n\nval Int.kc: String\n    get() = \"$this Kč\"\n\nfun List<Int>.prumer() = if (isEmpty()) 0.0 else sum().toDouble() / size\n\nfun main() {\n    println(\"Programování\".zkrat(7))\n    println(\"${150.kc} ${listOf(1, 2).prumer()} ${emptyList<Int>().prumer()}\")\n}",
+       "output": "Program…\n150 Kč 1.5 0.0"
+      },
+      {
+       "type": "paragraph",
+       "text": "`this` je objekt, na kterém funkci voláš. K soukromým vlastnostem se nedostane."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "inline"
+      },
+      {
+       "type": "paragraph",
+       "text": "Každá předaná lambda běžně vytvoří objekt. `inline` tělo funkce i lambdy vloží přímo na místo volání:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "inline fun <T> zmer(nazev: String, blok: () -> T): T {\n    val start = System.nanoTime()\n    val vysledek = blok()\n    val ms = (System.nanoTime() - start) / 1_000_000\n    println(\"$nazev trvalo ${if (ms < 1000) \"chvilku\" else \"dlouho\"}\")\n    return vysledek\n}\n\ninline fun <reified T> List<Any>.jen() = filter { it is T }\n\nfun main() {\n    println(zmer(\"součet\") { (1..1000).sum() })\n    println(listOf(1, \"a\", 2.5, \"b\").jen<String>())\n}",
+       "output": "součet trvalo chvilku\n500500\n[a, b]"
+      },
+      {
+       "type": "paragraph",
+       "text": "`reified` u `inline` funkcí zpřístupní typ i za běhu."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`inline` dává smysl jen u funkcí, které berou lambdu. Jinde nic nezrychlí, jen zvětší program."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-07-ex-01",
+       "title": "Rozšíření textu",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Přidej typu `String` funkci `jePalindrom()`, která ignoruje velikost písmen a mezery.",
+       "xp": 15,
+       "hint": "`val s = lowercase().replace(\" \", \"\"); return s == s.reversed()`",
+       "starter": "fun main() {\n    for (t in listOf(\"Krk\", \"Kobyla ma maly bok\", \"Kotlin\")) {\n        println(\"$t: ${t.jePalindrom()}\")\n    }\n}",
+       "modelSolution": "fun String.jePalindrom(): Boolean {\n    val s = lowercase().replace(\" \", \"\")\n    return s == s.reversed()\n}\n\nfun main() {\n    for (t in listOf(\"Krk\", \"Kobyla ma maly bok\", \"Kotlin\")) {\n        println(\"$t: ${t.jePalindrom()}\")\n    }\n}",
+       "expectedOutput": "Krk: true\nKobyla ma maly bok: true\nKotlin: false"
+      },
+      {
+       "id": "kotlin-lesson-07-ex-02",
+       "title": "Skládání funkcí",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Napiš `sloz(f: (Int) -> Int, g: (Int) -> Int): (Int) -> Int`, která vrátí funkci nejdřív volající `f`, pak `g`.",
+       "xp": 20,
+       "hint": "`= { g(f(it)) }`",
+       "starter": "fun main() {\n    val f = sloz({ it + 1 }, { it * 10 })\n    println(f(4))\n    println(listOf(0, 1).map(f))\n}",
+       "modelSolution": "fun sloz(f: (Int) -> Int, g: (Int) -> Int): (Int) -> Int = { g(f(it)) }\n\nfun main() {\n    val f = sloz({ it + 1 }, { it * 10 })\n    println(f(4))\n    println(listOf(0, 1).map(f))\n}",
+       "expectedOutput": "50\n[10, 20]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-07-q-1",
+       "question": "Co je `(String) -> Int`?",
+       "options": [
+        "Typ funkce, která bere text a vrací číslo",
+        "Lambda",
+        "Převod textu na číslo"
+       ],
+       "explanation": "Lambda je hodnota takového typu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "kotlin-lesson-07-q-2",
+       "question": "Co je rozšiřující funkce?",
+       "options": [
+        "Zděděná metoda",
+        "Funkce s mnoha parametry",
+        "Funkce přidaná existujícímu typu zvenku"
+       ],
+       "explanation": "Funguje i na typy, které jsi nenapsal.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-07-q-3",
+       "question": "Co znamená `::jeSude`?",
+       "options": [
+        "Statická proměnná",
+        "Zavolání funkce",
+        "Odkaz na funkci"
+       ],
+       "explanation": "Dá se předat místo lambdy.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "kotlin-lesson-08",
+     "slug": "kotlin-08-scope-funkce",
+     "title": "Scope funkce",
+     "description": "let, run, with, apply, also",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Pět krátkých funkcí spustí blok kódu nad objektem. Liší se dvěma věcmi: jak se objekt uvnitř jmenuje a co vrátí."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`let`: objekt je `it`, vrátí **výsledek bloku**",
+        "`run`: objekt je `this`, vrátí **výsledek bloku**",
+        "`with`: jako `run`, objekt je argument",
+        "`apply`: objekt je `this`, vrátí **objekt**",
+        "`also`: objekt je `it`, vrátí **objekt**"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "let: když není null"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun vypisDelku(t: String?) {\n    t?.let { println(\"$it má ${it.length}\") } ?: println(\"nic\")\n}\n\nfun main() {\n    vypisDelku(\"ahoj\")\n    vypisDelku(null)\n}",
+       "output": "ahoj má 4\nnic"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Pozor na `?.let { … } ?: …`. Část za `?:` se spustí i tehdy, když `let` sám vrátí `null`. Kde na tom záleží, použij `if`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "apply: nastavení objektu"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "class Okno {\n    var titulek = \"\"\n    var sirka = 0\n    override fun toString() = \"$titulek/$sirka\"\n}\n\nval o = Okno().apply {\n    titulek = \"Kurzy\"\n    sirka = 800\n}\nprintln(o)",
+       "output": "Kurzy/800"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "also: něco navíc"
+      },
+      {
+       "type": "paragraph",
+       "text": "Řetěz pokračuje beze změny. Hodí se na výpis při ladění:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val vysledek = listOf(3, 1, 2)\n    .sorted()\n    .also { println(\"po seřazení: $it\") }\n    .map { it * 10 }\nprintln(vysledek)",
+       "output": "po seřazení: [1, 2, 3]\n[10, 20, 30]"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "run a with"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "data class Kniha(val nazev: String, val stran: Int)\nval k = Kniha(\"Babička\", 280)\n\nval popis = with(k) { \"$nazev ($stran stran)\" }\nval dlouha = k.run { stran > 300 }\nprintln(\"$popis $dlouha\")",
+       "output": "Babička (280 stran) false"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dál existuje `takeIf { … }`: vrátí objekt, když podmínka platí, jinak `null`."
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "val vstup = \"  42 \"\nprintln(vstup.trim().takeIf { it.isNotEmpty() }?.toInt() ?: 0)",
+       "output": "42"
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Nevnořuj je do sebe. Ve třetím `it` se už nevyzná nikdo, ani ty za měsíc."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-08-ex-01",
+       "title": "Nastavení přes apply",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Přepiš vytvoření objektu na jediný výraz s `apply`. V proměnné `p` bude hotový profil.",
+       "xp": 10,
+       "hint": "`val p = Profil().apply { jmeno = \"Eva\"; vek = 16 }`",
+       "starter": "class Profil {\n    var jmeno = \"\"\n    var vek = 0\n}\n\nfun main() {\n    val p = Profil()\n    println(\"${p.jmeno} ${p.vek}\")\n}",
+       "modelSolution": "class Profil {\n    var jmeno = \"\"\n    var vek = 0\n}\n\nfun main() {\n    val p = Profil().apply {\n        jmeno = \"Eva\"\n        vek = 16\n    }\n    println(\"${p.jmeno} ${p.vek}\")\n}",
+       "expectedOutput": "Eva 16"
+      },
+      {
+       "id": "kotlin-lesson-08-ex-02",
+       "title": "E-mail bez pádu",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Funkce `domena(email: String?)` má vrátit část za zavináčem velkými písmeny, nebo `neznámá`. Použij `?.let` a `takeIf`.",
+       "xp": 15,
+       "hint": "`email?.takeIf { \"@\" in it }?.let { it.substringAfter(\"@\").uppercase() } ?: \"neznámá\"`",
+       "starter": "fun domena(email: String?): String = email!!.substringAfter(\"@\")\n\nfun main() {\n    println(domena(\"eva@example.com\"))\n    println(domena(\"bez zavináče\"))\n    println(domena(null))\n}",
+       "modelSolution": "fun domena(email: String?): String =\n    email?.takeIf { \"@\" in it }\n        ?.let { it.substringAfter(\"@\").uppercase() }\n        ?: \"neznámá\"\n\nfun main() {\n    println(domena(\"eva@example.com\"))\n    println(domena(\"bez zavináče\"))\n    println(domena(null))\n}",
+       "expectedOutput": "EXAMPLE.COM\nneznámá\nneznámá"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-08-q-1",
+       "question": "Co vrátí `apply`?",
+       "options": [
+        "`Unit`",
+        "Výsledek bloku",
+        "Původní objekt"
+       ],
+       "explanation": "Proto se hodí na nastavení nového objektu.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-08-q-2",
+       "question": "Kdy se provede `x?.let { … }`?",
+       "options": [
+        "Vždy",
+        "Jen když `x` není `null`",
+        "Jen když `x` je `null`"
+       ],
+       "explanation": "Uvnitř je `it` už zaručeně nenulové.",
+       "correctIndex": 1
+      },
+      {
+       "id": "kotlin-lesson-08-q-3",
+       "question": "Kterou funkci zvolíš na výpis uprostřed řetězu?",
+       "options": [
+        "`with`",
+        "`let`",
+        "`also`"
+       ],
+       "explanation": "Vrátí objekt beze změny a řetěz pokračuje.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "kotlin-lesson-09",
+     "slug": "kotlin-09-coroutines-základy",
+     "title": "Coroutines základy",
+     "description": "suspend, launch, async/await, delay",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Korutina** je úloha, která umí čekat, aniž by blokovala vlákno. Aplikace během stahování nezamrzne a server zvládne tisíce klientů."
+      },
+      {
+       "type": "paragraph",
+       "text": "Korutiny jsou v knihovně `kotlinx-coroutines-core`, v projektu ji přidej do `build.gradle.kts`:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "dependencies {\n    implementation(\"org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2\")\n}"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import kotlinx.coroutines.*\n\nsuspend fun stahni(co: String): String {\n    delay(100)\n    return \"staženo $co\"\n}\n\nfun main() = runBlocking {\n    launch {\n        println(stahni(\"lekce\"))\n    }\n    println(\"mezitím běžím dál\")\n}",
+       "output": "mezitím běžím dál\nstaženo lekce"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`suspend` funkce umí čekat a volat ji jde jen z korutiny",
+        "`delay` počká bez blokování vlákna",
+        "`launch` spustí korutinu na pozadí",
+        "`runBlocking` propojí běžný svět s korutinami, používá se v `main` a v testech"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "async: výsledek později"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import kotlinx.coroutines.*\nimport kotlin.system.measureTimeMillis\n\nsuspend fun cena(n: Int): Int {\n    delay(200)\n    return n * 10\n}\n\nfun main() = runBlocking {\n    val ms = measureTimeMillis {\n        val a = async { cena(1) }\n        val b = async { cena(2) }\n        println(a.await() + b.await())\n    }\n    println(if (ms < 390) \"běželo zároveň\" else \"běželo po sobě\")\n}",
+       "output": "30\nběželo zároveň"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`async { … }.await()` hned za sebou nic nezrychlí. Nejdřív spusť všechny, potom na ně čekej."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rodina korutin"
+      },
+      {
+       "type": "paragraph",
+       "text": "Korutiny tvoří strom. Rodič čeká na všechny děti, a když jedna selže, ostatní se zruší. Žádná se neztratí:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import kotlinx.coroutines.*\n\nsuspend fun nacti() = coroutineScope {\n    launch { delay(30); println(\"první\") }\n    launch { delay(60); println(\"druhý\") }\n    \"spuštěno\"\n}\n\nfun main() = runBlocking {\n    val s = nacti()\n    println(\"$s a oba hotové\")\n}",
+       "output": "první\ndruhý\nspuštěno a oba hotové"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zrušení a limit"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import kotlinx.coroutines.*\n\nfun main() = runBlocking {\n    val uloha = launch {\n        try {\n            repeat(100) { delay(20) }\n        } finally {\n            println(\"uklízím\")\n        }\n    }\n    delay(50)\n    uloha.cancelAndJoin()\n    println(withTimeoutOrNull(50) { delay(500); \"hotovo\" } ?: \"vypršel čas\")\n}",
+       "output": "uklízím\nvypršel čas"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kde poběží"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Dispatchers.Main` hlavní vlákno, kreslení na Androidu",
+        "`Dispatchers.IO` síť a soubory",
+        "`Dispatchers.Default` výpočty"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Přepneš přes `withContext(Dispatchers.IO) { … }`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Neblokuj korutinu přes `Thread.sleep`. A výjimku `CancellationException` nespolkni v obecném `catch`, zrušení by přestalo fungovat."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-09-ex-01",
+       "title": "Souběžné ceny",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Načti ceny všech tří věcí zároveň a vypiš součet. Použij `async` a `awaitAll`.",
+       "xp": 20,
+       "hint": "`zbozi.map { async { cena(it) } }.awaitAll().sum()`",
+       "starter": "import kotlinx.coroutines.*\n\nsuspend fun cena(nazev: String): Int {\n    delay(50)\n    return nazev.length * 10\n}\n\nfun main() = runBlocking {\n    val zbozi = listOf(\"pero\", \"sešit\", \"batoh\")\n    println(zbozi)\n}",
+       "modelSolution": "import kotlinx.coroutines.*\n\nsuspend fun cena(nazev: String): Int {\n    delay(50)\n    return nazev.length * 10\n}\n\nfun main() = runBlocking {\n    val zbozi = listOf(\"pero\", \"sešit\", \"batoh\")\n    println(zbozi.map { async { cena(it) } }.awaitAll().sum())\n}",
+       "expectedOutput": "140"
+      },
+      {
+       "id": "kotlin-lesson-09-ex-02",
+       "title": "S limitem",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Napiš `suspend fun sLimitem(ms: Long): String`, která zavolá `pomala()` a při překročení limitu vrátí `vypršel čas`.",
+       "xp": 20,
+       "hint": "`withTimeoutOrNull(ms) { pomala() } ?: \"vypršel čas\"`",
+       "starter": "import kotlinx.coroutines.*\n\nsuspend fun pomala(): String {\n    delay(200)\n    return \"data\"\n}\n\nfun main() = runBlocking {\n    println(sLimitem(1500))\n    println(sLimitem(20))\n}",
+       "modelSolution": "import kotlinx.coroutines.*\n\nsuspend fun pomala(): String {\n    delay(200)\n    return \"data\"\n}\n\nsuspend fun sLimitem(ms: Long): String =\n    withTimeoutOrNull(ms) { pomala() } ?: \"vypršel čas\"\n\nfun main() = runBlocking {\n    println(sLimitem(1500))\n    println(sLimitem(20))\n}",
+       "expectedOutput": "data\nvypršel čas"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-09-q-1",
+       "question": "Odkud jde zavolat `suspend` funkci?",
+       "options": [
+        "Jen z `main`",
+        "Odkudkoli",
+        "Z korutiny nebo jiné `suspend` funkce"
+       ],
+       "explanation": "Běžný kód s korutinami propojí `runBlocking`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-09-q-2",
+       "question": "Čím se liší `launch` a `async`?",
+       "options": [
+        "`async` běží vždy v jiném vlákně",
+        "`async` vrátí výsledek přes `await`",
+        "`launch` je rychlejší"
+       ],
+       "explanation": "`launch` je na práci bez výsledku.",
+       "correctIndex": 1
+      },
+      {
+       "id": "kotlin-lesson-09-q-3",
+       "question": "Proč `delay` místo `Thread.sleep`?",
+       "options": [
+        "Kratší zápis",
+        "Neblokuje vlákno, mohou v něm běžet jiné korutiny",
+        "Je přesnější"
+       ],
+       "explanation": "Blokované hlavní vlákno znamená zamrzlou aplikaci.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "kotlin-lesson-10",
+     "slug": "kotlin-10-flow",
+     "title": "Flow",
+     "description": "StateFlow, SharedFlow, operators",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "`suspend` funkce vrátí jednu hodnotu. **Flow** jich vydává víc postupně:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\nfun odpocet(od: Int): Flow<Int> = flow {\n    for (i in od downTo 1) {\n        emit(i)\n        delay(20)\n    }\n}\n\nfun main() = runBlocking {\n    odpocet(3).collect { print(\"$it \") }\n    println(\"start\")\n}",
+       "output": "3 2 1 start"
+      },
+      {
+       "type": "paragraph",
+       "text": "`emit` hodnotu vydá, `collect` je přijímá. Flow je **studený**: dokud ho někdo nesbírá, nedělá nic. Každý sběratel ho spustí znovu od začátku."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Operátory"
+      },
+      {
+       "type": "paragraph",
+       "text": "Stejné jako u kolekcí:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\nfun main() = runBlocking {\n    val v = (1..10).asFlow()\n        .filter { it % 2 == 1 }\n        .map { it * it }\n        .take(3)\n        .toList()\n    println(v)\n\n    flow {\n        emit(1)\n        error(\"výpadek\")\n    }\n        .catch { emit(-1) }\n        .onCompletion { println(\"konec\") }\n        .collect { println(it) }\n}",
+       "output": "[1, 9, 25]\n1\n-1\nkonec"
+      },
+      {
+       "type": "paragraph",
+       "text": "Užitečné jsou i `debounce` (počkej, až uživatel dopíše) a `combine` (spoj dva zdroje)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "StateFlow: současný stav"
+      },
+      {
+       "type": "paragraph",
+       "text": "Drží vždy **jednu aktuální** hodnotu. Nový sběratel ji hned dostane. V Androidu z něj čte obrazovka:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import kotlinx.coroutines.flow.*\n\nclass Pocitadlo {\n    private val _stav = MutableStateFlow(0)\n    val stav: StateFlow<Int> = _stav.asStateFlow()\n\n    fun zvys() = _stav.update { it + 1 }\n}\n\nfun main() {\n    val p = Pocitadlo()\n    repeat(3) { p.zvys() }\n    println(p.stav.value)\n}",
+       "output": "3"
+      },
+      {
+       "type": "paragraph",
+       "text": "Měnitelná verze je soukromá, ven jde jen ta ke čtení. Stav pak mění jediné místo."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "SharedFlow: události"
+      },
+      {
+       "type": "paragraph",
+       "text": "Rozešle událost všem, kdo zrovna poslouchají. Hodí se na jednorázové zprávy, třeba „uloženo“:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\nfun main() = runBlocking {\n    val udalosti = MutableSharedFlow<String>()\n    val posluchac = launch {\n        udalosti.take(2).collect { println(\"slyším: $it\") }\n    }\n    delay(50)\n    udalosti.emit(\"uloženo\")\n    udalosti.emit(\"odesláno\")\n    posluchac.join()\n}",
+       "output": "slyším: uloženo\nslyším: odesláno"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`collect` na `StateFlow` nebo `SharedFlow` **nikdy neskončí**. Kód pod ním se neprovede. Spusť ho ve vlastním `launch`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-10-ex-01",
+       "title": "Teploměr",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Z flow teplot propusť jen hodnoty nad 25, změň je na text `horko: X` a vypiš.",
+       "xp": 15,
+       "hint": "`teploty().filter { it > 25 }.map { \"horko: $it\" }.collect { println(it) }`",
+       "starter": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\nfun teploty() = flowOf(21, 27, 24, 30)\n\nfun main() = runBlocking {\n    teploty().collect { println(it) }\n}",
+       "modelSolution": "import kotlinx.coroutines.*\nimport kotlinx.coroutines.flow.*\n\nfun teploty() = flowOf(21, 27, 24, 30)\n\nfun main() = runBlocking {\n    teploty()\n        .filter { it > 25 }\n        .map { \"horko: $it\" }\n        .collect { println(it) }\n}",
+       "expectedOutput": "horko: 27\nhorko: 30"
+      },
+      {
+       "id": "kotlin-lesson-10-ex-02",
+       "title": "Košík jako stav",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Doplň třídu `Kosik` o soukromý `MutableStateFlow` se seznamem, veřejný `polozky` jen ke čtení a metodu `pridej`.",
+       "xp": 20,
+       "hint": "`_polozky.update { it + nazev }` vytvoří nový seznam.",
+       "starter": "import kotlinx.coroutines.flow.*\n\nclass Kosik {\n}\n\nfun main() {\n    val k = Kosik()\n    k.pridej(\"pero\")\n    k.pridej(\"sešit\")\n    println(k.polozky.value)\n}",
+       "modelSolution": "import kotlinx.coroutines.flow.*\n\nclass Kosik {\n    private val _polozky = MutableStateFlow(emptyList<String>())\n    val polozky: StateFlow<List<String>> = _polozky.asStateFlow()\n\n    fun pridej(nazev: String) = _polozky.update { it + nazev }\n}\n\nfun main() {\n    val k = Kosik()\n    k.pridej(\"pero\")\n    k.pridej(\"sešit\")\n    println(k.polozky.value)\n}",
+       "expectedOutput": "[pero, sešit]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-10-q-1",
+       "question": "Kdy se spustí kód uvnitř `flow { … }`?",
+       "options": [
+        "Až když ho někdo sbírá přes `collect`",
+        "Při prvním `emit`",
+        "Hned"
+       ],
+       "explanation": "Říká se tomu studený tok.",
+       "correctIndex": 0
+      },
+      {
+       "id": "kotlin-lesson-10-q-2",
+       "question": "Co dostane nový sběratel `StateFlow`?",
+       "options": [
+        "Celou historii",
+        "Hned aktuální hodnotu",
+        "Nic, dokud se něco nezmění"
+       ],
+       "explanation": "Proto se hodí na stav obrazovky.",
+       "correctIndex": 1
+      },
+      {
+       "id": "kotlin-lesson-10-q-3",
+       "question": "Proč je `MutableStateFlow` soukromý?",
+       "options": [
+        "Aby stav měnilo jen jedno místo",
+        "Jinak nejde přeložit",
+        "Je pomalejší"
+       ],
+       "explanation": "Ostatní dostanou verzi jen ke čtení.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "kotlin-ch4",
+   "slug": "kotlin-kapitola-4",
+   "title": "Server a projekt",
+   "lessons": [
+    {
+     "id": "kotlin-lesson-11",
+     "slug": "kotlin-11-ktor-základy",
+     "title": "Ktor základy",
+     "description": "Routing, serialization, DI",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Ktor** je framework od JetBrains pro servery a webová API. Projekt si připravíš na start.ktor.io."
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "import io.ktor.server.application.*\nimport io.ktor.server.engine.*\nimport io.ktor.server.netty.*\nimport io.ktor.server.response.*\nimport io.ktor.server.routing.*\n\nfun main() {\n    embeddedServer(Netty, port = 8080) {\n        routing {\n            get(\"/\") {\n                call.respondText(\"Ahoj z Ktoru\")\n            }\n        }\n    }.start(wait = true)\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Každý požadavek běží ve vlastní korutině, uvnitř tedy můžeš volat `suspend` funkce."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Adresy a parametry"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "routing {\n    route(\"/kurzy\") {\n        get {\n            val jazyk = call.request.queryParameters[\"jazyk\"] ?: \"cs\"\n            call.respond(sluzba.vsechny(jazyk))\n        }\n        get(\"/{id}\") {\n            val id = call.parameters[\"id\"]?.toIntOrNull()\n                ?: return@get call.respond(HttpStatusCode.BadRequest, \"neplatné id\")\n            val kurz = sluzba.najdi(id)\n                ?: return@get call.respond(HttpStatusCode.NotFound)\n            call.respond(kurz)\n        }\n        post {\n            val vstup = call.receive<NovyKurz>()\n            call.respond(HttpStatusCode.Created, sluzba.vytvor(vstup))\n        }\n    }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "`return@get` ukončí jen tento blok. Vzor `?: return@get` pěkně vyřeší chyby hned na začátku."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "JSON"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přidej plugin a označ třídy:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "@Serializable\ndata class Kurz(val id: Int, val nazev: String)\n\nfun Application.module() {\n    install(ContentNegotiation) {\n        json()\n    }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "`call.respond(kurz)` pak pošle JSON a `call.receive<NovyKurz>()` ho přečte."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Bez nainstalovaného `ContentNegotiation` skončí `call.respond(objekt)` chybou 406."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Závislosti"
+      },
+      {
+       "type": "paragraph",
+       "text": "Službu předej jako parametr. V testu tam dáš jinou:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "interface Hodiny {\n    fun hodina(): Int\n}\n\nclass Pozdrav(private val hodiny: Hodiny) {\n    fun text() = if (hodiny.hodina() < 12) \"Dobré ráno\" else \"Dobrý den\"\n}\n\nclass PevneHodiny(private val h: Int) : Hodiny {\n    override fun hodina() = h\n}\n\nfun main() {\n    println(Pozdrav(PevneHodiny(8)).text())\n    println(Pozdrav(PevneHodiny(15)).text())\n}",
+       "output": "Dobré ráno\nDobrý den"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na malý projekt to stačí. Ve větším skládání převezme knihovna **Koin**: `val sluzba by inject<KurzyService>()`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Test"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "@Test\nfun `neznámý kurz vrátí 404`() = testApplication {\n    application { module() }\n    assertEquals(HttpStatusCode.NotFound, client.get(\"/kurzy/999\").status)\n}"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-11-ex-01",
+       "title": "Adresa zdraví",
+       "type": "code",
+       "language": "kotlin",
+       "run": "fill",
+       "task": "Napiš blok, který na `GET /zdravi` odpoví textem `ok`. Piš ho na tři řádky.",
+       "xp": 15,
+       "hint": "`get(\"/zdravi\") { call.respondText(\"ok\") }`",
+       "modelSolution": "get(\"/zdravi\") {\n    call.respondText(\"ok\")\n}",
+       "accept": [
+        "/get\\(\"\\/zdravi\"\\) ?\\{\\s*call\\.respond(Text)?\\(\"ok\"\\)\\s*\\}/"
+       ]
+      },
+      {
+       "id": "kotlin-lesson-11-ex-02",
+       "title": "Ověření vstupu",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Napiš `over(v: NovyKurz): List<String>`, která vrátí seznam chyb: prázdný název `název je povinný`, cena pod nulou `cena nesmí být záporná`. Prázdný seznam znamená v pořádku.",
+       "xp": 20,
+       "hint": "`buildList { if (v.nazev.isBlank()) add(\"…\") }`",
+       "starter": "data class NovyKurz(val nazev: String, val cena: Int)\n\nfun over(v: NovyKurz): List<String> = emptyList()\n\nfun main() {\n    println(over(NovyKurz(\"Kotlin\", 0)))\n    println(over(NovyKurz(\" \", -5)))\n}",
+       "modelSolution": "data class NovyKurz(val nazev: String, val cena: Int)\n\nfun over(v: NovyKurz): List<String> = buildList {\n    if (v.nazev.isBlank()) add(\"název je povinný\")\n    if (v.cena < 0) add(\"cena nesmí být záporná\")\n}\n\nfun main() {\n    println(over(NovyKurz(\"Kotlin\", 0)))\n    println(over(NovyKurz(\" \", -5)))\n}",
+       "expectedOutput": "[]\n[název je povinný, cena nesmí být záporná]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-11-q-1",
+       "question": "Co udělá `return@get`?",
+       "options": [
+        "Ukončí zpracování tohoto požadavku",
+        "Ukončí server",
+        "Zopakuje požadavek"
+       ],
+       "explanation": "Vrací se jen z daného bloku.",
+       "correctIndex": 0
+      },
+      {
+       "id": "kotlin-lesson-11-q-2",
+       "question": "K čemu je `ContentNegotiation`?",
+       "options": [
+        "Ověřuje heslo",
+        "Překládá texty",
+        "Převádí objekty na JSON a zpět"
+       ],
+       "explanation": "Třídy musí mít `@Serializable`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-11-q-3",
+       "question": "Proč předávat službu parametrem?",
+       "options": [
+        "Server se rychleji spustí",
+        "Je to povinné",
+        "V testu ji vyměníš za jednoduchou verzi"
+       ],
+       "explanation": "Funguje i bez knihovny.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "kotlin-lesson-12",
+     "slug": "kotlin-12-malý-projekt",
+     "title": "Malý projekt",
+     "description": "Note-taking API",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš API na poznámky: seznam, hledání, vytvoření, úprava a smazání."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návrh"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`GET /poznamky?hledat=…` seznam",
+        "`GET /poznamky/{id}` jedna, nebo 404",
+        "`POST /poznamky` vytvoří, vrátí 201",
+        "`PUT /poznamky/{id}` upraví",
+        "`DELETE /poznamky/{id}` smaže, vrátí 204"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Vrstvy: **adresy** (Ktor) → **služba** (pravidla) → **úložiště** (paměť nebo databáze). Pravidla vyzkoušíš bez serveru."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Výsledek místo výjimky"
+      },
+      {
+       "type": "paragraph",
+       "text": "Služba vrátí jednu z vyjmenovaných možností a adresa ji převede na kód odpovědi:"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "sealed interface Vysledek<out T>\ndata class Ok<T>(val data: T) : Vysledek<T>\ndata class Neplatne(val chyby: List<String>) : Vysledek<Nothing>\ndata object Nenalezeno : Vysledek<Nothing>\n\nfun kod(v: Vysledek<*>) = when (v) {\n    is Ok -> 200\n    is Neplatne -> 400\n    Nenalezeno -> 404\n}\n\nfun main() {\n    println(listOf(Ok(\"data\"), Neplatne(listOf(\"prázdný text\")), Nenalezeno).map(::kod))\n}",
+       "output": "[200, 400, 404]"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přidáš-li další možnost, překladač si řekne o její kód."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Adresy"
+      },
+      {
+       "type": "code",
+       "language": "kotlin",
+       "code": "fun Route.poznamky(sluzba: PoznamkyService) = route(\"/poznamky\") {\n    get {\n        call.respond(sluzba.hledej(call.request.queryParameters[\"hledat\"]))\n    }\n    post {\n        when (val v = sluzba.vytvor(call.receive())) {\n            is Ok -> call.respond(HttpStatusCode.Created, v.data)\n            is Neplatne -> call.respond(HttpStatusCode.BadRequest, v.chyby)\n            Nenalezeno -> call.respond(HttpStatusCode.NotFound)\n        }\n    }\n}"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Server obsluhuje požadavky zároveň. Obyčejná `mutableMapOf` to nesnese, v paměťové verzi použij `ConcurrentHashMap` a `AtomicInteger`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Služba (první cvičení) a hledání (druhé).",
+        "Adresy v Ktoru podle ukázky.",
+        "Testy: služba samostatně, adresy přes `testApplication`.",
+        "Databáze: SQLite s knihovnou Exposed.",
+        "Přihlášení, aby každý viděl jen své poznámky."
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "kotlin-lesson-12-ex-01",
+       "title": "1. Služba poznámek",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Doplň `PoznamkyService`: `vytvor(text)` vrátí poznámku s dalším id (od 1), pro prázdný text `null`. `uprav(id, text)` vrátí upravenou, nebo `null`. `smaz(id)` vrátí, jestli existovala.",
+       "xp": 50,
+       "hint": "Mapa id → poznámka. Úprava: `poznamky[id]?.copy(text = text)?.also { poznamky[id] = it }`",
+       "starter": "data class Poznamka(val id: Int, val text: String)\n\nclass PoznamkyService {\n}\n\nfun main() {\n    val s = PoznamkyService()\n    println(s.vytvor(\"Nákup\"))\n    println(s.vytvor(\"  \"))\n    println(s.vytvor(\"Úklid\"))\n    println(s.uprav(2, \"Velký úklid\"))\n    println(s.uprav(9, \"x\"))\n    println(\"${s.smaz(1)} ${s.smaz(1)}\")\n    println(s.vytvor(\"Běh\"))\n}",
+       "modelSolution": "data class Poznamka(val id: Int, val text: String)\n\nclass PoznamkyService {\n    private val poznamky = mutableMapOf<Int, Poznamka>()\n    private var posledniId = 0\n\n    fun vytvor(text: String): Poznamka? {\n        if (text.isBlank()) return null\n        return Poznamka(++posledniId, text).also { poznamky[it.id] = it }\n    }\n\n    fun uprav(id: Int, text: String): Poznamka? =\n        poznamky[id]?.copy(text = text)?.also { poznamky[id] = it }\n\n    fun smaz(id: Int): Boolean = poznamky.remove(id) != null\n}\n\nfun main() {\n    val s = PoznamkyService()\n    println(s.vytvor(\"Nákup\"))\n    println(s.vytvor(\"  \"))\n    println(s.vytvor(\"Úklid\"))\n    println(s.uprav(2, \"Velký úklid\"))\n    println(s.uprav(9, \"x\"))\n    println(\"${s.smaz(1)} ${s.smaz(1)}\")\n    println(s.vytvor(\"Běh\"))\n}",
+       "expectedOutput": "Poznamka(id=1, text=Nákup)\nnull\nPoznamka(id=2, text=Úklid)\nPoznamka(id=2, text=Velký úklid)\nnull\ntrue false\nPoznamka(id=3, text=Běh)"
+      },
+      {
+       "id": "kotlin-lesson-12-ex-02",
+       "title": "2. Hledání",
+       "type": "code",
+       "language": "kotlin",
+       "run": "local",
+       "task": "Napiš `hledej(poznamky, dotaz: String?)`. Bez dotazu vrátí vše, jinak jen poznámky obsahující dotaz bez ohledu na velikost písmen. Nejnovější (nejvyšší id) jsou vždy první.",
+       "xp": 50,
+       "hint": "`it.text.contains(dotaz, ignoreCase = true)` a `sortedByDescending { it.id }`",
+       "starter": "data class Poznamka(val id: Int, val text: String)\n\nfun hledej(poznamky: List<Poznamka>, dotaz: String?): List<Poznamka> = poznamky\n\nfun main() {\n    val p = listOf(Poznamka(1, \"Koupit mléko\"), Poznamka(2, \"Běh\"), Poznamka(3, \"MLÉKO došlo\"))\n    println(hledej(p, \"mléko\").map { it.id })\n    println(hledej(p, null).map { it.id })\n    println(hledej(p, \"kino\").map { it.id })\n}",
+       "modelSolution": "data class Poznamka(val id: Int, val text: String)\n\nfun hledej(poznamky: List<Poznamka>, dotaz: String?): List<Poznamka> =\n    poznamky\n        .filter { dotaz == null || it.text.contains(dotaz, ignoreCase = true) }\n        .sortedByDescending { it.id }\n\nfun main() {\n    val p = listOf(Poznamka(1, \"Koupit mléko\"), Poznamka(2, \"Běh\"), Poznamka(3, \"MLÉKO došlo\"))\n    println(hledej(p, \"mléko\").map { it.id })\n    println(hledej(p, null).map { it.id })\n    println(hledej(p, \"kino\").map { it.id })\n}",
+       "expectedOutput": "[3, 1]\n[3, 2, 1]\n[]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "kotlin-lesson-12-q-1",
+       "question": "Výhoda `sealed` výsledku proti výjimkám?",
+       "options": [
+        "Překladač ohlídá, že adresa vyřeší každou možnost",
+        "Výjimky v Kotlinu nejsou",
+        "Je kratší"
+       ],
+       "explanation": "Zapomenutý případ nejde přeložit.",
+       "correctIndex": 0
+      },
+      {
+       "id": "kotlin-lesson-12-q-2",
+       "question": "Proč oddělit službu od adres?",
+       "options": [
+        "Kvůli rychlosti",
+        "Ktor to vyžaduje",
+        "Pravidla jde testovat bez serveru"
+       ],
+       "explanation": "A stejná pravidla použije třeba i mobilní aplikace.",
+       "correctIndex": 2
+      },
+      {
+       "id": "kotlin-lesson-12-q-3",
+       "question": "Proč na serveru nestačí `mutableMapOf`?",
+       "options": [
+        "Je moc malá",
+        "Neumí čísla",
+        "Mění ji víc požadavků zároveň"
+       ],
+       "explanation": "Použij `ConcurrentHashMap`, nebo databázi.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }

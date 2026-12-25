@@ -1,1942 +1,3059 @@
 {
-  "id": "prog-zaklady",
-  "slug": "zaklady-programovani",
-  "title": "Základy programování",
-  "description": "Algoritmy, datové struktury, OOP a základní koncepty programování bez ohledu na jazyk.",
-  "longDescription": "Než se pustíš do konkrétního jazyka, je důležité pochopit univerzální principy programování.",
-  "category": "programovani",
-  "color": "#8b5cf6",
-  "icon": "BookOpen",
-  "difficulty": "beginner",
-  "totalXP": 510,
-  "totalLessons": 19,
-  "language": "Pseudokód",
-  "chapters": [
+ "id": "prog-zaklady",
+ "slug": "zaklady-programovani",
+ "title": "Základy programování",
+ "description": "Algoritmy, datové struktury, OOP a základní koncepty programování bez ohledu na jazyk.",
+ "longDescription": "Než se pustíš do konkrétního jazyka, je důležité pochopit univerzální principy programování.",
+ "category": "programovani",
+ "color": "#8b5cf6",
+ "icon": "BookOpen",
+ "difficulty": "beginner",
+ "totalXP": 510,
+ "totalLessons": 19,
+ "language": "Pseudokód",
+ "chapters": [
+  {
+   "id": "zaklady-programovani-ch1",
+   "slug": "zaklady-programovani-kapitola-1",
+   "title": "Stavební kameny",
+   "lessons": [
     {
-      "id": "zaklady-ch1",
-      "slug": "zaklady-kurz",
-      "title": "Základy programování",
-      "lessons": [
+     "id": "zaklady-lesson-01",
+     "slug": "zaklady-01-co-je-programování",
+     "title": "Co je programování",
+     "description": "Algoritmus, kód, jazyky, kompilace vs interpretace",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Počítač nic neuhodne. Udělá přesně to, co mu napíšeš, krok za krokem. **Programovat** znamená rozložit úkol na tak malé kroky, aby je zvládl i někdo, kdo vůbec nepřemýšlí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Algoritmus"
+      },
+      {
+       "type": "paragraph",
+       "text": "Algoritmus je přesný postup, který vede k výsledku. Recept na palačinky je skoro algoritmus. „Přidej špetku soli“ ale počítači nestačí, chtěl by vědět, kolik gramů."
+      },
+      {
+       "type": "paragraph",
+       "text": "Dobrý algoritmus:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "má jasný vstup a výstup",
+        "každý krok je jednoznačný",
+        "jednou skončí"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kód a jazyk"
+      },
+      {
+       "type": "paragraph",
+       "text": "Algoritmus zapsaný tak, aby mu rozuměl počítač, je **kód**. Jazyků jsou stovky, ale stavební kameny mají skoro stejné: proměnné, podmínky, smyčky, funkce. V tomhle kurzu píšeme v Pythonu, protože se čte téměř jako věta. Co se tu naučíš, použiješ v každém dalším."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "print(\"Ahoj!\")\nprint(3 + 4)",
+       "output": "Ahoj!\n7"
+      },
+      {
+       "type": "paragraph",
+       "text": "`print` vypíše, co je v závorce. Text patří do uvozovek, čísla ne."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Od kódu ke spuštění"
+      },
+      {
+       "type": "paragraph",
+       "text": "Procesor rozumí jen číslům. Kód je proto potřeba přeložit:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Kompilace**: celý program se přeloží předem a vznikne spustitelný soubor. Tak funguje C++, Rust nebo Go.",
+        "**Interpretace**: program se překládá za běhu. Tak se používá Python."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Hranice není ostrá. JavaScript nebo Java překládají často používané části až za běhu."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Cvičení v tomto kurzu běží přímo v prohlížeči. Napiš kód, klikni na Spustit a hned vidíš výsledek. Rozbít se nedá nic."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-01-ex-01",
+       "title": "První program",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš program, který na první řádek vypíše `Umím programovat` a na druhý výsledek výpočtu 12 krát 12. Výsledek nech spočítat počítač.",
+       "xp": 10,
+       "hint": "Na každý řádek je potřeba jeden `print`. Krát se zapisuje hvězdičkou.",
+       "starter": "print(\"Ahoj\")",
+       "modelSolution": "print(\"Umím programovat\")\nprint(12 * 12)",
+       "tests": [
         {
-          "id": "zaklady-lesson-01",
-          "slug": "zaklady-01-co-je-programování",
-          "title": "Co je programování",
-          "description": "Algoritmus, kód, jazyky, kompilace vs interpretace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Co je programování"
-            },
-            {
-              "type": "paragraph",
-              "text": "Algoritmus, kód, jazyky, kompilace vs interpretace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Co je programování'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Co je programování\n# Zde bude váš kód...\nprint('Začínáme s Co je programování!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-01-ex-01",
-              "title": "Cvičení: Co je programování",
-              "type": "code",
-              "task": "Napiš algoritmus pro vaření kávy v pseudokódu.",
-              "description": "Programování je umění řešit problémy pomocí kódu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Co je programování\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Co je programování'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti co je programování.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Co je programování' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
+         "name": "První řádek je `Umím programovat`",
+         "code": "assert vystup.splitlines()[0].strip() == \"Umím programovat\""
         },
         {
-          "id": "zaklady-lesson-02",
-          "slug": "zaklady-02-proměnné-a-paměť",
-          "title": "Proměnné a paměť",
-          "description": "Pojmenované úložiště, typy, deklarace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proměnné a paměť"
-            },
-            {
-              "type": "paragraph",
-              "text": "Pojmenované úložiště, typy, deklarace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proměnné a paměť'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Proměnné a paměť\n# Zde bude váš kód...\nprint('Začínáme s Proměnné a paměť!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-02-ex-01",
-              "title": "Cvičení: Proměnné a paměť",
-              "type": "code",
-              "task": "Vymodeluj paměť jako šuplíkový regál.",
-              "description": "Proměnné jsou základním stavebním kamenem.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proměnné a paměť\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proměnné a paměť'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proměnné a paměť.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proměnné a paměť' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
+         "name": "Druhý řádek je 144",
+         "code": "assert vystup.splitlines()[1].strip() == \"144\", \"Na druhém řádku má být 144.\""
         },
         {
-          "id": "zaklady-lesson-03",
-          "slug": "zaklady-03-datové-typy",
-          "title": "Datové typy",
-          "description": "Čísla, text, boolean, kolekce",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Datové typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Čísla, text, boolean, kolekce"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Datové typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Datové typy\n# Zde bude váš kód...\nprint('Začínáme s Datové typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-03-ex-01",
-              "title": "Cvičení: Datové typy",
-              "type": "code",
-              "task": "Tabulka typů a jejich vlastností.",
-              "description": "Typy určují, co můžeme s daty dělat.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Datové typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Datové typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti datové typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Datové typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-04",
-          "slug": "zaklady-04-podmínky",
-          "title": "Podmínky",
-          "description": "If-then-else, rozhodovací stromy",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Podmínky"
-            },
-            {
-              "type": "paragraph",
-              "text": "If-then-else, rozhodovací stromy"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Podmínky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Podmínky\n# Zde bude váš kód...\nprint('Začínáme s Podmínky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-04-ex-01",
-              "title": "Cvičení: Podmínky",
-              "type": "code",
-              "task": "Flowchart pro rozhodovací strom oběda.",
-              "description": "Podmínky řídí tok programu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Podmínky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Podmínky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti podmínky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Podmínky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-05",
-          "slug": "zaklady-05-smyčky",
-          "title": "Smyčky",
-          "description": "For, while, do-while, iterace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Smyčky"
-            },
-            {
-              "type": "paragraph",
-              "text": "For, while, do-while, iterace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Smyčky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Smyčky\n# Zde bude váš kód...\nprint('Začínáme s Smyčky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-05-ex-01",
-              "title": "Cvičení: Smyčky",
-              "type": "code",
-              "task": "Pseudokód pro tisk násobilky.",
-              "description": "Smyčky opakují operace.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Smyčky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Smyčky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti smyčky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Smyčky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-06",
-          "slug": "zaklady-06-funkce",
-          "title": "Funkce",
-          "description": "Dekompozice, parametry, návratové hodnoty",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Funkce"
-            },
-            {
-              "type": "paragraph",
-              "text": "Dekompozice, parametry, návratové hodnoty"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Funkce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Funkce\n# Zde bude váš kód...\nprint('Začínáme s Funkce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-06-ex-01",
-              "title": "Cvičení: Funkce",
-              "type": "code",
-              "task": "Rozděl úlohu na 5 funkcí.",
-              "description": "Funkce organizují kód do menších celků.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Funkce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Funkce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti funkce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Funkce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-07",
-          "slug": "zaklady-07-pole-a-seznamy",
-          "title": "Pole a seznamy",
-          "description": "Indexovaná kolekce, základní operace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Pole a seznamy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Indexovaná kolekce, základní operace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Pole a seznamy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Pole a seznamy\n# Zde bude váš kód...\nprint('Začínáme s Pole a seznamy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-07-ex-01",
-              "title": "Cvičení: Pole a seznamy",
-              "type": "code",
-              "task": "Vizualizace pole a operací s ním.",
-              "description": "Pole ukládají více hodnot.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Pole a seznamy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Pole a seznamy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti pole a seznamy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Pole a seznamy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-08",
-          "slug": "zaklady-08-vyhledávání",
-          "title": "Vyhledávání",
-          "description": "Lineární, binární vyhledávání",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Vyhledávání"
-            },
-            {
-              "type": "paragraph",
-              "text": "Lineární, binární vyhledávání"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Vyhledávání'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Vyhledávání\n# Zde bude váš kód...\nprint('Začínáme s Vyhledávání!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-08-ex-01",
-              "title": "Cvičení: Vyhledávání",
-              "type": "code",
-              "task": "Hraj si na počítač — proveď binární vyhledávání ručně.",
-              "description": "Vyhledávání hledá data v kolekcích.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Vyhledávání\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Vyhledávání'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti vyhledávání.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Vyhledávání' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-09",
-          "slug": "zaklady-09-řazení",
-          "title": "Řazení",
-          "description": "Bubble sort, selection sort, insertion sort",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Řazení"
-            },
-            {
-              "type": "paragraph",
-              "text": "Bubble sort, selection sort, insertion sort"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Řazení'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Řazení\n# Zde bude váš kód...\nprint('Začínáme s Řazení!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-09-ex-01",
-              "title": "Cvičení: Řazení",
-              "type": "code",
-              "task": "Karetní trik: seřaď karty pomocí algoritmu.",
-              "description": "Řazení uspořádává data.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Řazení\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Řazení'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti řazení.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Řazení' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-10",
-          "slug": "zaklady-10-složitost-algoritmů",
-          "title": "Složitost algoritmů",
-          "description": "Big O notation, časová a paměťová",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Složitost algoritmů"
-            },
-            {
-              "type": "paragraph",
-              "text": "Big O notation, časová a paměťová"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Složitost algoritmů'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Složitost algoritmů\n# Zde bude váš kód...\nprint('Začínáme s Složitost algoritmů!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-10-ex-01",
-              "title": "Cvičení: Složitost algoritmů",
-              "type": "code",
-              "task": "Porovnej složitost 5 algoritmů.",
-              "description": "Big O popisuje efektivitu algoritmu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Složitost algoritmů\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Složitost algoritmů'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti složitost algoritmů.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Složitost algoritmů' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-11",
-          "slug": "zaklady-11-zásobník-stack",
-          "title": "Zásobník (Stack)",
-          "description": "LIFO, push, pop, praktické použití",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Zásobník (Stack)"
-            },
-            {
-              "type": "paragraph",
-              "text": "LIFO, push, pop, praktické použití"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Zásobník (Stack)'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Zásobník (Stack)\n# Zde bude váš kód...\nprint('Začínáme s Zásobník (Stack)!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-11-ex-01",
-              "title": "Cvičení: Zásobník (Stack)",
-              "type": "code",
-              "task": "Simulace undo/redo s papírovým zásobníkem.",
-              "description": "Stack je LIFO struktura.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Zásobník (Stack)\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Zásobník (Stack)'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti zásobník (stack).",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Zásobník (Stack)' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-12",
-          "slug": "zaklady-12-fronta-queue",
-          "title": "Fronta (Queue)",
-          "description": "FIFO, enqueue, dequeue, prioritní fronta",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Fronta (Queue)"
-            },
-            {
-              "type": "paragraph",
-              "text": "FIFO, enqueue, dequeue, prioritní fronta"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Fronta (Queue)'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Fronta (Queue)\n# Zde bude váš kód...\nprint('Začínáme s Fronta (Queue)!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-12-ex-01",
-              "title": "Cvičení: Fronta (Queue)",
-              "type": "code",
-              "task": "Simulace fronty v obchodě s priority.",
-              "description": "Fronta je FIFO struktura.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Fronta (Queue)\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Fronta (Queue)'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti fronta (queue).",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Fronta (Queue)' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-13",
-          "slug": "zaklady-13-spojový-seznam",
-          "title": "Spojový seznam",
-          "description": "Uzly, pointery, jednosměrný, obousměrný",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Spojový seznam"
-            },
-            {
-              "type": "paragraph",
-              "text": "Uzly, pointery, jednosměrný, obousměrný"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Spojový seznam'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Spojový seznam\n# Zde bude váš kód...\nprint('Začínáme s Spojový seznam!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-13-ex-01",
-              "title": "Cvičení: Spojový seznam",
-              "type": "code",
-              "task": "Vytvoř si spojový seznam z papíru.",
-              "description": "Spojový seznam je dynamická kolekce.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Spojový seznam\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Spojový seznam'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti spojový seznam.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Spojový seznam' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-14",
-          "slug": "zaklady-14-stromová-struktura",
-          "title": "Stromová struktura",
-          "description": "Kořen, uzly, listy, binární strom",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Stromová struktura"
-            },
-            {
-              "type": "paragraph",
-              "text": "Kořen, uzly, listy, binární strom"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Stromová struktura'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Stromová struktura\n# Zde bude váš kód...\nprint('Začínáme s Stromová struktura!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-14-ex-01",
-              "title": "Cvičení: Stromová struktura",
-              "type": "code",
-              "task": "Nakresli rodokmen jako binární strom.",
-              "description": "Stromy organizují data hierarchicky.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Stromová struktura\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Stromová struktura'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti stromová struktura.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Stromová struktura' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-15",
-          "slug": "zaklady-15-hash-tabulka",
-          "title": "Hash tabulka",
-          "description": "Klíč-hodnota, hash funkce, kolize",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Hash tabulka"
-            },
-            {
-              "type": "paragraph",
-              "text": "Klíč-hodnota, hash funkce, kolize"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Hash tabulka'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Hash tabulka\n# Zde bude váš kód...\nprint('Začínáme s Hash tabulka!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-15-ex-01",
-              "title": "Cvičení: Hash tabulka",
-              "type": "code",
-              "task": "Adresář s hashováním jmen.",
-              "description": "Hash tabulky umožňují rychlé vyhledávání.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Hash tabulka\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-15-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Hash tabulka'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti hash tabulka.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Hash tabulka' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-16",
-          "slug": "zaklady-16-oop-principy",
-          "title": "OOP principy",
-          "description": "Třída, objekt, zapouzdření, dědičnost",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP principy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Třída, objekt, zapouzdření, dědičnost"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP principy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: OOP principy\n# Zde bude váš kód...\nprint('Začínáme s OOP principy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-16-ex-01",
-              "title": "Cvičení: OOP principy",
-              "type": "code",
-              "task": "Navrhni třídy pro zoo (Zvíře, Lev, Pták).",
-              "description": "OOP modeluje reálný svět pomocí objektů.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP principy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-16-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP principy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop principy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP principy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-17",
-          "slug": "zaklady-17-polymorfismus",
-          "title": "Polymorfismus",
-          "description": "Jednotné rozhraní, různé implementace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Polymorfismus"
-            },
-            {
-              "type": "paragraph",
-              "text": "Jednotné rozhraní, různé implementace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Polymorfismus'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Polymorfismus\n# Zde bude váš kód...\nprint('Začínáme s Polymorfismus!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-17-ex-01",
-              "title": "Cvičení: Polymorfismus",
-              "type": "code",
-              "task": "Kalkulačka s různými operacemi.",
-              "description": "Polymorfismus umožňuje jednotné rozhraní.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Polymorfismus\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-17-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Polymorfismus'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti polymorfismus.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Polymorfismus' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-18",
-          "slug": "zaklady-18-clean-code",
-          "title": "Clean code",
-          "description": "Pojmenování, funkce, formátování, KISS",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Clean code"
-            },
-            {
-              "type": "paragraph",
-              "text": "Pojmenování, funkce, formátování, KISS"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Clean code'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Clean code\n# Zde bude váš kód...\nprint('Začínáme s Clean code!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-18-ex-01",
-              "title": "Cvičení: Clean code",
-              "type": "code",
-              "task": "Refaktoring špatného kódu.",
-              "description": "Čistý kód je čitelný a udržovatelný.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Clean code\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-18-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Clean code'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti clean code.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Clean code' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "zaklady-lesson-19",
-          "slug": "zaklady-19-debugging",
-          "title": "Debugging",
-          "description": "Strategie hledání chyb, logování, breakpointy",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Debugging"
-            },
-            {
-              "type": "paragraph",
-              "text": "Strategie hledání chyb, logování, breakpointy"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Debugging'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "python",
-              "code": "# Ukázka z lekce: Debugging\n# Zde bude váš kód...\nprint('Začínáme s Debugging!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "zaklady-lesson-19-ex-01",
-              "title": "Cvičení: Debugging",
-              "type": "code",
-              "task": "Najdi 5 chyb v záměrně rozbitém kódu.",
-              "description": "Ladění je esenciální dovednost.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Debugging\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-zaklady-19-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Debugging'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti debugging.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Debugging' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
+         "name": "Počítá počítač, ne ty",
+         "code": "assert \"*\" in kod and \"144\" not in kod, \"Napiš výpočet 12 * 12.\""
         }
-      ]
+       ]
+      },
+      {
+       "id": "zaklady-lesson-01-ex-02",
+       "title": "Pořadí kroků",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Počítač provádí řádky shora dolů. Kroky ranní rutiny jsou zpřeházené. Přesuň řádky tak, aby dávaly smysl: vstát, obléct se, obout se, vyjít ven.",
+       "xp": 10,
+       "hint": "Celé řádky vyjmi a vlož na správné místo. Obout se musíš před odchodem.",
+       "starter": "print(\"obout se\")\nprint(\"vyjít ven\")\nprint(\"vstát\")\nprint(\"obléct se\")",
+       "modelSolution": "print(\"vstát\")\nprint(\"obléct se\")\nprint(\"obout se\")\nprint(\"vyjít ven\")",
+       "tests": [
+        {
+         "name": "Kroky jdou správně za sebou",
+         "code": "assert [r.strip() for r in vystup.splitlines()] == [\"vstát\", \"obléct se\", \"obout se\", \"vyjít ven\"], \"Pořadí ještě nesedí.\""
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-01-q-1",
+       "question": "Co je algoritmus?",
+       "options": [
+        "Přesný postup, který vede k výsledku",
+        "Součástka počítače",
+        "Programovací jazyk"
+       ],
+       "explanation": "Stejný algoritmus můžeš zapsat v různých jazycích.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-01-q-2",
+       "question": "Čím se liší kompilace od interpretace?",
+       "options": [
+        "Kompilace je jen pro hry",
+        "Interpretace nepotřebuje kód",
+        "Kompilace přeloží program předem, interpretace za běhu"
+       ],
+       "explanation": "U kompilovaného jazyka spouštíš hotový přeložený soubor.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-01-q-3",
+       "question": "Proč počítači nestačí pokyn „přidej trochu soli“?",
+       "options": [
+        "Není jednoznačný",
+        "Je moc dlouhý",
+        "Nezná slovo sůl"
+       ],
+       "explanation": "Každý krok musí jít provést jen jedním způsobem.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 10
+    },
+    {
+     "id": "zaklady-lesson-02",
+     "slug": "zaklady-02-proměnné-a-paměť",
+     "title": "Proměnné a paměť",
+     "description": "Pojmenované úložiště, typy, deklarace",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Program si potřebuje věci pamatovat: skóre, jméno hráče, cenu. K tomu slouží **proměnná**, pojmenované místo pro hodnotu."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "skore = 0\nskore = 10\njmeno = \"Eva\"\nprint(jmeno, skore)",
+       "output": "Eva 10"
+      },
+      {
+       "type": "paragraph",
+       "text": "Znaménko `=` tu neznamená „rovná se“. Čti ho jako „ulož do“: vpravo je hodnota, vlevo jméno. Nové uložení předchozí hodnotu přepíše."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Změna podle staré hodnoty"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nejdřív se spočítá pravá strana, pak se výsledek uloží. Proto dává smysl i tohle:"
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "penize = 100\npenize = penize - 30\npenize = penize + 5\nprint(penize)",
+       "output": "75"
+      },
+      {
+       "type": "paragraph",
+       "text": "V matematice by `x = x + 5` byl nesmysl. V programu to znamená „vezmi, co je v x, přičti 5 a ulož zpátky“."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kde to je"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hodnoty leží v operační paměti (RAM). Je rychlá, ale po vypnutí se vymaže. Co má přežít, musí program uložit do souboru nebo databáze."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Různé jazyky"
+      },
+      {
+       "type": "paragraph",
+       "text": "Python pozná typ hodnoty sám. Jiné jazyky chtějí, abys ho napsal nebo aspoň řekl, že zakládáš novou proměnnou:"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "Python       vek = 15\nJavaScript   let vek = 15;\nJava         int vek = 15;"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dobrá jména"
+      },
+      {
+       "type": "paragraph",
+       "text": "Jméno má říct, co uvnitř je. `cena_s_dph` je lepší než `x2`. V Pythonu se píše malými písmeny s podtržítky, nesmí začínat číslicí a mezera v něm být nemůže."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-02-ex-01",
+       "title": "Prohoď hodnoty",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "V proměnné `a` je káva a v `b` čaj. Prohoď je pomocí třetí proměnné. Texty „káva“ a „čaj“ znovu nepiš.",
+       "xp": 10,
+       "hint": "Představ si dvě sklenice a jednu prázdnou navíc. Nejdřív přelij `a` do prázdné.",
+       "starter": "a = \"káva\"\nb = \"čaj\"\n\nprint(a, b)",
+       "modelSolution": "a = \"káva\"\nb = \"čaj\"\npomocna = a\na = b\nb = pomocna\nprint(a, b)",
+       "tests": [
+        {
+         "name": "V `a` je čaj a v `b` káva",
+         "code": "assert a == \"čaj\" and b == \"káva\", f\"V a je {a}, v b je {b}.\""
+        },
+        {
+         "name": "Texty jsi nepsal znovu",
+         "code": "assert kod.count(\"káva\") == 1 and kod.count(\"čaj\") == 1, \"Prohoď hodnoty, nepřepisuj je.\""
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-02-ex-02",
+       "title": "Peněženka",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Začínáš s 500 Kč v proměnné `penize`. Utratíš 120, dostaneš 50 a zbytek rozdělíš na polovinu. Každý krok zapiš jako změnu proměnné `penize` a nakonec ji vypiš.",
+       "xp": 10,
+       "hint": "Tři řádky ve tvaru `penize = penize …`. Dělení se zapisuje lomítkem.",
+       "starter": "penize = 500",
+       "modelSolution": "penize = 500\npenize = penize - 120\npenize = penize + 50\npenize = penize / 2\nprint(penize)",
+       "tests": [
+        {
+         "name": "Zbude 215",
+         "code": "assert penize == 215, f\"V proměnné je {penize}.\""
+        },
+        {
+         "name": "Výsledek je vypsaný",
+         "code": "assert \"215\" in vystup"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-02-q-1",
+       "question": "Co je v `x` po řádcích `x = 5` a `x = x + 2`?",
+       "options": [
+        "7",
+        "5",
+        "Nastane chyba"
+       ],
+       "explanation": "Pravá strana se spočítá se starou hodnotou a výsledek ji přepíše.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-02-q-2",
+       "question": "Co se stane s proměnnými po ukončení programu?",
+       "options": [
+        "Zůstanou pro příští spuštění",
+        "Zmizí z paměti",
+        "Uloží se do souboru"
+       ],
+       "explanation": "Trvalé uložení musí program zařídit sám.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-02-q-3",
+       "question": "Které jméno proměnné je nejlepší?",
+       "options": [
+        "`x`",
+        "`promenna1`",
+        "`pocet_zaku`"
+       ],
+       "explanation": "Jméno má napovědět, co v proměnné je.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "zaklady-lesson-03",
+     "slug": "zaklady-03-datové-typy",
+     "title": "Datové typy",
+     "description": "Čísla, text, boolean, kolekce",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Každá hodnota má typ. Ten určuje, co s ní jde dělat. Čísla se násobí, texty se spojují."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**celé číslo** (`int`): `42`, `-7`",
+        "**desetinné číslo** (`float`): `3.14`, vždy s tečkou",
+        "**text** (`str`): `\"Ahoj\"`",
+        "**pravdivostní hodnota** (`bool`): `True` nebo `False`",
+        "**kolekce**: víc hodnot pohromadě, třeba seznam `[1, 2, 3]`"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "print(5 + 5)\nprint(\"5\" + \"5\")\nprint(type(5).__name__, type(\"5\").__name__)",
+       "output": "10\n55\nint str"
+      },
+      {
+       "type": "paragraph",
+       "text": "`5` a `\"5\"` jsou různé věci. První je číslo, druhé text, který jako číslo jen vypadá."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Převody"
+      },
+      {
+       "type": "paragraph",
+       "text": "Text od uživatele nebo ze souboru je potřeba na číslo převést. Obráceně to jde také."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "vek = int(\"15\")\nprint(vek + 1)\nprint(\"Je mi \" + str(vek))\nprint(int(3.9))",
+       "output": "16\nJe mi 15\n3"
+      },
+      {
+       "type": "paragraph",
+       "text": "`int()` desetinnou část zahodí, nezaokrouhluje. Zaokrouhlí `round()`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nepřesná desetinná čísla"
+      },
+      {
+       "type": "paragraph",
+       "text": "Počítač ukládá čísla ve dvojkové soustavě a desetina se v ní nedá zapsat přesně. Stejně jako třetina v desítkové."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "print(0.1 + 0.2)\nprint(round(0.1 + 0.2, 2))",
+       "output": "0.30000000000000004\n0.3"
+      },
+      {
+       "type": "paragraph",
+       "text": "Tohle není chyba Pythonu, dělají to skoro všechny jazyky. Peníze proto počítej v celých haléřích."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pravda a nepravda"
+      },
+      {
+       "type": "paragraph",
+       "text": "Výsledkem porovnání je `bool`. Budeš ho potřebovat v podmínkách."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "print(7 > 3, 7 == 3)",
+       "output": "True False"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-03-ex-01",
+       "title": "Oprav součet",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Čísla přišla jako texty, takže se místo sečtení spojila. Uprav výpočet, aby v `soucet` bylo číslo 30.",
+       "xp": 10,
+       "hint": "Každý text převeď přes `int()` ještě před sčítáním.",
+       "starter": "a = \"10\"\nb = \"20\"\nsoucet = a + b\nprint(soucet)",
+       "modelSolution": "a = \"10\"\nb = \"20\"\nsoucet = int(a) + int(b)\nprint(soucet)",
+       "tests": [
+        {
+         "name": "Součet je číslo 30",
+         "code": "assert soucet == 30, f\"V soucet je {soucet!r}.\""
+        },
+        {
+         "name": "Vstupy zůstaly texty",
+         "code": "assert a == \"10\" and b == \"20\""
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-03-ex-02",
+       "title": "Účet na korunu",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Tři lidé dělí účet 1000 Kč. Do `kazdy` ulož, kolik celých korun zaplatí každý, a do `zbytek`, kolik korun zbude.",
+       "xp": 10,
+       "hint": "Celočíselné dělení je `//`, zbytek po dělení `%`.",
+       "starter": "ucet = 1000\nlidi = 3",
+       "modelSolution": "ucet = 1000\nlidi = 3\nkazdy = ucet // lidi\nzbytek = ucet % lidi\nprint(kazdy, zbytek)",
+       "tests": [
+        {
+         "name": "Každý zaplatí 333",
+         "code": "assert kazdy == 333 and isinstance(kazdy, int), f\"V kazdy je {kazdy!r}.\""
+        },
+        {
+         "name": "Zbude 1",
+         "code": "assert zbytek == 1"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-03-q-1",
+       "question": "Co je `\"2\" + \"3\"`?",
+       "options": [
+        "`\"23\"`",
+        "5",
+        "Chyba"
+       ],
+       "explanation": "Oba operandy jsou texty, takže se spojí.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-03-q-2",
+       "question": "Jaký typ má výsledek `4 < 9`?",
+       "options": [
+        "`bool`",
+        "`int`",
+        "`str`"
+       ],
+       "explanation": "Porovnání vrací `True` nebo `False`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-03-q-3",
+       "question": "Proč `0.1 + 0.2` není přesně `0.3`?",
+       "options": [
+        "Python špatně sčítá",
+        "Chybí uvozovky",
+        "Desetinná čísla se ukládají ve dvojkové soustavě jen přibližně"
+       ],
+       "explanation": "Odchylka je nepatrná, ale při porovnávání vadí.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "zaklady-lesson-04",
+     "slug": "zaklady-04-podmínky",
+     "title": "Podmínky",
+     "description": "If-then-else, rozhodovací stromy",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Program bez podmínek udělá pokaždé totéž. Podmínka mu dovolí rozhodnout se podle situace."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "teplota = 31\nif teplota > 30:\n    print(\"Jdeme k vodě.\")\nelif teplota > 15:\n    print(\"Jdeme ven.\")\nelse:\n    print(\"Zůstaneme doma.\")",
+       "output": "Jdeme k vodě."
+      },
+      {
+       "type": "paragraph",
+       "text": "Větve se zkoušejí shora a provede se **jen první**, která platí. Odsazení říká, které řádky do větve patří. V jiných jazycích tuhle roli hrají složené závorky."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Porovnání"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`==` rovná se, `!=` nerovná se",
+        "`<`, `>`, `<=`, `>=`"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Jedno `=` ukládá, dvě `==` porovnávají. Záměna je nejčastější začátečnická chyba vůbec."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Skládání podmínek"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`and`: musí platit obě",
+        "`or`: stačí jedna",
+        "`not`: obrátí výsledek"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "vek = 16\nma_listek = True\nif vek >= 15 and ma_listek:\n    print(\"Vstup povolen\")\nif not ma_listek:\n    print(\"Kup si lístek\")",
+       "output": "Vstup povolen"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rozhodovací strom"
+      },
+      {
+       "type": "paragraph",
+       "text": "Složitější rozhodování si nejdřív nakresli. Otázka je uzel, odpovědi jsou větve:"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "Prší?\n├── ano → Máš deštník?\n│         ├── ano → jdi\n│         └── ne  → počkej\n└── ne  → jdi"
+      },
+      {
+       "type": "paragraph",
+       "text": "Z nákresu často uvidíš, že jde podmínky zjednodušit: „počkej“ platí jen tehdy, když prší **a** nemáš deštník."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-04-ex-01",
+       "title": "Vstupné",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Dopiš funkci `vstupne(vek)`, která vrátí cenu: do 5 let včetně 0, do 17 let včetně 80, od 65 let 100, ostatní 160.",
+       "xp": 10,
+       "hint": "Zkoušej věk od nejnižší hranice: `if vek <= 5`, `elif vek <= 17`, `elif vek >= 65`, `else`.",
+       "starter": "def vstupne(vek):\n    return 160",
+       "modelSolution": "def vstupne(vek):\n    if vek <= 5:\n        return 0\n    elif vek <= 17:\n        return 80\n    elif vek >= 65:\n        return 100\n    else:\n        return 160",
+       "tests": [
+        {
+         "name": "Malé děti zdarma, i přesně v 5 letech",
+         "code": "assert vstupne(3) == 0 and vstupne(5) == 0"
+        },
+        {
+         "name": "Od 6 do 17 let 80 Kč",
+         "code": "assert vstupne(6) == 80 and vstupne(17) == 80"
+        },
+        {
+         "name": "Dospělí 160 Kč",
+         "code": "assert vstupne(18) == 160 and vstupne(64) == 160"
+        },
+        {
+         "name": "Od 65 let 100 Kč",
+         "code": "assert vstupne(65) == 100"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-04-ex-02",
+       "title": "Jít ven?",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš funkci `jit_ven(prsi, destnik)`, která vrátí `True`, když máš jít ven podle rozhodovacího stromu z lekce.",
+       "xp": 15,
+       "hint": "Ven jdeš, když neprší, nebo když máš deštník. Stačí jeden řádek s `or`.",
+       "starter": "def jit_ven(prsi, destnik):\n    return False",
+       "modelSolution": "def jit_ven(prsi, destnik):\n    return not prsi or destnik",
+       "tests": [
+        {
+         "name": "Když neprší, jdeš vždy",
+         "code": "assert jit_ven(False, False) and jit_ven(False, True)"
+        },
+        {
+         "name": "V dešti jen s deštníkem",
+         "code": "assert jit_ven(True, True) and not jit_ven(True, False)"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-04-q-1",
+       "question": "Kolik větví `if / elif / else` se provede?",
+       "options": [
+        "Všechny, které platí",
+        "Vždy první a poslední",
+        "Nejvýš jedna"
+       ],
+       "explanation": "Po první platné větvi se zbytek přeskočí.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-04-q-2",
+       "question": "Kdy platí `a and b`?",
+       "options": [
+        "Když platí obě",
+        "Když neplatí žádná",
+        "Když platí aspoň jedna"
+       ],
+       "explanation": "Pro „aspoň jedna“ slouží `or`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-04-q-3",
+       "question": "Co znamená `x == 5`?",
+       "options": [
+        "Totéž co `x = 5`",
+        "Zeptej se, jestli je v x pětka",
+        "Ulož do x pětku"
+       ],
+       "explanation": "Dvě rovnítka porovnávají, jedno ukládá.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "zaklady-lesson-05",
+     "slug": "zaklady-05-smyčky",
+     "title": "Smyčky",
+     "description": "For, while, do-while, iterace",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Opakování je práce pro počítač. **Smyčka** provede stejný blok víckrát. Jednomu průchodu se říká **iterace**."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Předem víš kolikrát: for"
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "for i in range(3):\n    print(\"kolo\", i)\n\nfor jidlo in [\"polévka\", \"řízek\"]:\n    print(jidlo)",
+       "output": "kolo 0\nkolo 1\nkolo 2\npolévka\nřízek"
+      },
+      {
+       "type": "paragraph",
+       "text": "`range(3)` dá čísla 0, 1, 2. Programátoři počítají od nuly. `range(1, 11)` dá čísla od 1 do 10, horní mez se nepočítá."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dokud něco platí: while"
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "uspory = 100\nmesice = 0\nwhile uspory < 500:\n    uspory = uspory + 150\n    mesice = mesice + 1\nprint(mesice, uspory)",
+       "output": "3 550"
+      },
+      {
+       "type": "paragraph",
+       "text": "Podmínka se ověřuje před každým kolem. Některé jazyky znají i `do-while`, které ověřuje až po něm, a proto proběhne vždy aspoň jednou. V Pythonu ho nahradí `while True` a `break`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Když se podmínka nikdy nezmění, vznikne nekonečná smyčka. Uvnitř `while` musí být něco, co ho jednou ukončí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vzor: sbírání výsledku"
+      },
+      {
+       "type": "paragraph",
+       "text": "Většina smyček dělá totéž. Před smyčkou si připraví proměnnou, uvnitř ji mění a po smyčce ji použije."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "soucet = 0\nfor cislo in [4, 8, 15]:\n    soucet = soucet + cislo\nprint(soucet)",
+       "output": "27"
+      },
+      {
+       "type": "paragraph",
+       "text": "Stejně se hledá maximum, počítají výskyty nebo skládá text."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-05-ex-01",
+       "title": "Největší číslo",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Najdi ve smyčce největší číslo ze seznamu `cisla` a ulož ho do `nejvetsi`. Funkci `max` nepoužívej.",
+       "xp": 10,
+       "hint": "Začni s `nejvetsi = cisla[0]`. Uvnitř smyčky ho přepiš pokaždé, když narazíš na větší.",
+       "starter": "cisla = [12, 45, 7, 89, 23]\nnejvetsi = 0",
+       "modelSolution": "cisla = [12, 45, 7, 89, 23]\nnejvetsi = cisla[0]\nfor c in cisla:\n    if c > nejvetsi:\n        nejvetsi = c\nprint(nejvetsi)",
+       "tests": [
+        {
+         "name": "Největší je 89",
+         "code": "assert nejvetsi == 89, f\"Vyšlo {nejvetsi}.\""
+        },
+        {
+         "name": "Hledá smyčkou, ne funkcí `max`",
+         "code": "assert \"for \" in kod and \"max(\" not in kod"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-05-ex-02",
+       "title": "Skládání papíru",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Papír je silný 0,1 mm. Každým přeložením se tloušťka zdvojnásobí. Do `prelozeni` spočítej, kolikrát ho musíš přeložit, aby byl vyšší než Sněžka (1 603 000 mm).",
+       "xp": 15,
+       "hint": "`while tloustka <= 1603000:` a uvnitř zdvojnásob tloušťku a přičti jedno přeložení.",
+       "starter": "tloustka = 0.1\nprelozeni = 0",
+       "modelSolution": "tloustka = 0.1\nprelozeni = 0\nwhile tloustka <= 1603000:\n    tloustka = tloustka * 2\n    prelozeni = prelozeni + 1\nprint(prelozeni)",
+       "tests": [
+        {
+         "name": "Stačí 24 přeložení",
+         "code": "assert prelozeni == 24, f\"Vyšlo {prelozeni}.\""
+        },
+        {
+         "name": "Použil jsi smyčku `while`",
+         "code": "assert \"while\" in kod"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-05-q-1",
+       "question": "Která čísla dá `range(1, 5)`?",
+       "options": [
+        "0, 1, 2, 3, 4",
+        "1, 2, 3, 4",
+        "1, 2, 3, 4, 5"
+       ],
+       "explanation": "Horní mez do rozsahu nepatří.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-05-q-2",
+       "question": "Kdy použít `while` místo `for`?",
+       "options": [
+        "Když předem nevíš, kolikrát se bude opakovat",
+        "Když je kol víc než deset",
+        "Když počítáš s textem"
+       ],
+       "explanation": "`for` je na známý počet kol nebo procházení kolekce.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-05-q-3",
+       "question": "Co je iterace?",
+       "options": [
+        "Jeden průchod smyčkou",
+        "Druh proměnné",
+        "Konec smyčky"
+       ],
+       "explanation": "Smyčka přes tři prvky má tři iterace.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "zaklady-lesson-06",
+     "slug": "zaklady-06-funkce",
+     "title": "Funkce",
+     "description": "Dekompozice, parametry, návratové hodnoty",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Funkce je pojmenovaný kus programu. Napíšeš ho jednou a používáš, kolikrát chceš."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def pozdrav(jmeno):\n    return \"Ahoj, \" + jmeno + \"!\"\n\nprint(pozdrav(\"Evo\"))\nprint(pozdrav(\"Jane\"))",
+       "output": "Ahoj, Evo!\nAhoj, Jane!"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`jmeno` je **parametr**, místo pro vstup",
+        "`\"Evo\"` je **argument**, konkrétní hodnota při volání",
+        "`return` určí **návratovou hodnotu**, výsledek"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce je jako automat na kávu: něco vhodíš, něco vypadne a co je uvnitř, tě nezajímá."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Return a print"
+      },
+      {
+       "type": "paragraph",
+       "text": "`print` ukáže hodnotu člověku. `return` ji předá zpět programu, který s ní může dál počítat. Funkce, která jen vypisuje, se nedá použít ve výpočtu."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def dvojnasobek(x):\n    return x * 2\n\nprint(dvojnasobek(5) + dvojnasobek(10))",
+       "output": "30"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rozklad úlohy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Velký úkol rozděl na malé funkce. Každá má dělat jednu věc a její jméno říct jakou."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def cena_celkem(kusu, cena):\n    return kusu * cena\n\ndef sleva(castka):\n    return castka * 0.9 if castka >= 1000 else castka\n\ndef uctenka(kusu, cena):\n    return \"K úhradě: \" + str(sleva(cena_celkem(kusu, cena))) + \" Kč\"\n\nprint(uctenka(3, 500))",
+       "output": "K úhradě: 1350.0 Kč"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když se změní výše slevy, upravíš jediné místo."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Kopíruješ potřetí stejný kus kódu? Udělej z něj funkci."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-06-ex-01",
+       "title": "Obsah a obvod",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš funkce `obsah(a, b)` a `obvod(a, b)` pro obdélník. Obě výsledek **vrátí**, nic nevypisují.",
+       "xp": 10,
+       "hint": "Obvod je `2 * (a + b)`. Nezapomeň na `return`.",
+       "starter": "def obsah(a, b):\n    print(a * b)",
+       "modelSolution": "def obsah(a, b):\n    return a * b\n\ndef obvod(a, b):\n    return 2 * (a + b)",
+       "tests": [
+        {
+         "name": "Obsah 3 × 4 je 12",
+         "code": "assert obsah(3, 4) == 12, \"Vrací funkce výsledek přes return?\""
+        },
+        {
+         "name": "Obvod 3 × 4 je 14",
+         "code": "assert obvod(3, 4) == 14"
+        },
+        {
+         "name": "Funkce nic nevypisují",
+         "code": "assert \"print\" not in kod"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-06-ex-02",
+       "title": "Převod teploty",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `na_celsia(f)` podle vzorce (f − 32) · 5 / 9. Pak napiš `popis(f)`, která teplotu převede pomocí první funkce a vrátí `\"mrzne\"`, když je pod nulou, jinak `\"nemrzne\"`.",
+       "xp": 15,
+       "hint": "Ve funkci `popis` zavolej `na_celsia(f)` a výsledek porovnej s nulou.",
+       "starter": "def na_celsia(f):\n    return f",
+       "modelSolution": "def na_celsia(f):\n    return (f - 32) * 5 / 9\n\ndef popis(f):\n    if na_celsia(f) < 0:\n        return \"mrzne\"\n    return \"nemrzne\"",
+       "tests": [
+        {
+         "name": "212 °F je 100 °C a 32 °F je 0 °C",
+         "code": "assert na_celsia(212) == 100 and na_celsia(32) == 0"
+        },
+        {
+         "name": "Při 20 °F mrzne, při 50 °F ne",
+         "code": "assert popis(20) == \"mrzne\" and popis(50) == \"nemrzne\""
+        },
+        {
+         "name": "`popis` používá `na_celsia`",
+         "code": "assert kod.count(\"na_celsia(\") >= 2"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-06-q-1",
+       "question": "Co dělá `return`?",
+       "options": [
+        "Spustí funkci znovu",
+        "Předá výsledek tomu, kdo funkci zavolal",
+        "Vypíše hodnotu"
+       ],
+       "explanation": "Zároveň funkci ukončí.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-06-q-2",
+       "question": "Co je parametr?",
+       "options": [
+        "Proměnná, do které funkce dostane vstup",
+        "Výsledek funkce",
+        "Jméno funkce"
+       ],
+       "explanation": "Konkrétní hodnotě při volání se říká argument.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-06-q-3",
+       "question": "Proč dělit program na funkce?",
+       "options": [
+        "Program pak běží rychleji",
+        "Každá část jde samostatně napsat, otestovat a opravit",
+        "Bez funkcí program nefunguje"
+       ],
+       "explanation": "Navíc se nic nemusí psát dvakrát.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "zaklady-lesson-07",
+     "slug": "zaklady-07-pole-a-seznamy",
+     "title": "Pole a seznamy",
+     "description": "Indexovaná kolekce, základní operace",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Třicet žáků nebudeš ukládat do třiceti proměnných. **Pole** drží víc hodnot pod jedním jménem a každá má své číslo, **index**. V Pythonu se mu říká seznam."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "jmena = [\"Eva\", \"Jan\", \"Iva\"]\nprint(jmena[0], jmena[2])\nprint(len(jmena))",
+       "output": "Eva Iva\n3"
+      },
+      {
+       "type": "paragraph",
+       "text": "Indexy začínají nulou. Seznam o třech prvcích má indexy 0, 1, 2. Dotaz na `jmena[3]` skončí chybou."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proč od nuly"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pole leží v paměti jako řada stejně velkých přihrádek. Index říká, o kolik přihrádek se posunout od začátku. První prvek je posunutý o nula. Počítač tak na libovolný prvek dosáhne okamžitě, ať je pole jakkoli dlouhé."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Základní operace"
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "s = [10, 20, 30]\ns[1] = 25          # změna\ns.append(40)       # přidání na konec\ns.insert(0, 5)     # vložení na začátek\ns.pop()            # odebrání posledního\ns.remove(30)       # odebrání podle hodnoty\nprint(s, 25 in s)",
+       "output": "[5, 10, 25] True"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přidat na konec je levné. Vložit na začátek je drahé, protože se všechny ostatní prvky musí posunout."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Procházení"
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "teploty = [18, 22, 25, 19]\nteple = 0\nfor t in teploty:\n    if t > 20:\n        teple = teple + 1\nprint(\"teplých dnů:\", teple)",
+       "output": "teplých dnů: 2"
+      },
+      {
+       "type": "paragraph",
+       "text": "V jazycích jako C nebo Java má pole pevnou velikost a jeden typ prvků. Seznam v Pythonu roste sám."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-07-ex-01",
+       "title": "Úprava seznamu",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Seznam `nakup` uprav takhle: první položku změň na `\"rohlíky\"`, na konec přidej `\"sýr\"` a odeber `\"cola\"`.",
+       "xp": 10,
+       "hint": "`nakup[0] = …`, `append` a `remove`.",
+       "starter": "nakup = [\"chleba\", \"cola\", \"máslo\"]",
+       "modelSolution": "nakup = [\"chleba\", \"cola\", \"máslo\"]\nnakup[0] = \"rohlíky\"\nnakup.append(\"sýr\")\nnakup.remove(\"cola\")\nprint(nakup)",
+       "tests": [
+        {
+         "name": "V seznamu jsou rohlíky, máslo a sýr",
+         "code": "assert nakup == [\"rohlíky\", \"máslo\", \"sýr\"], nakup"
+        },
+        {
+         "name": "Seznam jsi upravil, ne přepsal",
+         "code": "assert kod.count(\"[\\\"\") <= 1 and \"append\" in kod"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-07-ex-02",
+       "title": "Otoč pole",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš funkci `otoc(pole)`, která vrátí nový seznam s prvky v opačném pořadí. Nepoužij `reversed`, `.reverse` ani `[::-1]`.",
+       "xp": 10,
+       "hint": "Projdi pole a každý prvek vlož na začátek nového: `novy.insert(0, prvek)`.",
+       "starter": "def otoc(pole):\n    return pole",
+       "modelSolution": "def otoc(pole):\n    novy = []\n    for prvek in pole:\n        novy.insert(0, prvek)\n    return novy",
+       "tests": [
+        {
+         "name": "Otočí čísla",
+         "code": "assert otoc([1, 2, 3]) == [3, 2, 1]"
+        },
+        {
+         "name": "Zvládne prázdné pole",
+         "code": "assert otoc([]) == []"
+        },
+        {
+         "name": "Původní pole nezmění",
+         "code": "p = [1, 2]; otoc(p); assert p == [1, 2]"
+        },
+        {
+         "name": "Bez hotových nástrojů",
+         "code": "assert \"revers\" not in kod and \"::-1\" not in kod"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-07-q-1",
+       "question": "Jaký index má poslední prvek pole o pěti prvcích?",
+       "options": [
+        "4",
+        "5",
+        "0"
+       ],
+       "explanation": "Indexuje se od nuly, takže poslední je délka minus jedna.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-07-q-2",
+       "question": "Proč je čtení `pole[1000]` stejně rychlé jako `pole[0]`?",
+       "options": [
+        "Počítač si pole seřadí",
+        "Umístění prvku se z indexu rovnou spočítá",
+        "Není, je tisíckrát pomalejší"
+       ],
+       "explanation": "Prvky leží v paměti v řadě za sebou.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-07-q-3",
+       "question": "Která operace na dlouhém poli je nejpomalejší?",
+       "options": [
+        "Přidání na konec",
+        "Vložení na začátek",
+        "Čtení podle indexu"
+       ],
+       "explanation": "Všechny prvky se musí o jedno místo posunout.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "zaklady-programovani-ch2",
+   "slug": "zaklady-programovani-kapitola-2",
+   "title": "Algoritmy",
+   "lessons": [
+    {
+     "id": "zaklady-lesson-08",
+     "slug": "zaklady-08-vyhledávání",
+     "title": "Vyhledávání",
+     "description": "Lineární, binární vyhledávání",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Hledat umíš dvěma způsoby. Klíče v bytě hledáš místo po místě. Slovo v papírovém slovníku najdeš tak, že ho otevřeš uprostřed a pak už řešíš jen jednu polovinu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Lineární vyhledávání"
+      },
+      {
+       "type": "paragraph",
+       "text": "Projde prvky jeden po druhém. Funguje vždy, ale na milionu prvků může udělat milion porovnání."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def linearni(pole, hledane):\n    for i in range(len(pole)):\n        if pole[i] == hledane:\n            return i\n    return -1\n\nprint(linearni([7, 3, 9, 4], 9))\nprint(linearni([7, 3, 9, 4], 5))",
+       "output": "2\n-1"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hodnota `-1` je domluvené znamení „nenalezeno“. Index -1 jinak nedává smysl."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Binární vyhledávání"
+      },
+      {
+       "type": "paragraph",
+       "text": "Podívá se doprostřed a podle toho zahodí polovinu. Vyžaduje **seřazená** data."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def binarni(pole, hledane):\n    od, do, kroku = 0, len(pole) - 1, 0\n    while od <= do:\n        kroku = kroku + 1\n        stred = (od + do) // 2\n        if pole[stred] == hledane:\n            return stred, kroku\n        if pole[stred] < hledane:\n            od = stred + 1\n        else:\n            do = stred - 1\n    return -1, kroku\n\ncisla = list(range(1_000_000))\nprint(binarni(cisla, 765_432))",
+       "output": "(765432, 17)"
+      },
+      {
+       "type": "paragraph",
+       "text": "Milion prvků a zhruba dvacet kroků. Pokaždé totiž zbude jen polovina: milion, 500 tisíc, 250 tisíc a tak dál."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Co vybrat"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Hledáš jednou v neseřazených datech: lineárně. Řazení by trvalo déle než samotné hledání.",
+        "Hledáš mnohokrát: data jednou seřaď a hledej binárně, nebo použij hash tabulku z pozdější lekce."
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-08-ex-01",
+       "title": "Poslední výskyt",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `posledni(pole, hledane)`, která vrátí index **posledního** výskytu, nebo `-1`.",
+       "xp": 15,
+       "hint": "Projdi celé pole a index si při každé shodě přepiš. Vrať ho až po smyčce.",
+       "starter": "def posledni(pole, hledane):\n    return -1",
+       "modelSolution": "def posledni(pole, hledane):\n    nalezeno = -1\n    for i in range(len(pole)):\n        if pole[i] == hledane:\n            nalezeno = i\n    return nalezeno",
+       "tests": [
+        {
+         "name": "Najde poslední ze tří výskytů",
+         "code": "assert posledni([4, 1, 4, 2, 4, 3], 4) == 4"
+        },
+        {
+         "name": "Jediný výskyt na začátku",
+         "code": "assert posledni([9, 1, 2], 9) == 0"
+        },
+        {
+         "name": "Chybějící prvek a prázdné pole",
+         "code": "assert posledni([1, 2], 7) == -1 and posledni([], 1) == -1"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-08-ex-02",
+       "title": "Uhodni číslo",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Funkce `mensi(x)` prozradí, jestli je tajné číslo menší než `x`. Dopiš `uhodni(maximum, mensi)`, která najde tajné číslo od 1 do `maximum`. Na číslo do milionu smíš použít nejvýš 25 dotazů.",
+       "xp": 15,
+       "hint": "Drž meze `od` a `do`. Zeptej se na `stred = (od + do + 1) // 2`. Když je tajné menší, nastav `do = stred - 1`, jinak `od = stred`.",
+       "starter": "def uhodni(maximum, mensi):\n    return 1",
+       "modelSolution": "def uhodni(maximum, mensi):\n    od, do = 1, maximum\n    while od < do:\n        stred = (od + do + 1) // 2\n        if mensi(stred):\n            do = stred - 1\n        else:\n            od = stred\n    return od",
+       "tests": [
+        {
+         "name": "Najde čísla od 1 do 100",
+         "code": "for t in range(1, 101):\n    v = uhodni(100, lambda x: t < x)\n    assert v == t, f\"Místo {t} vrátila {v}.\""
+        },
+        {
+         "name": "Do milionu stačí 25 dotazů",
+         "code": "for t in [1, 1_000_000, 654_321]:\n    n = [0]\n    def dotaz(x):\n        n[0] += 1\n        assert n[0] <= 25, \"Příliš mnoho dotazů.\"\n        return t < x\n    assert uhodni(1_000_000, dotaz) == t"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-08-q-1",
+       "question": "Co binární vyhledávání potřebuje?",
+       "options": [
+        "Seřazená data",
+        "Pole plné čísel",
+        "Méně než tisíc prvků"
+       ],
+       "explanation": "Jinak by nevědělo, kterou polovinu zahodit.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-08-q-2",
+       "question": "Kolik kroků zhruba stojí binární hledání mezi 1000 prvky?",
+       "options": [
+        "10",
+        "500",
+        "100"
+       ],
+       "explanation": "Tisíc jde rozpůlit asi desetkrát.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-08-q-3",
+       "question": "Kdy je lepší lineární hledání?",
+       "options": [
+        "Když hledáš jednou v neseřazených datech",
+        "Vždy u velkých dat",
+        "Nikdy"
+       ],
+       "explanation": "Seřadit data stojí víc než je jednou projít.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 16
+    },
+    {
+     "id": "zaklady-lesson-09",
+     "slug": "zaklady-09-řazení",
+     "title": "Řazení",
+     "description": "Bubble sort, selection sort, insertion sort",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Seřazená data se lépe čtou i prohledávají. V praxi použiješ hotové řazení, ale na jednoduchých algoritmech se naučíš přemýšlet o krocích."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Bubble sort"
+      },
+      {
+       "type": "paragraph",
+       "text": "Porovná sousedy a špatně stojící dvojici prohodí. Největší prvek „probublá“ na konec. Pak se kolo opakuje."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def bubble(p):\n    p = p[:]                      # kopie\n    for kolo in range(len(p) - 1):\n        for i in range(len(p) - 1 - kolo):\n            if p[i] > p[i + 1]:\n                p[i], p[i + 1] = p[i + 1], p[i]\n        print(\"po kole\", kolo + 1, p)\n    return p\n\nbubble([5, 3, 8, 1])",
+       "output": "po kole 1 [3, 5, 1, 8]\npo kole 2 [3, 1, 5, 8]\npo kole 3 [1, 3, 5, 8]"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Selection sort"
+      },
+      {
+       "type": "paragraph",
+       "text": "Najde nejmenší prvek a dá ho na první místo, pak nejmenší ze zbytku na druhé a tak dál. Prohazuje málo, ale porovnává pořád stejně, i když je pole už seřazené."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Insertion sort"
+      },
+      {
+       "type": "paragraph",
+       "text": "Tak si řadíš karty v ruce. Vezmeš další kartu a zasuneš ji mezi už seřazené."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def insertion(p):\n    p = p[:]\n    for i in range(1, len(p)):\n        karta = p[i]\n        j = i - 1\n        while j >= 0 and p[j] > karta:\n            p[j + 1] = p[j]\n            j = j - 1\n        p[j + 1] = karta\n        print(p[:i + 1], p[i + 1:])\n    return p\n\ninsertion([5, 3, 8, 1])",
+       "output": "[3, 5] [8, 1]\n[3, 5, 8] [1]\n[1, 3, 5, 8] []"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vlevo je vždy seřazená část, vpravo zbytek. Na skoro seřazených datech je insertion sort velmi rychlý, a proto ho používají i profesionální řadicí algoritmy na malé úseky."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jak jsou na tom"
+      },
+      {
+       "type": "paragraph",
+       "text": "Všechny tři dělají v nejhorším případě zhruba `n²` kroků. Hotové řazení v jazycích potřebuje jen asi `n · log n`. Rozdíl uvidíš v další lekci."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-09-ex-01",
+       "title": "Selection sort",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `vyber(pole)`, která seřadí pole výběrem nejmenšího a vrátí nový seznam. Nepoužij `sort`, `sorted` ani `min`.",
+       "xp": 15,
+       "hint": "Pro každé `i` najdi index nejmenšího prvku od `i` do konce a prohoď ho s prvkem na místě `i`.",
+       "starter": "def vyber(pole):\n    p = pole[:]\n    return p",
+       "modelSolution": "def vyber(pole):\n    p = pole[:]\n    for i in range(len(p)):\n        nejmensi = i\n        for j in range(i + 1, len(p)):\n            if p[j] < p[nejmensi]:\n                nejmensi = j\n        p[i], p[nejmensi] = p[nejmensi], p[i]\n    return p",
+       "tests": [
+        {
+         "name": "Seřadí čísla",
+         "code": "assert vyber([5, 3, 8, 1]) == [1, 3, 5, 8]"
+        },
+        {
+         "name": "Zvládne opakování, záporná čísla i prázdné pole",
+         "code": "assert vyber([2, -1, 2, 0]) == [-1, 0, 2, 2] and vyber([]) == []"
+        },
+        {
+         "name": "Původní pole nezmění",
+         "code": "p = [2, 1]; vyber(p); assert p == [2, 1]"
+        },
+        {
+         "name": "Bez hotových nástrojů",
+         "code": "assert \"sort\" not in kod and \"min(\" not in kod"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-09-ex-02",
+       "title": "Je seřazeno?",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `je_serazeno(pole)`, která vrátí `True`, když jsou prvky od nejmenšího po největší. Stejné sousední prvky nevadí.",
+       "xp": 15,
+       "hint": "Projdi sousední dvojice. Jakmile je levý větší než pravý, vrať `False`. `True` vrať až po smyčce.",
+       "starter": "def je_serazeno(pole):\n    return True",
+       "modelSolution": "def je_serazeno(pole):\n    for i in range(len(pole) - 1):\n        if pole[i] > pole[i + 1]:\n            return False\n    return True",
+       "tests": [
+        {
+         "name": "Pozná seřazené pole",
+         "code": "assert je_serazeno([1, 2, 2, 5]) and je_serazeno([]) and je_serazeno([7])"
+        },
+        {
+         "name": "Pozná neseřazené pole",
+         "code": "assert not je_serazeno([1, 3, 2]) and not je_serazeno([2, 1])"
+        },
+        {
+         "name": "Chyba na začátku i na konci",
+         "code": "assert not je_serazeno([9, 1, 2, 3]) and not je_serazeno([1, 2, 3, 0])"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-09-q-1",
+       "question": "Co se stane po prvním kole bubble sortu?",
+       "options": [
+        "Pole je seřazené",
+        "Nejmenší prvek je na začátku",
+        "Největší prvek je na konci"
+       ],
+       "explanation": "Při každém porovnání se větší z dvojice posune doprava.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-09-q-2",
+       "question": "Který algoritmus připomíná řazení karet v ruce?",
+       "options": [
+        "Bubble sort",
+        "Insertion sort",
+        "Selection sort"
+       ],
+       "explanation": "Novou kartu zasouváš mezi seřazené.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-09-q-3",
+       "question": "Co použiješ v běžném programu?",
+       "options": [
+        "Ruční seřazení dat",
+        "Hotové řazení jazyka",
+        "Vlastní bubble sort"
+       ],
+       "explanation": "Je rychlejší a otestované. Vlastní algoritmy jsou tu na učení.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 18
+    },
+    {
+     "id": "zaklady-lesson-10",
+     "slug": "zaklady-10-složitost-algoritmů",
+     "title": "Složitost algoritmů",
+     "description": "Big O notation, časová a paměťová",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "„Trvá to vteřinu“ o algoritmu moc neřekne, záleží na počítači. Zajímavější je, **jak čas roste**, když přibývá dat. To popisuje zápis velké O."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Základní třídy"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**O(1)** konstantní: na velikosti nezáleží. Čtení `pole[5]`.",
+        "**O(log n)** logaritmická: dvojnásobek dat přidá jeden krok. Binární hledání.",
+        "**O(n)** lineární: dvojnásobek dat, dvojnásobek času. Průchod polem.",
+        "**O(n log n)**: dobré řazení.",
+        "**O(n²)** kvadratická: dvojnásobek dat, čtyřnásobek času. Smyčka ve smyčce.",
+        "**O(2ⁿ)** exponenciální: každý další prvek čas zdvojnásobí. Zkoušení všech kombinací."
+       ]
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "import math\n\nprint(\"n\", \"log n\", \"n log n\", \"n²\")\nfor n in [10, 1000, 1_000_000]:\n    print(n, round(math.log2(n)), round(n * math.log2(n)), n * n)",
+       "output": "n log n n log n n²\n10 3 33 100\n1000 10 9966 1000000\n1000000 20 19931569 1000000000000"
+      },
+      {
+       "type": "paragraph",
+       "text": "Počítač zvládne řádově stovky milionů jednoduchých kroků za vteřinu. Na milion prvků tedy O(n log n) stačí zlomek vteřiny, O(n²) hodiny."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jak složitost určit"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Najdi smyčky. Jedna přes data je O(n), dvě vnořené O(n²).",
+        "Smyčky za sebou se sčítají a počítá se nejhorší z nich.",
+        "Konstanty se zanedbají: O(2n) je O(n)."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Počítá se obvykle **nejhorší případ**. Lineární hledání může mít štěstí hned napoprvé, ale spoléhat na to nejde."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Pozor na skryté smyčky. `x in seznam` nebo `seznam.insert(0, x)` vypadají jako jeden krok, ale projdou celý seznam."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čas za paměť"
+      },
+      {
+       "type": "paragraph",
+       "text": "Stejně se měří i paměť. Rychlejší řešení často potřebuje víc místa. Hledání duplicit to ukazuje hezky:"
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def pomalu(p):                  # čas O(n²), paměť O(1)\n    for i in range(len(p)):\n        for j in range(i + 1, len(p)):\n            if p[i] == p[j]:\n                return True\n    return False\n\ndef rychle(p):                  # čas O(n), paměť O(n)\n    videne = set()\n    for x in p:\n        if x in videne:\n            return True\n        videne.add(x)\n    return False\n\nprint(pomalu([1, 2, 3, 2]), rychle([1, 2, 3, 2]))",
+       "output": "True True"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-10-ex-01",
+       "title": "Zrychli hledání dvojice",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Funkce `dvojice(pole, soucet)` zjišťuje, jestli jdou v poli najít dva prvky s daným součtem. Teď je O(n²). Přepiš ji na O(n) pomocí množiny už viděných čísel.",
+       "xp": 15,
+       "hint": "Pro každé `x` se zeptej, jestli je `soucet - x` mezi viděnými. Teprve pak `x` přidej.",
+       "starter": "def dvojice(pole, soucet):\n    for i in range(len(pole)):\n        for j in range(i + 1, len(pole)):\n            if pole[i] + pole[j] == soucet:\n                return True\n    return False",
+       "modelSolution": "def dvojice(pole, soucet):\n    videne = set()\n    for x in pole:\n        if soucet - x in videne:\n            return True\n        videne.add(x)\n    return False",
+       "tests": [
+        {
+         "name": "Výsledky zůstaly správné",
+         "code": "assert dvojice([1, 4, 6, 9], 10) and not dvojice([1, 4, 7], 10)"
+        },
+        {
+         "name": "Jeden prvek se nepočítá dvakrát",
+         "code": "assert not dvojice([5, 1], 10) and dvojice([5, 5], 10)"
+        },
+        {
+         "name": "Zvládne 200 000 prvků",
+         "code": "assert kod.count(\"for \") == 1, \"Stačí jedna smyčka.\"\nimport time\nt = time.perf_counter()\nassert not dvojice(list(range(200_000)), -1)\nassert time.perf_counter() - t < 2, \"Je to pořád pomalé.\""
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-10-ex-02",
+       "title": "Počítej kroky",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `kroky(n)`, která vrátí, kolikrát jde číslo `n` celočíselně půlit, než z něj zbude 1. To je přesně počet kroků algoritmu O(log n).",
+       "xp": 20,
+       "hint": "`while n > 1:` a uvnitř `n = n // 2`.",
+       "starter": "def kroky(n):\n    return n",
+       "modelSolution": "def kroky(n):\n    pocet = 0\n    while n > 1:\n        n = n // 2\n        pocet = pocet + 1\n    return pocet",
+       "tests": [
+        {
+         "name": "8 jde půlit třikrát",
+         "code": "assert kroky(8) == 3, f\"Vyšlo {kroky(8)}.\""
+        },
+        {
+         "name": "1 nejde půlit vůbec",
+         "code": "assert kroky(1) == 0"
+        },
+        {
+         "name": "Milion stačí půlit 19×",
+         "code": "assert kroky(1_000_000) == 19"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-10-q-1",
+       "question": "Jakou složitost mají dvě vnořené smyčky přes stejná data?",
+       "options": [
+        "O(n)",
+        "O(n²)",
+        "O(2n)"
+       ],
+       "explanation": "Pro každý z n prvků proběhne dalších n kroků.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-10-q-2",
+       "question": "Data se zdesetinásobí. Kolikrát déle poběží algoritmus O(n)?",
+       "options": [
+        "Stejně dlouho",
+        "100×",
+        "10×"
+       ],
+       "explanation": "Lineární algoritmus roste stejně jako data.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-10-q-3",
+       "question": "Který zápis popisuje nejrychleji rostoucí čas?",
+       "options": [
+        "O(n log n)",
+        "O(2ⁿ)",
+        "O(n²)"
+       ],
+       "explanation": "Exponenciální algoritmy jsou nepoužitelné už pro desítky prvků.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 18
+    }
+   ]
+  },
+  {
+   "id": "zaklady-programovani-ch3",
+   "slug": "zaklady-programovani-kapitola-3",
+   "title": "Datové struktury",
+   "lessons": [
+    {
+     "id": "zaklady-lesson-11",
+     "slug": "zaklady-11-zásobník-stack",
+     "title": "Zásobník (Stack)",
+     "description": "LIFO, push, pop, praktické použití",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Zásobník je štos talířů. Nový položíš nahoru a nahoře také bereš. Zkratka **LIFO** znamená last in, first out: poslední dovnitř, první ven."
+      },
+      {
+       "type": "paragraph",
+       "text": "Má jen pár operací a všechny jsou O(1):"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**push** přidá navrch",
+        "**pop** odebere z vrchu",
+        "**peek** se podívá na vrchní prvek"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "V Pythonu poslouží obyčejný seznam:"
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "zasobnik = []\nzasobnik.append(\"a\")     # push\nzasobnik.append(\"b\")\nzasobnik.append(\"c\")\nprint(zasobnik[-1])      # peek\nprint(zasobnik.pop())    # pop\nprint(zasobnik)",
+       "output": "c\nc\n['a', 'b']"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kde se používá"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Zpět** v editoru nebo prohlížeči",
+        "**volání funkcí**: když funkce zavolá jinou, počítač si uloží, kam se má vrátit",
+        "kontrola závorek a výpočet výrazů",
+        "procházení bludiště s vracením ze slepé uličky"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def a():\n    print(\"a začíná\")\n    b()\n    print(\"a končí\")\n\ndef b():\n    print(\"  b začíná\")\n    print(\"  b končí\")\n\na()",
+       "output": "a začíná\n  b začíná\n  b končí\na končí"
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce `b` se zavolala později, ale skončila dřív. Přesně to je zásobník."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Když funkce volá sama sebe bez konce, zásobník volání se zaplní. Tomu se říká stack overflow, přetečení zásobníku."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-11-ex-01",
+       "title": "Vlastní zásobník",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš třídu `Zasobnik` s metodami `push(x)`, `pop()`, `peek()` a `je_prazdny()`. Metody `pop` a `peek` na prázdném zásobníku vrátí `None`.",
+       "xp": 10,
+       "hint": "Data drž v seznamu `self.data`. Před čtením ověř, že není prázdný.",
+       "starter": "class Zasobnik:\n    def __init__(self):\n        self.data = []",
+       "modelSolution": "class Zasobnik:\n    def __init__(self):\n        self.data = []\n\n    def push(self, x):\n        self.data.append(x)\n\n    def pop(self):\n        return self.data.pop() if self.data else None\n\n    def peek(self):\n        return self.data[-1] if self.data else None\n\n    def je_prazdny(self):\n        return len(self.data) == 0",
+       "tests": [
+        {
+         "name": "Vrací v opačném pořadí",
+         "code": "z = Zasobnik(); z.push(1); z.push(2)\nassert z.pop() == 2 and z.pop() == 1"
+        },
+        {
+         "name": "`peek` prvek neodebere",
+         "code": "z = Zasobnik(); z.push(\"x\")\nassert z.peek() == \"x\" and z.peek() == \"x\" and not z.je_prazdny()"
+        },
+        {
+         "name": "Prázdný zásobník",
+         "code": "z = Zasobnik()\nassert z.je_prazdny() and z.pop() is None and z.peek() is None"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-11-ex-02",
+       "title": "Kalkulačka s obráceným zápisem",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "V postfixovém zápisu stojí operace až za čísly: `3 4 + 2 *` je (3 + 4) · 2. Napiš `spocitej(vyraz)` pro `+`, `-` a `*`.",
+       "xp": 15,
+       "hint": "Číslo dej na zásobník. U operace vyzvedni nejdřív `b`, pak `a`, spočítej `a operace b` a výsledek vrať na zásobník.",
+       "starter": "def spocitej(vyraz):\n    zasobnik = []\n    for cast in vyraz.split():\n        pass\n    return 0",
+       "modelSolution": "def spocitej(vyraz):\n    zasobnik = []\n    for cast in vyraz.split():\n        if cast in \"+-*\":\n            b = zasobnik.pop()\n            a = zasobnik.pop()\n            if cast == \"+\":\n                zasobnik.append(a + b)\n            elif cast == \"-\":\n                zasobnik.append(a - b)\n            else:\n                zasobnik.append(a * b)\n        else:\n            zasobnik.append(int(cast))\n    return zasobnik.pop()",
+       "tests": [
+        {
+         "name": "`3 4 +` je 7",
+         "code": "assert spocitej(\"3 4 +\") == 7"
+        },
+        {
+         "name": "`3 4 + 2 *` je 14",
+         "code": "assert spocitej(\"3 4 + 2 *\") == 14"
+        },
+        {
+         "name": "U odčítání záleží na pořadí",
+         "code": "assert spocitej(\"10 3 -\") == 7, \"Nejdřív vyzvedáváš druhý operand.\""
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-11-q-1",
+       "question": "Co vrátí `pop` po vložení 1, 2, 3?",
+       "options": [
+        "3",
+        "1",
+        "Všechny tři"
+       ],
+       "explanation": "Poslední vložený prvek leží nahoře.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-11-q-2",
+       "question": "Co znamená LIFO?",
+       "options": [
+        "Nejmenší první",
+        "Poslední dovnitř, první ven",
+        "První dovnitř, první ven"
+       ],
+       "explanation": "První dovnitř, první ven je fronta.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-11-q-3",
+       "question": "Co je stack overflow?",
+       "options": [
+        "Zaplněný zásobník volání, typicky nekonečnou rekurzí",
+        "Plný disk",
+        "Příliš dlouhé pole"
+       ],
+       "explanation": "Každé nedokončené volání funkce zabírá na zásobníku místo.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "zaklady-lesson-12",
+     "slug": "zaklady-12-fronta-queue",
+     "title": "Fronta (Queue)",
+     "description": "FIFO, enqueue, dequeue, prioritní fronta",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Fronta funguje jako u pokladny: kdo dřív přišel, je dřív obsloužen. Zkratka je **FIFO**, first in, first out."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**enqueue** přidá na konec",
+        "**dequeue** odebere ze začátku"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Na seznamu by odebrání ze začátku posouvalo všechny prvky, bylo by O(n). Python má proto `deque`, který zvládá oba konce v O(1)."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "from collections import deque\n\nfronta = deque()\nfronta.append(\"Eva\")         # enqueue\nfronta.append(\"Jan\")\nfronta.append(\"Iva\")\nprint(fronta.popleft())      # dequeue\nprint(list(fronta))",
+       "output": "Eva\n['Jan', 'Iva']"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kde se používá"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "tisk dokumentů, zpracování objednávek",
+        "zprávy mezi částmi systému: jedna přidává, druhá zpracovává svým tempem",
+        "hledání nejkratší cesty v mapě"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Prioritní fronta"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na pohotovosti nejde první ten, kdo přišel dřív, ale kdo je na tom nejhůř. Prioritní fronta vydá vždy prvek s nejnižším číslem priority."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "import heapq\n\ncekarna = []\nheapq.heappush(cekarna, (3, \"rýma\"))\nheapq.heappush(cekarna, (1, \"infarkt\"))\nheapq.heappush(cekarna, (2, \"zlomenina\"))\nwhile cekarna:\n    print(heapq.heappop(cekarna))",
+       "output": "(1, 'infarkt')\n(2, 'zlomenina')\n(3, 'rýma')"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vložení i odebrání stojí jen O(log n), protože data uvnitř nejsou úplně seřazená, jen uspořádaná do stromu zvaného halda."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-12-ex-01",
+       "title": "Horký brambor",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Děti stojí v kruhu a podávají si brambor. Po `kroku` podáních vypadne ten, kdo ho drží. Napiš `vitez(deti, kroku)`, která vrátí posledního hráče. První dítě začíná s bramborem v ruce.",
+       "xp": 10,
+       "hint": "Podání znamená přesun prvního na konec: `f.append(f.popleft())`. Po všech podáních první vypadne přes `f.popleft()`.",
+       "starter": "from collections import deque\n\ndef vitez(deti, kroku):\n    f = deque(deti)\n    return f[0]",
+       "modelSolution": "from collections import deque\n\ndef vitez(deti, kroku):\n    f = deque(deti)\n    while len(f) > 1:\n        for _ in range(kroku):\n            f.append(f.popleft())\n        f.popleft()\n    return f[0]",
+       "tests": [
+        {
+         "name": "Dvě děti, jedno podání",
+         "code": "assert vitez([\"A\", \"B\"], 1) == \"A\", \"Po jednom podání drží brambor B a vypadne.\""
+        },
+        {
+         "name": "Pět dětí, jedno podání",
+         "code": "assert vitez(list(\"ABCDE\"), 1) == \"C\", vitez(list(\"ABCDE\"), 1)"
+        },
+        {
+         "name": "Jediné dítě vyhrává",
+         "code": "assert vitez([\"A\"], 5) == \"A\""
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-12-ex-02",
+       "title": "Úkoly podle priority",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `poradi(ukoly)`. Dostane seznam dvojic (priorita, název) a pomocí `heapq` vrátí názvy od nejnižšího čísla priority.",
+       "xp": 15,
+       "hint": "Všechny dvojice vlož přes `heappush`, pak je ve smyčce vybírej přes `heappop` a z dvojice vezmi název.",
+       "starter": "import heapq\n\ndef poradi(ukoly):\n    return [nazev for _, nazev in ukoly]",
+       "modelSolution": "import heapq\n\ndef poradi(ukoly):\n    halda = []\n    for u in ukoly:\n        heapq.heappush(halda, u)\n    vysledek = []\n    while halda:\n        vysledek.append(heapq.heappop(halda)[1])\n    return vysledek",
+       "tests": [
+        {
+         "name": "Vrátí názvy podle priority",
+         "code": "assert poradi([(2, \"úklid\"), (1, \"oheň\"), (3, \"seriál\")]) == [\"oheň\", \"úklid\", \"seriál\"]"
+        },
+        {
+         "name": "Prázdný seznam",
+         "code": "assert poradi([]) == []"
+        },
+        {
+         "name": "Používá `heapq`",
+         "code": "assert \"heappop\" in kod"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-12-q-1",
+       "question": "Kdo odejde z fronty první?",
+       "options": [
+        "Náhodný prvek",
+        "Kdo přišel první",
+        "Kdo přišel poslední"
+       ],
+       "explanation": "First in, first out.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-12-q-2",
+       "question": "Proč na frontu nepoužít seznam a `pop(0)`?",
+       "options": [
+        "Seznam neumí odebírat",
+        "Vrací špatný prvek",
+        "Musí posunout všechny zbylé prvky"
+       ],
+       "explanation": "Na dlouhé frontě je to znatelně pomalé. `deque` tenhle problém nemá.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-12-q-3",
+       "question": "Co vydá prioritní fronta?",
+       "options": [
+        "Nejstarší prvek",
+        "Největší prvek",
+        "Prvek s nejvyšší důležitostí"
+       ],
+       "explanation": "Pořadí příchodu nerozhoduje.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "zaklady-lesson-13",
+     "slug": "zaklady-13-spojový-seznam",
+     "title": "Spojový seznam",
+     "description": "Uzly, pointery, jednosměrný, obousměrný",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Pole leží v paměti v jednom kuse. Spojový seznam je spíš hra na poklad: každé místo obsahuje hodnotu a lístek, kde je další."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**uzel** drží hodnotu a odkaz na následující uzel",
+        "**hlava** je odkaz na první uzel",
+        "poslední uzel odkazuje na `None`"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "class Uzel:\n    def __init__(self, hodnota, dalsi=None):\n        self.hodnota = hodnota\n        self.dalsi = dalsi\n\nhlava = Uzel(\"A\", Uzel(\"B\", Uzel(\"C\")))\n\nuzel = hlava\nwhile uzel is not None:\n    print(uzel.hodnota)\n    uzel = uzel.dalsi",
+       "output": "A\nB\nC"
+      },
+      {
+       "type": "paragraph",
+       "text": "Odkazu na místo v paměti se říká ukazatel, anglicky pointer."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vložení a smazání"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nic se neposouvá, jen se přepojí odkazy."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "class Uzel:\n    def __init__(self, hodnota, dalsi=None):\n        self.hodnota = hodnota\n        self.dalsi = dalsi\n\ndef vypis(uzel):\n    while uzel:\n        print(uzel.hodnota, end=\" \")\n        uzel = uzel.dalsi\n    print()\n\nc = Uzel(\"C\"); a = Uzel(\"A\", c)\na.dalsi = Uzel(\"B\", c)       # vložení mezi A a C\nvypis(a)\na.dalsi = a.dalsi.dalsi      # přeskočení B\nvypis(a)",
+       "output": "A B C \nA C "
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Na pořadí záleží. Kdybys nejdřív přepojil `a.dalsi` a na `c` neměl jiný odkaz, zbytek seznamu by se ztratil."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Srovnání s polem"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "Prvek podle indexu: pole O(1), spojový seznam O(n), musíš k němu dojít.",
+        "Vložení na začátek: pole O(n), spojový seznam O(1).",
+        "Paměť: spojový seznam platí navíc za odkazy."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "**Obousměrný** seznam má v uzlu i odkaz na předchozí prvek. Jde jím procházet oběma směry, třeba skladbami v přehrávači."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-13-ex-01",
+       "title": "Délka a hledání",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Dopiš funkce `delka(hlava)` a `obsahuje(hlava, x)`.",
+       "xp": 15,
+       "hint": "Obě procházejí seznam stejnou smyčkou `while uzel is not None`. Prázdný seznam má hlavu `None`.",
+       "starter": "class Uzel:\n    def __init__(self, hodnota, dalsi=None):\n        self.hodnota = hodnota\n        self.dalsi = dalsi\n\ndef delka(hlava):\n    return 0\n\ndef obsahuje(hlava, x):\n    return False",
+       "modelSolution": "class Uzel:\n    def __init__(self, hodnota, dalsi=None):\n        self.hodnota = hodnota\n        self.dalsi = dalsi\n\ndef delka(hlava):\n    pocet = 0\n    uzel = hlava\n    while uzel is not None:\n        pocet = pocet + 1\n        uzel = uzel.dalsi\n    return pocet\n\ndef obsahuje(hlava, x):\n    uzel = hlava\n    while uzel is not None:\n        if uzel.hodnota == x:\n            return True\n        uzel = uzel.dalsi\n    return False",
+       "tests": [
+        {
+         "name": "Délka tří uzlů a prázdného seznamu",
+         "code": "s = Uzel(1, Uzel(2, Uzel(3)))\nassert delka(s) == 3 and delka(None) == 0"
+        },
+        {
+         "name": "Najde první i poslední prvek",
+         "code": "s = Uzel(1, Uzel(2, Uzel(3)))\nassert obsahuje(s, 1) and obsahuje(s, 3) and not obsahuje(s, 9)"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-13-ex-02",
+       "title": "Otočení seznamu",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `otoc(hlava)`, která obrátí směr odkazů a vrátí novou hlavu. Klasická otázka z pohovorů.",
+       "xp": 15,
+       "hint": "Drž si `predchozi = None`. V každém kroku si zapamatuj `dalsi`, přepoj `uzel.dalsi = predchozi` a posuň se.",
+       "starter": "class Uzel:\n    def __init__(self, hodnota, dalsi=None):\n        self.hodnota = hodnota\n        self.dalsi = dalsi\n\ndef otoc(hlava):\n    return hlava",
+       "modelSolution": "class Uzel:\n    def __init__(self, hodnota, dalsi=None):\n        self.hodnota = hodnota\n        self.dalsi = dalsi\n\ndef otoc(hlava):\n    predchozi = None\n    uzel = hlava\n    while uzel is not None:\n        dalsi = uzel.dalsi\n        uzel.dalsi = predchozi\n        predchozi = uzel\n        uzel = dalsi\n    return predchozi",
+       "tests": [
+        {
+         "name": "1 → 2 → 3 se obrátí",
+         "code": "u, v = otoc(Uzel(1, Uzel(2, Uzel(3)))), []\nwhile u and len(v) < 10:\n    v.append(u.hodnota); u = u.dalsi\nassert v == [3, 2, 1], v"
+        },
+        {
+         "name": "Prázdný a jednoprvkový seznam",
+         "code": "assert otoc(None) is None and otoc(Uzel(5)).hodnota == 5"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-13-q-1",
+       "question": "Co obsahuje uzel spojového seznamu?",
+       "options": [
+        "Hodnotu a odkaz na další uzel",
+        "Celý zbytek seznamu",
+        "Index a hodnotu"
+       ],
+       "explanation": "Uzly mohou v paměti ležet kdekoli, drží je pohromadě odkazy.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-13-q-2",
+       "question": "V čem je spojový seznam rychlejší než pole?",
+       "options": [
+        "Ve vkládání na začátek",
+        "Ve čtení podle indexu",
+        "V řazení"
+       ],
+       "explanation": "Stačí vytvořit uzel a přepojit hlavu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-13-q-3",
+       "question": "Jak poznáš konec seznamu?",
+       "options": [
+        "Odkaz na další uzel je prázdný",
+        "Seznam si pamatuje svou délku",
+        "Hodnota je 0"
+       ],
+       "explanation": "V Pythonu je to `None`, v jiných jazycích `null`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 16
+    },
+    {
+     "id": "zaklady-lesson-14",
+     "slug": "zaklady-14-stromová-struktura",
+     "title": "Stromová struktura",
+     "description": "Kořen, uzly, listy, binární strom",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Složky v počítači, rodokmen nebo webová stránka mají společný tvar: strom. Jeden prvek je nahoře a větví se dolů."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**kořen**: uzel nahoře, nemá rodiče",
+        "**potomek** a **rodič**: sousední uzly",
+        "**list**: uzel bez potomků",
+        "**hloubka**: nejdelší cesta od kořene k listu"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Binární strom"
+      },
+      {
+       "type": "paragraph",
+       "text": "Každý uzel má nejvýš dva potomky, levého a pravého."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "class Uzel:\n    def __init__(self, hodnota, levy=None, pravy=None):\n        self.hodnota = hodnota\n        self.levy = levy\n        self.pravy = pravy\n\n#       8\n#      / \\\n#     3   10\n#    / \\\n#   1   6\nstrom = Uzel(8, Uzel(3, Uzel(1), Uzel(6)), Uzel(10))\n\ndef pruchod(uzel):\n    if uzel is None:\n        return\n    pruchod(uzel.levy)\n    print(uzel.hodnota, end=\" \")\n    pruchod(uzel.pravy)\n\npruchod(strom)",
+       "output": "1 3 6 8 10 "
+      },
+      {
+       "type": "paragraph",
+       "text": "Každý potomek je sám kořenem menšího stromu. Proto se stromy skoro vždy procházejí rekurzí: funkce se zavolá na levý a pravý podstrom."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vyhledávací strom"
+      },
+      {
+       "type": "paragraph",
+       "text": "Strom nahoře má zvláštní pravidlo: vlevo jsou menší hodnoty, vpravo větší. Průchod v pořadí levý, uzel, pravý pak vypíše čísla seřazená. A hledání v každém kroku zahodí celý podstrom, stejně jako binární vyhledávání."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def najdi(uzel, x):\n    kroku = 0\n    while uzel:\n        kroku += 1\n        if x == uzel[0]:\n            return kroku\n        uzel = uzel[1] if x < uzel[0] else uzel[2]\n    return None\n\nstrom = (8, (3, (1, None, None), (6, None, None)), (10, None, None))\nprint(najdi(strom, 6), najdi(strom, 7))",
+       "output": "3 None"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Kdybys do vyhledávacího stromu vložil už seřazená čísla, vznikla by jediná dlouhá větev a výhoda zmizí. Databáze proto používají stromy, které se samy vyvažují."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-14-ex-01",
+       "title": "Součet a hloubka",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš rekurzivní funkce `soucet(uzel)` a `hloubka(uzel)`. Prázdný strom má součet i hloubku 0, samotný kořen má hloubku 1.",
+       "xp": 15,
+       "hint": "`hloubka` je 1 plus větší z hloubek obou podstromů. Základní případ je `uzel is None`.",
+       "starter": "class Uzel:\n    def __init__(self, hodnota, levy=None, pravy=None):\n        self.hodnota = hodnota\n        self.levy = levy\n        self.pravy = pravy\n\ndef soucet(uzel):\n    return uzel.hodnota\n\ndef hloubka(uzel):\n    return 1",
+       "modelSolution": "class Uzel:\n    def __init__(self, hodnota, levy=None, pravy=None):\n        self.hodnota = hodnota\n        self.levy = levy\n        self.pravy = pravy\n\ndef soucet(uzel):\n    if uzel is None:\n        return 0\n    return uzel.hodnota + soucet(uzel.levy) + soucet(uzel.pravy)\n\ndef hloubka(uzel):\n    if uzel is None:\n        return 0\n    return 1 + max(hloubka(uzel.levy), hloubka(uzel.pravy))",
+       "tests": [
+        {
+         "name": "Součet celého stromu",
+         "code": "s = Uzel(8, Uzel(3, Uzel(1), Uzel(6)), Uzel(10))\nassert soucet(s) == 28, f\"Vyšlo {soucet(s)}.\""
+        },
+        {
+         "name": "Hloubka stromu",
+         "code": "s = Uzel(8, Uzel(3, Uzel(1), Uzel(6)), Uzel(10))\nassert hloubka(s) == 3 and hloubka(Uzel(1)) == 1"
+        },
+        {
+         "name": "Prázdný strom",
+         "code": "assert soucet(None) == 0 and hloubka(None) == 0"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-14-ex-02",
+       "title": "Vkládání do vyhledávacího stromu",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `vloz(uzel, x)`, která vloží hodnotu na správné místo a vrátí kořen. Hodnotu, která už ve stromu je, znovu nevkládej.",
+       "xp": 15,
+       "hint": "Když je `uzel` prázdný, vrať `Uzel(x)`. Jinak `uzel.levy = vloz(uzel.levy, x)` nebo totéž vpravo.",
+       "starter": "class Uzel:\n    def __init__(self, hodnota, levy=None, pravy=None):\n        self.hodnota = hodnota\n        self.levy = levy\n        self.pravy = pravy\n\ndef vloz(uzel, x):\n    return uzel",
+       "modelSolution": "class Uzel:\n    def __init__(self, hodnota, levy=None, pravy=None):\n        self.hodnota = hodnota\n        self.levy = levy\n        self.pravy = pravy\n\ndef vloz(uzel, x):\n    if uzel is None:\n        return Uzel(x)\n    if x < uzel.hodnota:\n        uzel.levy = vloz(uzel.levy, x)\n    elif x > uzel.hodnota:\n        uzel.pravy = vloz(uzel.pravy, x)\n    return uzel",
+       "tests": [
+        {
+         "name": "Průchod vydá seřazená čísla",
+         "code": "def _p(u):\n    return _p(u.levy) + [u.hodnota] + _p(u.pravy) if u else []\nk = None\nfor x in [5, 2, 8, 1, 9, 3]:\n    k = vloz(k, x)\nassert _p(k) == [1, 2, 3, 5, 8, 9], _p(k)"
+        },
+        {
+         "name": "Kořen zůstal 5 a menší jsou vlevo",
+         "code": "assert k.hodnota == 5 and k.levy.hodnota == 2 and k.pravy.hodnota == 8"
+        },
+        {
+         "name": "Opakovaná hodnota se nevloží",
+         "code": "vloz(k, 8); assert _p(k).count(8) == 1"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-14-q-1",
+       "question": "Co je list stromu?",
+       "options": [
+        "Uzel nahoře",
+        "Seznam všech uzlů",
+        "Uzel bez potomků"
+       ],
+       "explanation": "Uzel nahoře je kořen.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-14-q-2",
+       "question": "Kde ve vyhledávacím stromu leží menší hodnoty?",
+       "options": [
+        "Vždy u kořene",
+        "V pravém podstromu",
+        "V levém podstromu"
+       ],
+       "explanation": "Díky tomu hledání v každém kroku vynechá celou jednu stranu.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-14-q-3",
+       "question": "Proč se stromy procházejí rekurzí?",
+       "options": [
+        "Smyčky na ně nefungují",
+        "Je to rychlejší než smyčka",
+        "Každý podstrom je zase strom"
+       ],
+       "explanation": "Stejná funkce tak vyřeší celek i jeho části.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 18
+    },
+    {
+     "id": "zaklady-lesson-15",
+     "slug": "zaklady-15-hash-tabulka",
+     "title": "Hash tabulka",
+     "description": "Klíč-hodnota, hash funkce, kolize",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Hash tabulka ukládá dvojice **klíč a hodnota** a podle klíče najde hodnotu skoro okamžitě. V Pythonu je to slovník (`dict`), v JavaScriptu `Map`, v Javě `HashMap`."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "telefony = {\"Eva\": \"601\", \"Jan\": \"602\"}\ntelefony[\"Iva\"] = \"603\"\nprint(telefony[\"Jan\"], \"Ota\" in telefony)",
+       "output": "602 False"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jak to funguje"
+      },
+      {
+       "type": "paragraph",
+       "text": "Uvnitř je obyčejné pole přihrádek. **Hash funkce** z klíče spočítá číslo a zbytek po dělení určí přihrádku. Při hledání se spočítá totéž a jde se rovnou na místo."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def hash_textu(text):\n    h = 0\n    for znak in text:\n        h = h * 31 + ord(znak)\n    return h\n\nfor jmeno in [\"Eva\", \"Jan\", \"Iva\"]:\n    print(jmeno, \"→ přihrádka\", hash_textu(jmeno) % 8)",
+       "output": "Eva → přihrádka 0\nJan → přihrádka 7\nIva → přihrádka 4"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dobrá hash funkce dá pro stejný klíč vždy stejné číslo, je rychlá a různé klíče rozhází rovnoměrně."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kolize"
+      },
+      {
+       "type": "paragraph",
+       "text": "Klíčů může být víc než přihrádek, takže se dva občas sejdou na stejném místě. To je **kolize**. Nejjednodušší řešení: v každé přihrádce je malý seznam dvojic a ten se projde."
+      },
+      {
+       "type": "paragraph",
+       "text": "Když se tabulka zaplní, zvětší se pole a vše se rozmístí znovu. Průměrně proto hledání, vložení i smazání stojí O(1)."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kdy ji použít"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "počítání výskytů",
+        "hledání podle jména, čísla nebo kódu",
+        "zapamatování už spočítaných výsledků"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "hlasy = [\"pes\", \"kočka\", \"pes\", \"had\", \"pes\"]\npocty = {}\nfor h in hlasy:\n    pocty[h] = pocty.get(h, 0) + 1\nprint(pocty)",
+       "output": "{'pes': 3, 'kočka': 1, 'had': 1}"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Klíč se po vložení nesmí změnit, jinak by ukazoval do špatné přihrádky. Python proto jako klíč nedovolí použít seznam."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-15-ex-01",
+       "title": "První neopakovaný znak",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš `prvni_unikatni(text)`, která vrátí první znak, který je v textu jen jednou. Když žádný není, vrátí `None`. Text projdi nejvýš dvakrát.",
+       "xp": 15,
+       "hint": "Prvním průchodem spočítej výskyty do slovníku. Druhým najdi první znak s počtem 1.",
+       "starter": "def prvni_unikatni(text):\n    return text[0]",
+       "modelSolution": "def prvni_unikatni(text):\n    pocty = {}\n    for z in text:\n        pocty[z] = pocty.get(z, 0) + 1\n    for z in text:\n        if pocty[z] == 1:\n            return z\n    return None",
+       "tests": [
+        {
+         "name": "V „abacbd“ je to c",
+         "code": "assert prvni_unikatni(\"abacbd\") == \"c\", prvni_unikatni(\"abacbd\")"
+        },
+        {
+         "name": "Samé opakované znaky vrátí None",
+         "code": "assert prvni_unikatni(\"aabb\") is None and prvni_unikatni(\"\") is None"
+        },
+        {
+         "name": "Zvládne dlouhý text",
+         "code": "import time\nt = time.perf_counter()\nassert prvni_unikatni(\"\".join(chr(i) for i in range(1000, 20000)) * 2 + \"x\") == \"x\"\nassert time.perf_counter() - t < 1.5, \"Je to pomalé. Neprocházej text znovu pro každý znak.\""
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-15-ex-02",
+       "title": "Vlastní hash tabulka",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Dopiš třídu `Tabulka` s metodami `uloz(klic, hodnota)` a `najdi(klic)`. Kolize řeš seznamem dvojic v přihrádce. Uložení existujícího klíče hodnotu přepíše a neznámý klíč vrátí `None`.",
+       "xp": 15,
+       "hint": "Přihrádku vybere `self.prihradky[hash(klic) % len(self.prihradky)]`. Při ukládání ji nejdřív projdi a hledej stejný klíč.",
+       "starter": "class Tabulka:\n    def __init__(self):\n        self.prihradky = [[] for _ in range(4)]\n\n    def uloz(self, klic, hodnota):\n        pass\n\n    def najdi(self, klic):\n        return None",
+       "modelSolution": "class Tabulka:\n    def __init__(self):\n        self.prihradky = [[] for _ in range(4)]\n\n    def prihradka(self, klic):\n        return self.prihradky[hash(klic) % len(self.prihradky)]\n\n    def uloz(self, klic, hodnota):\n        p = self.prihradka(klic)\n        for i in range(len(p)):\n            if p[i][0] == klic:\n                p[i] = (klic, hodnota)\n                return\n        p.append((klic, hodnota))\n\n    def najdi(self, klic):\n        for k, hodnota in self.prihradka(klic):\n            if k == klic:\n                return hodnota\n        return None",
+       "tests": [
+        {
+         "name": "Uloží a najde",
+         "code": "t = Tabulka(); t.uloz(\"a\", 1); t.uloz(\"b\", 2)\nassert t.najdi(\"a\") == 1 and t.najdi(\"b\") == 2 and t.najdi(\"c\") is None"
+        },
+        {
+         "name": "Přepíše hodnotu a nevytvoří duplicitu",
+         "code": "t = Tabulka(); t.uloz(\"a\", 1); t.uloz(\"a\", 5)\nassert t.najdi(\"a\") == 5 and sum(len(p) for p in t.prihradky) == 1"
+        },
+        {
+         "name": "Zvládne kolize: 50 klíčů ve čtyřech přihrádkách",
+         "code": "t = Tabulka()\nfor i in range(50): t.uloz(i, i * i)\nassert all(t.najdi(i) == i * i for i in range(50)) and len(t.prihradky) == 4"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-15-q-1",
+       "question": "K čemu slouží hash funkce?",
+       "options": [
+        "Šifruje hodnoty",
+        "Z klíče spočítá, kde hodnota leží",
+        "Řadí klíče podle abecedy"
+       ],
+       "explanation": "Díky ní se tabulka nemusí prohledávat.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-15-q-2",
+       "question": "Co je kolize?",
+       "options": [
+        "Dvě stejné hodnoty",
+        "Dva klíče připadnou na stejnou přihrádku",
+        "Klíč, který neexistuje"
+       ],
+       "explanation": "Je to běžná situace, kterou tabulka musí umět vyřešit.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-15-q-3",
+       "question": "Jak rychlé je průměrně hledání v hash tabulce?",
+       "options": [
+        "O(log n)",
+        "O(n)",
+        "O(1)"
+       ],
+       "explanation": "Na počtu uložených prvků téměř nezáleží.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 17
+    }
+   ]
+  },
+  {
+   "id": "zaklady-programovani-ch4",
+   "slug": "zaklady-programovani-kapitola-4",
+   "title": "Návrh a praxe",
+   "lessons": [
+    {
+     "id": "zaklady-lesson-16",
+     "slug": "zaklady-16-oop-principy",
+     "title": "OOP principy",
+     "description": "Třída, objekt, zapouzdření, dědičnost",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Data a funkce, které s nimi pracují, patří k sobě. **Objektově orientované programování** je spojí do jednoho celku."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**třída** je plán, například plán auta",
+        "**objekt** je konkrétní věc podle plánu, tvoje auto",
+        "**atributy** jsou jeho data, **metody** to, co umí"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "class Auto:\n    def __init__(self, znacka):\n        self.znacka = znacka\n        self.rychlost = 0\n\n    def pridej(self, o_kolik):\n        self.rychlost = self.rychlost + o_kolik\n\na = Auto(\"Škoda\")\nb = Auto(\"Tatra\")\na.pridej(50)\nprint(a.znacka, a.rychlost)\nprint(b.znacka, b.rychlost)",
+       "output": "Škoda 50\nTatra 0"
+      },
+      {
+       "type": "paragraph",
+       "text": "`__init__` se zavolá při vytvoření objektu, `self` je objekt, se kterým se pracuje. Každý má vlastní rychlost."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zapouzdření"
+      },
+      {
+       "type": "paragraph",
+       "text": "Objekt si svá data hlídá sám. Zvenku voláš metody a ty nepustí dál nesmysl. V Pythonu se vnitřní data značí podtržítkem na začátku."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "class Ucet:\n    def __init__(self):\n        self._zustatek = 0\n\n    def vloz(self, castka):\n        if castka <= 0:\n            raise ValueError(\"Vklad musí být kladný\")\n        self._zustatek += castka\n\n    def zustatek(self):\n        return self._zustatek\n\nu = Ucet()\nu.vloz(500)\ntry:\n    u.vloz(-100)\nexcept ValueError as e:\n    print(\"Odmítnuto:\", e)\nprint(u.zustatek())",
+       "output": "Odmítnuto: Vklad musí být kladný\n500"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dědičnost"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nová třída může převzít vše z existující a něco přidat nebo změnit. Použij ji jen tam, kde sedí věta „je druhem“: pes **je** zvíře."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "class Zvire:\n    def __init__(self, jmeno):\n        self.jmeno = jmeno\n    def predstav(self):\n        return \"Jsem \" + self.jmeno\n\nclass Pes(Zvire):\n    def aport(self):\n        return self.jmeno + \" nese klacek\"\n\np = Pes(\"Rek\")\nprint(p.predstav())\nprint(p.aport())",
+       "output": "Jsem Rek\nRek nese klacek"
+      },
+      {
+       "type": "paragraph",
+       "text": "Auto **má** motor, ale není druhem motoru. Takový vztah se řeší **skládáním**: auto má motor jako atribut. Ve většině případů je to lepší volba."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-16-ex-01",
+       "title": "Teploměr",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Napiš třídu `Termostat`. Začíná na 20 °C. Metoda `nastav(t)` přijme jen hodnoty od 5 do 30 včetně, jinak vyhodí `ValueError` a teplotu nezmění. Metoda `teplota()` vrátí aktuální hodnotu.",
+       "xp": 15,
+       "hint": "Nejdřív kontrola s `raise ValueError(...)`, teprve pak uložení do `self._t`.",
+       "starter": "class Termostat:\n    def __init__(self):\n        self._t = 20",
+       "modelSolution": "class Termostat:\n    def __init__(self):\n        self._t = 20\n\n    def nastav(self, t):\n        if t < 5 or t > 30:\n            raise ValueError(\"Teplota mimo rozsah\")\n        self._t = t\n\n    def teplota(self):\n        return self._t",
+       "tests": [
+        {
+         "name": "Začíná na 20 a jde nastavit",
+         "code": "t = Termostat(); assert t.teplota() == 20\nt.nastav(23); assert t.teplota() == 23"
+        },
+        {
+         "name": "Krajní hodnoty projdou",
+         "code": "t = Termostat(); t.nastav(5); t.nastav(30); assert t.teplota() == 30"
+        },
+        {
+         "name": "Nesmysl odmítne a teplotu nezmění",
+         "code": "t = Termostat()\nfor x in (4, 31):\n    try: t.nastav(x)\n    except ValueError: pass\n    else: raise AssertionError(f\"Hodnota {x} měla vyhodit ValueError.\")\nassert t.teplota() == 20"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-16-ex-02",
+       "title": "Zaměstnanci",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Třída `Zamestnanec(jmeno, plat)` má metodu `rocne()`, která vrátí dvanáct platů. Napiš třídu `Vedouci`, která od ní dědí, má navíc parametr `bonus` a její `rocne()` bonus přičte.",
+       "xp": 20,
+       "hint": "V `__init__` zavolej `super().__init__(jmeno, plat)`. V metodě `rocne` použij `super().rocne() + self.bonus`.",
+       "starter": "class Zamestnanec:\n    def __init__(self, jmeno, plat):\n        self.jmeno = jmeno\n        self.plat = plat\n\n    def rocne(self):\n        return self.plat * 12",
+       "modelSolution": "class Zamestnanec:\n    def __init__(self, jmeno, plat):\n        self.jmeno = jmeno\n        self.plat = plat\n\n    def rocne(self):\n        return self.plat * 12\n\nclass Vedouci(Zamestnanec):\n    def __init__(self, jmeno, plat, bonus):\n        super().__init__(jmeno, plat)\n        self.bonus = bonus\n\n    def rocne(self):\n        return super().rocne() + self.bonus",
+       "tests": [
+        {
+         "name": "Vedoucí je druh zaměstnance",
+         "code": "assert issubclass(Vedouci, Zamestnanec)"
+        },
+        {
+         "name": "K roční mzdě přičte bonus",
+         "code": "v = Vedouci(\"Eva\", 1000, 500)\nassert v.rocne() == 12500 and v.jmeno == \"Eva\""
+        },
+        {
+         "name": "Běžný zaměstnanec se nezměnil",
+         "code": "assert Zamestnanec(\"Jan\", 1000).rocne() == 12000"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-16-q-1",
+       "question": "Jaký je rozdíl mezi třídou a objektem?",
+       "options": [
+        "Třída je plán, objekt konkrétní věc podle něj",
+        "Objekt obsahuje víc tříd",
+        "Žádný"
+       ],
+       "explanation": "Z jedné třídy vytvoříš libovolně objektů.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-16-q-2",
+       "question": "K čemu je zapouzdření?",
+       "options": [
+        "Zmenší program",
+        "Zrychlí metody",
+        "Chrání data objektu před neplatnou změnou"
+       ],
+       "explanation": "Data se mění jen přes metody, které je zkontrolují.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-16-q-3",
+       "question": "Který vztah se hodí na dědičnost?",
+       "options": [
+        "Pes a zvíře",
+        "Knihovna a kniha",
+        "Auto a motor"
+       ],
+       "explanation": "Pes je druh zvířete. Zbylé dvojice jsou vztah „má“, tedy skládání.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 18
+    },
+    {
+     "id": "zaklady-lesson-17",
+     "slug": "zaklady-17-polymorfismus",
+     "title": "Polymorfismus",
+     "description": "Jednotné rozhraní, různé implementace",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Stiskneš tlačítko „play“ na rádiu, telefonu i konzoli. Pokaždé se uvnitř děje něco jiného, ale ovládání je stejné. V programování se tomu říká **polymorfismus**: jedno rozhraní, různé implementace."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "class Pes:\n    def zvuk(self):\n        return \"haf\"\n\nclass Kocka:\n    def zvuk(self):\n        return \"mňau\"\n\nfor zvire in [Pes(), Kocka()]:\n    print(zvire.zvuk())",
+       "output": "haf\nmňau"
+      },
+      {
+       "type": "paragraph",
+       "text": "Smyčka netuší, s jakým zvířetem pracuje. Stačí jí, že má metodu `zvuk`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proč je to užitečné"
+      },
+      {
+       "type": "paragraph",
+       "text": "Bez polymorfismu by kód byl plný podmínek na typ. Každý nový tvar by znamenal upravit všechna taková místa."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "import math\n\nclass Ctverec:\n    def __init__(self, a):\n        self.a = a\n    def obsah(self):\n        return self.a ** 2\n\nclass Kruh:\n    def __init__(self, r):\n        self.r = r\n    def obsah(self):\n        return math.pi * self.r ** 2\n\ntvary = [Ctverec(3), Kruh(1)]\nprint(round(sum(t.obsah() for t in tvary), 2))",
+       "output": "12.14"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přidáš trojúhelník s metodou `obsah` a řádek se součtem se nezmění."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rozhraní"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dohodě „kdo má tyhle metody, ten se dá použít“ se říká **rozhraní**. Java nebo C# ho zapisují klíčovým slovem `interface` a překladač ho hlídá. Python se ptá až za běhu: když to kváká jako kachna, bere to jako kachnu."
+      },
+      {
+       "type": "paragraph",
+       "text": "Dohodu jde zapsat i v Pythonu pomocí abstraktní třídy. Kdo metodu nedodá, toho objekt nevytvoříš."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "from abc import ABC, abstractmethod\n\nclass Platba(ABC):\n    @abstractmethod\n    def zaplat(self, kc): ...\n\nclass Karta(Platba):\n    def zaplat(self, kc):\n        return f\"kartou {kc} Kč\"\n\nclass Rozbita(Platba):\n    pass\n\nprint(Karta().zaplat(100))\ntry:\n    Rozbita()\nexcept TypeError:\n    print(\"Rozbita nemá metodu zaplat\")",
+       "output": "kartou 100 Kč\nRozbita nemá metodu zaplat"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-17-ex-01",
+       "title": "Upozornění",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Funkce `posli_vsem(kanaly, zprava)` je hotová a nesmíš ji měnit. Napiš třídy `Email` a `Sms` s metodou `posli(zprava)`. `Email` vrátí `\"E-mail: …\"`, `Sms` vrátí `\"SMS: …\"` a zprávu zkrátí na prvních 10 znaků.",
+       "xp": 15,
+       "hint": "Obě třídy mají metodu stejného jména. Zkrácení textu: `zprava[:10]`.",
+       "starter": "def posli_vsem(kanaly, zprava):\n    return [k.posli(zprava) for k in kanaly]",
+       "modelSolution": "def posli_vsem(kanaly, zprava):\n    return [k.posli(zprava) for k in kanaly]\n\nclass Email:\n    def posli(self, zprava):\n        return \"E-mail: \" + zprava\n\nclass Sms:\n    def posli(self, zprava):\n        return \"SMS: \" + zprava[:10]",
+       "tests": [
+        {
+         "name": "E-mail pošle celou zprávu",
+         "code": "assert posli_vsem([Email()], \"Zítra není škola\") == [\"E-mail: Zítra není škola\"]"
+        },
+        {
+         "name": "SMS ji zkrátí na 10 znaků",
+         "code": "assert posli_vsem([Sms()], \"Zítra není škola\") == [\"SMS: Zítra není\"], posli_vsem([Sms()], \"Zítra není škola\")"
+        },
+        {
+         "name": "Funguje i s kanálem, který neznáš",
+         "code": "class _K:\n    def posli(self, z): return \"K\"\nassert posli_vsem([_K(), Sms()], \"a\") == [\"K\", \"SMS: a\"]"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-17-ex-02",
+       "title": "Pryč s podmínkami",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Funkce `cena(typ, km)` rozhoduje podle textu. Nahraď ji třídami `Autobus` (2 Kč za km), `Taxi` (40 Kč plus 30 Kč za km) a `Kolo` (zdarma), každou s metodou `cena(km)`.",
+       "xp": 15,
+       "hint": "Každá větev podmínky se stane jednou třídou s jedinou metodou.",
+       "starter": "def cena(typ, km):\n    if typ == \"autobus\":\n        return 2 * km\n    elif typ == \"taxi\":\n        return 40 + 30 * km\n    else:\n        return 0",
+       "modelSolution": "class Autobus:\n    def cena(self, km):\n        return 2 * km\n\nclass Taxi:\n    def cena(self, km):\n        return 40 + 30 * km\n\nclass Kolo:\n    def cena(self, km):\n        return 0",
+       "tests": [
+        {
+         "name": "Ceny na 10 km",
+         "code": "assert [d.cena(10) for d in (Autobus(), Taxi(), Kolo())] == [20, 340, 0]"
+        },
+        {
+         "name": "Podmínky zmizely",
+         "code": "assert \"elif\" not in kod and \"typ ==\" not in kod"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-17-q-1",
+       "question": "Co je polymorfismus?",
+       "options": [
+        "Jedna třída má víc jmen",
+        "Různé objekty reagují na stejné volání po svém",
+        "Objekt mění svou třídu"
+       ],
+       "explanation": "Volající kód nemusí vědět, s čím přesně pracuje.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-17-q-2",
+       "question": "Co přináší přidání nového tvaru s metodou `obsah`?",
+       "options": [
+        "Musí se upravit všechny podmínky",
+        "Program se zpomalí",
+        "Stávající kód se nemusí měnit"
+       ],
+       "explanation": "Tohle je hlavní praktický důvod, proč polymorfismus používat.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-17-q-3",
+       "question": "Co je rozhraní?",
+       "options": [
+        "Základní třída všech objektů",
+        "Dohoda, které metody objekt nabízí",
+        "Vzhled aplikace"
+       ],
+       "explanation": "Kdo dohodu splní, může být použit místo jiného.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "zaklady-lesson-18",
+     "slug": "zaklady-18-clean-code",
+     "title": "Clean code",
+     "description": "Pojmenování, funkce, formátování, KISS",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Kód jednou napíšeš a mnohokrát čteš. Nejčastějším čtenářem budeš ty za půl roku, kdy už nebudeš vědět, co jsi tím myslel."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jména"
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "# nejasné\ndef f(l, x):\n    return [i for i in l if i[1] >= x]\n\n# jasné\ndef zaci_s_body(zaci, minimum):\n    return [zak for zak in zaci if zak[1] >= minimum]\n\nprint(zaci_s_body([(\"Eva\", 80), (\"Jan\", 40)], 50))",
+       "output": "[('Eva', 80)]"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "proměnná je podstatné jméno: `pocet_zaku`",
+        "funkce je sloveso: `uloz_fotku`",
+        "pravdivostní hodnota je otázka: `je_prazdny`, `ma_slevu`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Malé funkce, málo zanoření"
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce má dělat jednu věc. Neplatné případy vyřiď hned na začátku a zbytek nemusíš odsazovat."
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def sleva(zakaznik):\n    if zakaznik is None:\n        return 0\n    if not zakaznik[\"aktivni\"]:\n        return 0\n    return 10 if zakaznik[\"nakupu\"] > 5 else 5\n\nprint(sleva({\"aktivni\": True, \"nakupu\": 8}), sleva(None))",
+       "output": "10 0"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čísla potřebují jméno"
+      },
+      {
+       "type": "paragraph",
+       "text": "Co znamená `86400`? Pojmenuj ho: `SEKUND_ZA_DEN = 24 * 60 * 60`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zásady"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**KISS**: nejjednodušší řešení, které funguje, je nejlepší.",
+        "**DRY**: neopakuj se. Stejná logika má být na jednom místě.",
+        "**YAGNI**: nepiš nic do zásoby. Většinou to nikdy nebudeš potřebovat."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Komentář má vysvětlit **proč**, ne **co**. Co se děje, má být vidět z kódu."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Formátování nech na nástroji, v Pythonu například na programu Ruff nebo Black. Ušetří to spoustu zbytečných dohadů."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-18-ex-01",
+       "title": "Uklid funkci",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Funkce `f` počítá správně, ale nedá se číst. Přepiš ji jako `cena_objednavky(kusu, cena_za_kus, clen)` se stejným výsledkem. Vnoření nahraď brzkým `return` a sazby pojmenuj konstantami `SLEVA_CLEN` a `DOPRAVA`.",
+       "xp": 10,
+       "hint": "Nejdřív vyřiď `kusu <= 0`. Pak spočítej cenu, odečti slevu členům a přičti dopravu.",
+       "starter": "def f(a, b, c):\n    if a > 0:\n        if c:\n            return a * b - a * b * 0.1 + 99\n        else:\n            return a * b + 99\n    else:\n        return 0",
+       "modelSolution": "SLEVA_CLEN = 0.1\nDOPRAVA = 99\n\ndef cena_objednavky(kusu, cena_za_kus, clen):\n    if kusu <= 0:\n        return 0\n    cena = kusu * cena_za_kus\n    if clen:\n        cena -= cena * SLEVA_CLEN\n    return cena + DOPRAVA",
+       "tests": [
+        {
+         "name": "Počítá stejně jako původní funkce",
+         "code": "assert cena_objednavky(2, 100, False) == 299 and cena_objednavky(2, 100, True) == 279 and cena_objednavky(0, 100, True) == 0"
+        },
+        {
+         "name": "Sazby mají jména",
+         "code": "assert SLEVA_CLEN == 0.1 and DOPRAVA == 99 and kod.count(\"99\") == 1"
+        },
+        {
+         "name": "Podmínky nejsou vnořené",
+         "code": "assert \"else\" not in kod, \"Místo else použij brzký return.\""
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-18-ex-02",
+       "title": "Neopakuj se",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Tři skoro stejné funkce nahraď jedinou `pozdrav(jmeno, cast_dne)`, která vrátí například `Dobré ráno, Eva!`. Podporuj části dne `ráno`, `den` a `večer`.",
+       "xp": 15,
+       "hint": "Začátky pozdravů dej do slovníku podle části dne. Pozor na „Dobrý den“ a „Dobrý večer“.",
+       "starter": "def pozdrav_rano(jmeno):\n    return \"Dobré ráno, \" + jmeno + \"!\"\n\ndef pozdrav_den(jmeno):\n    return \"Dobrý den, \" + jmeno + \"!\"\n\ndef pozdrav_vecer(jmeno):\n    return \"Dobrý večer, \" + jmeno + \"!\"",
+       "modelSolution": "POZDRAVY = {\"ráno\": \"Dobré ráno\", \"den\": \"Dobrý den\", \"večer\": \"Dobrý večer\"}\n\ndef pozdrav(jmeno, cast_dne):\n    return f\"{POZDRAVY[cast_dne]}, {jmeno}!\"",
+       "tests": [
+        {
+         "name": "Všechny tři pozdravy",
+         "code": "assert pozdrav(\"Eva\", \"ráno\") == \"Dobré ráno, Eva!\"\nassert pozdrav(\"Eva\", \"den\") == \"Dobrý den, Eva!\" and pozdrav(\"Jan\", \"večer\") == \"Dobrý večer, Jan!\""
+        },
+        {
+         "name": "Zbyla jediná funkce",
+         "code": "assert kod.count(\"def \") == 1"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-18-q-1",
+       "question": "Co má vysvětlovat komentář?",
+       "options": [
+        "Kdo ho napsal",
+        "Proč je kód napsaný právě takhle",
+        "Co dělá každý řádek"
+       ],
+       "explanation": "Co se děje, má být jasné z kódu a jmen.",
+       "correctIndex": 1
+      },
+      {
+       "id": "zaklady-lesson-18-q-2",
+       "question": "Co říká zásada YAGNI?",
+       "options": [
+        "Nepiš, co teď nepotřebuješ",
+        "Piš vždy nejkratší kód",
+        "Vždy vytvoř třídu"
+       ],
+       "explanation": "Kód do zásoby musíš udržovat, i když ho nikdo nepoužívá.",
+       "correctIndex": 0
+      },
+      {
+       "id": "zaklady-lesson-18-q-3",
+       "question": "Které jméno sedí na pravdivostní hodnotu?",
+       "options": [
+        "`slevy`",
+        "`spocitej_slevu`",
+        "`ma_slevu`"
+       ],
+       "explanation": "Čte se jako otázka, na kterou je odpověď ano nebo ne.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "zaklady-lesson-19",
+     "slug": "zaklady-19-debugging",
+     "title": "Debugging",
+     "description": "Strategie hledání chyb, logování, breakpointy",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Chyby dělá každý, i lidé, kteří programují dvacet let. Rozdíl je v tom, jak rychle je najdou."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tři druhy chyb"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Syntaktická**: program se ani nespustí. Chybí závorka nebo dvojtečka.",
+        "**Běhová**: program spadne při práci. Dělení nulou, index mimo pole.",
+        "**Logická**: program běží, ale počítá špatně. Ta je nejhorší, protože o ní nic neřekne."
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čti chybovou hlášku"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "Traceback (most recent call last):\n  File \"ucet.py\", line 7, in <module>\n    print(prumer([]))\n  File \"ucet.py\", line 4, in prumer\n    return soucet / len(cisla)\nZeroDivisionError: division by zero"
+      },
+      {
+       "type": "paragraph",
+       "text": "Začni **posledním řádkem**: dělení nulou. O řádek výš je místo, kde to nastalo. Ještě výš je cesta, kudy se tam program dostal. Příčina je tady prázdný seznam na řádku 7."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "**Zopakuj** chybu a najdi nejmenší vstup, který ji vyvolá.",
+        "**Řekni si, co čekáš**, a porovnej to se skutečností.",
+        "**Půl prostor.** Ověř stav uprostřed programu. Je v pořádku? Chyba je v druhé půlce.",
+        "**Měň jednu věc** a po každé změně vyzkoušej.",
+        "Oprav příčinu a zkontroluj, jestli stejná chyba není i jinde."
+       ]
+      },
+      {
+       "type": "code",
+       "language": "python",
+       "code": "def prumer(cisla):\n    soucet = 0\n    for c in cisla:\n        soucet = c\n        print(\"ladění:\", c, soucet)\n    return soucet / len(cisla)\n\nprint(prumer([2, 4, 6]))",
+       "output": "ladění: 2 2\nladění: 4 4\nladění: 6 6\n2.0"
+      },
+      {
+       "type": "paragraph",
+       "text": "Výpis hned ukáže, že se `soucet` nesčítá, ale přepisuje."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Breakpoint"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vývojové prostředí umí program na zvoleném řádku zastavit. Prohlédneš si všechny proměnné a pokračuješ po jednom kroku. Zarážka se většinou nastavuje kliknutím vedle čísla řádku."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Zasekl ses? Vysvětli problém nahlas, klidně gumové kachničce. Při popisování často najdeš místo, kde se tvoje představa rozchází s kódem."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "zaklady-lesson-19-ex-01",
+       "title": "Oprav průměr",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Oprav funkci `prumer` z lekce. Pro prázdný seznam má vrátit 0.",
+       "xp": 15,
+       "hint": "Jsou tu dvě chyby: přepisování místo přičítání a dělení nulou.",
+       "starter": "def prumer(cisla):\n    soucet = 0\n    for c in cisla:\n        soucet = c\n    return soucet / len(cisla)",
+       "modelSolution": "def prumer(cisla):\n    if len(cisla) == 0:\n        return 0\n    soucet = 0\n    for c in cisla:\n        soucet = soucet + c\n    return soucet / len(cisla)",
+       "tests": [
+        {
+         "name": "Průměr 2, 4, 6 je 4",
+         "code": "assert prumer([2, 4, 6]) == 4, f\"Vyšlo {prumer([2, 4, 6])}.\""
+        },
+        {
+         "name": "Prázdný seznam vrátí 0",
+         "code": "assert prumer([]) == 0"
+        }
+       ]
+      },
+      {
+       "id": "zaklady-lesson-19-ex-02",
+       "title": "Chyba o jedna",
+       "type": "code",
+       "language": "python",
+       "run": "browser",
+       "task": "Funkce `odpocet(n)` má vrátit seznam od `n` do 1 a `je_prvocislo(n)` poznat prvočíslo. V každé je chyba na hranici. Najdi je a oprav.",
+       "xp": 15,
+       "hint": "Vyzkoušej malé vstupy: `odpocet(3)`, `je_prvocislo(9)`, `je_prvocislo(1)`. Horní mez `range` se nepočítá.",
+       "starter": "def odpocet(n):\n    vysledek = []\n    while n > 1:\n        vysledek.append(n)\n        n = n - 1\n    return vysledek\n\ndef je_prvocislo(n):\n    for d in range(2, int(n ** 0.5)):\n        if n % d == 0:\n            return False\n    return True",
+       "modelSolution": "def odpocet(n):\n    vysledek = []\n    while n >= 1:\n        vysledek.append(n)\n        n = n - 1\n    return vysledek\n\ndef je_prvocislo(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n ** 0.5) + 1):\n        if n % d == 0:\n            return False\n    return True",
+       "tests": [
+        {
+         "name": "Odpočet končí jedničkou",
+         "code": "assert odpocet(3) == [3, 2, 1], odpocet(3)"
+        },
+        {
+         "name": "9 ani 4 nejsou prvočísla",
+         "code": "assert not je_prvocislo(9) and not je_prvocislo(4)"
+        },
+        {
+         "name": "1 a 0 nejsou prvočísla",
+         "code": "assert not je_prvocislo(1) and not je_prvocislo(0)"
+        },
+        {
+         "name": "Skutečná prvočísla pozná",
+         "code": "assert [n for n in range(20) if je_prvocislo(n)] == [2, 3, 5, 7, 11, 13, 17, 19]"
+        }
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "zaklady-lesson-19-q-1",
+       "question": "Která chyba se hledá nejhůř?",
+       "options": [
+        "Syntaktická",
+        "Běhová",
+        "Logická"
+       ],
+       "explanation": "Program neohlásí nic, jen dává špatný výsledek.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-19-q-2",
+       "question": "Kterým řádkem chybové hlášky začít?",
+       "options": [
+        "Nejdelším",
+        "Prvním",
+        "Posledním"
+       ],
+       "explanation": "Obsahuje druh chyby a její popis.",
+       "correctIndex": 2
+      },
+      {
+       "id": "zaklady-lesson-19-q-3",
+       "question": "Proč při hledání chyby měnit jen jednu věc?",
+       "options": [
+        "Víc změn najednou počítač nezvládne",
+        "Jinak nepoznáš, která změna pomohla",
+        "Šetří to paměť"
+       ],
+       "explanation": "Když změníš pět věcí, můžeš zároveň jednu chybu opravit a druhou přidat.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 15
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,100 @@
+{
+ "id": "prog-swift",
+ "slug": "swift",
+ "title": "Swift",
+ "description": "Apple jazyk pro iOS, macOS a server-side vývoj s SwiftUI a async/await.",
+ "longDescription": "Swift má čistou syntaxi, je type-safe a nabízí moderní koncepty.",
+ "category": "programovani",
+ "color": "#f05138",
+ "icon": "Apple",
+ "difficulty": "advanced",
+ "totalXP": 405,
+ "totalLessons": 12,
+ "language": "Swift",
+ "lessons": [
+  {
+   "id": "swift-lesson-01",
+   "slug": "swift-01-úvod-do-swiftu",
+   "title": "Úvod do Swiftu",
+   "description": "Playground, první program, REPL",
+   "xp": 20
+  },
+  {
+   "id": "swift-lesson-02",
+   "slug": "swift-02-konstanty-a-proměnné",
+   "title": "Konstanty a proměnné",
+   "description": "let/var, typy, type inference, tuple",
+   "xp": 20
+  },
+  {
+   "id": "swift-lesson-03",
+   "slug": "swift-03-optionals",
+   "title": "Optionals",
+   "description": "?, !, ??, optional binding, guard",
+   "xp": 25
+  },
+  {
+   "id": "swift-lesson-04",
+   "slug": "swift-04-kolekce",
+   "title": "Kolekce",
+   "description": "Array, Dictionary, Set, metody",
+   "xp": 25
+  },
+  {
+   "id": "swift-lesson-05",
+   "slug": "swift-05-řízení-toku",
+   "title": "Řízení toku",
+   "description": "if/let, guard, switch, for, while",
+   "xp": 25
+  },
+  {
+   "id": "swift-lesson-06",
+   "slug": "swift-06-funkce-a-closures",
+   "title": "Funkce a closures",
+   "description": "@escaping, trailing closure, shorthand",
+   "xp": 30
+  },
+  {
+   "id": "swift-lesson-07",
+   "slug": "swift-07-struct-vs-class",
+   "title": "Struct vs Class",
+   "description": "Value vs reference, mutating, init",
+   "xp": 30
+  },
+  {
+   "id": "swift-lesson-08",
+   "slug": "swift-08-protocols",
+   "title": "Protocols",
+   "description": "Protocol-oriented, extensions, composition",
+   "xp": 30
+  },
+  {
+   "id": "swift-lesson-09",
+   "slug": "swift-09-oop-v-swiftu",
+   "title": "OOP v Swiftu",
+   "description": "Inheritance, override, convenience init",
+   "xp": 30
+  },
+  {
+   "id": "swift-lesson-10",
+   "slug": "swift-10-error-handling",
+   "title": "Error handling",
+   "description": "throws, do/catch, Result type",
+   "xp": 30
+  },
+  {
+   "id": "swift-lesson-11",
+   "slug": "swift-11-swiftui-základy",
+   "title": "SwiftUI základy",
+   "description": "View, @State, @Binding, List, Navigation",
+   "xp": 40
+  },
+  {
+   "id": "swift-lesson-12",
+   "slug": "swift-12-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Weather app",
+   "xp": 100
+  }
+ ]
+}

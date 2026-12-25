@@ -1,1336 +1,1844 @@
 {
-  "id": "prog-cpp",
-  "slug": "cpp",
-  "title": "C++",
-  "description": "Výkonný systémový jazyk — smart pointers, templates, STL a herní engine základy.",
-  "longDescription": "C++ je jazyk, kde máš plnou kontrolu nad hardwarem.",
-  "category": "programovani",
-  "color": "#00599c",
-  "icon": "Cpu",
-  "difficulty": "expert",
-  "totalXP": 500,
-  "totalLessons": 13,
-  "language": "C++",
-  "chapters": [
+ "id": "prog-cpp",
+ "slug": "cpp",
+ "title": "C++",
+ "description": "Výkonný systémový jazyk — smart pointers, templates, STL a herní engine základy.",
+ "longDescription": "C++ je jazyk, kde máš plnou kontrolu nad hardwarem.",
+ "category": "programovani",
+ "color": "#00599c",
+ "icon": "Cpu",
+ "difficulty": "expert",
+ "totalXP": 500,
+ "totalLessons": 13,
+ "language": "C++",
+ "chapters": [
+  {
+   "id": "cpp-ch1",
+   "slug": "cpp-kapitola-1",
+   "title": "Základy",
+   "lessons": [
     {
-      "id": "cpp-ch1",
-      "slug": "cpp-kurz",
-      "title": "Kompletní kurz C++",
-      "lessons": [
-        {
-          "id": "cpp-lesson-01",
-          "slug": "cpp-01-úvod-do-c",
-          "title": "Úvod do C++",
-          "description": "Kompilace, hello world, namespace, I/O",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do C++"
-            },
-            {
-              "type": "paragraph",
-              "text": "Kompilace, hello world, namespace, I/O"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do C++'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Úvod do C++\n# Zde bude váš kód...\nprint('Začínáme s Úvod do C++!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do C++",
-              "type": "code",
-              "task": "Program pro výpočet obvodu a obsahu kruhu.",
-              "description": "C++ dává plnou kontrolu nad hardwarem.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do C++\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do C++'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do c++.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do C++' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-02",
-          "slug": "cpp-02-proměnné-a-typy",
-          "title": "Proměnné a typy",
-          "description": "Primitives, auto, const, constexpr, references",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proměnné a typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Primitives, auto, const, constexpr, references"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proměnné a typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Proměnné a typy\n# Zde bude váš kód...\nprint('Začínáme s Proměnné a typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-02-ex-01",
-              "title": "Cvičení: Proměnné a typy",
-              "type": "code",
-              "task": "Konstantní reference a constexpr funkce.",
-              "description": "Typy v C++ jsou striktní a výkonné.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proměnné a typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proměnné a typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proměnné a typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proměnné a typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-03",
-          "slug": "cpp-03-pointery-základy",
-          "title": "Pointery základy",
-          "description": "Raw pointers, adresování, dereference",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Pointery základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Raw pointers, adresování, dereference"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Pointery základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Pointery základy\n# Zde bude váš kód...\nprint('Začínáme s Pointery základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-03-ex-01",
-              "title": "Cvičení: Pointery základy",
-              "type": "code",
-              "task": "Swap dvou čísel pomocí pointerů.",
-              "description": "Pointery umožňují přímou manipulaci s pamětí.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Pointery základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Pointery základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti pointery základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Pointery základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-04",
-          "slug": "cpp-04-pole-a-řetězce",
-          "title": "Pole a řetězce",
-          "description": "C-style arrays, std::string, std::array",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Pole a řetězce"
-            },
-            {
-              "type": "paragraph",
-              "text": "C-style arrays, std::string, std::array"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Pole a řetězce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Pole a řetězce\n# Zde bude váš kód...\nprint('Začínáme s Pole a řetězce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-04-ex-01",
-              "title": "Cvičení: Pole a řetězce",
-              "type": "code",
-              "task": "Implementace vlastního string tokenizeru.",
-              "description": "Pole a řetězce jsou základní struktury.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Pole a řetězce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Pole a řetězce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti pole a řetězce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Pole a řetězce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-05",
-          "slug": "cpp-05-oop-třídy",
-          "title": "OOP — třídy",
-          "description": "class, public/private, constructor, destructor",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — třídy"
-            },
-            {
-              "type": "paragraph",
-              "text": "class, public/private, constructor, destructor"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — třídy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: OOP — třídy\n# Zde bude váš kód...\nprint('Začínáme s OOP — třídy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-05-ex-01",
-              "title": "Cvičení: OOP — třídy",
-              "type": "code",
-              "task": "Třída Matrix s konstruktory a destruktorem.",
-              "description": "Třídy v C++ kombinují data a chování.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — třídy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — třídy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — třídy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — třídy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-06",
-          "slug": "cpp-06-oop-pokročilé",
-          "title": "OOP — pokročilé",
-          "description": "Copy constructor, operator overloading",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — pokročilé"
-            },
-            {
-              "type": "paragraph",
-              "text": "Copy constructor, operator overloading"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — pokročilé'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: OOP — pokročilé\n# Zde bude váš kód...\nprint('Začínáme s OOP — pokročilé!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-06-ex-01",
-              "title": "Cvičení: OOP — pokročilé",
-              "type": "code",
-              "task": "Vektorová třída s plným operator overloadingem.",
-              "description": "Pokročilé OOP umožňuje přetížení operátorů.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — pokročilé\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — pokročilé'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — pokročilé.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — pokročilé' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-07",
-          "slug": "cpp-07-dědičnost-a-polymorfismus",
-          "title": "Dědičnost a polymorfismus",
-          "description": "virtual, override, pure virtual, vtable",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Dědičnost a polymorfismus"
-            },
-            {
-              "type": "paragraph",
-              "text": "virtual, override, pure virtual, vtable"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Dědičnost a polymorfismus'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Dědičnost a polymorfismus\n# Zde bude váš kód...\nprint('Začínáme s Dědičnost a polymorfismus!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-07-ex-01",
-              "title": "Cvičení: Dědičnost a polymorfismus",
-              "type": "code",
-              "task": "Systém tvarů s polymorfním vykreslením.",
-              "description": "Polymorfismus je klíčový pro OOP.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Dědičnost a polymorfismus\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Dědičnost a polymorfismus'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti dědičnost a polymorfismus.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Dědičnost a polymorfismus' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-08",
-          "slug": "cpp-08-šablony-templates",
-          "title": "Šablony (templates)",
-          "description": "Function templates, class templates, SFINAE",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Šablony (templates)"
-            },
-            {
-              "type": "paragraph",
-              "text": "Function templates, class templates, SFINAE"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Šablony (templates)'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 45 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Šablony (templates)\n# Zde bude váš kód...\nprint('Začínáme s Šablony (templates)!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-08-ex-01",
-              "title": "Cvičení: Šablony (templates)",
-              "type": "code",
-              "task": "Generic stack a queue pomocí template.",
-              "description": "Šablony umožňují generické programování.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Šablony (templates)\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 45,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Šablony (templates)'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti šablony (templates).",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Šablony (templates)' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 45,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-09",
-          "slug": "cpp-09-stl-kontejnery",
-          "title": "STL kontejnery",
-          "description": "vector, map, set, stack, queue, priority_queue",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "STL kontejnery"
-            },
-            {
-              "type": "paragraph",
-              "text": "vector, map, set, stack, queue, priority_queue"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'STL kontejnery'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: STL kontejnery\n# Zde bude váš kód...\nprint('Začínáme s STL kontejnery!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-09-ex-01",
-              "title": "Cvičení: STL kontejnery",
-              "type": "code",
-              "task": "Analýza textu pomocí STL.",
-              "description": "STL je standardní knihovna C++.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: STL kontejnery\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'STL kontejnery'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti stl kontejnery.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'STL kontejnery' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-10",
-          "slug": "cpp-10-stl-algoritmy",
-          "title": "STL algoritmy",
-          "description": "sort, find, binary_search, transform",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "STL algoritmy"
-            },
-            {
-              "type": "paragraph",
-              "text": "sort, find, binary_search, transform"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'STL algoritmy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: STL algoritmy\n# Zde bude váš kód...\nprint('Začínáme s STL algoritmy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-10-ex-01",
-              "title": "Cvičení: STL algoritmy",
-              "type": "code",
-              "task": "Data processing pipeline s STL.",
-              "description": "STL algoritmy zjednodušují zpracování dat.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: STL algoritmy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'STL algoritmy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti stl algoritmy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'STL algoritmy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-11",
-          "slug": "cpp-11-smart-pointers",
-          "title": "Smart pointers",
-          "description": "unique_ptr, shared_ptr, weak_ptr, RAII",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Smart pointers"
-            },
-            {
-              "type": "paragraph",
-              "text": "unique_ptr, shared_ptr, weak_ptr, RAII"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Smart pointers'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Smart pointers\n# Zde bude váš kód...\nprint('Začínáme s Smart pointers!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-11-ex-01",
-              "title": "Cvičení: Smart pointers",
-              "type": "code",
-              "task": "Resource manager s unique_ptr.",
-              "description": "Smart pointers automaticky spravují paměť.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Smart pointers\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Smart pointers'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti smart pointers.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Smart pointers' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-12",
-          "slug": "cpp-12-move-sémantika",
-          "title": "Move sémantika",
-          "description": "Rvalue references, move constructor, std::move",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Move sémantika"
-            },
-            {
-              "type": "paragraph",
-              "text": "Rvalue references, move constructor, std::move"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Move sémantika'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Move sémantika\n# Zde bude váš kód...\nprint('Začínáme s Move sémantika!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-12-ex-01",
-              "title": "Cvičení: Move sémantika",
-              "type": "code",
-              "task": "Optimalizace string bufferu.",
-              "description": "Move sémantika zvyšuje výkon.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Move sémantika\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Move sémantika'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti move sémantika.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Move sémantika' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "cpp-lesson-13",
-          "slug": "cpp-13-malý-projekt",
-          "title": "Malý projekt",
-          "description": "Textový RPG engine",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "Textový RPG engine"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "c++",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "cpp-lesson-13-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Engine s inventory, combat, save/load.",
-              "description": "Projekt integruje všechny C++ dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-cpp-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "cpp-lesson-01",
+     "slug": "cpp-01-úvod-do-c",
+     "title": "Úvod do C++",
+     "description": "Kompilace, hello world, namespace, I/O",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "C++ je rychlý jazyk s plnou kontrolou nad pamětí. Píšou se v něm hry, prohlížeče, operační systémy a programy pro mikročipy. Za rychlost platíš větší odpovědností."
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Ahoj, světe!\" << std::endl;\n    std::cout << \"3 + 4 = \" << 3 + 4 << \"\\n\";\n    return 0;\n}",
+       "output": "Ahoj, světe!\n3 + 4 = 7"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`#include <iostream>` připojí knihovnu pro vstup a výstup",
+        "program začíná funkcí `main`",
+        "`std::cout <<` vypisuje, hodnoty řetězíš za sebe",
+        "`\"\\n\"` nebo `std::endl` přejde na nový řádek",
+        "`return 0` znamená „skončil jsem v pořádku“"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Překlad"
+      },
+      {
+       "type": "paragraph",
+       "text": "C++ se překládá přímo do strojového kódu:"
+      },
+      {
+       "type": "code",
+       "language": "bash",
+       "code": "g++ -std=c++20 -Wall -Wextra main.cpp -o program\n./program"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přepínače `-Wall -Wextra` zapnou varování. Měj je vždy, najdou spoustu chyb za tebe. Na Windows použij Visual Studio Community nebo MSYS2, na Macu `xcode-select --install`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jmenný prostor std"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vše ze standardní knihovny je v prostoru `std`. V návodech uvidíš `using namespace std;`, které předponu ušetří. V malých cvičeních nevadí, ve větších projektech způsobí střet názvů."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vstup"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::string jmeno;\nint vek;\nstd::cout << \"Jméno a věk:\\n\";\nstd::cin >> jmeno >> vek;\nstd::cout << jmeno << \" bude mít za rok \" << vek + 1 << \"\\n\";",
+       "output": "Jméno a věk:\nEva bude mít za rok 17"
+      },
+      {
+       "type": "paragraph",
+       "text": "`std::cin >>` čte po slovech. Celý řádek přečte `std::getline(std::cin, jmeno)`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Ukázky v dalších lekcích často vynechávají `#include` a `main`. Když si je zkoušíš, doplň je."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-01-ex-01",
+       "title": "První program",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Vypiš tři řádky: `Učím se C++`, `12 * 12 = 144` (výsledek spočítej) a `Hotovo`.",
+       "xp": 10,
+       "hint": "`std::cout << \"12 * 12 = \" << 12 * 12 << \"\\n\";`",
+       "starter": "#include <iostream>\n\nint main() {\n    std::cout << \"Učím se C++\\n\";\n}",
+       "modelSolution": "#include <iostream>\n\nint main() {\n    std::cout << \"Učím se C++\\n\";\n    std::cout << \"12 * 12 = \" << 12 * 12 << \"\\n\";\n    std::cout << \"Hotovo\\n\";\n}",
+       "expectedOutput": "Učím se C++\n12 * 12 = 144\nHotovo"
+      },
+      {
+       "id": "cpp-lesson-01-ex-02",
+       "title": "Přelož program",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který přeloží `hra.cpp` překladačem `g++` do programu `hra`. Zapni varování `-Wall`.",
+       "xp": 10,
+       "hint": "Výstupní soubor určuje `-o`.",
+       "modelSolution": "g++ -Wall hra.cpp -o hra",
+       "accept": [
+        "/g\\+\\+ (-std=c\\+\\+\\d\\d )?-Wall (-Wextra )?(hra\\.cpp -o hra|-o hra hra\\.cpp)/",
+        "/g\\+\\+ hra\\.cpp (-Wall -o hra|-o hra -Wall)/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-01-q-1",
+       "question": "Co znamená `return 0` v `main`?",
+       "options": [
+        "Program skončil v pořádku",
+        "Program vypíše nulu",
+        "Program začne znovu"
+       ],
+       "explanation": "Jiné číslo hlásí chybu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "cpp-lesson-01-q-2",
+       "question": "K čemu je `-Wall`?",
+       "options": [
+        "Zrychlí program",
+        "Přeloží všechny soubory",
+        "Zapne varování překladače"
+       ],
+       "explanation": "Zrychlení zapíná `-O2`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-01-q-3",
+       "question": "Co čte `std::cin >> text`?",
+       "options": [
+        "Jeden znak",
+        "Jedno slovo",
+        "Celý řádek"
+       ],
+       "explanation": "Celý řádek čte `std::getline`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "cpp-lesson-02",
+     "slug": "cpp-02-proměnné-a-typy",
+     "title": "Proměnné a typy",
+     "description": "Primitives, auto, const, constexpr, references",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "int vek = 16;\ndouble cena = 99.5;\nbool aktivni = true;\nchar znak = 'A';\nstd::string jmeno = \"Eva\";\nauto pocet = 42;\nstd::cout << vek << \" \" << cena << \" \" << std::boolalpha << aktivni << \" \"\n          << znak << \" \" << jmeno << \" \" << pocet << \"\\n\";",
+       "output": "16 99.5 true A Eva 42"
+      },
+      {
+       "type": "paragraph",
+       "text": "`auto` odvodí typ z hodnoty. `long long` pojme velká celá čísla, `unsigned` jen nezáporná."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Proměnná bez hodnoty, `int x;`, obsahuje **náhodný** obsah paměti. Vždy ji inicializuj, třeba `int x = 0;` nebo `int x{};`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dělení a převody"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::cout << 7 / 2 << \" \" << 7 / 2.0 << \" \" << 7 % 2 << \"\\n\";\nstd::cout << static_cast<int>(9.99) << \" \" << std::stoi(\"42\") + 1 << \" \" << std::to_string(5) + \"!\" << \"\\n\";",
+       "output": "3 3.5 1\n9 43 5!"
+      },
+      {
+       "type": "paragraph",
+       "text": "Dvě celá čísla dají celé číslo. Převod přes `static_cast<int>` desetinnou část uřízne."
+      },
+      {
+       "type": "paragraph",
+       "text": "Zápis ve složených závorkách `int x{3.7};` překladač odmítne, protože by se ztratila část hodnoty. `int x = 3.7;` ji zahodí potichu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "const a constexpr"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "const int maximum = 100;\nconstexpr int naDruhou(int x) { return x * x; }\nconstexpr int plocha = naDruhou(12);\n\nint main() {\n    std::cout << maximum << \" \" << plocha << \"\\n\";\n}",
+       "output": "100 144"
+      },
+      {
+       "type": "paragraph",
+       "text": "`const` hodnotu nejde změnit. `constexpr` se navíc spočítá už při překladu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Reference"
+      },
+      {
+       "type": "paragraph",
+       "text": "Reference je **druhé jméno** pro tutéž proměnnou:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "void zdvojnasob(int& x) { x *= 2; }\nvoid vypis(const std::string& s) { std::cout << s << \"\\n\"; }\n\nint main() {\n    int a = 5;\n    int& b = a;\n    b = 10;\n    zdvojnasob(a);\n    std::cout << a << \"\\n\";\n    vypis(\"bez kopírování\");\n}",
+       "output": "20\nbez kopírování"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`int&` funkce změní původní proměnnou",
+        "`const std::string&` nekopíruje, a přitom slíbí, že nic nezmění. Tak předávej větší data.",
+        "bez `&` dostane funkce kopii"
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-02-ex-01",
+       "title": "Převod teploty",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš funkci `naFahrenheita(double c)` a vypiš hodnoty pro 0, 21.5 a 100, každou na řádek. Vzorec: c * 9 / 5 + 32.",
+       "xp": 10,
+       "hint": "Díky `double c` se celá čísla cestou převedou.",
+       "starter": "#include <iostream>\n\nint main() {\n    for (double c : {0.0, 21.5, 100.0}) {\n        std::cout << c << \"\\n\";\n    }\n}",
+       "modelSolution": "#include <iostream>\n\ndouble naFahrenheita(double c) {\n    return c * 9 / 5 + 32;\n}\n\nint main() {\n    for (double c : {0.0, 21.5, 100.0}) {\n        std::cout << naFahrenheita(c) << \"\\n\";\n    }\n}",
+       "expectedOutput": "32\n70.7\n212"
+      },
+      {
+       "id": "cpp-lesson-02-ex-02",
+       "title": "Prohození",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš funkci `prohod`, která pomocí referencí vymění hodnoty dvou celých čísel. Nepoužívej `std::swap`.",
+       "xp": 10,
+       "hint": "Jednu hodnotu si odlož do pomocné proměnné.",
+       "starter": "#include <iostream>\n\nvoid prohod(int a, int b) {\n}\n\nint main() {\n    int x = 1, y = 2;\n    prohod(x, y);\n    std::cout << x << \" \" << y << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n\nvoid prohod(int& a, int& b) {\n    int pomocna = a;\n    a = b;\n    b = pomocna;\n}\n\nint main() {\n    int x = 1, y = 2;\n    prohod(x, y);\n    std::cout << x << \" \" << y << \"\\n\";\n}",
+       "expectedOutput": "2 1"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-02-q-1",
+       "question": "Jakou hodnotu má `int x;` uvnitř funkce?",
+       "options": [
+        "`null`",
+        "0",
+        "Náhodnou"
+       ],
+       "explanation": "Číst ji je chyba, vždy přiřaď počáteční hodnotu.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-02-q-2",
+       "question": "Proč předávat text jako `const std::string&`?",
+       "options": [
+        "Je to povinné",
+        "Nekopíruje se a funkce ho nezmění",
+        "Text se zmenší"
+       ],
+       "explanation": "Kopie dlouhého textu stojí čas i paměť.",
+       "correctIndex": 1
+      },
+      {
+       "id": "cpp-lesson-02-q-3",
+       "question": "Kolik je `9 / 2`?",
+       "options": [
+        "4.5",
+        "4",
+        "5"
+       ],
+       "explanation": "Stačí napsat `9 / 2.0` a výsledek bude desetinný.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "cpp-lesson-03",
+     "slug": "cpp-03-pointery-základy",
+     "title": "Pointery základy",
+     "description": "Raw pointers, adresování, dereference",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Každá proměnná leží v paměti na nějaké adrese. **Pointer** (ukazatel) je proměnná, která tu adresu drží."
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "int cislo = 42;\nint* p = &cislo;\n\nstd::cout << *p << \"\\n\";\n*p = 100;\nstd::cout << cislo << \"\\n\";\nstd::cout << (p == &cislo) << \"\\n\";",
+       "output": "42\n100\n1"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`&cislo` adresa proměnné",
+        "`int* p` ukazatel na `int`",
+        "`*p` hodnota na té adrese (dereference)"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Představ si papírek s adresou domu. `p` je papírek, `*p` je dům."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nikam neukazuje"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "int* p = nullptr;\nif (p != nullptr) {\n    std::cout << *p << \"\\n\";\n} else {\n    std::cout << \"nic\\n\";\n}",
+       "output": "nic"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Dereference `nullptr` program shodí (`Segmentation fault`). Ukazatel, který může být prázdný, vždy ověř."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pointer, nebo reference?"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "reference vždy na něco ukazuje a nejde přesměrovat",
+        "pointer může být prázdný a cíl jde změnit"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Když si můžeš vybrat, ber referenci."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dynamická paměť"
+      },
+      {
+       "type": "paragraph",
+       "text": "`new` vytvoří hodnotu, která přežije konec funkce. Musíš ji sám uvolnit:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "int* p = new int(7);\nstd::cout << *p << \"\\n\";\ndelete p;\np = nullptr;",
+       "output": "7"
+      },
+      {
+       "type": "paragraph",
+       "text": "Čtyři klasické chyby:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "zapomenuté `delete`: paměť uniká",
+        "dvojí `delete`: pád",
+        "použití po `delete` (visící ukazatel): cokoli",
+        "vrácení adresy místní proměnné: po konci funkce už neexistuje"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "V moderním C++ se `new` a `delete` skoro nepíše. Nahradily je kontejnery a chytré ukazatele, které uvolní paměť samy. Rozumět jim ale musíš."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Chyby v paměti najde překlad s `-fsanitize=address -g`. Program pak ohlásí přesné místo."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-03-ex-01",
+       "title": "Změna přes ukazatel",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš funkci `pridej(int* cil, int kolik)`, která hodnotu na adrese zvýší. Pro `nullptr` neudělá nic. Použij ji na proměnnou `body`.",
+       "xp": 15,
+       "hint": "`if (cil != nullptr) *cil += kolik;`",
+       "starter": "#include <iostream>\n\nvoid pridej(int* cil, int kolik) {\n}\n\nint main() {\n    int body = 10;\n    pridej(&body, 5);\n    pridej(nullptr, 5);\n    std::cout << body << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n\nvoid pridej(int* cil, int kolik) {\n    if (cil != nullptr) {\n        *cil += kolik;\n    }\n}\n\nint main() {\n    int body = 10;\n    pridej(&body, 5);\n    pridej(nullptr, 5);\n    std::cout << body << \"\\n\";\n}",
+       "expectedOutput": "15"
+      },
+      {
+       "id": "cpp-lesson-03-ex-02",
+       "title": "Hledání největšího",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš funkci `najvetsi(int* a, int* b)`, která vrátí **ukazatel** na větší z čísel. Přes něj větší číslo vynuluj a vypiš obě.",
+       "xp": 15,
+       "hint": "`return *a > *b ? a : b;` a potom `*najvetsi(&x, &y) = 0;`",
+       "starter": "#include <iostream>\n\nint main() {\n    int x = 8, y = 15;\n    std::cout << x << \" \" << y << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n\nint* najvetsi(int* a, int* b) {\n    return *a > *b ? a : b;\n}\n\nint main() {\n    int x = 8, y = 15;\n    *najvetsi(&x, &y) = 0;\n    std::cout << x << \" \" << y << \"\\n\";\n}",
+       "expectedOutput": "8 0"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-03-q-1",
+       "question": "Co je `&x`?",
+       "options": [
+        "Hodnota proměnné",
+        "Kopie proměnné",
+        "Adresa proměnné"
+       ],
+       "explanation": "Hodnotu na adrese vrátí hvězdička.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-03-q-2",
+       "question": "Co se stane při `*p`, když `p` je `nullptr`?",
+       "options": [
+        "Program nejspíš spadne",
+        "Nic",
+        "Vrátí nulu"
+       ],
+       "explanation": "Proto se před použitím ověřuje.",
+       "correctIndex": 0
+      },
+      {
+       "id": "cpp-lesson-03-q-3",
+       "question": "Co patří ke každému `new`?",
+       "options": [
+        "`return`",
+        "`delete`",
+        "`nullptr`"
+       ],
+       "explanation": "Chytré ukazatele ho zařídí za tebe.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "cpp-lesson-04",
+     "slug": "cpp-04-pole-a-řetězce",
+     "title": "Pole a řetězce",
+     "description": "C-style arrays, std::string, std::array",
+     "xp": 25,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Pole ze C"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "int znamky[4] = {2, 1, 3, 1};\nint soucet = 0;\nfor (int z : znamky) {\n    soucet += z;\n}\nstd::cout << soucet << \" \" << std::size(znamky) << \" \" << znamky[0] << \"\\n\";",
+       "output": "7 4 2"
+      },
+      {
+       "type": "paragraph",
+       "text": "Délka je pevná a známá při překladu. Čísluje se od nuly."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "C++ hranice **nehlídá**. `znamky[10]` přečte cizí paměť a program klidně pokračuje se nesmyslem. Je to častá bezpečnostní díra."
+      },
+      {
+       "type": "paragraph",
+       "text": "Při předání do funkce se pole změní na pouhý ukazatel a délka se ztratí. Proto raději:"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "std::array a std::vector"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::array<int, 3> a = {3, 1, 2};\nstd::sort(a.begin(), a.end());\nstd::cout << a.size() << \" \" << a[0] << \" \" << a.back() << \"\\n\";\n\nstd::vector<int> v = {5, 2};\nv.push_back(9);\nstd::cout << v.size() << \" \" << v.at(2) << \"\\n\";\ntry {\n    v.at(10);\n} catch (const std::out_of_range&) {\n    std::cout << \"mimo rozsah\\n\";\n}",
+       "output": "3 1 3\n3 9\nmimo rozsah"
+      },
+      {
+       "type": "paragraph",
+       "text": "`std::array` má pevnou délku, `std::vector` roste. Metoda `at` hranice kontroluje."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Text"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::string s = \"Programovani\";\ns += \" v C++\";\nstd::cout << s.size() << \" \" << s.substr(0, 7) << \" \" << s[0] << \"\\n\";\nstd::cout << s.find(\"C++\") << \" \" << (s.find(\"Java\") == std::string::npos) << \"\\n\";\ns.replace(0, 12, \"Hry\");\nstd::cout << s << \" \" << (s == \"Hry v C++\") << \"\\n\";",
+       "output": "18 Program P\n15 1\nHry v C++ 1"
+      },
+      {
+       "type": "paragraph",
+       "text": "`std::string` počítá **bajty**. Písmeno s diakritikou jich má víc, takže `std::string(\"žába\").size()` je 6."
+      },
+      {
+       "type": "paragraph",
+       "text": "Text ze C (`const char*`) je pole znaků zakončené nulou. Porovnáním přes `==` bys porovnal adresy, ne obsah."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-04-ex-01",
+       "title": "Průměr známek",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš funkci `prumer(const std::vector<int>& z)`. Pro prázdný vektor vrátí 0. Vypiš průměr pro `{1, 2, 2, 4}` a pro prázdný.",
+       "xp": 10,
+       "hint": "Součet v proměnné typu `double`, děl `z.size()`.",
+       "starter": "#include <iostream>\n#include <vector>\n\ndouble prumer(const std::vector<int>& z) {\n    return 0;\n}\n\nint main() {\n    std::cout << prumer({1, 2, 2, 4}) << \"\\n\";\n    std::cout << prumer({}) << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <vector>\n\ndouble prumer(const std::vector<int>& z) {\n    if (z.empty()) {\n        return 0;\n    }\n    double soucet = 0;\n    for (int x : z) {\n        soucet += x;\n    }\n    return soucet / z.size();\n}\n\nint main() {\n    std::cout << prumer({1, 2, 2, 4}) << \"\\n\";\n    std::cout << prumer({}) << \"\\n\";\n}",
+       "expectedOutput": "2.25\n0"
+      },
+      {
+       "id": "cpp-lesson-04-ex-02",
+       "title": "Rozděl slova",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš funkci `rozdel(const std::string& s)`, která vrátí vektor slov oddělených mezerou. Vypiš jejich počet a každé slovo na řádek.",
+       "xp": 15,
+       "hint": "`std::istringstream vstup(s); while (vstup >> slovo) …`",
+       "starter": "#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::string veta = \"C++ je rychle\";\n}",
+       "modelSolution": "#include <iostream>\n#include <sstream>\n#include <string>\n#include <vector>\n\nstd::vector<std::string> rozdel(const std::string& s) {\n    std::vector<std::string> slova;\n    std::istringstream vstup(s);\n    std::string slovo;\n    while (vstup >> slovo) {\n        slova.push_back(slovo);\n    }\n    return slova;\n}\n\nint main() {\n    std::string veta = \"C++ je rychle\";\n    auto slova = rozdel(veta);\n    std::cout << slova.size() << \"\\n\";\n    for (const auto& slovo : slova) {\n        std::cout << slovo << \"\\n\";\n    }\n}",
+       "expectedOutput": "3\nC++\nje\nrychle"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-04-q-1",
+       "question": "Co udělá `pole[100]` u pole o deseti prvcích?",
+       "options": [
+        "Vyhodí výjimku",
+        "Přečte cizí paměť, výsledek je nepředvídatelný",
+        "Vrátí nulu"
+       ],
+       "explanation": "Kontrolu má `at` u `std::vector` a `std::array`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "cpp-lesson-04-q-2",
+       "question": "Který typ zvolíš, když neznáš počet prvků předem?",
+       "options": [
+        "`std::vector`",
+        "`std::array`",
+        "`int pole[]`"
+       ],
+       "explanation": "Vektor roste podle potřeby.",
+       "correctIndex": 0
+      },
+      {
+       "id": "cpp-lesson-04-q-3",
+       "question": "Co vrátí `s.find(\"x\")`, když text nenajde?",
+       "options": [
+        "-1",
+        "`std::string::npos`",
+        "Prázdný text"
+       ],
+       "explanation": "Je to největší možné číslo typu `size_t`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
     }
-  ]
+   ]
+  },
+  {
+   "id": "cpp-ch2",
+   "slug": "cpp-kapitola-2",
+   "title": "Objekty",
+   "lessons": [
+    {
+     "id": "cpp-lesson-05",
+     "slug": "cpp-05-oop-třídy",
+     "title": "OOP — třídy",
+     "description": "class, public/private, constructor, destructor",
+     "xp": 40,
+     "content": [
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "class Ucet {\npublic:\n    Ucet(std::string majitel, int pocatek)\n        : majitel_(std::move(majitel)), zustatek_(pocatek) {}\n\n    void vloz(int kc) {\n        if (kc <= 0) {\n            throw std::invalid_argument(\"Vklad musí být kladný\");\n        }\n        zustatek_ += kc;\n    }\n\n    int zustatek() const { return zustatek_; }\n    const std::string& majitel() const { return majitel_; }\n\nprivate:\n    std::string majitel_;\n    int zustatek_;\n};\n\nint main() {\n    Ucet ucet(\"Eva\", 100);\n    ucet.vloz(50);\n    std::cout << ucet.majitel() << \": \" << ucet.zustatek() << \"\\n\";\n}",
+       "output": "Eva: 150"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`public` je dostupné zvenku, `private` jen uvnitř třídy",
+        "**konstruktor** má jméno třídy",
+        "za dvojtečkou je **inicializační seznam**, naplní vlastnosti přímo",
+        "`const` za metodou slibuje, že objekt nezmění. Bez něj ji na konstantním objektu nezavoláš.",
+        "za třídou je **středník**, snadno se na něj zapomene"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "`struct` je totéž co `class`, jen je vše ve výchozím stavu `public`. Používá se na prostá data."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Destruktor"
+      },
+      {
+       "type": "paragraph",
+       "text": "Spustí se sám, když objekt zaniká, tedy na konci svého bloku:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "class Stopa {\npublic:\n    explicit Stopa(std::string n) : nazev_(std::move(n)) { std::cout << \"+ \" << nazev_ << \"\\n\"; }\n    ~Stopa() { std::cout << \"- \" << nazev_ << \"\\n\"; }\n\nprivate:\n    std::string nazev_;\n};\n\nint main() {\n    Stopa a(\"první\");\n    {\n        Stopa b(\"vnitřní\");\n    }\n    Stopa c(\"druhý\");\n    std::cout << \"konec main\\n\";\n}",
+       "output": "+ první\n+ vnitřní\n- vnitřní\n+ druhý\nkonec main\n- druhý\n- první"
+      },
+      {
+       "type": "paragraph",
+       "text": "Objekty zanikají v opačném pořadí, než vznikly. Na tom stojí nejdůležitější nápad C++: co konstruktor získá (paměť, soubor), destruktor vrátí. Říká se tomu **RAII**."
+      },
+      {
+       "type": "paragraph",
+       "text": "`explicit` zakáže tichý převod textu na objekt."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Rozdělení do souborů"
+      },
+      {
+       "type": "paragraph",
+       "text": "Deklarace patří do hlavičky `ucet.h`, těla metod do `ucet.cpp` se zápisem `void Ucet::vloz(int kc) { … }`. Na začátek hlavičky dej `#pragma once`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-05-ex-01",
+       "title": "Obdélník",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš třídu `Obdelnik` se soukromými rozměry, konstruktorem a konstantními metodami `obsah`, `obvod` a `jeCtverec`.",
+       "xp": 20,
+       "hint": "`int obsah() const { return a_ * b_; }`",
+       "starter": "#include <iostream>\n\nint main() {\n    const Obdelnik o(3, 4);\n    std::cout << o.obsah() << \" \" << o.obvod() << \" \" << o.jeCtverec() << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n\nclass Obdelnik {\npublic:\n    Obdelnik(int a, int b) : a_(a), b_(b) {}\n\n    int obsah() const { return a_ * b_; }\n    int obvod() const { return 2 * (a_ + b_); }\n    bool jeCtverec() const { return a_ == b_; }\n\nprivate:\n    int a_;\n    int b_;\n};\n\nint main() {\n    const Obdelnik o(3, 4);\n    std::cout << o.obsah() << \" \" << o.obvod() << \" \" << o.jeCtverec() << \"\\n\";\n}",
+       "expectedOutput": "12 14 0"
+      },
+      {
+       "id": "cpp-lesson-05-ex-02",
+       "title": "Počítadlo živých objektů",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Třída `Hrac` má statické počítadlo. Konstruktor ho zvýší, destruktor sníží. Statická metoda `zije()` ho vrátí.",
+       "xp": 20,
+       "hint": "Uvnitř třídy `inline static int pocet_ = 0;`",
+       "starter": "#include <iostream>\n\nint main() {\n    Hrac a;\n    {\n        Hrac b, c;\n        std::cout << Hrac::zije() << \"\\n\";\n    }\n    std::cout << Hrac::zije() << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n\nclass Hrac {\npublic:\n    Hrac() { ++pocet_; }\n    ~Hrac() { --pocet_; }\n\n    static int zije() { return pocet_; }\n\nprivate:\n    inline static int pocet_ = 0;\n};\n\nint main() {\n    Hrac a;\n    {\n        Hrac b, c;\n        std::cout << Hrac::zije() << \"\\n\";\n    }\n    std::cout << Hrac::zije() << \"\\n\";\n}",
+       "expectedOutput": "3\n1"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-05-q-1",
+       "question": "Kdy se spustí destruktor místní proměnné?",
+       "options": [
+        "Nikdy",
+        "Na konci bloku, kde vznikla",
+        "Po `delete`"
+       ],
+       "explanation": "Proběhne i při výjimce.",
+       "correctIndex": 1
+      },
+      {
+       "id": "cpp-lesson-05-q-2",
+       "question": "Co slibuje `int x() const`?",
+       "options": [
+        "Metodu nejde přepsat",
+        "Metoda objekt nezmění",
+        "Metoda vrátí konstantu"
+       ],
+       "explanation": "Jen takové metody jdou volat na konstantním objektu.",
+       "correctIndex": 1
+      },
+      {
+       "id": "cpp-lesson-05-q-3",
+       "question": "Čím se liší `struct` a `class`?",
+       "options": [
+        "`struct` nemá metody",
+        "`class` je rychlejší",
+        "Výchozím přístupem: `struct` má `public`"
+       ],
+       "explanation": "Jinak umí totéž.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "cpp-lesson-06",
+     "slug": "cpp-06-oop-pokročilé",
+     "title": "OOP — pokročilé",
+     "description": "Copy constructor, operator overloading",
+     "xp": 40,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kopírování"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přiřazením objektu vznikne kopie. Překladač ji umí vytvořit sám: zkopíruje vlastnosti jednu po druhé. Když ale třída drží holý ukazatel, zkopíruje se jen adresa a obě kopie by uvolnily tutéž paměť."
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "class Buffer {\npublic:\n    explicit Buffer(int n) : n_(n), data_(new int[n]{}) {}\n    ~Buffer() { delete[] data_; }\n\n    Buffer(const Buffer& jiny) : n_(jiny.n_), data_(new int[jiny.n_]) {\n        std::copy(jiny.data_, jiny.data_ + n_, data_);\n    }\n    Buffer& operator=(const Buffer& jiny) {\n        if (this != &jiny) {\n            int* nova = new int[jiny.n_];\n            std::copy(jiny.data_, jiny.data_ + jiny.n_, nova);\n            delete[] data_;\n            data_ = nova;\n            n_ = jiny.n_;\n        }\n        return *this;\n    }\n    int& operator[](int i) { return data_[i]; }\n\nprivate:\n    int n_;\n    int* data_;\n};\n\nint main() {\n    Buffer a(3);\n    a[0] = 7;\n    Buffer b = a;\n    b[0] = 99;\n    std::cout << a[0] << \" \" << b[0] << \"\\n\";\n}",
+       "output": "7 99"
+      },
+      {
+       "type": "paragraph",
+       "text": "**Pravidlo tří:** potřebuješ-li vlastní destruktor, kopírovací konstruktor nebo kopírovací přiřazení, potřebuješ všechny tři."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "**Pravidlo nuly** je lepší: drž data ve `std::vector` nebo `std::string` a nepiš nic z toho. Kopírování pak funguje samo."
+      },
+      {
+       "type": "paragraph",
+       "text": "Kopírování zakážeš: `Trida(const Trida&) = delete;`"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přetížení operátorů"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vlastní typy mohou umět `+`, `==` i výpis:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "struct Bod {\n    int x, y;\n\n    Bod operator+(const Bod& b) const { return {x + b.x, y + b.y}; }\n    bool operator==(const Bod&) const = default;\n};\n\nstd::ostream& operator<<(std::ostream& out, const Bod& b) {\n    return out << \"(\" << b.x << \", \" << b.y << \")\";\n}\n\nint main() {\n    Bod a{1, 2}, b{3, 4};\n    std::cout << a + b << \" \" << (a == Bod{1, 2}) << \"\\n\";\n}",
+       "output": "(4, 6) 1"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`= default` nechá porovnání vytvořit překladač (C++20)",
+        "výpis `<<` je samostatná funkce, protože vlevo stojí proud",
+        "přetěžuj jen tam, kde je význam zřejmý"
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-06-ex-01",
+       "title": "Zlomek",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Doplň strukturu `Zlomek` o násobení `*` a výpis ve tvaru `1/2`. Výsledek násobení zkrať pomocí `std::gcd` z hlavičky `<numeric>`.",
+       "xp": 20,
+       "hint": "Vynásob čitatele i jmenovatele a oba vyděl `std::gcd(c, j)`.",
+       "starter": "#include <iostream>\n#include <numeric>\n\nstruct Zlomek {\n    int c, j;\n};\n\nint main() {\n    std::cout << Zlomek{2, 3} * Zlomek{3, 4} << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <numeric>\n\nstruct Zlomek {\n    int c, j;\n\n    Zlomek operator*(const Zlomek& z) const {\n        int citatel = c * z.c;\n        int jmenovatel = j * z.j;\n        int d = std::gcd(citatel, jmenovatel);\n        return {citatel / d, jmenovatel / d};\n    }\n};\n\nstd::ostream& operator<<(std::ostream& out, const Zlomek& z) {\n    return out << z.c << \"/\" << z.j;\n}\n\nint main() {\n    std::cout << Zlomek{2, 3} * Zlomek{3, 4} << \"\\n\";\n}",
+       "expectedOutput": "1/2"
+      },
+      {
+       "id": "cpp-lesson-06-ex-02",
+       "title": "Pravidlo nuly",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Třída `Seznam` používá `new[]` a při kopírování spadne. Přepiš ji na `std::vector`, smaž destruktor a zachovej metody.",
+       "xp": 20,
+       "hint": "Vlastnost `std::vector<int> data_;`, konstruktor `: data_(n)`.",
+       "starter": "#include <iostream>\n\nclass Seznam {\npublic:\n    explicit Seznam(int n) : data_(new int[n]{}) {}\n    ~Seznam() { delete[] data_; }\n    void nastav(int i, int x) { data_[i] = x; }\n    int get(int i) const { return data_[i]; }\n\nprivate:\n    int* data_;\n};\n\nint main() {\n    Seznam a(3);\n    a.nastav(0, 5);\n    Seznam b = a;\n    b.nastav(0, 9);\n    std::cout << a.get(0) << \" \" << b.get(0) << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <vector>\n\nclass Seznam {\npublic:\n    explicit Seznam(int n) : data_(n) {}\n    void nastav(int i, int x) { data_[i] = x; }\n    int get(int i) const { return data_[i]; }\n\nprivate:\n    std::vector<int> data_;\n};\n\nint main() {\n    Seznam a(3);\n    a.nastav(0, 5);\n    Seznam b = a;\n    b.nastav(0, 9);\n    std::cout << a.get(0) << \" \" << b.get(0) << \"\\n\";\n}",
+       "expectedOutput": "5 9"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-06-q-1",
+       "question": "Proč je výchozí kopírování třídy s `int*` nebezpečné?",
+       "options": [
+        "Je pomalé",
+        "Ukazatel nejde zkopírovat",
+        "Obě kopie ukazují na tutéž paměť a uvolní ji dvakrát"
+       ],
+       "explanation": "Pomůže vlastní kopírování, nebo lépe `std::vector`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-06-q-2",
+       "question": "Co říká pravidlo nuly?",
+       "options": [
+        "Použij hotové kontejnery a vlastní destruktor ani kopírování nepiš",
+        "Začínej číslovat od nuly",
+        "Nepoužívej třídy"
+       ],
+       "explanation": "Méně kódu, méně chyb.",
+       "correctIndex": 0
+      },
+      {
+       "id": "cpp-lesson-06-q-3",
+       "question": "Proč je `operator<<` mimo třídu?",
+       "options": [
+        "Je pomalejší",
+        "Uvnitř třídy to jazyk zakazuje",
+        "Vlevo od operátoru stojí proud, ne tvůj objekt"
+       ],
+       "explanation": "Metoda třídy má vlevo vždy svůj objekt.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "cpp-lesson-07",
+     "slug": "cpp-07-dědičnost-a-polymorfismus",
+     "title": "Dědičnost a polymorfismus",
+     "description": "virtual, override, pure virtual, vtable",
+     "xp": 40,
+     "content": [
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "class Zvire {\npublic:\n    explicit Zvire(std::string jmeno) : jmeno_(std::move(jmeno)) {}\n    virtual ~Zvire() = default;\n\n    virtual std::string zvuk() const = 0;\n    void predstav() const { std::cout << jmeno_ << \" dělá \" << zvuk() << \"\\n\"; }\n\nprivate:\n    std::string jmeno_;\n};\n\nclass Pes : public Zvire {\npublic:\n    using Zvire::Zvire;\n    std::string zvuk() const override { return \"haf\"; }\n};\n\nclass Kocka : public Zvire {\npublic:\n    using Zvire::Zvire;\n    std::string zvuk() const override { return \"mňau\"; }\n};\n\nint main() {\n    std::vector<std::unique_ptr<Zvire>> zvirata;\n    zvirata.push_back(std::make_unique<Pes>(\"Rek\"));\n    zvirata.push_back(std::make_unique<Kocka>(\"Mína\"));\n    for (const auto& z : zvirata) {\n        z->predstav();\n    }\n}",
+       "output": "Rek dělá haf\nMína dělá mňau"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`: public Zvire` dědí",
+        "`virtual` metodu smí potomek přepsat",
+        "`= 0` čistě virtuální: třída je **abstraktní** a potomek ji musí doplnit",
+        "`override` ohlídá, že opravdu přepisuješ",
+        "`->` volá metodu přes ukazatel",
+        "`using Zvire::Zvire` převezme konstruktory"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Třída s virtuálními metodami potřebuje **virtuální destruktor**. Jinak se při mazání přes ukazatel na rodiče potomek neuklidí celý."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Jak to funguje"
+      },
+      {
+       "type": "paragraph",
+       "text": "Třída s virtuálními metodami má **vtable**, tabulku adres svých metod. Každý objekt v sobě nese ukazatel na ni. Volání se podle ní rozhodne za běhu. Bez `virtual` rozhoduje typ ukazatele už při překladu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ořezání"
+      },
+      {
+       "type": "paragraph",
+       "text": "Polymorfismus funguje jen přes ukazatel nebo referenci. Uložíš-li potomka do proměnné typu rodič, odřízne se vše navíc:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "struct Zaklad {\n    virtual ~Zaklad() = default;\n    virtual std::string kdo() const { return \"základ\"; }\n};\nstruct Potomek : Zaklad {\n    std::string kdo() const override { return \"potomek\"; }\n};\n\nint main() {\n    Potomek p;\n    Zaklad kopie = p;\n    Zaklad& odkaz = p;\n    std::cout << kopie.kdo() << \" \" << odkaz.kdo() << \"\\n\";\n}",
+       "output": "základ potomek"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-07-ex-01",
+       "title": "Tvary",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Vytvoř abstraktní `Tvar` s metodou `int obsah() const` a potomky `Ctverec` a `Obdelnik`. Vypiš součet obsahů.",
+       "xp": 20,
+       "hint": "Nezapomeň `virtual ~Tvar() = default;`.",
+       "starter": "#include <iostream>\n#include <memory>\n#include <vector>\n\nint main() {\n    std::vector<std::unique_ptr<Tvar>> tvary;\n    tvary.push_back(std::make_unique<Ctverec>(3));\n    tvary.push_back(std::make_unique<Obdelnik>(2, 5));\n    int soucet = 0;\n    for (const auto& t : tvary) soucet += t->obsah();\n    std::cout << soucet << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <memory>\n#include <vector>\n\nclass Tvar {\npublic:\n    virtual ~Tvar() = default;\n    virtual int obsah() const = 0;\n};\n\nclass Ctverec : public Tvar {\npublic:\n    explicit Ctverec(int a) : a_(a) {}\n    int obsah() const override { return a_ * a_; }\n\nprivate:\n    int a_;\n};\n\nclass Obdelnik : public Tvar {\npublic:\n    Obdelnik(int a, int b) : a_(a), b_(b) {}\n    int obsah() const override { return a_ * b_; }\n\nprivate:\n    int a_, b_;\n};\n\nint main() {\n    std::vector<std::unique_ptr<Tvar>> tvary;\n    tvary.push_back(std::make_unique<Ctverec>(3));\n    tvary.push_back(std::make_unique<Obdelnik>(2, 5));\n    int soucet = 0;\n    for (const auto& t : tvary) soucet += t->obsah();\n    std::cout << soucet << \"\\n\";\n}",
+       "expectedOutput": "19"
+      },
+      {
+       "id": "cpp-lesson-07-ex-02",
+       "title": "Oprav přepsání",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Program má vypsat `Plat: 45000`, ale vypíše 40000. Oprav třídy tak, aby se volala správná metoda.",
+       "xp": 20,
+       "hint": "U rodiče chybí `virtual`. U potomka přidej `override`.",
+       "starter": "#include <iostream>\n\nclass Zamestnanec {\npublic:\n    int plat() const { return 40000; }\n};\n\nclass Vedouci : public Zamestnanec {\npublic:\n    int plat() const { return Zamestnanec::plat() + 5000; }\n};\n\nvoid vypis(const Zamestnanec& z) {\n    std::cout << \"Plat: \" << z.plat() << \"\\n\";\n}\n\nint main() {\n    vypis(Vedouci{});\n}",
+       "modelSolution": "#include <iostream>\n\nclass Zamestnanec {\npublic:\n    virtual ~Zamestnanec() = default;\n    virtual int plat() const { return 40000; }\n};\n\nclass Vedouci : public Zamestnanec {\npublic:\n    int plat() const override { return Zamestnanec::plat() + 5000; }\n};\n\nvoid vypis(const Zamestnanec& z) {\n    std::cout << \"Plat: \" << z.plat() << \"\\n\";\n}\n\nint main() {\n    vypis(Vedouci{});\n}",
+       "expectedOutput": "Plat: 45000"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-07-q-1",
+       "question": "Co znamená `= 0` za virtuální metodou?",
+       "options": [
+        "Potomek ji musí doplnit a třída je abstraktní",
+        "Metoda je smazaná",
+        "Metoda vrací nulu"
+       ],
+       "explanation": "Smazání se píše `= delete`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "cpp-lesson-07-q-2",
+       "question": "Proč má mít rodič virtuální destruktor?",
+       "options": [
+        "Kvůli rychlosti",
+        "Aby se přes ukazatel na rodiče uklidil celý potomek",
+        "Jinak nejde dědit"
+       ],
+       "explanation": "Bez něj je chování nedefinované.",
+       "correctIndex": 1
+      },
+      {
+       "id": "cpp-lesson-07-q-3",
+       "question": "Co je ořezání (slicing)?",
+       "options": [
+        "Zkrácení textu",
+        "Při kopii do proměnné typu rodič se ztratí část potomka",
+        "Smazání objektu"
+       ],
+       "explanation": "Používej ukazatele nebo reference.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "cpp-ch3",
+   "slug": "cpp-kapitola-3",
+   "title": "Šablony a knihovna",
+   "lessons": [
+    {
+     "id": "cpp-lesson-08",
+     "slug": "cpp-08-šablony-templates",
+     "title": "Šablony (templates)",
+     "description": "Function templates, class templates, SFINAE",
+     "xp": 45,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Jedna funkce pro různé typy:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "template <typename T>\nT vetsi(const T& a, const T& b) {\n    return a > b ? a : b;\n}\n\nint main() {\n    std::cout << vetsi(3, 8) << \" \" << vetsi(2.5, 1.5) << \" \"\n              << vetsi<std::string>(\"pes\", \"kočka\") << \"\\n\";\n}",
+       "output": "8 2.5 pes"
+      },
+      {
+       "type": "paragraph",
+       "text": "Překladač vytvoří pro každý použitý typ vlastní verzi. Za běhu nestojí šablona nic navíc."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Šablony patří celé do hlavičky `.h`. V `.cpp` by je ostatní soubory neviděly a spojení programu skončí chybou."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Šablona třídy"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "template <typename T, int Kapacita = 3>\nclass Zasobnik {\npublic:\n    bool pridej(const T& x) {\n        if (pocet_ == Kapacita) return false;\n        data_[pocet_++] = x;\n        return true;\n    }\n    T odeber() { return data_[--pocet_]; }\n    int velikost() const { return pocet_; }\n\nprivate:\n    std::array<T, Kapacita> data_{};\n    int pocet_ = 0;\n};\n\nint main() {\n    Zasobnik<std::string, 2> z;\n    std::cout << z.pridej(\"a\") << z.pridej(\"b\") << z.pridej(\"c\") << \" \";\n    std::cout << z.odeber() << \" \" << z.velikost() << \"\\n\";\n}",
+       "output": "110 b 1"
+      },
+      {
+       "type": "paragraph",
+       "text": "Parametrem může být i číslo. Stejně funguje `std::vector<int>` nebo `std::array<int, 3>`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Omezení typů"
+      },
+      {
+       "type": "paragraph",
+       "text": "Šablona, která nejde pro daný typ použít, dá dlouhou a nečitelnou chybu. **Concepts** z C++20 řeknou předem, co typ musí umět:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "template <std::integral T>\nbool jeSude(T x) {\n    return x % 2 == 0;\n}\n\ntemplate <typename T>\nstd::string popis(const T& x) {\n    if constexpr (std::is_arithmetic_v<T>) {\n        return \"číslo \" + std::to_string(x);\n    } else {\n        return \"něco dlouhého \" + std::to_string(x.size());\n    }\n}\n\nint main() {\n    std::cout << jeSude(10) << \" \" << popis(5) << \", \" << popis(std::string(\"abc\")) << \"\\n\";\n}",
+       "output": "1 číslo 5, něco dlouhého 3"
+      },
+      {
+       "type": "paragraph",
+       "text": "`if constexpr` rozhodne už při překladu a nevybranou větev vynechá."
+      },
+      {
+       "type": "paragraph",
+       "text": "Starší kód místo toho používá **SFINAE**: když se do šablony nedá typ dosadit, překladač ji potichu přeskočí a zkusí jinou. Poznáš ho podle `std::enable_if_t`. V novém kódu dej přednost conceptům."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-08-ex-01",
+       "title": "Součet čehokoli",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš šablonu `soucet(const std::vector<T>& v)`, která sečte prvky libovolného typu s operátorem `+`. Začni hodnotou `T{}`.",
+       "xp": 20,
+       "hint": "`T s{}; for (const T& x : v) s += x;`",
+       "starter": "#include <iostream>\n#include <string>\n#include <vector>\n\nint main() {\n    std::cout << soucet(std::vector<int>{1, 2, 3}) << \"\\n\";\n    std::cout << soucet(std::vector<double>{0.5, 1.25}) << \"\\n\";\n    std::cout << soucet(std::vector<std::string>{\"a\", \"b\"}) << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <string>\n#include <vector>\n\ntemplate <typename T>\nT soucet(const std::vector<T>& v) {\n    T s{};\n    for (const T& x : v) {\n        s += x;\n    }\n    return s;\n}\n\nint main() {\n    std::cout << soucet(std::vector<int>{1, 2, 3}) << \"\\n\";\n    std::cout << soucet(std::vector<double>{0.5, 1.25}) << \"\\n\";\n    std::cout << soucet(std::vector<std::string>{\"a\", \"b\"}) << \"\\n\";\n}",
+       "expectedOutput": "6\n1.75\nab"
+      },
+      {
+       "id": "cpp-lesson-08-ex-02",
+       "title": "Dvojice",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Vytvoř šablonu třídy `Dvojice<A, B>` s konstruktorem, metodami `prvni()`, `druhy()` a `prohozena()`, která vrátí `Dvojice<B, A>`.",
+       "xp": 25,
+       "hint": "`Dvojice<B, A> prohozena() const { return {b_, a_}; }`",
+       "starter": "#include <iostream>\n#include <string>\n\nint main() {\n    Dvojice<int, std::string> d(7, \"sedm\");\n    auto p = d.prohozena();\n    std::cout << d.prvni() << \" \" << d.druhy() << \" \" << p.prvni() << \" \" << p.druhy() << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <string>\n\ntemplate <typename A, typename B>\nclass Dvojice {\npublic:\n    Dvojice(A a, B b) : a_(a), b_(b) {}\n\n    A prvni() const { return a_; }\n    B druhy() const { return b_; }\n    Dvojice<B, A> prohozena() const { return {b_, a_}; }\n\nprivate:\n    A a_;\n    B b_;\n};\n\nint main() {\n    Dvojice<int, std::string> d(7, \"sedm\");\n    auto p = d.prohozena();\n    std::cout << d.prvni() << \" \" << d.druhy() << \" \" << p.prvni() << \" \" << p.druhy() << \"\\n\";\n}",
+       "expectedOutput": "7 sedm sedm 7"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-08-q-1",
+       "question": "Kdy vznikne kód pro `vetsi<int>`?",
+       "options": [
+        "Při prvním volání",
+        "Při spuštění",
+        "Při překladu"
+       ],
+       "explanation": "Proto šablony program nezpomalují.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-08-q-2",
+       "question": "Kam se píše tělo šablony?",
+       "options": [
+        "Kamkoli",
+        "Do `.cpp`",
+        "Do hlavičkového souboru"
+       ],
+       "explanation": "Překladač ho potřebuje vidět v každém souboru, který šablonu používá.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-08-q-3",
+       "question": "Co přinesly concepts?",
+       "options": [
+        "Rychlejší program",
+        "Nový kontejner",
+        "Jasně zapsané požadavky na typ"
+       ],
+       "explanation": "Dřív se totéž řešilo přes SFINAE.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "cpp-lesson-09",
+     "slug": "cpp-09-stl-kontejnery",
+     "title": "STL kontejnery",
+     "description": "vector, map, set, stack, queue, priority_queue",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Standardní knihovna má hotové datové struktury. Vlastní téměř nikdy nepíšeš."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "vector: výchozí volba"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::vector<int> v = {5, 2, 8};\nv.push_back(1);\nv.insert(v.begin(), 9);\nv.pop_back();\nv.erase(v.begin() + 1);\nfor (int x : v) std::cout << x << \" \";\nstd::cout << \"| \" << v.size() << \" \" << v.front() << \" \" << v.back() << \"\\n\";",
+       "output": "9 2 8 | 3 9 8"
+      },
+      {
+       "type": "paragraph",
+       "text": "Přidání na konec je rychlé, vkládání doprostřed posouvá zbytek."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "map a unordered_map"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::map<std::string, int> sklad = {{\"sesit\", 4}, {\"pero\", 10}};\nsklad[\"pero\"] += 2;\nsklad[\"guma\"] = 1;\nfor (const auto& [nazev, kusu] : sklad) {\n    std::cout << nazev << \"=\" << kusu << \" \";\n}\nstd::cout << sklad.contains(\"krida\") << \" \" << sklad.size() << \"\\n\";\nif (auto it = sklad.find(\"guma\"); it != sklad.end()) {\n    std::cout << it->second << \"\\n\";\n}",
+       "output": "guma=1 pero=12 sesit=4 0 3\n1"
+      },
+      {
+       "type": "paragraph",
+       "text": "`std::map` drží klíče seřazené. `std::unordered_map` ne, ale hledá rychleji."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`sklad[\"neco\"]` chybějící klíč **vytvoří** s hodnotou nula. Na dotaz použij `contains` nebo `find`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "set"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::set<int> s = {3, 1, 3, 2};\nauto [misto, vlozeno] = s.insert(1);\nstd::cout << s.size() << \" \" << vlozeno << \" \" << *s.begin() << \"\\n\";",
+       "output": "3 0 1"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "stack, queue, priority_queue"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::stack<int> zasobnik;\nstd::queue<int> fronta;\nstd::priority_queue<int> halda;\nfor (int x : {2, 9, 4}) {\n    zasobnik.push(x);\n    fronta.push(x);\n    halda.push(x);\n}\nstd::cout << zasobnik.top() << \" \" << fronta.front() << \" \" << halda.top() << \"\\n\";\nhalda.pop();\nstd::cout << halda.top() << \"\\n\";",
+       "output": "4 2 9\n4"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**stack**: poslední dovnitř, první ven",
+        "**queue**: kdo dřív přijde",
+        "**priority_queue**: vždy největší"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "`pop()` prvek jen odebere a nic nevrací. Hodnotu si předtím přečti."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-09-ex-01",
+       "title": "Nejčastější slovo",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Spočítej výskyty slov ze vstupního textu a vypiš je podle abecedy jako `slovo: počet`.",
+       "xp": 15,
+       "hint": "`std::map<std::string, int> pocty; pocty[slovo]++;` Tady se vytvoření nuly hodí.",
+       "starter": "#include <iostream>\n#include <map>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::istringstream text(\"pes a kocka a pes\");\n    std::string slovo;\n}",
+       "modelSolution": "#include <iostream>\n#include <map>\n#include <sstream>\n#include <string>\n\nint main() {\n    std::istringstream text(\"pes a kocka a pes\");\n    std::string slovo;\n    std::map<std::string, int> pocty;\n    while (text >> slovo) {\n        pocty[slovo]++;\n    }\n    for (const auto& [s, pocet] : pocty) {\n        std::cout << s << \": \" << pocet << \"\\n\";\n    }\n}",
+       "expectedOutput": "a: 2\nkocka: 1\npes: 2"
+      },
+      {
+       "id": "cpp-lesson-09-ex-02",
+       "title": "Závorky",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš funkci `spravne(const std::string& s)`, která pomocí zásobníku zjistí, jestli závorky `()` a `[]` správně sedí.",
+       "xp": 20,
+       "hint": "Otevírací ulož. U zavírací zkontroluj vršek a odeber ho. Nakonec musí být zásobník prázdný.",
+       "starter": "#include <iostream>\n#include <stack>\n#include <string>\n\nbool spravne(const std::string& s) {\n    return true;\n}\n\nint main() {\n    for (std::string s : {\"([])\", \"([)]\", \"((\", \")\"}) {\n        std::cout << s << \" \" << (spravne(s) ? \"ano\" : \"ne\") << \"\\n\";\n    }\n}",
+       "modelSolution": "#include <iostream>\n#include <stack>\n#include <string>\n\nbool spravne(const std::string& s) {\n    std::stack<char> z;\n    for (char c : s) {\n        if (c == '(' || c == '[') {\n            z.push(c);\n        } else {\n            char ocekavana = c == ')' ? '(' : '[';\n            if (z.empty() || z.top() != ocekavana) {\n                return false;\n            }\n            z.pop();\n        }\n    }\n    return z.empty();\n}\n\nint main() {\n    for (std::string s : {\"([])\", \"([)]\", \"((\", \")\"}) {\n        std::cout << s << \" \" << (spravne(s) ? \"ano\" : \"ne\") << \"\\n\";\n    }\n}",
+       "expectedOutput": "([]) ano\n([)] ne\n(( ne\n) ne"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-09-q-1",
+       "question": "Co udělá `mapa[\"novy\"]`, když klíč neexistuje?",
+       "options": [
+        "Vyhodí výjimku",
+        "Vytvoří ho s výchozí hodnotou",
+        "Vrátí `nullptr`"
+       ],
+       "explanation": "Výjimku vyhodí `mapa.at(\"novy\")`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "cpp-lesson-09-q-2",
+       "question": "Kterým kontejnerem obvykle začít?",
+       "options": [
+        "`std::stack`",
+        "`std::list`",
+        "`std::vector`"
+       ],
+       "explanation": "Data má v paměti u sebe, a proto je rychlý.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-09-q-3",
+       "question": "Co vrátí `top()` u `priority_queue<int>`?",
+       "options": [
+        "Největší číslo",
+        "Nejmenší číslo",
+        "Naposledy vložené"
+       ],
+       "explanation": "Naposledy vložené vrací `stack`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "cpp-lesson-10",
+     "slug": "cpp-10-stl-algoritmy",
+     "title": "STL algoritmy",
+     "description": "sort, find, binary_search, transform",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Hlavička `<algorithm>` má přes sto hotových algoritmů. Pracují s **iterátory**: `begin()` ukazuje na první prvek, `end()` **za** poslední."
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::vector<int> v = {5, 2, 8, 1, 9};\nstd::sort(v.begin(), v.end());\nfor (int x : v) std::cout << x << \" \";\nstd::sort(v.begin(), v.end(), std::greater<>());\nstd::cout << \"| \" << v[0] << \"\\n\";\n\nstd::cout << std::binary_search(v.rbegin(), v.rend(), 8) << \" \"\n          << *std::max_element(v.begin(), v.end()) << \" \"\n          << std::accumulate(v.begin(), v.end(), 0) << \"\\n\";",
+       "output": "1 2 5 8 9 | 9\n1 9 25"
+      },
+      {
+       "type": "paragraph",
+       "text": "`binary_search` vyžaduje **seřazená** data, zato je rychlý i v milionech prvků. `accumulate` je v `<numeric>`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Lambda jako podmínka"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::vector<int> v = {5, 2, 8, 1, 9, 4};\nint hranice = 4;\nauto it = std::find_if(v.begin(), v.end(), [](int x) { return x > 5; });\nauto pocet = std::count_if(v.begin(), v.end(), [hranice](int x) { return x > hranice; });\nstd::cout << *it << \" na pozici \" << it - v.begin() << \", větších: \" << pocet << \"\\n\";\nstd::cout << std::all_of(v.begin(), v.end(), [](int x) { return x > 0; }) << \"\\n\";",
+       "output": "8 na pozici 2, větších: 3\n1"
+      },
+      {
+       "type": "paragraph",
+       "text": "V hranatých závorkách je, co si lambda vezme zvenku: `[hranice]` kopii, `[&hranice]` referenci."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Když `find` nic nenajde, vrátí `end()`. Před použitím hvězdičky to ověř."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Změna a mazání"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::vector<int> v = {1, 2, 3, 4, 5, 6};\nstd::vector<int> ctverce;\nstd::transform(v.begin(), v.end(), std::back_inserter(ctverce), [](int x) { return x * x; });\nstd::erase_if(ctverce, [](int x) { return x % 2 == 0; });\nfor (int x : ctverce) std::cout << x << \" \";\nstd::cout << \"\\n\";",
+       "output": "1 9 25"
+      },
+      {
+       "type": "paragraph",
+       "text": "`erase_if` je z C++20. Ve starším kódu uvidíš dvojici `erase` a `remove_if`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Ranges"
+      },
+      {
+       "type": "paragraph",
+       "text": "C++20 umí předat celý kontejner a kroky řetězit:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::vector<int> v = {5, 2, 8, 1};\nstd::ranges::sort(v);\nfor (int x : v | std::views::filter([](int x) { return x > 1; })\n               | std::views::transform([](int x) { return x * 10; })) {\n    std::cout << x << \" \";\n}\nstd::cout << \"\\n\";",
+       "output": "20 50 80"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-10-ex-01",
+       "title": "Seřaď žáky",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Seřaď žáky podle bodů sestupně, při shodě podle jména. Vypiš jméno a body.",
+       "xp": 15,
+       "hint": "Porovnání: `if (a.body != b.body) return a.body > b.body; return a.jmeno < b.jmeno;`",
+       "starter": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Zak {\n    std::string jmeno;\n    int body;\n};\n\nint main() {\n    std::vector<Zak> zaci = {{\"Jan\", 80}, {\"Eva\", 95}, {\"Adam\", 80}};\n    for (const auto& z : zaci) std::cout << z.jmeno << \" \" << z.body << \"\\n\";\n}",
+       "modelSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <vector>\n\nstruct Zak {\n    std::string jmeno;\n    int body;\n};\n\nint main() {\n    std::vector<Zak> zaci = {{\"Jan\", 80}, {\"Eva\", 95}, {\"Adam\", 80}};\n    std::sort(zaci.begin(), zaci.end(), [](const Zak& a, const Zak& b) {\n        if (a.body != b.body) return a.body > b.body;\n        return a.jmeno < b.jmeno;\n    });\n    for (const auto& z : zaci) std::cout << z.jmeno << \" \" << z.body << \"\\n\";\n}",
+       "expectedOutput": "Eva 95\nAdam 80\nJan 80"
+      },
+      {
+       "id": "cpp-lesson-10-ex-02",
+       "title": "Vyčisti měření",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Z měření odstraň záporné hodnoty, seřaď je, odstraň opakování a vypiš je i s počtem.",
+       "xp": 20,
+       "hint": "Opakování: `v.erase(std::unique(v.begin(), v.end()), v.end());`, funguje jen na seřazených.",
+       "starter": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v = {7, -1, 3, 7, 12, -5, 3};\n}",
+       "modelSolution": "#include <algorithm>\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v = {7, -1, 3, 7, 12, -5, 3};\n    std::erase_if(v, [](int x) { return x < 0; });\n    std::sort(v.begin(), v.end());\n    v.erase(std::unique(v.begin(), v.end()), v.end());\n    for (int x : v) std::cout << x << \" \";\n    std::cout << \"(\" << v.size() << \")\\n\";\n}",
+       "expectedOutput": "3 7 12 (3)"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-10-q-1",
+       "question": "Kam ukazuje `v.end()`?",
+       "options": [
+        "Na poslední prvek",
+        "Na první prvek",
+        "Za poslední prvek"
+       ],
+       "explanation": "Proto ho nesmíš číst.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-10-q-2",
+       "question": "Co potřebuje `binary_search`?",
+       "options": [
+        "Prázdný vektor",
+        "Aspoň sto prvků",
+        "Seřazená data"
+       ],
+       "explanation": "Na neseřazených datech dá špatný výsledek.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-10-q-3",
+       "question": "Co znamená `[&x]` u lambdy?",
+       "options": [
+        "Kopii proměnné `x`",
+        "Adresu funkce",
+        "Přístup k původní proměnné `x`"
+       ],
+       "explanation": "Kopii vytvoří `[x]`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "cpp-ch4",
+   "slug": "cpp-kapitola-4",
+   "title": "Moderní C++",
+   "lessons": [
+    {
+     "id": "cpp-lesson-11",
+     "slug": "cpp-11-smart-pointers",
+     "title": "Smart pointers",
+     "description": "unique_ptr, shared_ptr, weak_ptr, RAII",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Chytré ukazatele uvolní paměť samy, když ji nikdo nepotřebuje. Jsou v hlavičce `<memory>`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "unique_ptr: jediný vlastník"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "struct Hrac {\n    std::string jmeno;\n    explicit Hrac(std::string j) : jmeno(std::move(j)) { std::cout << \"vznik \" << jmeno << \"\\n\"; }\n    ~Hrac() { std::cout << \"zánik \" << jmeno << \"\\n\"; }\n};\n\nint main() {\n    auto a = std::make_unique<Hrac>(\"Eva\");\n    std::cout << a->jmeno << \"\\n\";\n    std::unique_ptr<Hrac> b = std::move(a);\n    std::cout << (a == nullptr) << \" \" << b->jmeno << \"\\n\";\n}",
+       "output": "vznik Eva\nEva\n1 Eva\nzánik Eva"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zkopírovat ho nejde, jen předat přes `std::move`. Původní pak zůstane prázdný. Tohle je výchozí volba, za běhu nestojí nic navíc."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "shared_ptr: víc vlastníků"
+      },
+      {
+       "type": "paragraph",
+       "text": "Počítá, kolik ukazatelů na objekt vede. Zanikne s posledním:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "auto a = std::make_shared<int>(42);\n{\n    auto b = a;\n    std::cout << a.use_count() << \" \";\n}\nstd::cout << a.use_count() << \" \" << *a << \"\\n\";",
+       "output": "2 1 42"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "weak_ptr: jen se dívá"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když na sebe dva objekty ukazují přes `shared_ptr`, drží se navzájem naživu a paměť uniká. Jeden směr proto udělej slabý:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::weak_ptr<int> pozorovatel;\n{\n    auto data = std::make_shared<int>(7);\n    pozorovatel = data;\n    if (auto p = pozorovatel.lock()) std::cout << *p << \"\\n\";\n}\nstd::cout << (pozorovatel.expired() ? \"už neexistuje\" : \"žije\") << \"\\n\";",
+       "output": "7\nuž neexistuje"
+      },
+      {
+       "type": "paragraph",
+       "text": "`lock()` vrátí `shared_ptr`, nebo prázdný, když už objekt není."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "RAII všude"
+      },
+      {
+       "type": "paragraph",
+       "text": "Stejný princip používají soubory (`std::ofstream` se zavře sám) i zámky (`std::lock_guard`). Získáš v konstruktoru, vrátíš v destruktoru."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Do funkce nepředávej chytrý ukazatel, když nemá převzít vlastnictví. Stačí reference: `void vypis(const Hrac& h)` a volání `vypis(*a)`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-11-ex-01",
+       "title": "Bez delete",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Přepiš program na `std::unique_ptr` a `std::make_unique`. Nesmí v něm zbýt `new` ani `delete`.",
+       "xp": 15,
+       "hint": "`auto s = std::make_unique<Senzor>(21);`",
+       "starter": "#include <iostream>\n\nstruct Senzor {\n    int hodnota;\n    explicit Senzor(int h) : hodnota(h) {}\n    ~Senzor() { std::cout << \"uklizeno\\n\"; }\n};\n\nint main() {\n    Senzor* s = new Senzor(21);\n    std::cout << s->hodnota << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <memory>\n\nstruct Senzor {\n    int hodnota;\n    explicit Senzor(int h) : hodnota(h) {}\n    ~Senzor() { std::cout << \"uklizeno\\n\"; }\n};\n\nint main() {\n    auto s = std::make_unique<Senzor>(21);\n    std::cout << s->hodnota << \"\\n\";\n}",
+       "expectedOutput": "21\nuklizeno"
+      },
+      {
+       "id": "cpp-lesson-11-ex-02",
+       "title": "Rozetni kruh",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Rodič a dítě na sebe ukazují a nikdy se neuvolní. Změň jeden ukazatel tak, aby program vypsal oba zániky, a vypiš předtím jméno rodiče přes dítě.",
+       "xp": 20,
+       "hint": "Dítě má mít `std::weak_ptr<Osoba> rodic`. Jméno: `dite->rodic.lock()->jmeno`.",
+       "starter": "#include <iostream>\n#include <memory>\n#include <string>\n\nstruct Osoba {\n    std::string jmeno;\n    std::shared_ptr<Osoba> dite;\n    std::shared_ptr<Osoba> rodic;\n    explicit Osoba(std::string j) : jmeno(std::move(j)) {}\n    ~Osoba() { std::cout << \"zánik \" << jmeno << \"\\n\"; }\n};\n\nint main() {\n    auto eva = std::make_shared<Osoba>(\"Eva\");\n    eva->dite = std::make_shared<Osoba>(\"Jan\");\n    eva->dite->rodic = eva;\n}",
+       "modelSolution": "#include <iostream>\n#include <memory>\n#include <string>\n\nstruct Osoba {\n    std::string jmeno;\n    std::shared_ptr<Osoba> dite;\n    std::weak_ptr<Osoba> rodic;\n    explicit Osoba(std::string j) : jmeno(std::move(j)) {}\n    ~Osoba() { std::cout << \"zánik \" << jmeno << \"\\n\"; }\n};\n\nint main() {\n    auto eva = std::make_shared<Osoba>(\"Eva\");\n    eva->dite = std::make_shared<Osoba>(\"Jan\");\n    eva->dite->rodic = eva;\n    std::cout << eva->dite->rodic.lock()->jmeno << \"\\n\";\n}",
+       "expectedOutput": "Eva\nzánik Eva\nzánik Jan"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-11-q-1",
+       "question": "Který chytrý ukazatel zvolit nejdřív?",
+       "options": [
+        "`shared_ptr`",
+        "`weak_ptr`",
+        "`unique_ptr`"
+       ],
+       "explanation": "Sdílení přidej, až když má objekt opravdu víc vlastníků.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-11-q-2",
+       "question": "Kdy zanikne objekt v `shared_ptr`?",
+       "options": [
+        "Na konci programu",
+        "Po zavolání `delete`",
+        "Když zanikne poslední `shared_ptr` na něj"
+       ],
+       "explanation": "Počet ukáže `use_count()`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-11-q-3",
+       "question": "K čemu je `weak_ptr`?",
+       "options": [
+        "Sleduje objekt, ale nedrží ho naživu",
+        "Zmenšuje paměť",
+        "Je to rychlejší `unique_ptr`"
+       ],
+       "explanation": "Rozetne kruh, ve kterém se objekty drží navzájem.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "cpp-lesson-12",
+     "slug": "cpp-12-move-sémantika",
+     "title": "Move sémantika",
+     "description": "Rvalue references, move constructor, std::move",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Kopírovat vektor s milionem prvků je drahé. Když původní už nepotřebuješ, stačí **převzít** jeho obsah. Tomu se říká přesun."
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::vector<int> a = {1, 2, 3};\nstd::vector<int> b = std::move(a);\nstd::cout << a.size() << \" \" << b.size() << \"\\n\";\n\nstd::string jmeno = \"Eva\";\nstd::vector<std::string> lide;\nlide.push_back(jmeno);            // kopie\nlide.push_back(std::move(jmeno)); // přesun\nstd::cout << lide[0] << \" \" << lide[1] << \"\\n\";",
+       "output": "0 3\nEva Eva"
+      },
+      {
+       "type": "paragraph",
+       "text": "`std::move` nic nepřesouvá. Jen řekne „tenhle objekt už nebudu potřebovat“, a přesouvací konstruktor toho využije."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Přesunutý objekt je platný, ale jeho obsah je neurčitý. Smíš do něj přiřadit, číst ho ne."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "lvalue a rvalue"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**lvalue** má jméno a žije dál: `x`, `lide[0]`",
+        "**rvalue** je dočasná: `5`, `a + b`, výsledek funkce"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "`T&&` je reference na rvalue. Podle ní překladač vybere přesun místo kopie:"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "void zpracuj(const std::string&) { std::cout << \"kopíruju\\n\"; }\nvoid zpracuj(std::string&&) { std::cout << \"přebírám\\n\"; }\n\nint main() {\n    std::string s = \"text\";\n    zpracuj(s);\n    zpracuj(\"dočasný\");\n    zpracuj(std::move(s));\n}",
+       "output": "kopíruju\npřebírám\npřebírám"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní přesun"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "class Buffer {\npublic:\n    explicit Buffer(int n) : n_(n), data_(new int[n]{}) {}\n    ~Buffer() { delete[] data_; }\n\n    Buffer(Buffer&& jiny) noexcept\n        : n_(std::exchange(jiny.n_, 0)), data_(std::exchange(jiny.data_, nullptr)) {}\n    Buffer& operator=(Buffer&& jiny) noexcept {\n        std::swap(n_, jiny.n_);\n        std::swap(data_, jiny.data_);\n        return *this;\n    }\n    int velikost() const { return n_; }\n\nprivate:\n    int n_;\n    int* data_;\n};\n\nint main() {\n    Buffer a(1000);\n    Buffer b = std::move(a);\n    std::cout << a.velikost() << \" \" << b.velikost() << \"\\n\";\n}",
+       "output": "0 1000"
+      },
+      {
+       "type": "paragraph",
+       "text": "Vezme ukazatel a původnímu nechá `nullptr`. `noexcept` slibuje, že nevyhodí výjimku. Bez něj bude `std::vector` při zvětšování raději kopírovat."
+      },
+      {
+       "type": "paragraph",
+       "text": "S kopírováním dohromady je to **pravidlo pěti**. A opět platí: použij hotové kontejnery a nemusíš psát nic."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Z funkce vracej místní proměnnou prostě `return vysledek;`. Překladač kopii odstraní sám a `std::move` by mu v tom jen bránil."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-12-ex-01",
+       "title": "Předej text dál",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Konstruktor třídy `Clanek` text dvakrát kopíruje. Uprav ho tak, aby parametr do vlastnosti **přesunul**, a při volání přesuň i proměnnou `text`. Vypiš délku uloženého textu.",
+       "xp": 15,
+       "hint": "`: obsah_(std::move(obsah))` a `Clanek c(std::move(text));`",
+       "starter": "#include <iostream>\n#include <string>\n#include <utility>\n\nclass Clanek {\npublic:\n    explicit Clanek(std::string obsah) : obsah_(obsah) {}\n    std::size_t delka() const { return obsah_.size(); }\n\nprivate:\n    std::string obsah_;\n};\n\nint main() {\n    std::string text(1000, 'x');\n    Clanek c(text);\n    std::cout << text.size() << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <string>\n#include <utility>\n\nclass Clanek {\npublic:\n    explicit Clanek(std::string obsah) : obsah_(std::move(obsah)) {}\n    std::size_t delka() const { return obsah_.size(); }\n\nprivate:\n    std::string obsah_;\n};\n\nint main() {\n    std::string text(1000, 'x');\n    Clanek c(std::move(text));\n    std::cout << c.delka() << \"\\n\";\n}",
+       "expectedOutput": "1000"
+      },
+      {
+       "id": "cpp-lesson-12-ex-02",
+       "title": "Jen přesun",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Doplň třídě `Spojeni` přesouvací konstruktor a zakaž kopírování. Přesunuté spojení má id 0 a jeho destruktor nic nevypíše.",
+       "xp": 20,
+       "hint": "`Spojeni(Spojeni&& s) noexcept : id_(std::exchange(s.id_, 0)) {}` a `Spojeni(const Spojeni&) = delete;`",
+       "starter": "#include <iostream>\n#include <utility>\n\nclass Spojeni {\npublic:\n    explicit Spojeni(int id) : id_(id) {}\n    ~Spojeni() {\n        if (id_ != 0) std::cout << \"zavírám \" << id_ << \"\\n\";\n    }\n    int id() const { return id_; }\n\nprivate:\n    int id_;\n};\n\nint main() {\n    Spojeni a(7);\n    Spojeni b = std::move(a);\n    std::cout << a.id() << \" \" << b.id() << \"\\n\";\n}",
+       "modelSolution": "#include <iostream>\n#include <utility>\n\nclass Spojeni {\npublic:\n    explicit Spojeni(int id) : id_(id) {}\n    ~Spojeni() {\n        if (id_ != 0) std::cout << \"zavírám \" << id_ << \"\\n\";\n    }\n    Spojeni(const Spojeni&) = delete;\n    Spojeni& operator=(const Spojeni&) = delete;\n    Spojeni(Spojeni&& s) noexcept : id_(std::exchange(s.id_, 0)) {}\n    int id() const { return id_; }\n\nprivate:\n    int id_;\n};\n\nint main() {\n    Spojeni a(7);\n    Spojeni b = std::move(a);\n    std::cout << a.id() << \" \" << b.id() << \"\\n\";\n}",
+       "expectedOutput": "0 7\nzavírám 7"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-12-q-1",
+       "question": "Co udělá samotné `std::move(x)`?",
+       "options": [
+        "Jen označí `x` jako objekt, ze kterého se smí brát",
+        "Smaže `x`",
+        "Přesune data"
+       ],
+       "explanation": "Práci odvede až přesouvací konstruktor nebo přiřazení.",
+       "correctIndex": 0
+      },
+      {
+       "id": "cpp-lesson-12-q-2",
+       "question": "Co smíš s přesunutým objektem?",
+       "options": [
+        "Nic, program spadne",
+        "Spolehnout se na jeho obsah",
+        "Přiřadit mu novou hodnotu"
+       ],
+       "explanation": "Obsah je neurčitý, i když u vektoru bývá prázdný.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-12-q-3",
+       "question": "Proč psát k přesunu `noexcept`?",
+       "options": [
+        "Zrychlí překlad",
+        "Je to povinné",
+        "`std::vector` ho jinak při zvětšování nepoužije"
+       ],
+       "explanation": "Kontejner potřebuje jistotu, že přesun uprostřed neselže.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 15
+    }
+   ]
+  },
+  {
+   "id": "cpp-ch5",
+   "slug": "cpp-kapitola-5",
+   "title": "Závěrečný projekt",
+   "lessons": [
+    {
+     "id": "cpp-lesson-13",
+     "slug": "cpp-13-malý-projekt",
+     "title": "Malý projekt",
+     "description": "Textový RPG engine",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš textovou hru: hrdina, nepřátelé, souboje na kola a předměty."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návrh"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Postava` abstraktní základ: jméno, životy, útok",
+        "`Hrdina` a `Goblin` potomci s vlastním chováním",
+        "`Predmet` co jde použít",
+        "`Souboj` pravidla: kdo je na řadě, kdy je konec"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Hrdina vlastní předměty přes `std::unique_ptr`. Souboj postavy jen používá, stačí mu reference."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Náhoda, kterou jde testovat"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "std::mt19937 generator(42);\nstd::uniform_int_distribution<int> kostka(1, 6);\nbool vporadku = true;\nfor (int i = 0; i < 100; ++i) {\n    int h = kostka(generator);\n    if (h < 1 || h > 6) vporadku = false;\n}\nstd::cout << (vporadku ? \"hody 1 až 6\" : \"chyba\") << \"\\n\";",
+       "output": "hody 1 až 6"
+      },
+      {
+       "type": "paragraph",
+       "text": "Pevné semínko (42) dá pokaždé stejné hody, hodí se na testy. Ve hře použij `std::random_device{}()`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`rand() % 6` nech být. Rozdělení není rovnoměrné a generátor je slabý."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kostra hry"
+      },
+      {
+       "type": "code",
+       "language": "cpp",
+       "code": "int main() {\n    Hrdina hrdina(\"Eva\");\n    std::vector<std::unique_ptr<Postava>> nepratele;\n    nepratele.push_back(std::make_unique<Goblin>());\n    nepratele.push_back(std::make_unique<Drak>());\n\n    for (auto& nepritel : nepratele) {\n        if (!souboj(hrdina, *nepritel)) {\n            std::cout << \"Konec hry\\n\";\n            return 0;\n        }\n    }\n    std::cout << \"Vyhrál jsi!\\n\";\n}"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Postavy a souboj (první cvičení).",
+        "Inventář (druhé cvičení).",
+        "Volba hráče přes `std::cin`: útok, předmět, útěk.",
+        "Mapa: místnosti ve `std::map<std::string, Mistnost>` a východy mezi nimi.",
+        "Uložení hry do souboru přes `std::ofstream`."
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "cpp-lesson-13-ex-01",
+       "title": "1. Souboj",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Doplň abstraktní třídu `Postava` (jméno, životy, `virtual int utok() const = 0`, `zasah(int)`, `zije()`) a funkci `souboj`. Začíná `a`, útočí se střídavě, po každém zásahu se vypíše `X → Y (zbývá Z)`. Životy neklesnou pod nulu. Vrátí `true`, když vyhraje `a`.",
+       "xp": 50,
+       "hint": "Ve smyčce útočí `utocnik` na `obrance`, pak je prohoď. Ukazatele: `Postava* utocnik = &a;`",
+       "starter": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <utility>\n\nclass Hrdina : public Postava {\npublic:\n    Hrdina() : Postava(\"Eva\", 20) {}\n    int utok() const override { return 6; }\n};\n\nclass Goblin : public Postava {\npublic:\n    Goblin() : Postava(\"Goblin\", 11) {}\n    int utok() const override { return 4; }\n};\n\nint main() {\n    Hrdina h;\n    Goblin g;\n    std::cout << (souboj(h, g) ? \"výhra\" : \"prohra\") << \"\\n\";\n}",
+       "modelSolution": "#include <algorithm>\n#include <iostream>\n#include <string>\n#include <utility>\n\nclass Postava {\npublic:\n    Postava(std::string jmeno, int zivoty) : jmeno_(std::move(jmeno)), zivoty_(zivoty) {}\n    virtual ~Postava() = default;\n\n    virtual int utok() const = 0;\n    void zasah(int sila) { zivoty_ = std::max(0, zivoty_ - sila); }\n    bool zije() const { return zivoty_ > 0; }\n    int zivoty() const { return zivoty_; }\n    const std::string& jmeno() const { return jmeno_; }\n\nprivate:\n    std::string jmeno_;\n    int zivoty_;\n};\n\nbool souboj(Postava& a, Postava& b) {\n    Postava* utocnik = &a;\n    Postava* obrance = &b;\n    while (a.zije() && b.zije()) {\n        obrance->zasah(utocnik->utok());\n        std::cout << utocnik->jmeno() << \" → \" << obrance->jmeno()\n                  << \" (zbývá \" << obrance->zivoty() << \")\\n\";\n        std::swap(utocnik, obrance);\n    }\n    return a.zije();\n}\n\nclass Hrdina : public Postava {\npublic:\n    Hrdina() : Postava(\"Eva\", 20) {}\n    int utok() const override { return 6; }\n};\n\nclass Goblin : public Postava {\npublic:\n    Goblin() : Postava(\"Goblin\", 11) {}\n    int utok() const override { return 4; }\n};\n\nint main() {\n    Hrdina h;\n    Goblin g;\n    std::cout << (souboj(h, g) ? \"výhra\" : \"prohra\") << \"\\n\";\n}",
+       "expectedOutput": "Eva → Goblin (zbývá 5)\nGoblin → Eva (zbývá 16)\nEva → Goblin (zbývá 0)\nvýhra"
+      },
+      {
+       "id": "cpp-lesson-13-ex-02",
+       "title": "2. Inventář",
+       "type": "code",
+       "language": "cpp",
+       "run": "local",
+       "task": "Napiš třídu `Inventar`, která vlastní předměty. `pridej` předmět převezme, `pouzij(nazev, zivoty)` ho použije na životy, odebere a vrátí `true`. Neznámý název vrátí `false`.",
+       "xp": 50,
+       "hint": "`std::find_if` podle názvu, potom `(*it)->pouzij(zivoty)` a `erase(it)`.",
+       "starter": "#include <algorithm>\n#include <iostream>\n#include <memory>\n#include <string>\n#include <vector>\n\nclass Predmet {\npublic:\n    virtual ~Predmet() = default;\n    virtual std::string nazev() const = 0;\n    virtual void pouzij(int& zivoty) = 0;\n};\n\nclass Lektvar : public Predmet {\npublic:\n    std::string nazev() const override { return \"lektvar\"; }\n    void pouzij(int& zivoty) override { zivoty += 10; }\n};\n\nclass Inventar {\n};\n\nint main() {\n    Inventar inv;\n    inv.pridej(std::make_unique<Lektvar>());\n    int zivoty = 5;\n    std::cout << inv.pouzij(\"lektvar\", zivoty) << inv.pouzij(\"lektvar\", zivoty) << \" \" << zivoty << \"\\n\";\n}",
+       "modelSolution": "#include <algorithm>\n#include <iostream>\n#include <memory>\n#include <string>\n#include <vector>\n\nclass Predmet {\npublic:\n    virtual ~Predmet() = default;\n    virtual std::string nazev() const = 0;\n    virtual void pouzij(int& zivoty) = 0;\n};\n\nclass Lektvar : public Predmet {\npublic:\n    std::string nazev() const override { return \"lektvar\"; }\n    void pouzij(int& zivoty) override { zivoty += 10; }\n};\n\nclass Inventar {\npublic:\n    void pridej(std::unique_ptr<Predmet> p) { predmety_.push_back(std::move(p)); }\n\n    bool pouzij(const std::string& nazev, int& zivoty) {\n        auto it = std::find_if(predmety_.begin(), predmety_.end(),\n                               [&](const auto& p) { return p->nazev() == nazev; });\n        if (it == predmety_.end()) {\n            return false;\n        }\n        (*it)->pouzij(zivoty);\n        predmety_.erase(it);\n        return true;\n    }\n\nprivate:\n    std::vector<std::unique_ptr<Predmet>> predmety_;\n};\n\nint main() {\n    Inventar inv;\n    inv.pridej(std::make_unique<Lektvar>());\n    int zivoty = 5;\n    std::cout << inv.pouzij(\"lektvar\", zivoty) << inv.pouzij(\"lektvar\", zivoty) << \" \" << zivoty << \"\\n\";\n}",
+       "expectedOutput": "10 15"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "cpp-lesson-13-q-1",
+       "question": "Proč souboj bere postavy jako referenci?",
+       "options": [
+        "Jen je používá, nevlastní je, a zůstane polymorfismus",
+        "Kopie by byla přesnější",
+        "Je to kratší"
+       ],
+       "explanation": "Kopie do typu `Postava` by navíc potomka ořezala.",
+       "correctIndex": 0
+      },
+      {
+       "id": "cpp-lesson-13-q-2",
+       "question": "K čemu je pevné semínko náhody?",
+       "options": [
+        "Hody jsou spravedlivější",
+        "Zrychlí hru",
+        "Hody jsou pokaždé stejné, takže jde psát testy"
+       ],
+       "explanation": "Ve skutečné hře použij `std::random_device`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "cpp-lesson-13-q-3",
+       "question": "Kdo vlastní předmět po `pridej(std::move(p))`?",
+       "options": [
+        "Volající",
+        "Nikdo",
+        "Inventář"
+       ],
+       "explanation": "Původní `unique_ptr` je po přesunu prázdný.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }

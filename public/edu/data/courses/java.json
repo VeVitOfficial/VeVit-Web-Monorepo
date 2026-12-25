@@ -1,1639 +1,2201 @@
 {
-  "id": "prog-java",
-  "slug": "java",
-  "title": "Java",
-  "description": "Objektově orientovaný jazyk pro backend, Android a enterprise aplikace.",
-  "longDescription": "Java je jeden z nejrozšířenějších programovacích jazyků.",
-  "category": "programovani",
-  "color": "#b07219",
-  "icon": "Coffee",
-  "difficulty": "advanced",
-  "totalXP": 560,
-  "totalLessons": 16,
-  "language": "Java",
-  "chapters": [
+ "id": "prog-java",
+ "slug": "java",
+ "title": "Java",
+ "description": "Objektově orientovaný jazyk pro backend, Android a enterprise aplikace.",
+ "longDescription": "Java je jeden z nejrozšířenějších programovacích jazyků.",
+ "category": "programovani",
+ "color": "#b07219",
+ "icon": "Coffee",
+ "difficulty": "advanced",
+ "totalXP": 560,
+ "totalLessons": 16,
+ "language": "Java",
+ "chapters": [
+  {
+   "id": "java-ch1",
+   "slug": "java-kapitola-1",
+   "title": "Základy jazyka",
+   "lessons": [
     {
-      "id": "java-ch1",
-      "slug": "java-kurz",
-      "title": "Kompletní kurz Java",
-      "lessons": [
-        {
-          "id": "java-lesson-01",
-          "slug": "java-01-úvod-do-javy",
-          "title": "Úvod do Javy",
-          "description": "JVM, JDK, první program, kompilace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do Javy"
-            },
-            {
-              "type": "paragraph",
-              "text": "JVM, JDK, první program, kompilace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do Javy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Úvod do Javy\n# Zde bude váš kód...\nprint('Začínáme s Úvod do Javy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do Javy",
-              "type": "code",
-              "task": "Hello World s vlastní třídou.",
-              "description": "Java běží na miliardách zařízení.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do Javy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do Javy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do javy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do Javy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-02",
-          "slug": "java-02-proměnné-a-typy",
-          "title": "Proměnné a typy",
-          "description": "Primitives, wrapper, String, var",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Proměnné a typy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Primitives, wrapper, String, var"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Proměnné a typy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Proměnné a typy\n# Zde bude váš kód...\nprint('Začínáme s Proměnné a typy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-02-ex-01",
-              "title": "Cvičení: Proměnné a typy",
-              "type": "code",
-              "task": "Kalkulačka s různými datovými typy.",
-              "description": "Typy v Javě jsou striktní a přehledné.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Proměnné a typy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Proměnné a typy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti proměnné a typy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Proměnné a typy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-03",
-          "slug": "java-03-operátory-a-vstup",
-          "title": "Operátory a vstup",
-          "description": "Aritmetika, Scanner, formátování",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Operátory a vstup"
-            },
-            {
-              "type": "paragraph",
-              "text": "Aritmetika, Scanner, formátování"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Operátory a vstup'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Operátory a vstup\n# Zde bude váš kód...\nprint('Začínáme s Operátory a vstup!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-03-ex-01",
-              "title": "Cvičení: Operátory a vstup",
-              "type": "code",
-              "task": "Interaktivní konverzní nástroj.",
-              "description": "Operátory a vstup tvoří interaktivní programy.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Operátory a vstup\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Operátory a vstup'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti operátory a vstup.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Operátory a vstup' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-04",
-          "slug": "java-04-podmínky",
-          "title": "Podmínky",
-          "description": "if/else, switch, ternary",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Podmínky"
-            },
-            {
-              "type": "paragraph",
-              "text": "if/else, switch, ternary"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Podmínky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Podmínky\n# Zde bude váš kód...\nprint('Začínáme s Podmínky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-04-ex-01",
-              "title": "Cvičení: Podmínky",
-              "type": "code",
-              "task": "Menu systém s více úrovněmi.",
-              "description": "Podmínky řídí tok programu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Podmínky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Podmínky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti podmínky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Podmínky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-05",
-          "slug": "java-05-smyčky",
-          "title": "Smyčky",
-          "description": "for, while, do-while, enhanced for",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Smyčky"
-            },
-            {
-              "type": "paragraph",
-              "text": "for, while, do-while, enhanced for"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Smyčky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Smyčky\n# Zde bude váš kód...\nprint('Začínáme s Smyčky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-05-ex-01",
-              "title": "Cvičení: Smyčky",
-              "type": "code",
-              "task": "Generátor vzorů a tabulek.",
-              "description": "Smyčky opakují operace.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Smyčky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Smyčky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti smyčky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Smyčky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-06",
-          "slug": "java-06-pole-a-stringy",
-          "title": "Pole a Stringy",
-          "description": "Arrays, String metody, StringBuilder",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Pole a Stringy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Arrays, String metody, StringBuilder"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Pole a Stringy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Pole a Stringy\n# Zde bude váš kód...\nprint('Začínáme s Pole a Stringy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-06-ex-01",
-              "title": "Cvičení: Pole a Stringy",
-              "type": "code",
-              "task": "Analýza textu — slova, věty, frekvence.",
-              "description": "Pole a řetězce jsou základní kolekce.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Pole a Stringy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Pole a Stringy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti pole a stringy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Pole a Stringy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-07",
-          "slug": "java-07-oop-třídy",
-          "title": "OOP — třídy",
-          "description": "class, fields, methods, constructors",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — třídy"
-            },
-            {
-              "type": "paragraph",
-              "text": "class, fields, methods, constructors"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — třídy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: OOP — třídy\n# Zde bude váš kód...\nprint('Začínáme s OOP — třídy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-07-ex-01",
-              "title": "Cvičení: OOP — třídy",
-              "type": "code",
-              "task": "Model bankovního účtu.",
-              "description": "Třídy jsou stavební kameny OOP v Javě.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — třídy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — třídy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — třídy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — třídy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-08",
-          "slug": "java-08-oop-dědičnost",
-          "title": "OOP — dědičnost",
-          "description": "extends, super, overriding, final",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — dědičnost"
-            },
-            {
-              "type": "paragraph",
-              "text": "extends, super, overriding, final"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — dědičnost'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: OOP — dědičnost\n# Zde bude váš kód...\nprint('Začínáme s OOP — dědičnost!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-08-ex-01",
-              "title": "Cvičení: OOP — dědičnost",
-              "type": "code",
-              "task": "Hierarchie zaměstnanců.",
-              "description": "Dědičnost sdílí chování mezi třídami.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — dědičnost\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — dědičnost'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — dědičnost.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — dědičnost' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-09",
-          "slug": "java-09-oop-polymorfismus",
-          "title": "OOP — polymorfismus",
-          "description": "Interfaces, abstract, instanceof",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP — polymorfismus"
-            },
-            {
-              "type": "paragraph",
-              "text": "Interfaces, abstract, instanceof"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP — polymorfismus'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: OOP — polymorfismus\n# Zde bude váš kód...\nprint('Začínáme s OOP — polymorfismus!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-09-ex-01",
-              "title": "Cvičení: OOP — polymorfismus",
-              "type": "code",
-              "task": "Platební systém s více metodami.",
-              "description": "Polymorfismus umožňuje flexibilní architekturu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP — polymorfismus\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP — polymorfismus'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop — polymorfismus.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP — polymorfismus' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-10",
-          "slug": "java-10-kolekce",
-          "title": "Kolekce",
-          "description": "ArrayList, HashMap, HashSet, Iterator",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Kolekce"
-            },
-            {
-              "type": "paragraph",
-              "text": "ArrayList, HashMap, HashSet, Iterator"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Kolekce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Kolekce\n# Zde bude váš kód...\nprint('Začínáme s Kolekce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-10-ex-01",
-              "title": "Cvičení: Kolekce",
-              "type": "code",
-              "task": "Evidence studentů s vyhledáváním.",
-              "description": "Kolekce nahrazují pole v profesionálním kódu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Kolekce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Kolekce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti kolekce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Kolekce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-11",
-          "slug": "java-11-výjimky",
-          "title": "Výjimky",
-          "description": "try/catch, finally, throws, custom",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Výjimky"
-            },
-            {
-              "type": "paragraph",
-              "text": "try/catch, finally, throws, custom"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Výjimky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Výjimky\n# Zde bude váš kód...\nprint('Začínáme s Výjimky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-11-ex-01",
-              "title": "Cvičení: Výjimky",
-              "type": "code",
-              "task": "Robustní file reader.",
-              "description": "Výjimky řídí neočekávané situace.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Výjimky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Výjimky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti výjimky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Výjimky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-12",
-          "slug": "java-12-stream-api",
-          "title": "Stream API",
-          "description": "filter, map, reduce, collect, optional",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Stream API"
-            },
-            {
-              "type": "paragraph",
-              "text": "filter, map, reduce, collect, optional"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Stream API'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Stream API\n# Zde bude váš kód...\nprint('Začínáme s Stream API!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-12-ex-01",
-              "title": "Cvičení: Stream API",
-              "type": "code",
-              "task": "Analýza dat pomocí streamů.",
-              "description": "Stream API je moderní způsob zpracování kolekcí.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Stream API\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Stream API'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti stream api.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Stream API' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-13",
-          "slug": "java-13-lambda-a-metody",
-          "title": "Lambda a metody",
-          "description": "Functional interfaces, method reference",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Lambda a metody"
-            },
-            {
-              "type": "paragraph",
-              "text": "Functional interfaces, method reference"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Lambda a metody'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Lambda a metody\n# Zde bude váš kód...\nprint('Začínáme s Lambda a metody!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-13-ex-01",
-              "title": "Cvičení: Lambda a metody",
-              "type": "code",
-              "task": "Refaktoring na lambda výrazy.",
-              "description": "Lambda zkracují kód a zvyšují čitelnost.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Lambda a metody\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Lambda a metody'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti lambda a metody.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Lambda a metody' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-14",
-          "slug": "java-14-vlákna",
-          "title": "Vlákna",
-          "description": "Thread, Runnable, synchronizace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Vlákna"
-            },
-            {
-              "type": "paragraph",
-              "text": "Thread, Runnable, synchronizace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Vlákna'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Vlákna\n# Zde bude váš kód...\nprint('Začínáme s Vlákna!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-14-ex-01",
-              "title": "Cvičení: Vlákna",
-              "type": "code",
-              "task": "Paralelní stahování souborů.",
-              "description": "Vícevláknovost urychluje výpočty.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Vlákna\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Vlákna'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti vlákna.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Vlákna' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-15",
-          "slug": "java-15-jdbc-a-databáze",
-          "title": "JDBC a databáze",
-          "description": "Připojení, dotazy, prepared statement",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "JDBC a databáze"
-            },
-            {
-              "type": "paragraph",
-              "text": "Připojení, dotazy, prepared statement"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'JDBC a databáze'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 45 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: JDBC a databáze\n# Zde bude váš kód...\nprint('Začínáme s JDBC a databáze!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-15-ex-01",
-              "title": "Cvičení: JDBC a databáze",
-              "type": "code",
-              "task": "CRUD aplikace s MySQL.",
-              "description": "JDBC propojuje Javu s databázemi.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: JDBC a databáze\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 45,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-15-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'JDBC a databáze'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti jdbc a databáze.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'JDBC a databáze' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 45,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "java-lesson-16",
-          "slug": "java-16-malý-projekt",
-          "title": "Malý projekt",
-          "description": "Knihovní systém",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "Knihovní systém"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "java",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "java-lesson-16-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Kompletní app s CLI, databází a reporty.",
-              "description": "Projekt integruje všechny Javovské dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-java-16-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "java-lesson-01",
+     "slug": "java-01-úvod-do-javy",
+     "title": "Úvod do Javy",
+     "description": "JVM, JDK, první program, kompilace",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Java pohání bankovní systémy, velké weby i aplikace pro Android. Kód se nejdřív **přeloží** a překladač přitom odhalí spoustu chyb ještě před spuštěním."
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Ahoj, světe!\");\n    }\n}",
+       "output": "Ahoj, světe!"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "vše je uvnitř třídy (`class`)",
+        "program začíná metodou `main`",
+        "`System.out.println` vypíše text a přejde na nový řádek, `System.out.print` nepřejde",
+        "příkaz končí středníkem"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Od kódu ke spuštění"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Napíšeš `Main.java`.",
+        "`javac Main.java` ho přeloží na **bajtkód** `Main.class`.",
+        "`java Main` ho spustí ve **virtuálním stroji** (JVM)."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Bajtkód je stejný pro Windows, Mac i Linux, liší se jen JVM. Malý program spustíš i jedním krokem: `java Main.java`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Co nainstalovat"
+      },
+      {
+       "type": "paragraph",
+       "text": "**JDK** obsahuje překladač i JVM. Stáhni ho z adoptium.net, stačí verze 17 nebo novější. Pohodlně se píše v IntelliJ IDEA Community. Ověření: `java -version`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Další ukázky vynechávají obal se třídou a metodou `main`. Když si je budeš zkoušet, vlož je dovnitř `main`."
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "// poznámka na jeden řádek\n/* poznámka\n   na více řádků */\nSystem.out.println(3 + 4);\nSystem.out.println(\"3 + 4 = \" + (3 + 4));",
+       "output": "7\n3 + 4 = 7"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Název souboru se musí shodovat s názvem veřejné třídy, včetně velikosti písmen. Třída `Main` patří do `Main.java`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-01-ex-01",
+       "title": "První program",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Vypiš tři řádky: `Učím se Javu`, `10 * 5 = 50` (výsledek spočítej) a `Hotovo`.",
+       "xp": 10,
+       "hint": "Text a číslo spojí `+`, výpočet dej do závorek.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Učím se Javu\");\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Učím se Javu\");\n        System.out.println(\"10 * 5 = \" + (10 * 5));\n        System.out.println(\"Hotovo\");\n    }\n}",
+       "expectedOutput": "Učím se Javu\n10 * 5 = 50\nHotovo"
+      },
+      {
+       "id": "java-lesson-01-ex-02",
+       "title": "Přelož program",
+       "type": "code",
+       "language": "bash",
+       "run": "fill",
+       "task": "Napiš příkaz, který přeloží soubor `Hra.java` do bajtkódu.",
+       "xp": 10,
+       "hint": "Překladač se jmenuje `javac`.",
+       "modelSolution": "javac Hra.java",
+       "accept": [
+        "javac Hra.java"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-01-q-1",
+       "question": "Co dělá JVM?",
+       "options": [
+        "Překládá Javu na bajtkód",
+        "Kreslí okna",
+        "Spouští bajtkód na konkrétním počítači"
+       ],
+       "explanation": "Překládá `javac`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-01-q-2",
+       "question": "Kde program začíná?",
+       "options": [
+        "V metodě `main`",
+        "V konstruktoru",
+        "Na prvním řádku souboru"
+       ],
+       "explanation": "Její hlavička je vždy `public static void main(String[] args)`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-01-q-3",
+       "question": "Co potřebuješ k psaní programů?",
+       "options": [
+        "Jen prohlížeč",
+        "JDK",
+        "Docker"
+       ],
+       "explanation": "JDK obsahuje překladač i virtuální stroj.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "java-lesson-02",
+     "slug": "java-02-proměnné-a-typy",
+     "title": "Proměnné a typy",
+     "description": "Primitives, wrapper, String, var",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Java chce znát typ každé proměnné předem:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "int vek = 16;\ndouble cena = 99.90;\nboolean aktivni = true;\nchar znamka = 'A';\nlong obyvatel = 8_200_000_000L;\nString jmeno = \"Eva\";\nSystem.out.println(jmeno + \" \" + vek + \" \" + cena + \" \" + aktivni + \" \" + znamka + \" \" + obyvatel);",
+       "output": "Eva 16 99.9 true A 8200000000"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`int` celé číslo do dvou miliard, `long` větší (na konci `L`)",
+        "`double` desetinné, `boolean` pravda nebo nepravda",
+        "`char` jeden znak v **jednoduchých** uvozovkách",
+        "`String` text ve **dvojitých**"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Malá písmena mají jednoduché (primitivní) typy. `String` je třída, proto velké S."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "var a final"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "var mesto = \"Brno\";\nfinal double DPH = 0.21;\nSystem.out.println(mesto.length() + \" \" + 100 * DPH);",
+       "output": "4 21.0"
+      },
+      {
+       "type": "paragraph",
+       "text": "`var` nechá typ odvodit, pak už se ale nemění. `final` zakáže proměnnou změnit."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Převody"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "int pocet = Integer.parseInt(\"42\");\ndouble d = pocet;\nint zpet = (int) 9.99;\nString text = String.valueOf(pocet);\nSystem.out.println(pocet + 1 + \" \" + d + \" \" + zpet + \" \" + text + 1);",
+       "output": "43 42.0 9 421"
+      },
+      {
+       "type": "paragraph",
+       "text": "Převod na `int` desetinnou část **uřízne**, nezaokrouhlí. Zaokrouhluje `Math.round`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Obalové třídy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Ke každému jednoduchému typu existuje třída: `Integer`, `Double`, `Boolean`. Potřebují je kolekce a umí být `null`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Texty porovnávej metodou `equals`, ne `==`. Dvě rovnítka zjišťují, jestli jde o **tentýž objekt** v paměti."
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "String a = \"ahoj\";\nString b = new String(\"ahoj\");\nSystem.out.println((a == b) + \" \" + a.equals(b));",
+       "output": "false true"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-02-ex-01",
+       "title": "Účtenka",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Doplň proměnné vhodných typů: název `Káva`, cena 45.5, kusů 3. Vypiš `Káva: 136.5 Kč` a na druhý řádek celou částku bez haléřů pomocí převodu na `int`.",
+       "xp": 10,
+       "hint": "Celková cena je `cena * kusu`, převod `(int) celkem`.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        String nazev = \"Káva\";\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        String nazev = \"Káva\";\n        double cena = 45.5;\n        int kusu = 3;\n        double celkem = cena * kusu;\n        System.out.println(nazev + \": \" + celkem + \" Kč\");\n        System.out.println((int) celkem);\n    }\n}",
+       "expectedOutput": "Káva: 136.5 Kč\n136"
+      },
+      {
+       "id": "java-lesson-02-ex-02",
+       "title": "Texty z formuláře",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Ve dvou textech jsou čísla. Vypiš jejich součet jako číslo a pak, jestli jsou texty stejné.",
+       "xp": 10,
+       "hint": "`Integer.parseInt` a `equals`.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        String a = \"15\";\n        String b = \"27\";\n        System.out.println(a + b);\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        String a = \"15\";\n        String b = \"27\";\n        System.out.println(Integer.parseInt(a) + Integer.parseInt(b));\n        System.out.println(a.equals(b));\n    }\n}",
+       "expectedOutput": "42\nfalse"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-02-q-1",
+       "question": "Kolik je `(int) 7.9`?",
+       "options": [
+        "7",
+        "Chyba",
+        "8"
+       ],
+       "explanation": "Desetinná část se uřízne.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-02-q-2",
+       "question": "Jak porovnat obsah dvou textů?",
+       "options": [
+        "`a.same(b)`",
+        "`a == b`",
+        "`a.equals(b)`"
+       ],
+       "explanation": "`==` porovnává, jestli jde o tentýž objekt.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-02-q-3",
+       "question": "Co udělá `var x = 5;`?",
+       "options": [
+        "Vytvoří globální proměnnou",
+        "Proměnná bude mít typ `int`",
+        "Proměnná může mít jakýkoli typ"
+       ],
+       "explanation": "Typ se odvodí z hodnoty a dál se nemění.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "java-lesson-03",
+     "slug": "java-03-operátory-a-vstup",
+     "title": "Operátory a vstup",
+     "description": "Aritmetika, Scanner, formátování",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "java",
+       "code": "System.out.println(7 / 2);\nSystem.out.println(7 / 2.0);\nSystem.out.println(7 % 2);\nint x = 5;\nx += 3;\nx++;\nSystem.out.println(x);\nSystem.out.println(Math.pow(2, 10) + \" \" + Math.sqrt(81) + \" \" + Math.max(3, 8));",
+       "output": "3\n3.5\n1\n9\n1024.0 9.0 8"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Dvě celá čísla dají celé číslo: `7 / 2` je 3. Pro přesný výsledek musí být aspoň jedno desetinné."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čtení z klávesnice"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "Scanner vstup = new Scanner(System.in);\nSystem.out.println(\"Jak se jmenuješ?\");\nString jmeno = vstup.nextLine();\nSystem.out.println(\"Kolik ti je?\");\nint vek = Integer.parseInt(vstup.nextLine());\nSystem.out.println(jmeno + \", za rok ti bude \" + (vek + 1));",
+       "output": "Jak se jmenuješ?\nKolik ti je?\nEva, za rok ti bude 17"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na začátek souboru patří `import java.util.Scanner;`. Existuje i `nextInt()`, ale nechá za sebou nepřečtený konec řádku a následující `nextLine()` vrátí prázdno. Čti proto celé řádky a čísla převáděj."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Formátovaný výpis"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "String zbozi = \"Káva\";\ndouble cena = 45.5;\nSystem.out.println(String.format(Locale.US, \"%s stojí %.2f Kč\", zbozi, cena));\nSystem.out.println(String.format(\"%05d|%-8s|%8s|\", 42, \"vlevo\", \"vpravo\"));",
+       "output": "Káva stojí 45.50 Kč\n00042|vlevo   |  vpravo|"
+      },
+      {
+       "type": "paragraph",
+       "text": "`%s` text, `%d` celé číslo, `%.2f` dvě desetinná místa, `%n` nový řádek. Rovnou vypisuje `System.out.printf(…)`."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "`Locale.US` zajistí desetinnou tečku. Bez něj záleží na nastavení počítače a v Česku vyjde čárka."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-03-ex-01",
+       "title": "Kolik minut",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Načti počet minut a vypiš ho jako `H h M min`, pro 135 tedy `2 h 15 min`.",
+       "xp": 10,
+       "hint": "Hodiny jsou `minuty / 60`, zbytek `minuty % 60`.",
+       "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner vstup = new Scanner(System.in);\n        int minuty = Integer.parseInt(vstup.nextLine());\n    }\n}",
+       "modelSolution": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner vstup = new Scanner(System.in);\n        int minuty = Integer.parseInt(vstup.nextLine());\n        System.out.println(minuty / 60 + \" h \" + minuty % 60 + \" min\");\n    }\n}",
+       "stdin": [
+        "135"
+       ],
+       "expectedOutput": "2 h 15 min"
+      },
+      {
+       "id": "java-lesson-03-ex-02",
+       "title": "Průměr",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Načti dvě celá čísla na dvou řádcích a vypiš jejich průměr na jedno desetinné místo s tečkou.",
+       "xp": 10,
+       "hint": "Děl číslem `2.0` a použij `String.format(Locale.US, \"%.1f\", …)`.",
+       "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner vstup = new Scanner(System.in);\n    }\n}",
+       "modelSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner vstup = new Scanner(System.in);\n        int a = Integer.parseInt(vstup.nextLine());\n        int b = Integer.parseInt(vstup.nextLine());\n        System.out.println(String.format(Locale.US, \"%.1f\", (a + b) / 2.0));\n    }\n}",
+       "stdin": [
+        "7",
+        "4"
+       ],
+       "expectedOutput": "5.5"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-03-q-1",
+       "question": "Kolik je v Javě `9 / 2`?",
+       "options": [
+        "5",
+        "4",
+        "4.5"
+       ],
+       "explanation": "Obě čísla jsou celá, proto i výsledek.",
+       "correctIndex": 1
+      },
+      {
+       "id": "java-lesson-03-q-2",
+       "question": "Proč číst čísla přes `nextLine` a `parseInt`?",
+       "options": [
+        "Je to kratší",
+        "`nextInt` neexistuje",
+        "`nextInt` nechá ve vstupu konec řádku a další čtení se rozbije"
+       ],
+       "explanation": "Celý řádek se přečte vždy i s koncem.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-03-q-3",
+       "question": "Co znamená `%.2f`?",
+       "options": [
+        "Dvě čísla",
+        "Desetinné číslo na dvě místa",
+        "Text o dvou znacích"
+       ],
+       "explanation": "Celé číslo se formátuje přes `%d`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "java-lesson-04",
+     "slug": "java-04-podmínky",
+     "title": "Podmínky",
+     "description": "if/else, switch, ternary",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "java",
+       "code": "int body = 76;\nif (body >= 90) {\n    System.out.println(\"výborně\");\n} else if (body >= 60) {\n    System.out.println(\"prošel\");\n} else {\n    System.out.println(\"neprošel\");\n}",
+       "output": "prošel"
+      },
+      {
+       "type": "paragraph",
+       "text": "`&&` a zároveň, `||` nebo, `!` opak. Druhá část se vyhodnotí, jen když je potřeba. Proto je bezpečné `text != null && text.length() > 3`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Krátká volba"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "int kusu = 1;\nSystem.out.println(kusu + (kusu == 1 ? \" kus\" : \" kusů\"));",
+       "output": "1 kus"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "switch"
+      },
+      {
+       "type": "paragraph",
+       "text": "Moderní podoba se šipkou vrací hodnotu a nepotřebuje `break`:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "String den = \"sobota\";\nString typ = switch (den) {\n    case \"sobota\", \"neděle\" -> \"víkend\";\n    case \"pátek\" -> \"skoro víkend\";\n    default -> \"pracovní den\";\n};\nSystem.out.println(typ);",
+       "output": "víkend"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když větev potřebuje víc příkazů, dej je do složených závorek a hodnotu vrať přes `yield`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Starší zápis s dvojtečkou vypadá takto. Bez `break` by pokračoval i do další větve:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "int mesic = 2;\nswitch (mesic) {\n    case 2:\n        System.out.println(\"únor\");\n        break;\n    default:\n        System.out.println(\"jiný\");\n}",
+       "output": "únor"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Středník za podmínkou, `if (x > 5);`, tělo od podmínky odpojí. To se pak provede vždy."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-04-ex-01",
+       "title": "Vstupné",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Načti věk a vypiš cenu: do 6 let `zdarma`, do 18 let `80 Kč`, od 65 let `60 Kč`, ostatní `120 Kč`. Hranice: šestiletý už platí 80, osmnáctiletý 120.",
+       "xp": 10,
+       "hint": "`if (vek < 6) … else if (vek < 18) … else if (vek >= 65) …`",
+       "starter": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int vek = Integer.parseInt(new Scanner(System.in).nextLine());\n    }\n}",
+       "modelSolution": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        int vek = Integer.parseInt(new Scanner(System.in).nextLine());\n        if (vek < 6) {\n            System.out.println(\"zdarma\");\n        } else if (vek < 18) {\n            System.out.println(\"80 Kč\");\n        } else if (vek >= 65) {\n            System.out.println(\"60 Kč\");\n        } else {\n            System.out.println(\"120 Kč\");\n        }\n    }\n}",
+       "stdin": [
+        "18"
+       ],
+       "expectedOutput": "120 Kč"
+      },
+      {
+       "id": "java-lesson-04-ex-02",
+       "title": "Dny v měsíci",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Pomocí `switch` se šipkou urči počet dní v měsíci (rok není přestupný) a vypiš ho pro měsíce 2, 4 a 12, každý na řádek.",
+       "xp": 15,
+       "hint": "`case 4, 6, 9, 11 -> 30;`",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        for (int mesic : new int[]{2, 4, 12}) {\n            System.out.println(mesic);\n        }\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        for (int mesic : new int[]{2, 4, 12}) {\n            int dni = switch (mesic) {\n                case 2 -> 28;\n                case 4, 6, 9, 11 -> 30;\n                default -> 31;\n            };\n            System.out.println(dni);\n        }\n    }\n}",
+       "expectedOutput": "28\n30\n31"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-04-q-1",
+       "question": "Co vrátí `5 > 3 ? \"a\" : \"b\"`?",
+       "options": [
+        "`\"a\"`",
+        "`true`",
+        "`\"b\"`"
+       ],
+       "explanation": "Podmínka platí, vybere se hodnota před dvojtečkou.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-04-q-2",
+       "question": "Potřebuje `switch` se šipkou `break`?",
+       "options": [
+        "Ne",
+        "Jen u čísel",
+        "Ano"
+       ],
+       "explanation": "Do další větve nepokračuje.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-04-q-3",
+       "question": "Spadne `t != null && t.length() > 3`, když je `t` null?",
+       "options": [
+        "Ne, druhá část se vůbec nevyhodnotí",
+        "Ano",
+        "Jen někdy"
+       ],
+       "explanation": "Výsledek `&&` je po nepravdivé první části jasný.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "java-lesson-05",
+     "slug": "java-05-smyčky",
+     "title": "Smyčky",
+     "description": "for, while, do-while, enhanced for",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "java",
+       "code": "for (int i = 1; i <= 3; i++) {\n    System.out.print(i + \" \");\n}\nSystem.out.println();\n\nint n = 100;\nwhile (n > 10) {\n    n /= 2;\n}\nSystem.out.println(n);\n\nint pokus = 0;\ndo {\n    pokus++;\n} while (pokus < 3);\nSystem.out.println(pokus);",
+       "output": "1 2 3 \n6\n3"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`for` když znáš počet opakování",
+        "`while` dokud platí podmínka",
+        "`do … while` proběhne vždy aspoň jednou"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Procházení"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "String[] jmena = {\"Eva\", \"Jan\", \"Iva\"};\nfor (String jmeno : jmena) {\n    System.out.print(jmeno + \" \");\n}",
+       "output": "Eva Jan Iva"
+      },
+      {
+       "type": "paragraph",
+       "text": "Čti „pro každé jméno v poli jmena“. Když potřebuješ pořadí, použij běžné `for`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "break a continue"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "for (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) continue;\n    if (i > 7) break;\n    System.out.print(i + \" \");\n}",
+       "output": "1 3 5 7"
+      },
+      {
+       "type": "paragraph",
+       "text": "`continue` přeskočí zbytek kola, `break` smyčku ukončí. U vnořených smyček ukončí jen tu vnitřní."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nekonečná smyčka: v těle `while` se musí měnit něco, na čem závisí podmínka. Program zastavíš přes Ctrl+C."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-05-ex-01",
+       "title": "Součet lichých",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Spočítej součet všech lichých čísel od 1 do 99 a vypiš ho.",
+       "xp": 10,
+       "hint": "Začni na 1 a přičítej 2: `i += 2`.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        int soucet = 0;\n        System.out.println(soucet);\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        int soucet = 0;\n        for (int i = 1; i <= 99; i += 2) {\n            soucet += i;\n        }\n        System.out.println(soucet);\n    }\n}",
+       "expectedOutput": "2500"
+      },
+      {
+       "id": "java-lesson-05-ex-02",
+       "title": "Pyramida",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Vypiš pyramidu z hvězdiček o čtyřech patrech: první řádek má tři mezery a jednu hvězdičku, poslední sedm hvězdiček.",
+       "xp": 15,
+       "hint": "V patře `p` je `4 - p` mezer a `2 * p - 1` hvězdiček. `\"*\".repeat(n)` text zopakuje.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        for (int p = 1; p <= 4; p++) {\n            System.out.println(\"*\");\n        }\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        for (int p = 1; p <= 4; p++) {\n            System.out.println(\" \".repeat(4 - p) + \"*\".repeat(2 * p - 1));\n        }\n    }\n}",
+       "expectedOutput": "   *\n  ***\n *****\n*******"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-05-q-1",
+       "question": "Která smyčka proběhne vždy aspoň jednou?",
+       "options": [
+        "`for`",
+        "`while`",
+        "`do … while`"
+       ],
+       "explanation": "Podmínku kontroluje až na konci.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-05-q-2",
+       "question": "Co udělá `break` ve vnitřní ze dvou smyček?",
+       "options": [
+        "Ukončí obě",
+        "Ukončí program",
+        "Ukončí jen vnitřní"
+       ],
+       "explanation": "Vnější pokračuje dalším kolem.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-05-q-3",
+       "question": "Kdy nestačí `for (String j : jmena)`?",
+       "options": [
+        "Když jsou v poli texty",
+        "Když je pole dlouhé",
+        "Když potřebuješ pořadí prvku"
+       ],
+       "explanation": "Potom použij `for` s indexem.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 11
+    },
+    {
+     "id": "java-lesson-06",
+     "slug": "java-06-pole-a-stringy",
+     "title": "Pole a Stringy",
+     "description": "Arrays, String metody, StringBuilder",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Pole má pevnou délku a prvky jednoho typu:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "int[] znamky = {2, 1, 3};\nznamky[0] = 1;\nint[] nuly = new int[4];\nSystem.out.println(znamky[0] + \" \" + znamky.length + \" \" + nuly[3]);\n\nArrays.sort(znamky);\nSystem.out.println(Arrays.toString(znamky));\nint[][] mrizka = {{1, 2}, {3, 4}};\nSystem.out.println(mrizka[1][0]);",
+       "output": "1 3 0\n[1, 1, 3]\n3"
+      },
+      {
+       "type": "paragraph",
+       "text": "Čísluje se od nuly. Přístup za konec vyhodí `ArrayIndexOutOfBoundsException`. Třída `Arrays` potřebuje `import java.util.Arrays;`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`System.out.println(znamky)` vypíše nesmysl jako `[I@1b6d3586`. Použij `Arrays.toString`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Texty"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "String s = \"  Programování v Javě \";\ns = s.strip();\nSystem.out.println(s.length() + \" \" + s.toUpperCase());\nSystem.out.println(s.charAt(0) + \" \" + s.substring(0, 7) + \" \" + s.indexOf(\"Javě\"));\nSystem.out.println(s.replace(\"Javě\", \"Kotlinu\") + \" \" + s.contains(\"Prog\"));\nString[] slova = s.split(\" \");\nSystem.out.println(slova.length + \" \" + String.join(\"-\", slova));",
+       "output": "19 PROGRAMOVÁNÍ V JAVĚ\nP Program 15\nProgramování v Kotlinu true\n3 Programování-v-Javě"
+      },
+      {
+       "type": "paragraph",
+       "text": "Text je **neměnný**. Metody původní nemění, vracejí nový. Samotné `s.strip();` tedy nic neudělá."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "StringBuilder"
+      },
+      {
+       "type": "paragraph",
+       "text": "Skládání textu ve smyčce přes `+` vytváří v každém kole nový text. `StringBuilder` se mění na místě:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "StringBuilder sb = new StringBuilder();\nfor (char c = 'a'; c <= 'e'; c++) {\n    sb.append(c);\n}\nSystem.out.println(sb + \" \" + sb.reverse());",
+       "output": "abcde edcba"
+      },
+      {
+       "type": "paragraph",
+       "text": "Víceřádkový text zapíšeš mezi trojité uvozovky `\"\"\"`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-06-ex-01",
+       "title": "Nejvyšší teplota",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "V poli teplot najdi nejvyšší hodnotu a její pořadí (od nuly). Vypiš `max 27 na pozici 3`.",
+       "xp": 10,
+       "hint": "Začni s `max = 0` jako **pozicí** a porovnávej `teploty[i] > teploty[max]`.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        int[] teploty = {18, 21, 19, 27, 25};\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        int[] teploty = {18, 21, 19, 27, 25};\n        int max = 0;\n        for (int i = 1; i < teploty.length; i++) {\n            if (teploty[i] > teploty[max]) {\n                max = i;\n            }\n        }\n        System.out.println(\"max \" + teploty[max] + \" na pozici \" + max);\n    }\n}",
+       "expectedOutput": "max 27 na pozici 3"
+      },
+      {
+       "id": "java-lesson-06-ex-02",
+       "title": "Palindrom",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Pro každé slovo z pole vypiš `slovo: ano`, pokud se čte stejně zepředu i zezadu (velikost písmen ignoruj), jinak `slovo: ne`.",
+       "xp": 15,
+       "hint": "`new StringBuilder(s).reverse().toString()` a `equals`.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] slova = {\"Krk\", \"Java\", \"Anna\"};\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        String[] slova = {\"Krk\", \"Java\", \"Anna\"};\n        for (String slovo : slova) {\n            String s = slovo.toLowerCase();\n            boolean stejne = s.equals(new StringBuilder(s).reverse().toString());\n            System.out.println(slovo + \": \" + (stejne ? \"ano\" : \"ne\"));\n        }\n    }\n}",
+       "expectedOutput": "Krk: ano\nJava: ne\nAnna: ano"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-06-q-1",
+       "question": "Co udělá samotný příkaz `s.toUpperCase();`?",
+       "options": [
+        "Vypíše text",
+        "Nic, výsledek se zahodí",
+        "Změní `s` na velká písmena"
+       ],
+       "explanation": "Musíš ho uložit: `s = s.toUpperCase();`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "java-lesson-06-q-2",
+       "question": "Jaký je poslední index pole o délce 5?",
+       "options": [
+        "5",
+        "-1",
+        "4"
+       ],
+       "explanation": "Čísluje se od nuly.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-06-q-3",
+       "question": "K čemu je `StringBuilder`?",
+       "options": [
+        "Ke čtení souborů",
+        "K překladu",
+        "K rychlému skládání textu po částech"
+       ],
+       "explanation": "Na rozdíl od `String` se mění na místě.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
     }
-  ]
+   ]
+  },
+  {
+   "id": "java-ch2",
+   "slug": "java-kapitola-2",
+   "title": "Objekty",
+   "lessons": [
+    {
+     "id": "java-lesson-07",
+     "slug": "java-07-oop-třídy",
+     "title": "OOP — třídy",
+     "description": "class, fields, methods, constructors",
+     "xp": 35,
+     "content": [
+      {
+       "type": "code",
+       "language": "java",
+       "code": "class Ucet {\n    private final String majitel;\n    private int zustatek;\n\n    Ucet(String majitel, int pocatek) {\n        this.majitel = majitel;\n        this.zustatek = pocatek;\n    }\n\n    void vloz(int kc) {\n        if (kc <= 0) {\n            throw new IllegalArgumentException(\"Vklad musí být kladný\");\n        }\n        zustatek += kc;\n    }\n\n    int getZustatek() {\n        return zustatek;\n    }\n\n    @Override\n    public String toString() {\n        return majitel + \": \" + zustatek + \" Kč\";\n    }\n}\n\nUcet ucet = new Ucet(\"Eva\", 100);\nucet.vloz(50);\nSystem.out.println(ucet.getZustatek());\nSystem.out.println(ucet);",
+       "output": "150\nEva: 150 Kč"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**vlastnosti** (fields) drží data, **metody** s nimi pracují",
+        "**konstruktor** má jméno třídy a spustí se při `new`",
+        "`this` je tento objekt, tady rozliší vlastnost od parametru",
+        "`private` je přístupné jen uvnitř třídy, `public` odkudkoli",
+        "`toString` určuje, jak se objekt vypíše"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Metoda před jménem uvádí typ výsledku, `void` znamená žádný."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Statické členy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Patří třídě, ne objektu:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "public class Main {\n    static int naDruhou(int x) {\n        return x * x;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(naDruhou(5) + \" \" + Math.abs(-3));\n    }\n}",
+       "output": "25 3"
+      },
+      {
+       "type": "paragraph",
+       "text": "`main` je statická, proto z ní přímo voláš jen statické metody."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Record"
+      },
+      {
+       "type": "paragraph",
+       "text": "Třída, která jen nese data. Konstruktor, čtení, `equals` i `toString` dostaneš zadarmo:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "record Bod(int x, int y) {\n    double vzdalenost() {\n        return Math.sqrt(x * x + y * y);\n    }\n}\nBod b = new Bod(3, 4);\nSystem.out.println(b + \" \" + b.x() + \" \" + b.vzdalenost() + \" \" + b.equals(new Bod(3, 4)));",
+       "output": "Bod[x=3, y=4] 3 5.0 true"
+      },
+      {
+       "type": "paragraph",
+       "text": "Record se nedá měnit."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-07-ex-01",
+       "title": "Obdélník",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Napiš třídu `Obdelnik` se soukromými rozměry, konstruktorem a metodami `obsah()`, `obvod()` a `jeCtverec()`.",
+       "xp": 15,
+       "hint": "Metoda `boolean jeCtverec()` vrátí `a == b`.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        Obdelnik o = new Obdelnik(3, 4);\n        System.out.println(o.obsah() + \" \" + o.obvod() + \" \" + o.jeCtverec());\n        System.out.println(new Obdelnik(5, 5).jeCtverec());\n    }\n}\n\nclass Obdelnik {\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        Obdelnik o = new Obdelnik(3, 4);\n        System.out.println(o.obsah() + \" \" + o.obvod() + \" \" + o.jeCtverec());\n        System.out.println(new Obdelnik(5, 5).jeCtverec());\n    }\n}\n\nclass Obdelnik {\n    private final int a;\n    private final int b;\n\n    Obdelnik(int a, int b) {\n        this.a = a;\n        this.b = b;\n    }\n\n    int obsah() {\n        return a * b;\n    }\n\n    int obvod() {\n        return 2 * (a + b);\n    }\n\n    boolean jeCtverec() {\n        return a == b;\n    }\n}",
+       "expectedOutput": "12 14 false\ntrue"
+      },
+      {
+       "id": "java-lesson-07-ex-02",
+       "title": "Počítadlo",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Třída `Pocitadlo` začíná na nule. `zvys()` přičte 1, ale nejvýš do zadaného maxima, `vynuluj()` vrátí nulu, `getHodnota()` hodnotu.",
+       "xp": 20,
+       "hint": "`if (hodnota < maximum) hodnota++;`",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        Pocitadlo p = new Pocitadlo(3);\n        for (int i = 0; i < 5; i++) p.zvys();\n        System.out.println(p.getHodnota());\n        p.vynuluj();\n        p.zvys();\n        System.out.println(p.getHodnota());\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        Pocitadlo p = new Pocitadlo(3);\n        for (int i = 0; i < 5; i++) p.zvys();\n        System.out.println(p.getHodnota());\n        p.vynuluj();\n        p.zvys();\n        System.out.println(p.getHodnota());\n    }\n}\n\nclass Pocitadlo {\n    private final int maximum;\n    private int hodnota;\n\n    Pocitadlo(int maximum) {\n        this.maximum = maximum;\n    }\n\n    void zvys() {\n        if (hodnota < maximum) {\n            hodnota++;\n        }\n    }\n\n    void vynuluj() {\n        hodnota = 0;\n    }\n\n    int getHodnota() {\n        return hodnota;\n    }\n}",
+       "expectedOutput": "3\n1"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-07-q-1",
+       "question": "Co je konstruktor?",
+       "options": [
+        "Typ proměnné",
+        "Metoda `main`",
+        "Kód, který se spustí při vytvoření objektu"
+       ],
+       "explanation": "Jmenuje se stejně jako třída a nemá návratový typ.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-07-q-2",
+       "question": "Proč dělat vlastnosti `private`?",
+       "options": [
+        "Jinak je nejde vypsat",
+        "Program je rychlejší",
+        "Změní je jen metody třídy, a ty ohlídají pravidla"
+       ],
+       "explanation": "Říká se tomu zapouzdření.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-07-q-3",
+       "question": "K čemu se hodí `record`?",
+       "options": [
+        "K dědění",
+        "K nahrávání zvuku",
+        "Na neměnná data bez psaní zbytečného kódu"
+       ],
+       "explanation": "Konstruktor, čtení i porovnání má hotové.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "java-lesson-08",
+     "slug": "java-08-oop-dědičnost",
+     "title": "OOP — dědičnost",
+     "description": "extends, super, overriding, final",
+     "xp": 35,
+     "content": [
+      {
+       "type": "code",
+       "language": "java",
+       "code": "class Zvire {\n    protected final String jmeno;\n\n    Zvire(String jmeno) {\n        this.jmeno = jmeno;\n    }\n\n    String zvuk() {\n        return \"...\";\n    }\n\n    String predstav() {\n        return jmeno + \" dělá \" + zvuk();\n    }\n}\n\nclass Pes extends Zvire {\n    Pes(String jmeno) {\n        super(jmeno);\n    }\n\n    @Override\n    String zvuk() {\n        return \"haf\";\n    }\n}\n\nSystem.out.println(new Zvire(\"Něco\").predstav());\nSystem.out.println(new Pes(\"Rek\").predstav());",
+       "output": "Něco dělá ...\nRek dělá haf"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`extends` převezme vlastnosti i metody rodiče",
+        "`super(…)` zavolá konstruktor rodiče, musí být první",
+        "`super.zvuk()` zavolá původní metodu",
+        "`@Override` ohlídá, že metodu rodiče opravdu přepisuješ",
+        "`protected` je dostupné i potomkům"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Metoda `predstav` je napsaná jen u rodiče, a přesto zavolá správný `zvuk()`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "final"
+      },
+      {
+       "type": "paragraph",
+       "text": "`final class` nejde rozšířit, `final` metodu nejde přepsat."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Object"
+      },
+      {
+       "type": "paragraph",
+       "text": "Každá třída dědí z `Object`. Odtud pochází `toString`, `equals` a `hashCode`. Když přepíšeš `equals`, přepiš i `hashCode`, jinak se objekt v `HashMap` ztratí."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Dědičnost znamená „**je** druhem“. Pes je zvíře. Auto není motor, auto motor **má**, takže patří do vlastnosti. Skládání bývá lepší volba než dědění."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-08-ex-01",
+       "title": "Zaměstnanci",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Od třídy `Zamestnanec` odvoď `Vedouci`, který má navíc prémii. Jeho `plat()` je plat rodiče plus prémie, použij `super.plat()`.",
+       "xp": 15,
+       "hint": "Konstruktor: `super(jmeno, zaklad); this.premie = premie;`",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        Zamestnanec[] lide = {new Zamestnanec(\"Jan\", 30000), new Vedouci(\"Eva\", 40000, 5000)};\n        for (Zamestnanec z : lide) {\n            System.out.println(z.jmeno + \" \" + z.plat());\n        }\n    }\n}\n\nclass Zamestnanec {\n    protected final String jmeno;\n    protected final int zaklad;\n\n    Zamestnanec(String jmeno, int zaklad) {\n        this.jmeno = jmeno;\n        this.zaklad = zaklad;\n    }\n\n    int plat() {\n        return zaklad;\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        Zamestnanec[] lide = {new Zamestnanec(\"Jan\", 30000), new Vedouci(\"Eva\", 40000, 5000)};\n        for (Zamestnanec z : lide) {\n            System.out.println(z.jmeno + \" \" + z.plat());\n        }\n    }\n}\n\nclass Zamestnanec {\n    protected final String jmeno;\n    protected final int zaklad;\n\n    Zamestnanec(String jmeno, int zaklad) {\n        this.jmeno = jmeno;\n        this.zaklad = zaklad;\n    }\n\n    int plat() {\n        return zaklad;\n    }\n}\n\nclass Vedouci extends Zamestnanec {\n    private final int premie;\n\n    Vedouci(String jmeno, int zaklad, int premie) {\n        super(jmeno, zaklad);\n        this.premie = premie;\n    }\n\n    @Override\n    int plat() {\n        return super.plat() + premie;\n    }\n}",
+       "expectedOutput": "Jan 30000\nEva 45000"
+      },
+      {
+       "id": "java-lesson-08-ex-02",
+       "title": "Rovnost objektů",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Doplň do třídy `Kniha` metody `equals` a `hashCode` tak, aby se knihy rovnaly podle ISBN. Množina pak bude mít dva prvky.",
+       "xp": 20,
+       "hint": "`o instanceof Kniha k && isbn.equals(k.isbn)` a `isbn.hashCode()`.",
+       "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Set<Kniha> knihy = new HashSet<>();\n        knihy.add(new Kniha(\"111\", \"Babička\"));\n        knihy.add(new Kniha(\"111\", \"Babička, 2. vydání\"));\n        knihy.add(new Kniha(\"222\", \"Máj\"));\n        System.out.println(knihy.size());\n    }\n}\n\nclass Kniha {\n    private final String isbn;\n    private final String nazev;\n\n    Kniha(String isbn, String nazev) {\n        this.isbn = isbn;\n        this.nazev = nazev;\n    }\n}",
+       "modelSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Set<Kniha> knihy = new HashSet<>();\n        knihy.add(new Kniha(\"111\", \"Babička\"));\n        knihy.add(new Kniha(\"111\", \"Babička, 2. vydání\"));\n        knihy.add(new Kniha(\"222\", \"Máj\"));\n        System.out.println(knihy.size());\n    }\n}\n\nclass Kniha {\n    private final String isbn;\n    private final String nazev;\n\n    Kniha(String isbn, String nazev) {\n        this.isbn = isbn;\n        this.nazev = nazev;\n    }\n\n    @Override\n    public boolean equals(Object o) {\n        return o instanceof Kniha k && isbn.equals(k.isbn);\n    }\n\n    @Override\n    public int hashCode() {\n        return isbn.hashCode();\n    }\n}",
+       "expectedOutput": "2"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-08-q-1",
+       "question": "Co musí být první v konstruktoru potomka?",
+       "options": [
+        "`this()`",
+        "`return`",
+        "Volání `super(…)`"
+       ],
+       "explanation": "Vynechat ho jde, jen když má rodič konstruktor bez parametrů.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-08-q-2",
+       "question": "K čemu je `@Override`?",
+       "options": [
+        "Překladač ohlídá, že metodu rodiče opravdu přepisuješ",
+        "Zrychlí metodu",
+        "Zakáže dědění"
+       ],
+       "explanation": "Překlep v názvu by jinak potichu vytvořil novou metodu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-08-q-3",
+       "question": "Kdy je dědičnost špatná volba?",
+       "options": [
+        "Vždy",
+        "Když rodič má metody",
+        "Když věc jinou „má“, a ne „je jejím druhem“"
+       ],
+       "explanation": "Auto má motor, proto patří motor do vlastnosti.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "java-lesson-09",
+     "slug": "java-09-oop-polymorfismus",
+     "title": "OOP — polymorfismus",
+     "description": "Interfaces, abstract, instanceof",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Polymorfismus**: stejné volání, různé chování podle skutečného objektu."
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "interface Tvar {\n    double obsah();\n\n    default String popis() {\n        return getClass().getSimpleName() + \" \" + obsah();\n    }\n}\n\nrecord Ctverec(double a) implements Tvar {\n    public double obsah() {\n        return a * a;\n    }\n}\n\nrecord Obdelnik(double a, double b) implements Tvar {\n    public double obsah() {\n        return a * b;\n    }\n}\n\nList<Tvar> tvary = List.of(new Ctverec(2), new Obdelnik(3, 4));\nfor (Tvar t : tvary) {\n    System.out.println(t.popis());\n}",
+       "output": "Ctverec 4.0\nObdelnik 12.0"
+      },
+      {
+       "type": "paragraph",
+       "text": "**Interface** je seznam metod, které třída slíbí. Nový tvar přidáš, aniž bys změnil smyčku. Třída může splnit víc rozhraní, ale rodiče má jen jednoho. Metoda `default` má v rozhraní i tělo."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Abstraktní třída"
+      },
+      {
+       "type": "paragraph",
+       "text": "Rozpracovaný základ se společnými daty. Nejde z ní vytvořit objekt:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "abstract class Platba {\n    protected final int castka;\n\n    Platba(int castka) {\n        this.castka = castka;\n    }\n\n    abstract int poplatek();\n\n    int celkem() {\n        return castka + poplatek();\n    }\n}\n\nclass Dobirka extends Platba {\n    Dobirka(int castka) {\n        super(castka);\n    }\n\n    int poplatek() {\n        return 40;\n    }\n}\nSystem.out.println(new Dobirka(500).celkem());",
+       "output": "540"
+      },
+      {
+       "type": "paragraph",
+       "text": "Rozhraní, když popisuješ **schopnost**. Abstraktní třída, když potomci sdílejí data a kód."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "instanceof"
+      },
+      {
+       "type": "paragraph",
+       "text": "Ověří typ a rovnou připraví proměnnou:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "Object[] veci = {\"ahoj\", 42, 3.5};\nfor (Object o : veci) {\n    if (o instanceof String s) {\n        System.out.println(\"text, délka \" + s.length());\n    } else if (o instanceof Integer i && i > 40) {\n        System.out.println(\"velké číslo \" + i);\n    } else {\n        System.out.println(\"něco jiného\");\n    }\n}",
+       "output": "text, délka 4\nvelké číslo 42\nněco jiného"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Dlouhá řada `instanceof` obvykle znamená, že chování patří do metody samotných tříd."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-09-ex-01",
+       "title": "Upozornění",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Vytvoř rozhraní `Odesilatel` s metodou `String posli(String text)` a třídy `Email` (`E-mail: TEXT`) a `Sms` (`SMS: ` a nejvýš prvních 10 znaků). Pošli text oběma.",
+       "xp": 20,
+       "hint": "`text.substring(0, Math.min(10, text.length()))`",
+       "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        for (Odesilatel o : List.of(new Email(), new Sms())) {\n            System.out.println(o.posli(\"Objednávka odeslána\"));\n        }\n    }\n}\n\ninterface Odesilatel {\n}",
+       "modelSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        for (Odesilatel o : List.of(new Email(), new Sms())) {\n            System.out.println(o.posli(\"Objednávka odeslána\"));\n        }\n    }\n}\n\ninterface Odesilatel {\n    String posli(String text);\n}\n\nclass Email implements Odesilatel {\n    public String posli(String text) {\n        return \"E-mail: \" + text;\n    }\n}\n\nclass Sms implements Odesilatel {\n    public String posli(String text) {\n        return \"SMS: \" + text.substring(0, Math.min(10, text.length()));\n    }\n}",
+       "expectedOutput": "E-mail: Objednávka odeslána\nSMS: Objednávka"
+      },
+      {
+       "id": "java-lesson-09-ex-02",
+       "title": "Doprava",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Abstraktní třída `Doprava` má abstraktní `int cena(int kg)` a hotovou `String nabidka(int kg)`, která vrátí `NÁZEV: CENA Kč`. Potomci: `Posta` 60 + 10 za kg, `Kuryr` vždy 150.",
+       "xp": 20,
+       "hint": "Název předej konstruktoru rodiče: `super(\"Pošta\")`.",
+       "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        for (Doprava d : List.of(new Posta(), new Kuryr())) {\n            System.out.println(d.nabidka(5));\n        }\n    }\n}",
+       "modelSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        for (Doprava d : List.of(new Posta(), new Kuryr())) {\n            System.out.println(d.nabidka(5));\n        }\n    }\n}\n\nabstract class Doprava {\n    private final String nazev;\n\n    Doprava(String nazev) {\n        this.nazev = nazev;\n    }\n\n    abstract int cena(int kg);\n\n    String nabidka(int kg) {\n        return nazev + \": \" + cena(kg) + \" Kč\";\n    }\n}\n\nclass Posta extends Doprava {\n    Posta() {\n        super(\"Pošta\");\n    }\n\n    int cena(int kg) {\n        return 60 + 10 * kg;\n    }\n}\n\nclass Kuryr extends Doprava {\n    Kuryr() {\n        super(\"Kurýr\");\n    }\n\n    int cena(int kg) {\n        return 150;\n    }\n}",
+       "expectedOutput": "Pošta: 110 Kč\nKurýr: 150 Kč"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-09-q-1",
+       "question": "Kolik rozhraní může třída splnit?",
+       "options": [
+        "Libovolně mnoho",
+        "Jedno",
+        "Dvě"
+       ],
+       "explanation": "Rodičovská třída je naopak jen jedna.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-09-q-2",
+       "question": "Co nejde s abstraktní třídou?",
+       "options": [
+        "Vytvořit z ní objekt přes `new`",
+        "Mít konstruktor",
+        "Mít vlastnosti"
+       ],
+       "explanation": "Konstruktor má, volají ho potomci.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-09-q-3",
+       "question": "Co udělá `o instanceof String s`?",
+       "options": [
+        "Porovná dva texty",
+        "Převede `o` na text",
+        "Ověří typ a uloží hodnotu do proměnné `s`"
+       ],
+       "explanation": "Proměnná `s` platí jen tam, kde test uspěl.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "java-ch3",
+   "slug": "java-kapitola-3",
+   "title": "Kolekce a chyby",
+   "lessons": [
+    {
+     "id": "java-lesson-10",
+     "slug": "java-10-kolekce",
+     "title": "Kolekce",
+     "description": "ArrayList, HashMap, HashSet, Iterator",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Pole má pevnou délku. Kolekce rostou podle potřeby. Potřebují `import java.util.*;`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "List: seznam v pořadí"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "List<String> ukoly = new ArrayList<>();\nukoly.add(\"nákup\");\nukoly.add(\"úklid\");\nukoly.add(0, \"snídaně\");\nukoly.remove(\"nákup\");\nSystem.out.println(ukoly + \" \" + ukoly.size() + \" \" + ukoly.get(1) + \" \" + ukoly.contains(\"úklid\"));\n\nList<Integer> cisla = new ArrayList<>(List.of(5, 2, 8));\nCollections.sort(cisla);\nSystem.out.println(cisla);",
+       "output": "[snídaně, úklid] 2 úklid true\n[2, 5, 8]"
+      },
+      {
+       "type": "paragraph",
+       "text": "V lomených závorkách je typ prvků, a to vždy třída: `Integer`, ne `int`. `List.of(…)` vytvoří seznam, který **nejde měnit**."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Map: klíč a hodnota"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "Map<String, Integer> sklad = new HashMap<>();\nsklad.put(\"pero\", 10);\nsklad.put(\"sešit\", 4);\nsklad.put(\"pero\", 12);\nSystem.out.println(sklad.get(\"pero\") + \" \" + sklad.get(\"guma\") + \" \" + sklad.getOrDefault(\"guma\", 0));\n\nMap<Character, Integer> pocty = new TreeMap<>();\nfor (char c : \"abrakadabra\".toCharArray()) {\n    pocty.merge(c, 1, Integer::sum);\n}\nfor (Map.Entry<Character, Integer> e : pocty.entrySet()) {\n    System.out.print(e.getKey() + \"=\" + e.getValue() + \" \");\n}",
+       "output": "12 null 0\na=5 b=2 d=1 k=1 r=2"
+      },
+      {
+       "type": "paragraph",
+       "text": "`merge` uloží 1, a když klíč už existuje, hodnoty sečte. `HashMap` pořadí nezaručuje, `TreeMap` řadí podle klíče, `LinkedHashMap` drží pořadí vložení."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Set: bez opakování"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "Set<String> stitky = new TreeSet<>(List.of(\"java\", \"web\"));\nSystem.out.println(stitky.add(\"java\") + \" \" + stitky.add(\"api\") + \" \" + stitky);",
+       "output": "false true [api, java, web]"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Mazání při procházení"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Odebrat prvek uvnitř `for (… : seznam)` skončí výjimkou `ConcurrentModificationException`. Použij `removeIf`, nebo iterátor."
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "List<Integer> n = new ArrayList<>(List.of(1, 2, 3, 4));\nn.removeIf(x -> x % 2 == 0);\nSystem.out.println(n);\n\nIterator<Integer> it = n.iterator();\nwhile (it.hasNext()) {\n    if (it.next() == 1) it.remove();\n}\nSystem.out.println(n);",
+       "output": "[1, 3]\n[3]"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-10-ex-01",
+       "title": "Počítání slov",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Spočítej výskyty slov ve větě a vypiš je podle abecedy jako `slovo: počet`.",
+       "xp": 15,
+       "hint": "`TreeMap` a `merge(slovo, 1, Integer::sum)`.",
+       "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String veta = \"pes a kocka a pes\";\n    }\n}",
+       "modelSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        String veta = \"pes a kocka a pes\";\n        Map<String, Integer> pocty = new TreeMap<>();\n        for (String slovo : veta.split(\" \")) {\n            pocty.merge(slovo, 1, Integer::sum);\n        }\n        for (Map.Entry<String, Integer> e : pocty.entrySet()) {\n            System.out.println(e.getKey() + \": \" + e.getValue());\n        }\n    }\n}",
+       "expectedOutput": "a: 2\nkocka: 1\npes: 2"
+      },
+      {
+       "id": "java-lesson-10-ex-02",
+       "title": "Společní kamarádi",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Ze dvou seznamů vypiš společná jména bez opakování, seřazená, ve tvaru `[Eva, Jan]`.",
+       "xp": 20,
+       "hint": "`new TreeSet<>(a)` a metoda `retainAll(b)`.",
+       "starter": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> a = List.of(\"Jan\", \"Eva\", \"Iva\", \"Jan\");\n        List<String> b = List.of(\"Eva\", \"Petr\", \"Jan\");\n    }\n}",
+       "modelSolution": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> a = List.of(\"Jan\", \"Eva\", \"Iva\", \"Jan\");\n        List<String> b = List.of(\"Eva\", \"Petr\", \"Jan\");\n        Set<String> spolecni = new TreeSet<>(a);\n        spolecni.retainAll(b);\n        System.out.println(spolecni);\n    }\n}",
+       "expectedOutput": "[Eva, Jan]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-10-q-1",
+       "question": "Co vrátí `mapa.get(klic)`, když klíč chybí?",
+       "options": [
+        "`null`",
+        "Výjimku",
+        "Nulu"
+       ],
+       "explanation": "Bezpečnější je `getOrDefault`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-10-q-2",
+       "question": "Proč nejde napsat `List<int>`?",
+       "options": [
+        "Kolekce ukládají jen objekty, proto `Integer`",
+        "Seznam umí jen texty",
+        "Chybí import"
+       ],
+       "explanation": "Převod mezi `int` a `Integer` proběhne sám.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-10-q-3",
+       "question": "Která mapa řadí podle klíče?",
+       "options": [
+        "`HashMap`",
+        "`ArrayList`",
+        "`TreeMap`"
+       ],
+       "explanation": "`LinkedHashMap` drží pořadí vložení.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "java-lesson-11",
+     "slug": "java-11-výjimky",
+     "title": "Výjimky",
+     "description": "try/catch, finally, throws, custom",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "java",
+       "code": "try {\n    int cislo = Integer.parseInt(\"12a\");\n    System.out.println(cislo);\n} catch (NumberFormatException e) {\n    System.out.println(\"Tohle není číslo: \" + e.getMessage());\n} finally {\n    System.out.println(\"proběhne vždy\");\n}",
+       "output": "Tohle není číslo: For input string: \"12a\"\nproběhne vždy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Druhy výjimek zachytíš víc: `catch (A | B e)`, nebo několika bloky od konkrétní k obecné."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Kontrolované a nekontrolované"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Nekontrolované** (`RuntimeException` a potomci): chyba v programu, například `NullPointerException`, `IllegalArgumentException`. Překladač je nehlídá.",
+        "**Kontrolované** (`IOException`, `SQLException`): může za ně okolí. Musíš je zachytit, nebo přiznat slovem `throws`."
+       ]
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "import java.io.IOException;\nimport java.nio.file.*;\n\npublic class Main {\n    static String nacti(String soubor) throws IOException {\n        return Files.readString(Path.of(soubor));\n    }\n\n    public static void main(String[] args) {\n        try {\n            System.out.println(nacti(\"neexistuje.txt\"));\n        } catch (IOException e) {\n            System.out.println(\"Nešlo načíst: \" + e.getMessage());\n        }\n    }\n}",
+       "output": "Nešlo načíst: neexistuje.txt"
+      },
+      {
+       "type": "paragraph",
+       "text": "`throw` výjimku vyhodí, `throws` v hlavičce upozorní, že metoda ji vyhodit může."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní výjimka"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "class NedostatekException extends RuntimeException {\n    final int chybi;\n\n    NedostatekException(int chybi) {\n        super(\"Chybí \" + chybi + \" Kč\");\n        this.chybi = chybi;\n    }\n}\n\nint zustatek = 100;\nint cena = 250;\ntry {\n    if (cena > zustatek) throw new NedostatekException(cena - zustatek);\n} catch (NedostatekException e) {\n    System.out.println(e.getMessage() + \" / \" + e.chybi);\n}",
+       "output": "Chybí 150 Kč / 150"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "try s prostředky"
+      },
+      {
+       "type": "paragraph",
+       "text": "Soubor nebo spojení otevřené v závorkách se zavře samo, i po chybě:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "import java.io.*;\n\ntry (BufferedReader r = new BufferedReader(new StringReader(\"první\\ndruhý\"))) {\n    System.out.println(r.readLine());\n}",
+       "output": "první"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Prázdný `catch` chybu schová. Aspoň ji vypiš přes `e.printStackTrace()`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-11-ex-01",
+       "title": "Sečti, co jde",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Z pole textů sečti ty, které jsou čísla. Pro ostatní vypiš `Přeskakuji: TEXT`. Nakonec vypiš součet.",
+       "xp": 15,
+       "hint": "`try` patří **dovnitř** smyčky.",
+       "starter": "public class Main {\n    public static void main(String[] args) {\n        String[] vstupy = {\"10\", \"abc\", \"5\", \"\"};\n        int soucet = 0;\n        System.out.println(soucet);\n    }\n}",
+       "modelSolution": "public class Main {\n    public static void main(String[] args) {\n        String[] vstupy = {\"10\", \"abc\", \"5\", \"\"};\n        int soucet = 0;\n        for (String s : vstupy) {\n            try {\n                soucet += Integer.parseInt(s);\n            } catch (NumberFormatException e) {\n                System.out.println(\"Přeskakuji: \" + s);\n            }\n        }\n        System.out.println(soucet);\n    }\n}",
+       "expectedOutput": "Přeskakuji: abc\nPřeskakuji: \n15"
+      },
+      {
+       "id": "java-lesson-11-ex-02",
+       "title": "Kontrola věku",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Vytvoř výjimku `NeplatnyVekException` (potomek `RuntimeException`) a metodu `over(int vek)`, která ji pro věk mimo 0 až 130 vyhodí se zprávou `Neplatný věk: X`. Pro 20 a -5 vypiš `ok`, nebo zprávu.",
+       "xp": 15,
+       "hint": "`throw new NeplatnyVekException(vek);` a v konstruktoru `super(\"Neplatný věk: \" + vek);`",
+       "starter": "public class Main {\n    static void over(int vek) {\n    }\n\n    public static void main(String[] args) {\n        for (int vek : new int[]{20, -5}) {\n            over(vek);\n            System.out.println(\"ok\");\n        }\n    }\n}",
+       "modelSolution": "public class Main {\n    static void over(int vek) {\n        if (vek < 0 || vek > 130) {\n            throw new NeplatnyVekException(vek);\n        }\n    }\n\n    public static void main(String[] args) {\n        for (int vek : new int[]{20, -5}) {\n            try {\n                over(vek);\n                System.out.println(\"ok\");\n            } catch (NeplatnyVekException e) {\n                System.out.println(e.getMessage());\n            }\n        }\n    }\n}\n\nclass NeplatnyVekException extends RuntimeException {\n    NeplatnyVekException(int vek) {\n        super(\"Neplatný věk: \" + vek);\n    }\n}",
+       "expectedOutput": "ok\nNeplatný věk: -5"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-11-q-1",
+       "question": "Čím se liší `throw` a `throws`?",
+       "options": [
+        "`throw` výjimku vyhodí, `throws` na ni v hlavičce upozorní",
+        "`throws` výjimku zachytí",
+        "Ničím"
+       ],
+       "explanation": "Zachytává ji `catch`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-11-q-2",
+       "question": "Kterou výjimku musíš ošetřit povinně?",
+       "options": [
+        "`NullPointerException`",
+        "`IOException`",
+        "`ArithmeticException`"
+       ],
+       "explanation": "Kontrolované výjimky hlídá překladač.",
+       "correctIndex": 1
+      },
+      {
+       "id": "java-lesson-11-q-3",
+       "question": "Co zařídí `try (var r = …)`?",
+       "options": [
+        "Opakuje pokus",
+        "Prostředek se na konci sám zavře",
+        "Zrychlí čtení"
+       ],
+       "explanation": "Funguje pro vše, co má rozhraní `AutoCloseable`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "java-lesson-12",
+     "slug": "java-12-stream-api",
+     "title": "Stream API",
+     "description": "filter, map, reduce, collect, optional",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Stream zpracuje kolekci jako výrobní linka: data tečou jednotlivými kroky."
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "List<Integer> cisla = List.of(5, 2, 8, 1, 9, 4);\nList<Integer> vysledek = cisla.stream()\n    .filter(n -> n % 2 == 0)\n    .map(n -> n * 10)\n    .sorted()\n    .toList();\nSystem.out.println(vysledek);\nSystem.out.println(cisla.stream().reduce(0, Integer::sum));",
+       "output": "[20, 40, 80]\n29"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`filter` propustí prvky, které splní podmínku",
+        "`map` každý prvek změní",
+        "`sorted`, `distinct`, `limit(3)` seřadí, odstraní opakování, omezí",
+        "`toList`, `count`, `forEach`, `reduce` linku ukončí. Bez nich se **nic neprovede**."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Původní seznam zůstane beze změny."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Čísla"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "int[] body = {12, 7, 15};\nIntSummaryStatistics st = Arrays.stream(body).summaryStatistics();\nSystem.out.println(st.getSum() + \" \" + st.getMax() + \" \" + st.getMin());\nSystem.out.println(IntStream.rangeClosed(1, 5).sum());\nSystem.out.println(Stream.of(\"a\", \"bb\", \"ccc\").mapToInt(String::length).average().getAsDouble());",
+       "output": "34 15 7\n15\n2.0"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "collect"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "record Produkt(String nazev, String druh, int cena) {}\nList<Produkt> sklad = List.of(\n    new Produkt(\"pero\", \"psaní\", 45), new Produkt(\"tužka\", \"psaní\", 15), new Produkt(\"batoh\", \"tašky\", 890));\n\nSystem.out.println(sklad.stream().map(Produkt::nazev).collect(Collectors.joining(\", \")));\nMap<String, Long> pocty = sklad.stream()\n    .collect(Collectors.groupingBy(Produkt::druh, TreeMap::new, Collectors.counting()));\nSystem.out.println(pocty);\nSystem.out.println(sklad.stream().sorted(Comparator.comparing(Produkt::cena).reversed()).findFirst().get().nazev());",
+       "output": "pero, tužka, batoh\n{psaní=2, tašky=1}\nbatoh"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Optional"
+      },
+      {
+       "type": "paragraph",
+       "text": "„Možná hodnota, možná nic.“ Lepší než `null`, protože na prázdný případ nezapomeneš:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "Optional<String> nalez = Stream.of(\"Eva\", \"Jan\").filter(j -> j.startsWith(\"X\")).findFirst();\nSystem.out.println(nalez.isPresent() + \" \" + nalez.orElse(\"nikdo\"));\nSystem.out.println(Optional.of(\"Eva\").map(String::toUpperCase).orElse(\"nikdo\"));",
+       "output": "false nikdo\nEVA"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`get()` na prázdném `Optional` vyhodí výjimku. Použij `orElse`, `orElseThrow` nebo `ifPresent`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-12-ex-01",
+       "title": "Zpracuj jména",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Ze seznamu vyber jména delší než 3 znaky, převeď je na velká písmena, seřaď a vypiš oddělená čárkou a mezerou.",
+       "xp": 15,
+       "hint": "`filter`, `map(String::toUpperCase)`, `sorted`, `Collectors.joining(\", \")`",
+       "starter": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> jmena = List.of(\"Petr\", \"Eva\", \"Marie\", \"Jan\", \"Adam\");\n        System.out.println(jmena);\n    }\n}",
+       "modelSolution": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> jmena = List.of(\"Petr\", \"Eva\", \"Marie\", \"Jan\", \"Adam\");\n        System.out.println(jmena.stream()\n            .filter(j -> j.length() > 3)\n            .map(String::toUpperCase)\n            .sorted()\n            .collect(Collectors.joining(\", \")));\n    }\n}",
+       "expectedOutput": "ADAM, MARIE, PETR"
+      },
+      {
+       "id": "java-lesson-12-ex-02",
+       "title": "Útrata podle druhu",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Pro nákupy vypiš součet cen podle druhu (`TreeMap`) a na druhý řádek nejdražší nákup.",
+       "xp": 20,
+       "hint": "`Collectors.groupingBy(Nakup::druh, TreeMap::new, Collectors.summingInt(Nakup::cena))`",
+       "starter": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    record Nakup(String druh, int cena) {}\n\n    public static void main(String[] args) {\n        List<Nakup> nakupy = List.of(new Nakup(\"jidlo\", 120), new Nakup(\"doprava\", 40),\n            new Nakup(\"jidlo\", 85), new Nakup(\"kino\", 200));\n    }\n}",
+       "modelSolution": "import java.util.*;\nimport java.util.stream.*;\n\npublic class Main {\n    record Nakup(String druh, int cena) {}\n\n    public static void main(String[] args) {\n        List<Nakup> nakupy = List.of(new Nakup(\"jidlo\", 120), new Nakup(\"doprava\", 40),\n            new Nakup(\"jidlo\", 85), new Nakup(\"kino\", 200));\n        Map<String, Integer> soucty = nakupy.stream()\n            .collect(Collectors.groupingBy(Nakup::druh, TreeMap::new, Collectors.summingInt(Nakup::cena)));\n        System.out.println(soucty);\n        System.out.println(nakupy.stream().max(Comparator.comparing(Nakup::cena)).orElseThrow());\n    }\n}",
+       "expectedOutput": "{doprava=40, jidlo=205, kino=200}\nNakup[druh=kino, cena=200]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-12-q-1",
+       "question": "Změní `stream().filter(…)` původní seznam?",
+       "options": [
+        "Ano",
+        "Ne",
+        "Jen `ArrayList`"
+       ],
+       "explanation": "Výsledek si musíš uložit.",
+       "correctIndex": 1
+      },
+      {
+       "id": "java-lesson-12-q-2",
+       "question": "Proč se nic nestane po `s.stream().map(x -> x + 1);`?",
+       "options": [
+        "Seznam je prázdný",
+        "`map` potřebuje dva parametry",
+        "Chybí ukončovací krok, například `toList()`"
+       ],
+       "explanation": "Mezikroky se provedou až s ukončením.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-12-q-3",
+       "question": "Co vrátí `Optional.empty().orElse(\"nic\")`?",
+       "options": [
+        "`null`",
+        "Výjimku",
+        "`\"nic\"`"
+       ],
+       "explanation": "Výjimku by vyhodilo `get()`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 15
+    }
+   ]
+  },
+  {
+   "id": "java-ch4",
+   "slug": "java-kapitola-4",
+   "title": "Pokročilá Java",
+   "lessons": [
+    {
+     "id": "java-lesson-13",
+     "slug": "java-13-lambda-a-metody",
+     "title": "Lambda a metody",
+     "description": "Functional interfaces, method reference",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Lambda** je funkce bez jména, kterou jde uložit nebo předat:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "Function<Integer, Integer> naDruhou = x -> x * x;\nBiFunction<Integer, Integer, Integer> soucet = (a, b) -> a + b;\nPredicate<String> dlouhy = s -> s.length() > 5;\nSupplier<String> pozdrav = () -> \"ahoj\";\nConsumer<String> vypis = s -> System.out.println(\"> \" + s);\n\nSystem.out.println(naDruhou.apply(5) + \" \" + soucet.apply(2, 3) + \" \" + dlouhy.test(\"Java\"));\nvypis.accept(pozdrav.get());",
+       "output": "25 5 false\n> ahoj"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Function<A, B>` vezme A, vrátí B",
+        "`Predicate<A>` vrátí ano nebo ne",
+        "`Supplier<B>` nic nebere, vrátí B",
+        "`Consumer<A>` vezme A, nic nevrátí"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Jsou v balíčku `java.util.function`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Funkční rozhraní"
+      },
+      {
+       "type": "paragraph",
+       "text": "Každé rozhraní s jednou abstraktní metodou jde zapsat lambdou, i tvoje vlastní:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "@FunctionalInterface\ninterface Sleva {\n    int pouzij(int cena);\n}\nSleva polovina = c -> c / 2;\nSleva stovka = c -> Math.max(0, c - 100);\nfor (Sleva s : List.of(polovina, stovka)) {\n    System.out.print(s.pouzij(300) + \" \");\n}",
+       "output": "150 200"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Odkaz na metodu"
+      },
+      {
+       "type": "paragraph",
+       "text": "Když lambda jen volá jednu metodu, zkrať ji dvojtečkami:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "List<String> jmena = new ArrayList<>(List.of(\"Petr\", \"Eva\", \"Adam\"));\njmena.sort(Comparator.comparing(String::length).thenComparing(Comparator.naturalOrder()));\njmena.forEach(System.out::println);",
+       "output": "Eva\nAdam\nPetr"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`String::length` místo `s -> s.length()`",
+        "`Integer::parseInt` místo `s -> Integer.parseInt(s)`",
+        "`ArrayList::new` místo `() -> new ArrayList<>()`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Skládání"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "Function<String, String> orez = String::strip;\nFunction<String, Integer> delka = orez.andThen(String::length);\nPredicate<Integer> kladne = n -> n > 0;\nSystem.out.println(delka.apply(\"  ahoj \") + \" \" + kladne.negate().or(n -> n > 100).test(5));",
+       "output": "4 false"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Lambda smí použít proměnnou zvenku, jen když se po vytvoření nemění. Počítadlo typu `int` z ní proto nezvýšíš."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-13-ex-01",
+       "title": "Vlastní filtr",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Napiš statickou metodu `vyber(List<Integer> cisla, Predicate<Integer> podminka)`, která vrátí nový seznam vyhovujících čísel. Neměň `main`.",
+       "xp": 15,
+       "hint": "Projdi čísla a volej `podminka.test(c)`.",
+       "starter": "import java.util.*;\nimport java.util.function.*;\n\npublic class Main {\n    static List<Integer> vyber(List<Integer> cisla, Predicate<Integer> podminka) {\n        return cisla;\n    }\n\n    public static void main(String[] args) {\n        List<Integer> c = List.of(3, 8, 12, 5);\n        System.out.println(vyber(c, x -> x > 4) + \" \" + vyber(c, x -> x % 2 == 0));\n    }\n}",
+       "modelSolution": "import java.util.*;\nimport java.util.function.*;\n\npublic class Main {\n    static List<Integer> vyber(List<Integer> cisla, Predicate<Integer> podminka) {\n        List<Integer> vysledek = new ArrayList<>();\n        for (Integer c : cisla) {\n            if (podminka.test(c)) {\n                vysledek.add(c);\n            }\n        }\n        return vysledek;\n    }\n\n    public static void main(String[] args) {\n        List<Integer> c = List.of(3, 8, 12, 5);\n        System.out.println(vyber(c, x -> x > 4) + \" \" + vyber(c, x -> x % 2 == 0));\n    }\n}",
+       "expectedOutput": "[8, 12, 5] [8, 12]"
+      },
+      {
+       "id": "java-lesson-13-ex-02",
+       "title": "Kalkulačka",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Do mapy ulož pod znaky `+`, `-`, `*` operace jako `BinaryOperator<Integer>` a vypiš výsledky pro 6 a 3, každý na řádek ve tvaru `6 + 3 = 9`.",
+       "xp": 15,
+       "hint": "`Map<String, BinaryOperator<Integer>>`, pro zachování pořadí `LinkedHashMap`.",
+       "starter": "import java.util.*;\nimport java.util.function.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, BinaryOperator<Integer>> operace = new LinkedHashMap<>();\n    }\n}",
+       "modelSolution": "import java.util.*;\nimport java.util.function.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        Map<String, BinaryOperator<Integer>> operace = new LinkedHashMap<>();\n        operace.put(\"+\", (a, b) -> a + b);\n        operace.put(\"-\", (a, b) -> a - b);\n        operace.put(\"*\", (a, b) -> a * b);\n        operace.forEach((znak, op) -> System.out.println(\"6 \" + znak + \" 3 = \" + op.apply(6, 3)));\n    }\n}",
+       "expectedOutput": "6 + 3 = 9\n6 - 3 = 3\n6 * 3 = 18"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-13-q-1",
+       "question": "Které rozhraní vrací ano nebo ne?",
+       "options": [
+        "`Predicate`",
+        "`Function`",
+        "`Consumer`"
+       ],
+       "explanation": "Volá se metodou `test`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-13-q-2",
+       "question": "Co je `String::length`?",
+       "options": [
+        "Statická proměnná",
+        "Délka slova String",
+        "Odkaz na metodu, zkratka za `s -> s.length()`"
+       ],
+       "explanation": "Dá se předat všude, kde se čeká lambda.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-13-q-3",
+       "question": "Kdy jde rozhraní zapsat lambdou?",
+       "options": [
+        "Když má právě jednu abstraktní metodu",
+        "Když nemá žádnou metodu",
+        "Vždy"
+       ],
+       "explanation": "Metody `default` se nepočítají.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "java-lesson-14",
+     "slug": "java-14-vlákna",
+     "title": "Vlákna",
+     "description": "Thread, Runnable, synchronizace",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Program umí dělat víc věcí najednou. Každá běží ve svém **vlákně**."
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "Thread t = new Thread(() -> System.out.println(\"ahoj z vlákna\"));\nt.start();\nt.join();\nSystem.out.println(\"vlákno skončilo\");",
+       "output": "ahoj z vlákna\nvlákno skončilo"
+      },
+      {
+       "type": "paragraph",
+       "text": "`start` vlákno spustí, `join` na něj počká. Bez `join` nevíš, který řádek se vypíše první."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`t.run()` místo `t.start()` nové vlákno nevytvoří, kód jen proběhne v tom současném."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "ExecutorService"
+      },
+      {
+       "type": "paragraph",
+       "text": "Ručně vytvářet vlákna je zdlouhavé. Fond vláken si úkoly rozdělí sám:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "import java.util.concurrent.*;\n\nExecutorService fond = Executors.newFixedThreadPool(3);\nList<Future<Integer>> vysledky = new ArrayList<>();\nfor (int i = 1; i <= 4; i++) {\n    int n = i;\n    vysledky.add(fond.submit(() -> n * n));\n}\nfor (Future<Integer> f : vysledky) {\n    System.out.print(f.get() + \" \");\n}\nfond.shutdown();",
+       "output": "1 4 9 16"
+      },
+      {
+       "type": "paragraph",
+       "text": "`Future` je příslib výsledku, `get()` na něj počká. Bez `shutdown()` program neskončí."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Souboj o data"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zápis `pocet++` jsou ve skutečnosti tři kroky: přečti, přičti, ulož. Když se dvě vlákna trefí doprostřed, jedno přičtení se ztratí. Oprava je `synchronized`, dovnitř smí jen jedno vlákno:"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "class Pocitadlo {\n    private int pocet;\n\n    synchronized void zvys() {\n        pocet++;\n    }\n\n    synchronized int get() {\n        return pocet;\n    }\n}\nPocitadlo p = new Pocitadlo();\nRunnable prace = () -> {\n    for (int i = 0; i < 10_000; i++) p.zvys();\n};\nThread a = new Thread(prace), b = new Thread(prace);\na.start();\nb.start();\na.join();\nb.join();\nSystem.out.println(p.get());",
+       "output": "20000"
+      },
+      {
+       "type": "paragraph",
+       "text": "Bez `synchronized` by pokaždé vyšlo jiné, menší číslo."
+      },
+      {
+       "type": "paragraph",
+       "text": "Pro jednoduché případy existují hotové třídy: `AtomicInteger` a `ConcurrentHashMap`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "**Deadlock**: vlákno A drží zámek 1 a čeká na 2, vlákno B naopak. Oba čekají navždy. Zámky ber vždy ve stejném pořadí."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "Od Javy 21 existují **virtuální vlákna** (`Executors.newVirtualThreadPerTaskExecutor()`). Jsou tak lehká, že jich může běžet i milion."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-14-ex-01",
+       "title": "Bezpečné počítadlo",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Program ztrácí přičtení. Oprav ho pomocí `AtomicInteger`, aby vždy vypsal 40000.",
+       "xp": 20,
+       "hint": "`AtomicInteger pocet = new AtomicInteger();` a `pocet.incrementAndGet()`.",
+       "starter": "import java.util.concurrent.atomic.*;\n\npublic class Main {\n    static int pocet = 0;\n\n    public static void main(String[] args) throws InterruptedException {\n        Thread[] vlakna = new Thread[4];\n        for (int i = 0; i < 4; i++) {\n            vlakna[i] = new Thread(() -> {\n                for (int j = 0; j < 10_000; j++) pocet++;\n            });\n            vlakna[i].start();\n        }\n        for (Thread t : vlakna) t.join();\n        System.out.println(pocet);\n    }\n}",
+       "modelSolution": "import java.util.concurrent.atomic.*;\n\npublic class Main {\n    static final AtomicInteger pocet = new AtomicInteger();\n\n    public static void main(String[] args) throws InterruptedException {\n        Thread[] vlakna = new Thread[4];\n        for (int i = 0; i < 4; i++) {\n            vlakna[i] = new Thread(() -> {\n                for (int j = 0; j < 10_000; j++) pocet.incrementAndGet();\n            });\n            vlakna[i].start();\n        }\n        for (Thread t : vlakna) t.join();\n        System.out.println(pocet.get());\n    }\n}",
+       "expectedOutput": "40000"
+      },
+      {
+       "id": "java-lesson-14-ex-02",
+       "title": "Rozdělená práce",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Sečti čísla 1 až 1000 ve čtyřech úlohách po 250 číslech pomocí `ExecutorService` a výsledky spoj. Použij `long`.",
+       "xp": 20,
+       "hint": "Úloha `i` počítá od `i * 250 + 1` do `(i + 1) * 250`.",
+       "starter": "import java.util.*;\nimport java.util.concurrent.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ExecutorService fond = Executors.newFixedThreadPool(4);\n        fond.shutdown();\n    }\n}",
+       "modelSolution": "import java.util.*;\nimport java.util.concurrent.*;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        ExecutorService fond = Executors.newFixedThreadPool(4);\n        List<Future<Long>> casti = new ArrayList<>();\n        for (int i = 0; i < 4; i++) {\n            int od = i * 250 + 1;\n            casti.add(fond.submit(() -> {\n                long soucet = 0;\n                for (int n = od; n < od + 250; n++) soucet += n;\n                return soucet;\n            }));\n        }\n        long celkem = 0;\n        for (Future<Long> f : casti) celkem += f.get();\n        fond.shutdown();\n        System.out.println(celkem);\n    }\n}",
+       "expectedOutput": "500500"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-14-q-1",
+       "question": "Co udělá `join()`?",
+       "options": [
+        "Vlákno ukončí",
+        "Spojí dvě vlákna do jednoho",
+        "Počká, až vlákno skončí"
+       ],
+       "explanation": "Bez něj by hlavní program pokračoval hned.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-14-q-2",
+       "question": "Proč `pocet++` ze dvou vláken selhává?",
+       "options": [
+        "Proměnná je privátní",
+        "Java neumí sčítat",
+        "Nejde o jeden krok a vlákna se mohou prolnout"
+       ],
+       "explanation": "Pomůže `synchronized` nebo `AtomicInteger`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-14-q-3",
+       "question": "Co se stane bez `shutdown()`?",
+       "options": [
+        "Výsledky se ztratí",
+        "Nic",
+        "Program neskončí, vlákna čekají na další práci"
+       ],
+       "explanation": "Fond zůstává připravený, dokud ho nezavřeš.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "java-lesson-15",
+     "slug": "java-15-jdbc-a-databáze",
+     "title": "JDBC a databáze",
+     "description": "Připojení, dotazy, prepared statement",
+     "xp": 45,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**JDBC** je jednotné rozhraní Javy k databázím. Ke každé databázi potřebuješ **ovladač**, knihovnu přidanou do projektu. V Mavenu:"
+      },
+      {
+       "type": "code",
+       "language": "xml",
+       "code": "<dependency>\n  <groupId>org.xerial</groupId>\n  <artifactId>sqlite-jdbc</artifactId>\n  <version>3.50.3.0</version>\n</dependency>"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Připojení a dotaz"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "import java.sql.*;\n\nString url = \"jdbc:sqlite:knihovna.db\";\n// PostgreSQL: \"jdbc:postgresql://localhost:5432/knihovna\"\n\ntry (Connection spojeni = DriverManager.getConnection(url);\n     PreparedStatement dotaz = spojeni.prepareStatement(\n         \"SELECT nazev, rok FROM knihy WHERE rok > ? ORDER BY rok\")) {\n    dotaz.setInt(1, 1950);\n    try (ResultSet r = dotaz.executeQuery()) {\n        while (r.next()) {\n            System.out.println(r.getString(\"nazev\") + \" \" + r.getInt(\"rok\"));\n        }\n    }\n}"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "otazníky se číslují **od jedné**",
+        "`r.next()` přejde na další řádek a vrátí `false`, když už žádný není",
+        "`try` v závorkách spojení zavře i po chybě"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nikdy neskládej SQL přes `+`. `PreparedStatement` posílá hodnoty odděleně a tím brání SQL injection."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Změny"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "try (PreparedStatement vloz = spojeni.prepareStatement(\n        \"INSERT INTO knihy (nazev, rok) VALUES (?, ?)\", Statement.RETURN_GENERATED_KEYS)) {\n    vloz.setString(1, \"Máj\");\n    vloz.setInt(2, 1836);\n    int pocet = vloz.executeUpdate();\n    try (ResultSet klice = vloz.getGeneratedKeys()) {\n        if (klice.next()) System.out.println(\"nové id \" + klice.getLong(1));\n    }\n}"
+      },
+      {
+       "type": "paragraph",
+       "text": "`executeQuery` pro `SELECT`, `executeUpdate` pro změny. Vrátí počet dotčených řádků."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Transakce"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "spojeni.setAutoCommit(false);\ntry {\n    // několik změn, které patří k sobě\n    spojeni.commit();\n} catch (SQLException e) {\n    spojeni.rollback();\n    throw e;\n}"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Oddělená vrstva"
+      },
+      {
+       "type": "paragraph",
+       "text": "SQL nech v jedné třídě za rozhraním, zbytek programu o databázi neví. V testech ji pak nahradíš obyčejnou mapou. Větší projekty používají knihovny jako Hibernate nebo jOOQ, nejčastěji uvnitř frameworku Spring Boot."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-15-ex-01",
+       "title": "Dosazení hodnot",
+       "type": "code",
+       "language": "java",
+       "run": "fill",
+       "task": "Dotaz zní `UPDATE knihy SET rok = ? WHERE nazev = ?`. Napiš dva řádky, které do `PreparedStatement p` dosadí rok 1855 a název `Babička`.",
+       "xp": 20,
+       "hint": "`setInt(pořadí, hodnota)` a `setString`. Pořadí začíná jedničkou.",
+       "modelSolution": "p.setInt(1, 1855);\np.setString(2, \"Babička\");",
+       "accept": [
+        "/p\\.setInt\\(1, ?1855\\);\\n+p\\.setString\\(2, ?\"Babička\"\\);/",
+        "/p\\.setString\\(2, ?\"Babička\"\\);\\n+p\\.setInt\\(1, ?1855\\);/"
+       ]
+      },
+      {
+       "id": "java-lesson-15-ex-02",
+       "title": "Úložiště za rozhraním",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Rozhraní `Uloziste` slibuje `uloz(Kniha)`, `najdi(int id)` a `vsechny()`. Napiš verzi `VPameti` nad mapou, která knihám přiděluje id od 1. Použije se v testech místo databáze.",
+       "xp": 25,
+       "hint": "`Map<Integer, Kniha>` a `Optional.ofNullable(mapa.get(id))`.",
+       "starter": "import java.util.*;\n\npublic class Main {\n    record Kniha(String nazev, int rok) {}\n\n    interface Uloziste {\n        int uloz(Kniha k);\n        Optional<Kniha> najdi(int id);\n        List<Kniha> vsechny();\n    }\n\n    public static void main(String[] args) {\n        Uloziste u = new VPameti();\n        u.uloz(new Kniha(\"Máj\", 1836));\n        int id = u.uloz(new Kniha(\"Babička\", 1855));\n        System.out.println(id + \" \" + u.najdi(id).map(Kniha::nazev).orElse(\"nic\"));\n        System.out.println(u.najdi(99).isPresent() + \" \" + u.vsechny().size());\n    }\n}",
+       "modelSolution": "import java.util.*;\n\npublic class Main {\n    record Kniha(String nazev, int rok) {}\n\n    interface Uloziste {\n        int uloz(Kniha k);\n        Optional<Kniha> najdi(int id);\n        List<Kniha> vsechny();\n    }\n\n    static class VPameti implements Uloziste {\n        private final Map<Integer, Kniha> knihy = new LinkedHashMap<>();\n        private int dalsiId = 1;\n\n        public int uloz(Kniha k) {\n            knihy.put(dalsiId, k);\n            return dalsiId++;\n        }\n\n        public Optional<Kniha> najdi(int id) {\n            return Optional.ofNullable(knihy.get(id));\n        }\n\n        public List<Kniha> vsechny() {\n            return List.copyOf(knihy.values());\n        }\n    }\n\n    public static void main(String[] args) {\n        Uloziste u = new VPameti();\n        u.uloz(new Kniha(\"Máj\", 1836));\n        int id = u.uloz(new Kniha(\"Babička\", 1855));\n        System.out.println(id + \" \" + u.najdi(id).map(Kniha::nazev).orElse(\"nic\"));\n        System.out.println(u.najdi(99).isPresent() + \" \" + u.vsechny().size());\n    }\n}",
+       "expectedOutput": "2 Babička\nfalse 2"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-15-q-1",
+       "question": "Kterým číslem začínají otazníky v `PreparedStatement`?",
+       "options": [
+        "1",
+        "0",
+        "Na čísle nezáleží"
+       ],
+       "explanation": "Je to výjimka, jinde se v Javě počítá od nuly.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-15-q-2",
+       "question": "Kterou metodou spustíš `INSERT`?",
+       "options": [
+        "`insert`",
+        "`executeQuery`",
+        "`executeUpdate`"
+       ],
+       "explanation": "Vrátí počet změněných řádků.",
+       "correctIndex": 2
+      },
+      {
+       "id": "java-lesson-15-q-3",
+       "question": "Proč skrýt databázi za rozhraní?",
+       "options": [
+        "Je to povinné",
+        "V testech ji nahradíš jednoduchou verzí a zbytek programu se nemění",
+        "SQL je pak rychlejší"
+       ],
+       "explanation": "Stejně snadno přejdeš na jinou databázi.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "java-ch5",
+   "slug": "java-kapitola-5",
+   "title": "Závěrečný projekt",
+   "lessons": [
+    {
+     "id": "java-lesson-16",
+     "slug": "java-16-malý-projekt",
+     "title": "Malý projekt",
+     "description": "Knihovní systém",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš knihovní systém: knihy, čtenáři, půjčování a vracení."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Návrh"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`Kniha` record s ISBN, názvem a autorem",
+        "`Vypujcka` kdo, co a do kdy",
+        "`Knihovna` pravidla: co je volné, kdo smí půjčovat",
+        "`Main` jen komunikuje s uživatelem"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Pravidla patří do `Knihovna`, ne do `main`. Až z konzole uděláš web, zůstanou stejná."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Datum"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "import java.time.*;\nimport java.time.temporal.ChronoUnit;\n\nLocalDate pujceno = LocalDate.of(2027, 1, 20);\nLocalDate vratit = pujceno.plusDays(30);\nLocalDate vraceno = LocalDate.of(2027, 2, 24);\nSystem.out.println(vratit + \" \" + vraceno.isAfter(vratit));\nSystem.out.println(ChronoUnit.DAYS.between(vratit, vraceno) + \" dní po termínu\");",
+       "output": "2027-02-19 true\n5 dní po termínu"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Uvnitř tříd nevolej `LocalDate.now()`. Datum předej jako parametr, jinak kód nepůjde otestovat."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Třídy a pravidla (první cvičení).",
+        "Pokuty (druhé cvičení).",
+        "Textové menu ve smyčce se `Scanner` a `switch`.",
+        "Ukládání: nejdřív do souboru přes `Files.write`, potom do databáze.",
+        "Testy v JUnit: půjčení volné knihy, půjčené knihy, neznámého ISBN."
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Menu"
+      },
+      {
+       "type": "code",
+       "language": "java",
+       "code": "while (true) {\n    System.out.print(\"1) Půjčit  2) Vrátit  3) Volné knihy  0) Konec: \");\n    switch (vstup.nextLine()) {\n        case \"1\" -> pujc();\n        case \"2\" -> vrat();\n        case \"3\" -> knihovna.volne().forEach(System.out::println);\n        case \"0\" -> { return; }\n        default -> System.out.println(\"Neznámá volba\");\n    }\n}"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "java-lesson-16-ex-01",
+       "title": "1. Půjčování",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Doplň třídu `Knihovna`: `pridej(Kniha)`, `pujc(isbn, ctenar)`, `vrat(isbn)` a `volne()` (názvy volných knih podle abecedy). Neznámá kniha vyhodí `IllegalArgumentException(\"Neznámá kniha\")`, půjčená `IllegalStateException(\"Kniha je půjčená\")`.",
+       "xp": 50,
+       "hint": "Dvě mapy: ISBN → kniha a ISBN → čtenář.",
+       "starter": "import java.util.*;\n\npublic class Main {\n    record Kniha(String isbn, String nazev) {}\n\n    static class Knihovna {\n    }\n\n    public static void main(String[] args) {\n        Knihovna k = new Knihovna();\n        k.pridej(new Kniha(\"1\", \"Máj\"));\n        k.pridej(new Kniha(\"2\", \"Babička\"));\n        k.pujc(\"1\", \"Eva\");\n        System.out.println(k.volne());\n        for (String isbn : List.of(\"1\", \"9\")) {\n            try {\n                k.pujc(isbn, \"Jan\");\n            } catch (IllegalArgumentException | IllegalStateException e) {\n                System.out.println(e.getMessage());\n            }\n        }\n        k.vrat(\"1\");\n        System.out.println(k.volne());\n    }\n}",
+       "modelSolution": "import java.util.*;\n\npublic class Main {\n    record Kniha(String isbn, String nazev) {}\n\n    static class Knihovna {\n        private final Map<String, Kniha> knihy = new HashMap<>();\n        private final Map<String, String> pujcene = new HashMap<>();\n\n        void pridej(Kniha k) {\n            knihy.put(k.isbn(), k);\n        }\n\n        void pujc(String isbn, String ctenar) {\n            if (!knihy.containsKey(isbn)) {\n                throw new IllegalArgumentException(\"Neznámá kniha\");\n            }\n            if (pujcene.containsKey(isbn)) {\n                throw new IllegalStateException(\"Kniha je půjčená\");\n            }\n            pujcene.put(isbn, ctenar);\n        }\n\n        void vrat(String isbn) {\n            pujcene.remove(isbn);\n        }\n\n        List<String> volne() {\n            return knihy.values().stream()\n                .filter(k -> !pujcene.containsKey(k.isbn()))\n                .map(Kniha::nazev)\n                .sorted()\n                .toList();\n        }\n    }\n\n    public static void main(String[] args) {\n        Knihovna k = new Knihovna();\n        k.pridej(new Kniha(\"1\", \"Máj\"));\n        k.pridej(new Kniha(\"2\", \"Babička\"));\n        k.pujc(\"1\", \"Eva\");\n        System.out.println(k.volne());\n        for (String isbn : List.of(\"1\", \"9\")) {\n            try {\n                k.pujc(isbn, \"Jan\");\n            } catch (IllegalArgumentException | IllegalStateException e) {\n                System.out.println(e.getMessage());\n            }\n        }\n        k.vrat(\"1\");\n        System.out.println(k.volne());\n    }\n}",
+       "expectedOutput": "[Babička]\nKniha je půjčená\nNeznámá kniha\n[Babička, Máj]"
+      },
+      {
+       "id": "java-lesson-16-ex-02",
+       "title": "2. Pokuty",
+       "type": "code",
+       "language": "java",
+       "run": "local",
+       "task": "Napiš metodu `pokuta(LocalDate pujceno, LocalDate vraceno)`. Půjčuje se na 30 dní, za každý den navíc jsou 2 Kč, nejvýš 200 Kč.",
+       "xp": 50,
+       "hint": "`ChronoUnit.DAYS.between(vratit, vraceno)`, pak `Math.max` a `Math.min`.",
+       "starter": "import java.time.*;\nimport java.time.temporal.ChronoUnit;\n\npublic class Main {\n    static long pokuta(LocalDate pujceno, LocalDate vraceno) {\n        return 0;\n    }\n\n    public static void main(String[] args) {\n        LocalDate p = LocalDate.of(2027, 1, 1);\n        System.out.println(pokuta(p, LocalDate.of(2027, 1, 31)));\n        System.out.println(pokuta(p, LocalDate.of(2027, 2, 5)));\n        System.out.println(pokuta(p, LocalDate.of(2028, 1, 1)));\n    }\n}",
+       "modelSolution": "import java.time.*;\nimport java.time.temporal.ChronoUnit;\n\npublic class Main {\n    static long pokuta(LocalDate pujceno, LocalDate vraceno) {\n        long pozde = ChronoUnit.DAYS.between(pujceno.plusDays(30), vraceno);\n        return Math.min(200, Math.max(0, pozde * 2));\n    }\n\n    public static void main(String[] args) {\n        LocalDate p = LocalDate.of(2027, 1, 1);\n        System.out.println(pokuta(p, LocalDate.of(2027, 1, 31)));\n        System.out.println(pokuta(p, LocalDate.of(2027, 2, 5)));\n        System.out.println(pokuta(p, LocalDate.of(2028, 1, 1)));\n    }\n}",
+       "expectedOutput": "0\n10\n200"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "java-lesson-16-q-1",
+       "question": "Proč pravidla nepatří do `main`?",
+       "options": [
+        "Zůstanou stejná, i když změníš konzoli za web",
+        "`main` je moc krátká",
+        "Java to zakazuje"
+       ],
+       "explanation": "A dají se samostatně otestovat.",
+       "correctIndex": 0
+      },
+      {
+       "id": "java-lesson-16-q-2",
+       "question": "Proč předávat datum jako parametr?",
+       "options": [
+        "Kvůli časovým pásmům v názvu",
+        "Test si může zvolit jakýkoli den",
+        "`now()` je pomalé"
+       ],
+       "explanation": "S `LocalDate.now()` by výsledek závisel na dni spuštění.",
+       "correctIndex": 1
+      },
+      {
+       "id": "java-lesson-16-q-3",
+       "question": "Která výjimka se hodí na půjčení už půjčené knihy?",
+       "options": [
+        "`IOException`",
+        "`IllegalStateException`",
+        "`NullPointerException`"
+       ],
+       "explanation": "Argument je v pořádku, jen to nedovoluje současný stav.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }

@@ -1,0 +1,114 @@
+{
+ "id": "prog-typescript",
+ "slug": "typescript",
+ "title": "TypeScript",
+ "description": "Statické typování pro JavaScript — typy, generika, utility types a produkční vzory.",
+ "longDescription": "TypeScript přidává do JavaScriptu statické typování.",
+ "category": "programovani",
+ "color": "#3178c6",
+ "icon": "FileType",
+ "difficulty": "advanced",
+ "totalXP": 520,
+ "totalLessons": 14,
+ "language": "TypeScript",
+ "lessons": [
+  {
+   "id": "typescript-lesson-01",
+   "slug": "typescript-01-proč-typescript",
+   "title": "Proč TypeScript",
+   "description": "Výhody typování, instalace, první .ts soubor",
+   "xp": 25
+  },
+  {
+   "id": "typescript-lesson-02",
+   "slug": "typescript-02-základní-typy",
+   "title": "Základní typy",
+   "description": "string, number, boolean, array, tuple, enum",
+   "xp": 25
+  },
+  {
+   "id": "typescript-lesson-03",
+   "slug": "typescript-03-funkce-a-typy",
+   "title": "Funkce a typy",
+   "description": "Parametry, návratové typy, optional, default",
+   "xp": 30
+  },
+  {
+   "id": "typescript-lesson-04",
+   "slug": "typescript-04-objekty-a-interface",
+   "title": "Objekty a interface",
+   "description": "interface, type, readonly, optional props",
+   "xp": 30
+  },
+  {
+   "id": "typescript-lesson-05",
+   "slug": "typescript-05-unie-a-průniky",
+   "title": "Unie a průniky",
+   "description": "Union, intersection, literal types",
+   "xp": 30
+  },
+  {
+   "id": "typescript-lesson-06",
+   "slug": "typescript-06-třídy-a-oop",
+   "title": "Třídy a OOP",
+   "description": "class, implements, access modifiers, abstract",
+   "xp": 40
+  },
+  {
+   "id": "typescript-lesson-07",
+   "slug": "typescript-07-generika",
+   "title": "Generika",
+   "description": "Generic functions, constraints, defaults",
+   "xp": 45
+  },
+  {
+   "id": "typescript-lesson-08",
+   "slug": "typescript-08-utility-types",
+   "title": "Utility types",
+   "description": "Partial, Required, Pick, Omit, Record",
+   "xp": 30
+  },
+  {
+   "id": "typescript-lesson-09",
+   "slug": "typescript-09-pokročilé-typy",
+   "title": "Pokročilé typy",
+   "description": "Mapped types, conditional types, infer",
+   "xp": 45
+  },
+  {
+   "id": "typescript-lesson-10",
+   "slug": "typescript-10-type-guards",
+   "title": "Type guards",
+   "description": "typeof, instanceof, in, custom guards",
+   "xp": 30
+  },
+  {
+   "id": "typescript-lesson-11",
+   "slug": "typescript-11-decorátory",
+   "title": "Decorátory",
+   "description": "Class, method, property decorators",
+   "xp": 40
+  },
+  {
+   "id": "typescript-lesson-12",
+   "slug": "typescript-12-namespaces-a-moduly",
+   "title": "Namespaces a moduly",
+   "description": "namespace, export, import, barrel",
+   "xp": 25
+  },
+  {
+   "id": "typescript-lesson-13",
+   "slug": "typescript-13-configurace",
+   "title": "Configurace",
+   "description": "tsconfig.json, strict mode, paths",
+   "xp": 25
+  },
+  {
+   "id": "typescript-lesson-14",
+   "slug": "typescript-14-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Typed REST API client",
+   "xp": 100
+  }
+ ]
+}

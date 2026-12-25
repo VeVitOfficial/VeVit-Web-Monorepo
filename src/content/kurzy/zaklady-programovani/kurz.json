@@ -1,0 +1,149 @@
+{
+ "id": "prog-zaklady",
+ "slug": "zaklady-programovani",
+ "title": "Základy programování",
+ "description": "Algoritmy, datové struktury, OOP a základní koncepty programování bez ohledu na jazyk.",
+ "longDescription": "Než se pustíš do konkrétního jazyka, je důležité pochopit univerzální principy programování.",
+ "category": "programovani",
+ "color": "#8b5cf6",
+ "icon": "BookOpen",
+ "difficulty": "beginner",
+ "totalXP": 510,
+ "totalLessons": 19,
+ "language": "Pseudokód",
+ "lessons": [
+  {
+   "id": "zaklady-lesson-01",
+   "slug": "zaklady-01-co-je-programování",
+   "title": "Co je programování",
+   "description": "Algoritmus, kód, jazyky, kompilace vs interpretace",
+   "xp": 20
+  },
+  {
+   "id": "zaklady-lesson-02",
+   "slug": "zaklady-02-proměnné-a-paměť",
+   "title": "Proměnné a paměť",
+   "description": "Pojmenované úložiště, typy, deklarace",
+   "xp": 20
+  },
+  {
+   "id": "zaklady-lesson-03",
+   "slug": "zaklady-03-datové-typy",
+   "title": "Datové typy",
+   "description": "Čísla, text, boolean, kolekce",
+   "xp": 20
+  },
+  {
+   "id": "zaklady-lesson-04",
+   "slug": "zaklady-04-podmínky",
+   "title": "Podmínky",
+   "description": "If-then-else, rozhodovací stromy",
+   "xp": 25
+  },
+  {
+   "id": "zaklady-lesson-05",
+   "slug": "zaklady-05-smyčky",
+   "title": "Smyčky",
+   "description": "For, while, do-while, iterace",
+   "xp": 25
+  },
+  {
+   "id": "zaklady-lesson-06",
+   "slug": "zaklady-06-funkce",
+   "title": "Funkce",
+   "description": "Dekompozice, parametry, návratové hodnoty",
+   "xp": 25
+  },
+  {
+   "id": "zaklady-lesson-07",
+   "slug": "zaklady-07-pole-a-seznamy",
+   "title": "Pole a seznamy",
+   "description": "Indexovaná kolekce, základní operace",
+   "xp": 20
+  },
+  {
+   "id": "zaklady-lesson-08",
+   "slug": "zaklady-08-vyhledávání",
+   "title": "Vyhledávání",
+   "description": "Lineární, binární vyhledávání",
+   "xp": 30
+  },
+  {
+   "id": "zaklady-lesson-09",
+   "slug": "zaklady-09-řazení",
+   "title": "Řazení",
+   "description": "Bubble sort, selection sort, insertion sort",
+   "xp": 30
+  },
+  {
+   "id": "zaklady-lesson-10",
+   "slug": "zaklady-10-složitost-algoritmů",
+   "title": "Složitost algoritmů",
+   "description": "Big O notation, časová a paměťová",
+   "xp": 35
+  },
+  {
+   "id": "zaklady-lesson-11",
+   "slug": "zaklady-11-zásobník-stack",
+   "title": "Zásobník (Stack)",
+   "description": "LIFO, push, pop, praktické použití",
+   "xp": 25
+  },
+  {
+   "id": "zaklady-lesson-12",
+   "slug": "zaklady-12-fronta-queue",
+   "title": "Fronta (Queue)",
+   "description": "FIFO, enqueue, dequeue, prioritní fronta",
+   "xp": 25
+  },
+  {
+   "id": "zaklady-lesson-13",
+   "slug": "zaklady-13-spojový-seznam",
+   "title": "Spojový seznam",
+   "description": "Uzly, pointery, jednosměrný, obousměrný",
+   "xp": 30
+  },
+  {
+   "id": "zaklady-lesson-14",
+   "slug": "zaklady-14-stromová-struktura",
+   "title": "Stromová struktura",
+   "description": "Kořen, uzly, listy, binární strom",
+   "xp": 30
+  },
+  {
+   "id": "zaklady-lesson-15",
+   "slug": "zaklady-15-hash-tabulka",
+   "title": "Hash tabulka",
+   "description": "Klíč-hodnota, hash funkce, kolize",
+   "xp": 30
+  },
+  {
+   "id": "zaklady-lesson-16",
+   "slug": "zaklady-16-oop-principy",
+   "title": "OOP principy",
+   "description": "Třída, objekt, zapouzdření, dědičnost",
+   "xp": 35
+  },
+  {
+   "id": "zaklady-lesson-17",
+   "slug": "zaklady-17-polymorfismus",
+   "title": "Polymorfismus",
+   "description": "Jednotné rozhraní, různé implementace",
+   "xp": 30
+  },
+  {
+   "id": "zaklady-lesson-18",
+   "slug": "zaklady-18-clean-code",
+   "title": "Clean code",
+   "description": "Pojmenování, funkce, formátování, KISS",
+   "xp": 25
+  },
+  {
+   "id": "zaklady-lesson-19",
+   "slug": "zaklady-19-debugging",
+   "title": "Debugging",
+   "description": "Strategie hledání chyb, logování, breakpointy",
+   "xp": 30
+  }
+ ]
+}

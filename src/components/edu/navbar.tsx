@@ -68,16 +68,16 @@ export function Navbar() {
             <Link href="/edu">Edu</Link>
           </span>
           {breadcrumbs.length ? (
-            <nav className="edu-navbar__crumbs hidden md:flex items-center gap-2 text-xs text-[var(--color-muted)] ml-4" aria-label="Drobečková navigace">
+            <nav className="edu-navbar__crumbs hidden md:flex items-center gap-2 min-w-0 overflow-hidden text-xs text-[var(--color-muted)] ml-4" aria-label="Drobečková navigace">
               {breadcrumbs.map((c, i) => (
-                <div key={i} className="flex items-center gap-2">
+                <div key={i} className="flex items-center gap-2 min-w-0">
                   {i > 0 ? <span className="text-[var(--color-text-muted)]">/</span> : null}
                   {c.href ? (
-                    <Link href={c.href} className="hover:text-[var(--color-foreground)] transition-colors">
+                    <Link href={c.href} className="truncate hover:text-[var(--color-foreground)] transition-colors" title={c.label}>
                       {c.label}
                     </Link>
                   ) : (
-                    <span className="text-[var(--color-text-secondary)]">{c.label}</span>
+                    <span className="truncate text-[var(--color-text-secondary)]" title={c.label}>{c.label}</span>
                   )}
                 </div>
               ))}

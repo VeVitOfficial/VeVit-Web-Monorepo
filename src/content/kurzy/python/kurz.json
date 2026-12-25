@@ -1,0 +1,345 @@
+{
+ "id": "prog-python",
+ "slug": "python",
+ "title": "Python",
+ "description": "Nejoblíbenější jazyk pro začátečníky. Nauč se základy i pokročilé konstrukce Pythonu a piš své první programy.",
+ "longDescription": "Python je univerzální programovací jazyk, který se díky své čitelné syntaxi stal nejlepší volbou pro každého, kdo chce začít s programováním.",
+ "category": "programovani",
+ "color": "#facc15",
+ "icon": "Code2",
+ "difficulty": "beginner",
+ "totalXP": 1920,
+ "totalLessons": 47,
+ "language": "Python",
+ "lessons": [
+  {
+   "id": "python-lesson-01",
+   "slug": "python-01-ahoj-světe",
+   "title": "Ahoj, světe!",
+   "description": "První program, print(), komentáře",
+   "xp": 30
+  },
+  {
+   "id": "python-lesson-02",
+   "slug": "python-02-proměnné-a-datové-typy",
+   "title": "Proměnné a datové typy",
+   "description": "int, float, str, bool, type()",
+   "xp": 25
+  },
+  {
+   "id": "python-lesson-03",
+   "slug": "python-03-základní-operace",
+   "title": "Základní operace",
+   "description": "Aritmetika, řetězcové operace, f-stringy",
+   "xp": 25
+  },
+  {
+   "id": "python-lesson-04",
+   "slug": "python-04-podmínky-ifelse",
+   "title": "Podmínky if/else",
+   "description": "if, elif, else, logické operátory",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-05",
+   "slug": "python-05-smyčka-for",
+   "title": "Smyčka for",
+   "description": "for, range(), enumerate(), zip()",
+   "xp": 30
+  },
+  {
+   "id": "python-lesson-06",
+   "slug": "python-06-smyčka-while",
+   "title": "Smyčka while",
+   "description": "while, break, continue, else",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-07",
+   "slug": "python-07-seznamy-list",
+   "title": "Seznamy (list)",
+   "description": "Vytváření, indexování, metody, slicing",
+   "xp": 30
+  },
+  {
+   "id": "python-lesson-08",
+   "slug": "python-08-řetězce-podrobně",
+   "title": "Řetězce podrobně",
+   "description": "Metody řetězců, formátování, regulární výrazy základy",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-09",
+   "slug": "python-09-slovníky-dict",
+   "title": "Slovníky (dict)",
+   "description": "Klíč-hodnota, metody, vnořené struktury",
+   "xp": 30
+  },
+  {
+   "id": "python-lesson-10",
+   "slug": "python-10-n-tice-a-množiny",
+   "title": "N-tice a množiny",
+   "description": "tuple, set, frozenset, operace",
+   "xp": 25
+  },
+  {
+   "id": "python-lesson-11",
+   "slug": "python-11-funkce-základy",
+   "title": "Funkce základy",
+   "description": "def, parametry, návratové hodnoty",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-12",
+   "slug": "python-12-rozsah-proměnných",
+   "title": "Rozsah proměnných",
+   "description": "Local, global, nonlocal, LEGB pravidlo",
+   "xp": 30
+  },
+  {
+   "id": "python-lesson-13",
+   "slug": "python-13-funkce-pokročilé",
+   "title": "Funkce — pokročilé",
+   "description": "*args, **kwargs, lambda, closures",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-14",
+   "slug": "python-14-moduly-a-balíčky",
+   "title": "Moduly a balíčky",
+   "description": "import, __name__, pip, venv",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-15",
+   "slug": "python-15-práce-se-soubory",
+   "title": "Práce se soubory",
+   "description": "open, read, write, CSV, JSON",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-16",
+   "slug": "python-16-práce-s-json",
+   "title": "Práce s JSON",
+   "description": "json modul, serializace, API odpovědi",
+   "xp": 30
+  },
+  {
+   "id": "python-lesson-17",
+   "slug": "python-17-výjimky",
+   "title": "Výjimky",
+   "description": "try/except/else/finally, vlastní výjimky",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-18",
+   "slug": "python-18-oop-třídy-a-objekty",
+   "title": "OOP — třídy a objekty",
+   "description": "class, __init__, self, atributy",
+   "xp": 45
+  },
+  {
+   "id": "python-lesson-19",
+   "slug": "python-19-oop-dědičnost",
+   "title": "OOP — dědičnost",
+   "description": "super(), přepisování metod, isinstance()",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-20",
+   "slug": "python-20-oop-zapouzdření",
+   "title": "OOP — zapouzdření",
+   "description": "Private, protected, property, setter",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-21",
+   "slug": "python-21-oop-polymorfismus",
+   "title": "OOP — polymorfismus",
+   "description": "Abstraktní třídy, duck typing, protokoly",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-22",
+   "slug": "python-22-magic-methods",
+   "title": "Magic methods",
+   "description": "__str__, __repr__, __len__, __eq__, operátory",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-23",
+   "slug": "python-23-generátory",
+   "title": "Generátory",
+   "description": "yield, generator expressions, memory efficiency",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-24",
+   "slug": "python-24-iterátory",
+   "title": "Iterátory",
+   "description": "__iter__, __next__, itertools úvod",
+   "xp": 30
+  },
+  {
+   "id": "python-lesson-25",
+   "slug": "python-25-dekorátory",
+   "title": "Dekorátory",
+   "description": "@decorator syntax, parametrizované dekory",
+   "xp": 45
+  },
+  {
+   "id": "python-lesson-26",
+   "slug": "python-26-kontextové-managery",
+   "title": "Kontextové managery",
+   "description": "with, __enter__, __exit__, contextlib",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-27",
+   "slug": "python-27-rekurze",
+   "title": "Rekurze",
+   "description": "Princip, base case, memoizace",
+   "xp": 45
+  },
+  {
+   "id": "python-lesson-28",
+   "slug": "python-28-algoritmy-řazení",
+   "title": "Algoritmy — řazení",
+   "description": "Bubble, selection, merge, quick sort",
+   "xp": 50
+  },
+  {
+   "id": "python-lesson-29",
+   "slug": "python-29-algoritmy-vyhledávání",
+   "title": "Algoritmy — vyhledávání",
+   "description": "Lineární, binární, hashování",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-30",
+   "slug": "python-30-datové-struktury",
+   "title": "Datové struktury",
+   "description": "Stack, queue, linked list implementace",
+   "xp": 45
+  },
+  {
+   "id": "python-lesson-31",
+   "slug": "python-31-list-comprehensions",
+   "title": "List comprehensions",
+   "description": "[x for x], podmínky, vnořené",
+   "xp": 25
+  },
+  {
+   "id": "python-lesson-32",
+   "slug": "python-32-dictset-comprehensions",
+   "title": "Dict/set comprehensions",
+   "description": "Podobné, praktické příklady",
+   "xp": 25
+  },
+  {
+   "id": "python-lesson-33",
+   "slug": "python-33-map-filter-reduce",
+   "title": "Map, filter, reduce",
+   "description": "Funkcionální přístup, lambda",
+   "xp": 30
+  },
+  {
+   "id": "python-lesson-34",
+   "slug": "python-34-práce-s-datem-a-časem",
+   "title": "Práce s datem a časem",
+   "description": "datetime, timedelta, formátování",
+   "xp": 25
+  },
+  {
+   "id": "python-lesson-35",
+   "slug": "python-35-náhodná-čísla",
+   "title": "Náhodná čísla",
+   "description": "random, secrets, náhodný výběr",
+   "xp": 25
+  },
+  {
+   "id": "python-lesson-36",
+   "slug": "python-36-regulární-výrazy",
+   "title": "Regulární výrazy",
+   "description": "re modul, pattern matching, skupiny",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-37",
+   "slug": "python-37-práce-s-http",
+   "title": "Práce s HTTP",
+   "description": "requests, GET/POST, headers, JSON",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-38",
+   "slug": "python-38-web-scraping-základy",
+   "title": "Web scraping základy",
+   "description": "BeautifulSoup, struktura HTML, selektory",
+   "xp": 45
+  },
+  {
+   "id": "python-lesson-39",
+   "slug": "python-39-virtuální-prostředí",
+   "title": "Virtuální prostředí",
+   "description": "venv, requirements.txt, závislosti",
+   "xp": 20
+  },
+  {
+   "id": "python-lesson-40",
+   "slug": "python-40-testování-unittest",
+   "title": "Testování — unittest",
+   "description": "assert, test case, test suite, setUp",
+   "xp": 45
+  },
+  {
+   "id": "python-lesson-41",
+   "slug": "python-41-testování-pytest",
+   "title": "Testování — pytest",
+   "description": "fixtures, parametrize, markers",
+   "xp": 40
+  },
+  {
+   "id": "python-lesson-42",
+   "slug": "python-42-debugging",
+   "title": "Debugging",
+   "description": "pdb, breakpoint(), logging",
+   "xp": 35
+  },
+  {
+   "id": "python-lesson-43",
+   "slug": "python-43-práce-s-databází",
+   "title": "Práce s databází",
+   "description": "sqlite3, CRUD operace, prepared statements",
+   "xp": 50
+  },
+  {
+   "id": "python-lesson-44",
+   "slug": "python-44-multi-threading",
+   "title": "Multi-threading",
+   "description": "threading, GIL, race conditions",
+   "xp": 50
+  },
+  {
+   "id": "python-lesson-45",
+   "slug": "python-45-asyncawait",
+   "title": "Async/await",
+   "description": "asyncio, async def, await, tasks",
+   "xp": 55
+  },
+  {
+   "id": "python-lesson-46",
+   "slug": "python-46-malý-projekt-1",
+   "title": "Malý projekt 1",
+   "description": "Textová RPG hra — aplikace všech znalostí",
+   "xp": 150
+  },
+  {
+   "id": "python-lesson-47",
+   "slug": "python-47-malý-projekt-2",
+   "title": "Malý projekt 2",
+   "description": "Web scraper + API + databáze",
+   "xp": 150
+  }
+ ]
+}
