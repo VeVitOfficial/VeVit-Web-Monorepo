@@ -1412,12 +1412,32 @@
   "totalXP": 560,
   "totalLessons": 16,
   "language": "Java",
-  "chapterCount": 1,
+  "chapterCount": 5,
   "chapters": [
    {
     "id": "java-ch1",
-    "slug": "java-kurz",
-    "title": "Kompletní kurz Java"
+    "slug": "java-kapitola-1",
+    "title": "Základy jazyka"
+   },
+   {
+    "id": "java-ch2",
+    "slug": "java-kapitola-2",
+    "title": "Objekty"
+   },
+   {
+    "id": "java-ch3",
+    "slug": "java-kapitola-3",
+    "title": "Kolekce a chyby"
+   },
+   {
+    "id": "java-ch4",
+    "slug": "java-kapitola-4",
+    "title": "Pokročilá Java"
+   },
+   {
+    "id": "java-ch5",
+    "slug": "java-kapitola-5",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [
