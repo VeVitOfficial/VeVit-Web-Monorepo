@@ -1,0 +1,142 @@
+{
+ "id": "prog-bash",
+ "slug": "terminal-bash",
+ "title": "Terminál & Bash",
+ "description": "Ovládání terminálu, Bash skripty, SSH, Git workflow a automatizace na Linuxu.",
+ "longDescription": "Terminál je superpower každého vývojáře — umožňuje ti ovládat počítač rychleji než jakékoli GUI.",
+ "category": "programovani",
+ "color": "#22c55e",
+ "icon": "Terminal",
+ "difficulty": "beginner",
+ "totalXP": 515,
+ "totalLessons": 18,
+ "language": "Bash",
+ "lessons": [
+  {
+   "id": "bash-lesson-01",
+   "slug": "bash-01-úvod-do-terminálu",
+   "title": "Úvod do terminálu",
+   "description": "Shell, prompt, příkazy, manuál",
+   "xp": 20
+  },
+  {
+   "id": "bash-lesson-02",
+   "slug": "bash-02-navigace-souborů",
+   "title": "Navigace souborů",
+   "description": "ls, cd, pwd, tree, cesty",
+   "xp": 20
+  },
+  {
+   "id": "bash-lesson-03",
+   "slug": "bash-03-manipulace-souborů",
+   "title": "Manipulace souborů",
+   "description": "touch, mkdir, rm, cp, mv",
+   "xp": 20
+  },
+  {
+   "id": "bash-lesson-04",
+   "slug": "bash-04-prohlížení-obsahu",
+   "title": "Prohlížení obsahu",
+   "description": "cat, less, head, tail, nl",
+   "xp": 20
+  },
+  {
+   "id": "bash-lesson-05",
+   "slug": "bash-05-hledání",
+   "title": "Hledání",
+   "description": "find, grep, locate, which",
+   "xp": 25
+  },
+  {
+   "id": "bash-lesson-06",
+   "slug": "bash-06-redirekce-a-pipy",
+   "title": "Redirekce a pipy",
+   "description": ">, >>, <, |, 2>, /dev/null",
+   "xp": 25
+  },
+  {
+   "id": "bash-lesson-07",
+   "slug": "bash-07-práva-a-vlastnictví",
+   "title": "Práva a vlastnictví",
+   "description": "chmod, chown, rwx, číselná notace",
+   "xp": 25
+  },
+  {
+   "id": "bash-lesson-08",
+   "slug": "bash-08-procesy",
+   "title": "Procesy",
+   "description": "ps, top, kill, nohup, &",
+   "xp": 25
+  },
+  {
+   "id": "bash-lesson-09",
+   "slug": "bash-09-proměnné-prostředí",
+   "title": "Proměnné prostředí",
+   "description": "env, export, PATH, .bashrc",
+   "xp": 20
+  },
+  {
+   "id": "bash-lesson-10",
+   "slug": "bash-10-bash-skripty-základy",
+   "title": "Bash skripty základy",
+   "description": "Shebang, proměnné, podmínky, spuštění",
+   "xp": 30
+  },
+  {
+   "id": "bash-lesson-11",
+   "slug": "bash-11-skripty-smyčky",
+   "title": "Skripty — smyčky",
+   "description": "for, while, until, break",
+   "xp": 30
+  },
+  {
+   "id": "bash-lesson-12",
+   "slug": "bash-12-skripty-funkce",
+   "title": "Skripty — funkce",
+   "description": "Definice, parametry, návratové hodnoty",
+   "xp": 30
+  },
+  {
+   "id": "bash-lesson-13",
+   "slug": "bash-13-textové-nástroje",
+   "title": "Textové nástroje",
+   "description": "sed, awk, cut, sort, uniq",
+   "xp": 35
+  },
+  {
+   "id": "bash-lesson-14",
+   "slug": "bash-14-archivace",
+   "title": "Archivace",
+   "description": "tar, gzip, zip, unzip",
+   "xp": 25
+  },
+  {
+   "id": "bash-lesson-15",
+   "slug": "bash-15-ssh-základy",
+   "title": "SSH základy",
+   "description": "Připojení, klíče, config, scp",
+   "xp": 30
+  },
+  {
+   "id": "bash-lesson-16",
+   "slug": "bash-16-git-v-terminálu",
+   "title": "Git v terminálu",
+   "description": "init, add, commit, push, pull, branch",
+   "xp": 30
+  },
+  {
+   "id": "bash-lesson-17",
+   "slug": "bash-17-cron-a-automatizace",
+   "title": "Cron a automatizace",
+   "description": "crontab, plánování úloh",
+   "xp": 25
+  },
+  {
+   "id": "bash-lesson-18",
+   "slug": "bash-18-malý-projekt",
+   "title": "Malý projekt",
+   "description": "DevOps startup skript",
+   "xp": 80
+  }
+ ]
+}

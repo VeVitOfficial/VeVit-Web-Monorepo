@@ -1,0 +1,100 @@
+{
+ "id": "prog-ruby",
+ "slug": "ruby",
+ "title": "Ruby",
+ "description": "Elegantní dynamický jazyk — metaprogramování, Rails a konvence na předpis.",
+ "longDescription": "Ruby je elegantní, dynamický jazyk známý svou čitelností.",
+ "category": "programovani",
+ "color": "#cc342d",
+ "icon": "Gem",
+ "difficulty": "advanced",
+ "totalXP": 410,
+ "totalLessons": 12,
+ "language": "Ruby",
+ "lessons": [
+  {
+   "id": "ruby-lesson-01",
+   "slug": "ruby-01-úvod-do-ruby",
+   "title": "Úvod do Ruby",
+   "description": "Elegantní syntaxe, irb, první skript",
+   "xp": 20
+  },
+  {
+   "id": "ruby-lesson-02",
+   "slug": "ruby-02-proměnné-a-typy",
+   "title": "Proměnné a typy",
+   "description": "Lokální, instance, třída, globální, symboly",
+   "xp": 20
+  },
+  {
+   "id": "ruby-lesson-03",
+   "slug": "ruby-03-metody-a-bloky",
+   "title": "Metody a bloky",
+   "description": "Definice, yield, procs, lambdas",
+   "xp": 25
+  },
+  {
+   "id": "ruby-lesson-04",
+   "slug": "ruby-04-řetězce-a-regex",
+   "title": "Řetězce a regex",
+   "description": "Interpolace, heredoc, pattern matching",
+   "xp": 25
+  },
+  {
+   "id": "ruby-lesson-05",
+   "slug": "ruby-05-pole-a-hashe",
+   "title": "Pole a hashe",
+   "description": "Array, Hash, ranges, enumerables",
+   "xp": 25
+  },
+  {
+   "id": "ruby-lesson-06",
+   "slug": "ruby-06-oop-třídy",
+   "title": "OOP — třídy",
+   "description": "class, initialize, attr_accessor, self",
+   "xp": 30
+  },
+  {
+   "id": "ruby-lesson-07",
+   "slug": "ruby-07-oop-pokročilé",
+   "title": "OOP — pokročilé",
+   "description": "Modules, mixins, singleton, private",
+   "xp": 30
+  },
+  {
+   "id": "ruby-lesson-08",
+   "slug": "ruby-08-metaprogramování",
+   "title": "Metaprogramování",
+   "description": "define_method, method_missing, send",
+   "xp": 40
+  },
+  {
+   "id": "ruby-lesson-09",
+   "slug": "ruby-09-error-handling",
+   "title": "Error handling",
+   "description": "begin/rescue/ensure, raise, custom",
+   "xp": 25
+  },
+  {
+   "id": "ruby-lesson-10",
+   "slug": "ruby-10-file-io",
+   "title": "File I/O",
+   "description": "File class, CSV, JSON, YAML",
+   "xp": 25
+  },
+  {
+   "id": "ruby-lesson-11",
+   "slug": "ruby-11-rails-základy",
+   "title": "Rails základy",
+   "description": "MVC, scaffolding, routing, ActiveRecord",
+   "xp": 45
+  },
+  {
+   "id": "ruby-lesson-12",
+   "slug": "ruby-12-malý-projekt",
+   "title": "Malý projekt",
+   "description": "URL bookmark manager",
+   "xp": 100
+  }
+ ]
+}

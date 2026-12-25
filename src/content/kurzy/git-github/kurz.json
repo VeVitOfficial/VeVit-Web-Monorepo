@@ -1,0 +1,128 @@
+{
+ "id": "prog-git",
+ "slug": "git-github",
+ "title": "Git & GitHub",
+ "description": "Verzovací systém Git od základů — commity, větve, merge, rebase a GitHub workflow.",
+ "longDescription": "Git je nepostradatelný nástroj pro každého vývojáře.",
+ "category": "programovani",
+ "color": "#f05032",
+ "icon": "GitBranch",
+ "difficulty": "beginner",
+ "totalXP": 455,
+ "totalLessons": 16,
+ "language": "Git",
+ "lessons": [
+  {
+   "id": "git-lesson-01",
+   "slug": "git-01-proč-verzování",
+   "title": "Proč verzování",
+   "description": "Git vs jiné VCS, instalace, konfigurace",
+   "xp": 15
+  },
+  {
+   "id": "git-lesson-02",
+   "slug": "git-02-první-repozitář",
+   "title": "První repozitář",
+   "description": "init, status, add, commit, log",
+   "xp": 20
+  },
+  {
+   "id": "git-lesson-03",
+   "slug": "git-03-prohlížení-historie",
+   "title": "Prohlížení historie",
+   "description": "log, show, diff, blame",
+   "xp": 20
+  },
+  {
+   "id": "git-lesson-04",
+   "slug": "git-04-větvení-základy",
+   "title": "Větvení základy",
+   "description": "branch, checkout, vytvoření, přepínání",
+   "xp": 25
+  },
+  {
+   "id": "git-lesson-05",
+   "slug": "git-05-slučování",
+   "title": "Slučování",
+   "description": "merge, fast-forward, merge commit",
+   "xp": 25
+  },
+  {
+   "id": "git-lesson-06",
+   "slug": "git-06-řešení-konfliktů",
+   "title": "Řešení konfliktů",
+   "description": "Co je konflikt, jak ho řešit, nástroje",
+   "xp": 30
+  },
+  {
+   "id": "git-lesson-07",
+   "slug": "git-07-stash",
+   "title": "Stash",
+   "description": "stash, pop, list, apply, drop",
+   "xp": 20
+  },
+  {
+   "id": "git-lesson-08",
+   "slug": "git-08-zpětné-operace",
+   "title": "Zpětné operace",
+   "description": "reset, revert, checkout --, reflog",
+   "xp": 30
+  },
+  {
+   "id": "git-lesson-09",
+   "slug": "git-09-rebase",
+   "title": "Rebase",
+   "description": "Interaktivní rebase, squash, reword",
+   "xp": 35
+  },
+  {
+   "id": "git-lesson-10",
+   "slug": "git-10-github-základy",
+   "title": "GitHub — základy",
+   "description": "Repo, clone, push, pull, remote",
+   "xp": 25
+  },
+  {
+   "id": "git-lesson-11",
+   "slug": "git-11-github-spolupráce",
+   "title": "GitHub — spolupráce",
+   "description": "Fork, PR, code review, issues",
+   "xp": 30
+  },
+  {
+   "id": "git-lesson-12",
+   "slug": "git-12-github-pokročilé",
+   "title": "GitHub — pokročilé",
+   "description": "Actions, Pages, Releases, Gist",
+   "xp": 35
+  },
+  {
+   "id": "git-lesson-13",
+   "slug": "git-13-tagy-a-verze",
+   "title": "Tagy a verze",
+   "description": "tag, annotated, lightweight, semver",
+   "xp": 20
+  },
+  {
+   "id": "git-lesson-14",
+   "slug": "git-14-gitignore",
+   "title": "Gitignore",
+   "description": "Patterny, šablony, best practices",
+   "xp": 15
+  },
+  {
+   "id": "git-lesson-15",
+   "slug": "git-15-submoduly-a-worktree",
+   "title": "Submoduly a worktree",
+   "description": "Submodules, worktree, bisect",
+   "xp": 30
+  },
+  {
+   "id": "git-lesson-16",
+   "slug": "git-16-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Týmový workflow simulace",
+   "xp": 80
+  }
+ ]
+}

@@ -11,6 +11,7 @@
 import { useEffect, useState } from "react";
 import { CodeBlock } from "./code-block";
 import { Icon } from "./icon";
+import { Inline } from "./inline";
 
 export interface LessonBlock {
   type: string;
@@ -142,7 +143,7 @@ function ListBlock({ items, ordered }: { items: string[]; ordered?: boolean }) {
   return (
     <Tag className={`mb-6 pl-5 text-[var(--color-text-secondary)] ${style}`}>
       {items.map((it, i) => (
-        <li key={i} className="mb-2 leading-7 pl-1">{it}</li>
+        <li key={i} className="mb-2 leading-7 pl-1"><Inline text={it} /></li>
       ))}
     </Tag>
   );
@@ -154,7 +155,7 @@ function CalloutBlock({ variant, text }: { variant: string; text: string }) {
   return (
     <div className={`my-6 rounded-lg border-l-4 ${st.border} ${st.bg} p-4 flex gap-3`}>
       <Icon name={ic} className={`h-5 w-5 flex-shrink-0 mt-0.5 ${st.text}`} />
-      <p className="text-sm leading-6 text-[var(--color-text-secondary)]">{text}</p>
+      <p className="text-sm leading-6 text-[var(--color-text-secondary)]"><Inline text={text} /></p>
     </div>
   );
 }
@@ -171,11 +172,11 @@ export function LessonContent({ blocks }: { blocks: LessonBlock[] }) {
             return <Tag key={i} className={cls}>{block.text || ""}</Tag>;
           }
           case "paragraph":
-            return <p key={i} className="text-base leading-7 text-[var(--color-text-secondary)] mb-4 text-pretty">{block.text || ""}</p>;
+            return <p key={i} className="text-base leading-7 text-[var(--color-text-secondary)] mb-4 text-pretty"><Inline text={block.text || ""} /></p>;
           case "list":
             return <ListBlock key={i} items={block.items || []} ordered={block.ordered} />;
           case "code":
-            return <CodeBlock key={i} code={block.code || ""} language={block.language} />;
+            return <CodeBlock key={i} code={block.code || ""} language={block.language} output={block.output as string | undefined} />;
           case "math":
             return <MathBlock key={i} latex={block.latex || ""} display={!!block.display} />;
           case "callout":

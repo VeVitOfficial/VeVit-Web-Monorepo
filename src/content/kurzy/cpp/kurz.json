@@ -1,0 +1,107 @@
+{
+ "id": "prog-cpp",
+ "slug": "cpp",
+ "title": "C++",
+ "description": "Výkonný systémový jazyk — smart pointers, templates, STL a herní engine základy.",
+ "longDescription": "C++ je jazyk, kde máš plnou kontrolu nad hardwarem.",
+ "category": "programovani",
+ "color": "#00599c",
+ "icon": "Cpu",
+ "difficulty": "expert",
+ "totalXP": 500,
+ "totalLessons": 13,
+ "language": "C++",
+ "lessons": [
+  {
+   "id": "cpp-lesson-01",
+   "slug": "cpp-01-úvod-do-c",
+   "title": "Úvod do C++",
+   "description": "Kompilace, hello world, namespace, I/O",
+   "xp": 20
+  },
+  {
+   "id": "cpp-lesson-02",
+   "slug": "cpp-02-proměnné-a-typy",
+   "title": "Proměnné a typy",
+   "description": "Primitives, auto, const, constexpr, references",
+   "xp": 20
+  },
+  {
+   "id": "cpp-lesson-03",
+   "slug": "cpp-03-pointery-základy",
+   "title": "Pointery základy",
+   "description": "Raw pointers, adresování, dereference",
+   "xp": 30
+  },
+  {
+   "id": "cpp-lesson-04",
+   "slug": "cpp-04-pole-a-řetězce",
+   "title": "Pole a řetězce",
+   "description": "C-style arrays, std::string, std::array",
+   "xp": 25
+  },
+  {
+   "id": "cpp-lesson-05",
+   "slug": "cpp-05-oop-třídy",
+   "title": "OOP — třídy",
+   "description": "class, public/private, constructor, destructor",
+   "xp": 40
+  },
+  {
+   "id": "cpp-lesson-06",
+   "slug": "cpp-06-oop-pokročilé",
+   "title": "OOP — pokročilé",
+   "description": "Copy constructor, operator overloading",
+   "xp": 40
+  },
+  {
+   "id": "cpp-lesson-07",
+   "slug": "cpp-07-dědičnost-a-polymorfismus",
+   "title": "Dědičnost a polymorfismus",
+   "description": "virtual, override, pure virtual, vtable",
+   "xp": 40
+  },
+  {
+   "id": "cpp-lesson-08",
+   "slug": "cpp-08-šablony-templates",
+   "title": "Šablony (templates)",
+   "description": "Function templates, class templates, SFINAE",
+   "xp": 45
+  },
+  {
+   "id": "cpp-lesson-09",
+   "slug": "cpp-09-stl-kontejnery",
+   "title": "STL kontejnery",
+   "description": "vector, map, set, stack, queue, priority_queue",
+   "xp": 35
+  },
+  {
+   "id": "cpp-lesson-10",
+   "slug": "cpp-10-stl-algoritmy",
+   "title": "STL algoritmy",
+   "description": "sort, find, binary_search, transform",
+   "xp": 35
+  },
+  {
+   "id": "cpp-lesson-11",
+   "slug": "cpp-11-smart-pointers",
+   "title": "Smart pointers",
+   "description": "unique_ptr, shared_ptr, weak_ptr, RAII",
+   "xp": 35
+  },
+  {
+   "id": "cpp-lesson-12",
+   "slug": "cpp-12-move-sémantika",
+   "title": "Move sémantika",
+   "description": "Rvalue references, move constructor, std::move",
+   "xp": 35
+  },
+  {
+   "id": "cpp-lesson-13",
+   "slug": "cpp-13-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Textový RPG engine",
+   "xp": 100
+  }
+ ]
+}

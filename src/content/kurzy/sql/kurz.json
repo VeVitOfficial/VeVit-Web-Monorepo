@@ -1,0 +1,149 @@
+{
+ "id": "prog-sql",
+ "slug": "sql",
+ "title": "SQL & Databáze",
+ "description": "Relační databáze, SQL dotazy, JOINy, indexy a optimalizace na MariaDB.",
+ "longDescription": "Data jsou srdcem každé moderní aplikace a SQL je jazyk, kterým s nimi komunikuješ.",
+ "category": "programovani",
+ "color": "#0ea5e9",
+ "icon": "Database",
+ "difficulty": "beginner",
+ "totalXP": 620,
+ "totalLessons": 19,
+ "language": "SQL",
+ "lessons": [
+  {
+   "id": "sql-lesson-01",
+   "slug": "sql-01-úvod-do-databází",
+   "title": "Úvod do databází",
+   "description": "Relační DB, tabulky, řádky, sloupce",
+   "xp": 20
+  },
+  {
+   "id": "sql-lesson-02",
+   "slug": "sql-02-select-základy",
+   "title": "SELECT základy",
+   "description": "Výběr sloupců, DISTINCT, aliasy",
+   "xp": 20
+  },
+  {
+   "id": "sql-lesson-03",
+   "slug": "sql-03-where-a-filtrování",
+   "title": "WHERE a filtrování",
+   "description": "Operátory, BETWEEN, IN, LIKE, NULL",
+   "xp": 25
+  },
+  {
+   "id": "sql-lesson-04",
+   "slug": "sql-04-řazení-a-limit",
+   "title": "Řazení a limit",
+   "description": "ORDER BY, LIMIT, OFFSET",
+   "xp": 20
+  },
+  {
+   "id": "sql-lesson-05",
+   "slug": "sql-05-agregační-funkce",
+   "title": "Agregační funkce",
+   "description": "COUNT, SUM, AVG, MIN, MAX",
+   "xp": 25
+  },
+  {
+   "id": "sql-lesson-06",
+   "slug": "sql-06-group-by",
+   "title": "GROUP BY",
+   "description": "Seskupování, agregace na skupiny",
+   "xp": 30
+  },
+  {
+   "id": "sql-lesson-07",
+   "slug": "sql-07-having",
+   "title": "HAVING",
+   "description": "Filtrování agregovaných výsledků",
+   "xp": 30
+  },
+  {
+   "id": "sql-lesson-08",
+   "slug": "sql-08-join-inner",
+   "title": "JOIN — INNER",
+   "description": "Spojování tabulek, vztahy",
+   "xp": 35
+  },
+  {
+   "id": "sql-lesson-09",
+   "slug": "sql-09-join-leftright",
+   "title": "JOIN — LEFT/RIGHT",
+   "description": "Outer joins, NULL ve výsledku",
+   "xp": 35
+  },
+  {
+   "id": "sql-lesson-10",
+   "slug": "sql-10-join-full-a-cross",
+   "title": "JOIN — FULL a CROSS",
+   "description": "Úplná spojení, kartézský součin",
+   "xp": 30
+  },
+  {
+   "id": "sql-lesson-11",
+   "slug": "sql-11-subqueries",
+   "title": "Subqueries",
+   "description": "Vnořené dotazy, EXISTS, IN",
+   "xp": 35
+  },
+  {
+   "id": "sql-lesson-12",
+   "slug": "sql-12-union-a-case",
+   "title": "UNION a CASE",
+   "description": "Kombinace výsledků, podmínky v SQL",
+   "xp": 30
+  },
+  {
+   "id": "sql-lesson-13",
+   "slug": "sql-13-modifikace-dat",
+   "title": "Modifikace dat",
+   "description": "INSERT, UPDATE, DELETE, TRUNCATE",
+   "xp": 30
+  },
+  {
+   "id": "sql-lesson-14",
+   "slug": "sql-14-transakce",
+   "title": "Transakce",
+   "description": "BEGIN, COMMIT, ROLLBACK, ACID",
+   "xp": 35
+  },
+  {
+   "id": "sql-lesson-15",
+   "slug": "sql-15-vytváření-tabulek",
+   "title": "Vytváření tabulek",
+   "description": "CREATE TABLE, datové typy, constraints",
+   "xp": 35
+  },
+  {
+   "id": "sql-lesson-16",
+   "slug": "sql-16-normalizace",
+   "title": "Normalizace",
+   "description": "1NF, 2NF, 3NF, BCNF",
+   "xp": 30
+  },
+  {
+   "id": "sql-lesson-17",
+   "slug": "sql-17-indexy",
+   "title": "Indexy",
+   "description": "B-tree, CREATE INDEX, EXPLAIN",
+   "xp": 30
+  },
+  {
+   "id": "sql-lesson-18",
+   "slug": "sql-18-pohledy-views",
+   "title": "Pohledy (Views)",
+   "description": "CREATE VIEW, virtuální tabulky",
+   "xp": 25
+  },
+  {
+   "id": "sql-lesson-19",
+   "slug": "sql-19-malý-projekt",
+   "title": "Malý projekt",
+   "description": "E-shop databáze",
+   "xp": 100
+  }
+ ]
+}

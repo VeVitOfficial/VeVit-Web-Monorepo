@@ -1,0 +1,114 @@
+{
+ "id": "prog-csharp",
+ "slug": "csharp",
+ "title": "C#",
+ "description": "Moderní .NET jazyk pro webové API, hry v Unity a desktopové aplikace.",
+ "longDescription": "C# je moderní, všestranný jazyk v ekosystému .NET.",
+ "category": "programovani",
+ "color": "#512bd4",
+ "icon": "Gamepad2",
+ "difficulty": "advanced",
+ "totalXP": 505,
+ "totalLessons": 14,
+ "language": "C#",
+ "lessons": [
+  {
+   "id": "csharp-lesson-01",
+   "slug": "csharp-01-úvod-do-c",
+   "title": "Úvod do C#",
+   "description": ".NET, první program, struktura",
+   "xp": 20
+  },
+  {
+   "id": "csharp-lesson-02",
+   "slug": "csharp-02-proměnné-a-typy",
+   "title": "Proměnné a typy",
+   "description": "int, string, bool, var, nullable",
+   "xp": 20
+  },
+  {
+   "id": "csharp-lesson-03",
+   "slug": "csharp-03-operátory-a-podmínky",
+   "title": "Operátory a podmínky",
+   "description": "Aritmetika, if/switch, logika",
+   "xp": 25
+  },
+  {
+   "id": "csharp-lesson-04",
+   "slug": "csharp-04-smyčky",
+   "title": "Smyčky",
+   "description": "for, while, foreach, break, continue",
+   "xp": 25
+  },
+  {
+   "id": "csharp-lesson-05",
+   "slug": "csharp-05-pole-a-kolekce",
+   "title": "Pole a kolekce",
+   "description": "Array, List, Dictionary, LINQ základy",
+   "xp": 30
+  },
+  {
+   "id": "csharp-lesson-06",
+   "slug": "csharp-06-metody-a-scope",
+   "title": "Metody a scope",
+   "description": "Parameters, return, overloading, ref/out",
+   "xp": 30
+  },
+  {
+   "id": "csharp-lesson-07",
+   "slug": "csharp-07-třídy-a-objekty",
+   "title": "Třídy a objekty",
+   "description": "Properties, fields, constructors",
+   "xp": 35
+  },
+  {
+   "id": "csharp-lesson-08",
+   "slug": "csharp-08-oop-dědičnost",
+   "title": "OOP — dědičnost",
+   "description": "base, virtual, override, sealed",
+   "xp": 35
+  },
+  {
+   "id": "csharp-lesson-09",
+   "slug": "csharp-09-oop-interface",
+   "title": "OOP — interface",
+   "description": "Interface, IEnumerable, IDisposable",
+   "xp": 35
+  },
+  {
+   "id": "csharp-lesson-10",
+   "slug": "csharp-10-linq",
+   "title": "LINQ",
+   "description": "Where, Select, OrderBy, GroupBy, Any/All",
+   "xp": 35
+  },
+  {
+   "id": "csharp-lesson-11",
+   "slug": "csharp-11-výjimky",
+   "title": "Výjimky",
+   "description": "try/catch/finally, throw, custom",
+   "xp": 30
+  },
+  {
+   "id": "csharp-lesson-12",
+   "slug": "csharp-12-asyncawait",
+   "title": "Async/await",
+   "description": "Task, async, await, cancellation",
+   "xp": 40
+  },
+  {
+   "id": "csharp-lesson-13",
+   "slug": "csharp-13-aspnet-core-základy",
+   "title": "ASP.NET Core základy",
+   "description": "Controller, routing, dependency injection",
+   "xp": 45
+  },
+  {
+   "id": "csharp-lesson-14",
+   "slug": "csharp-14-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Task management API",
+   "xp": 100
+  }
+ ]
+}

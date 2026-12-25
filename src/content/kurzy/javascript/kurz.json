@@ -1,0 +1,373 @@
+{
+ "id": "prog-javascript",
+ "slug": "javascript",
+ "title": "JavaScript",
+ "description": "Moderní JavaScript od základů po pokročilé vzory, DOM, async a projekty.",
+ "longDescription": "JavaScript je jazyk moderního webu — běží v každém prohlížeči, na serveru i v mobilních aplikacích.",
+ "category": "programovani",
+ "color": "#facc15",
+ "icon": "Braces",
+ "difficulty": "beginner",
+ "totalXP": 1920,
+ "totalLessons": 51,
+ "language": "JavaScript",
+ "lessons": [
+  {
+   "id": "javascript-lesson-01",
+   "slug": "javascript-01-úvod-do-js",
+   "title": "Úvod do JS",
+   "description": "Proč JavaScript, jak se spouští, console.log",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-02",
+   "slug": "javascript-02-proměnné",
+   "title": "Proměnné",
+   "description": "var, let, const, rozdíly, hoisting",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-03",
+   "slug": "javascript-03-datové-typy",
+   "title": "Datové typy",
+   "description": "String, Number, Boolean, null, undefined, symbol",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-04",
+   "slug": "javascript-04-operátory",
+   "title": "Operátory",
+   "description": "Aritmetické, přiřazovací, porovnávací, logické",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-05",
+   "slug": "javascript-05-podmínky",
+   "title": "Podmínky",
+   "description": "if/else, ternary, switch, truthy/falsy",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-06",
+   "slug": "javascript-06-smyčky-for",
+   "title": "Smyčky — for",
+   "description": "for, for...of, for...in, break, continue",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-07",
+   "slug": "javascript-07-smyčky-while",
+   "title": "Smyčky — while",
+   "description": "while, do...while, nekonečné smyčky",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-08",
+   "slug": "javascript-08-funkce-základy",
+   "title": "Funkce základy",
+   "description": "Deklarace, výrazy, arrow functions, IIFE",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-09",
+   "slug": "javascript-09-scope-a-closures",
+   "title": "Scope a closures",
+   "description": "Lexical scope, closure, praktické použití",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-10",
+   "slug": "javascript-10-pole-arrays",
+   "title": "Pole (Arrays)",
+   "description": "Vytváření, metody: map, filter, reduce, find",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-11",
+   "slug": "javascript-11-objekty-základy",
+   "title": "Objekty základy",
+   "description": "Literály, přístup k vlastnostem, destructuring",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-12",
+   "slug": "javascript-12-objekty-pokročilé",
+   "title": "Objekty — pokročilé",
+   "description": "this, metody, getter/setter, computed props",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-13",
+   "slug": "javascript-13-string-metody",
+   "title": "String metody",
+   "description": "Template literals, metody, regex základy",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-14",
+   "slug": "javascript-14-čísla-a-math",
+   "title": "Čísla a Math",
+   "description": "parseInt, Math objekt, zaokrouhlování",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-15",
+   "slug": "javascript-15-date-objekt",
+   "title": "Date objekt",
+   "description": "Vytváření, formátování, rozdíly datumů",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-16",
+   "slug": "javascript-16-destructuring",
+   "title": "Destructuring",
+   "description": "Pole, objekty, vnořené, výchozí hodnoty",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-17",
+   "slug": "javascript-17-spread-a-rest",
+   "title": "Spread a Rest",
+   "description": "..., kopírování, slučování, rest parametry",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-18",
+   "slug": "javascript-18-dom-základy",
+   "title": "DOM základy",
+   "description": "document, querySelector, textContent, innerHTML",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-19",
+   "slug": "javascript-19-dom-manipulace",
+   "title": "DOM manipulace",
+   "description": "Vytváření elementů, append, classList, atributy",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-20",
+   "slug": "javascript-20-dom-události",
+   "title": "DOM události",
+   "description": "addEventListener, event objekt, delegation",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-21",
+   "slug": "javascript-21-formuláře",
+   "title": "Formuláře",
+   "description": "Input události, validace, FormData",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-22",
+   "slug": "javascript-22-css-v-js",
+   "title": "CSS v JS",
+   "description": "Style property, class toggle, dataset",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-23",
+   "slug": "javascript-23-localstorage",
+   "title": "localStorage",
+   "description": "Ukládání, načítání, JSON serializace",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-24",
+   "slug": "javascript-24-es6-moduly",
+   "title": "ES6 moduly",
+   "description": "import/export, named/default, dynamic import",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-25",
+   "slug": "javascript-25-prototypy",
+   "title": "Prototypy",
+   "description": "__proto__, prototype chain, Object.create",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-26",
+   "slug": "javascript-26-třídy-class",
+   "title": "Třídy (class)",
+   "description": "class, constructor, extends, super",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-27",
+   "slug": "javascript-27-error-handling",
+   "title": "Error handling",
+   "description": "try/catch, throw, Error objekty, finally",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-28",
+   "slug": "javascript-28-promises-základy",
+   "title": "Promises základy",
+   "description": "Promise, .then, .catch, .finally",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-29",
+   "slug": "javascript-29-promiseallrace",
+   "title": "Promise.all/race",
+   "description": "Paralelní vykonávání, Promise.allSettled",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-30",
+   "slug": "javascript-30-asyncawait",
+   "title": "Async/await",
+   "description": "async funkce, await, error handling",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-31",
+   "slug": "javascript-31-fetch-api",
+   "title": "Fetch API",
+   "description": "GET, POST, JSON, headers, CORS",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-32",
+   "slug": "javascript-32-event-loop",
+   "title": "Event Loop",
+   "description": "Call stack, web APIs, callback queue, microtasks",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-33",
+   "slug": "javascript-33-settimeoutinterval",
+   "title": "setTimeout/Interval",
+   "description": "Časovače, clearance, animace",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-34",
+   "slug": "javascript-34-callbacks",
+   "title": "Callbacks",
+   "description": "Pattern, callback hell, refaktoring",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-35",
+   "slug": "javascript-35-generátory",
+   "title": "Generátory",
+   "description": "function*, yield, iterace",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-36",
+   "slug": "javascript-36-map-a-set",
+   "title": "Map a Set",
+   "description": "Map vs objekt, Set pro unikátní hodnoty",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-37",
+   "slug": "javascript-37-weakmapweakset",
+   "title": "WeakMap/WeakSet",
+   "description": "Garbage collection, private data",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-38",
+   "slug": "javascript-38-proxy-objekt",
+   "title": "Proxy objekt",
+   "description": "Interceptory, validace, logging",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-39",
+   "slug": "javascript-39-reflect-api",
+   "title": "Reflect API",
+   "description": "Programatická manipulace s objekty",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-40",
+   "slug": "javascript-40-regular-expressions",
+   "title": "Regular Expressions",
+   "description": "Pattern matching, flags, groups, replace",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-41",
+   "slug": "javascript-41-functional-js",
+   "title": "Functional JS",
+   "description": "Pure functions, immutability, currying, compose",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-42",
+   "slug": "javascript-42-memoizace",
+   "title": "Memoizace",
+   "description": "Cache výsledků, optimalizace",
+   "xp": 30
+  },
+  {
+   "id": "javascript-lesson-43",
+   "slug": "javascript-43-debounce-a-throttle",
+   "title": "Debounce a Throttle",
+   "description": "Optimalizace událostí, praktické použití",
+   "xp": 35
+  },
+  {
+   "id": "javascript-lesson-44",
+   "slug": "javascript-44-design-patterns",
+   "title": "Design Patterns",
+   "description": "Singleton, Observer, Factory, Module",
+   "xp": 45
+  },
+  {
+   "id": "javascript-lesson-45",
+   "slug": "javascript-45-web-components",
+   "title": "Web Components",
+   "description": "Custom elements, Shadow DOM, templates",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-46",
+   "slug": "javascript-46-json-hluboce",
+   "title": "JSON hluboce",
+   "description": "Parse, stringify, reviver, replacer",
+   "xp": 25
+  },
+  {
+   "id": "javascript-lesson-47",
+   "slug": "javascript-47-performance",
+   "title": "Performance",
+   "description": "Profiling, memory leaks, optimalizace",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-48",
+   "slug": "javascript-48-testing-základy",
+   "title": "Testing základy",
+   "description": "Jest, assert, test runner, coverage",
+   "xp": 40
+  },
+  {
+   "id": "javascript-lesson-49",
+   "slug": "javascript-49-malý-projekt-1",
+   "title": "Malý projekt 1",
+   "description": "Interaktivní weather dashboard",
+   "xp": 120
+  },
+  {
+   "id": "javascript-lesson-50",
+   "slug": "javascript-50-malý-projekt-2",
+   "title": "Malý projekt 2",
+   "description": "Real-time chat simulátor",
+   "xp": 120
+  },
+  {
+   "id": "javascript-lesson-51",
+   "slug": "javascript-51-malý-projekt-3",
+   "title": "Malý projekt 3",
+   "description": "E-shop košík",
+   "xp": 120
+  }
+ ]
+}

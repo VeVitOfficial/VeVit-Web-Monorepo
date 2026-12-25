@@ -1,0 +1,121 @@
+{
+ "id": "prog-docker",
+ "slug": "docker",
+ "title": "Docker",
+ "description": "Kontejnerizace aplikací — Dockerfile, volumes, networking, Compose a orchestrace.",
+ "longDescription": "Docker revolučně změnil způsob, jakým nasazujeme aplikace.",
+ "category": "programovani",
+ "color": "#2496ed",
+ "icon": "Container",
+ "difficulty": "advanced",
+ "totalXP": 460,
+ "totalLessons": 15,
+ "language": "Dockerfile",
+ "lessons": [
+  {
+   "id": "docker-lesson-01",
+   "slug": "docker-01-úvod-do-dockeru",
+   "title": "Úvod do Dockeru",
+   "description": "Kontejnery vs VM, image, container, hub",
+   "xp": 20
+  },
+  {
+   "id": "docker-lesson-02",
+   "slug": "docker-02-základní-příkazy",
+   "title": "Základní příkazy",
+   "description": "run, ps, stop, rm, images, pull",
+   "xp": 20
+  },
+  {
+   "id": "docker-lesson-03",
+   "slug": "docker-03-dockerfile-základy",
+   "title": "Dockerfile základy",
+   "description": "FROM, RUN, COPY, CMD, ENTRYPOINT",
+   "xp": 30
+  },
+  {
+   "id": "docker-lesson-04",
+   "slug": "docker-04-vrstvy-a-cache",
+   "title": "Vrstvy a cache",
+   "description": "Jak fungují vrstvy, optimalizace buildu",
+   "xp": 25
+  },
+  {
+   "id": "docker-lesson-05",
+   "slug": "docker-05-volumes",
+   "title": "Volumes",
+   "description": "Bind mount, named volume, data persistence",
+   "xp": 25
+  },
+  {
+   "id": "docker-lesson-06",
+   "slug": "docker-06-networking",
+   "title": "Networking",
+   "description": "Bridge, host, custom network, DNS",
+   "xp": 30
+  },
+  {
+   "id": "docker-lesson-07",
+   "slug": "docker-07-docker-compose-základy",
+   "title": "Docker Compose základy",
+   "description": "docker-compose.yml, services, up/down",
+   "xp": 30
+  },
+  {
+   "id": "docker-lesson-08",
+   "slug": "docker-08-compose-pokročilé",
+   "title": "Compose pokročilé",
+   "description": "depends_on, environment, env_file, restart",
+   "xp": 30
+  },
+  {
+   "id": "docker-lesson-09",
+   "slug": "docker-09-multi-stage-builds",
+   "title": "Multi-stage builds",
+   "description": "Vývojová vs produkční stage, velikost image",
+   "xp": 35
+  },
+  {
+   "id": "docker-lesson-10",
+   "slug": "docker-10-environmenty",
+   "title": "Environmenty",
+   "description": "Dev, staging, production konfigurace",
+   "xp": 25
+  },
+  {
+   "id": "docker-lesson-11",
+   "slug": "docker-11-health-checks",
+   "title": "Health checks",
+   "description": "HEALTHCHECK, readiness, liveness",
+   "xp": 30
+  },
+  {
+   "id": "docker-lesson-12",
+   "slug": "docker-12-registry",
+   "title": "Registry",
+   "description": "Docker Hub, private registry, tag, push",
+   "xp": 25
+  },
+  {
+   "id": "docker-lesson-13",
+   "slug": "docker-13-bezpečnost",
+   "title": "Bezpečnost",
+   "description": "Non-root user, secrets, scanning",
+   "xp": 30
+  },
+  {
+   "id": "docker-lesson-14",
+   "slug": "docker-14-debugging",
+   "title": "Debugging",
+   "description": "exec, logs, attach, inspect",
+   "xp": 25
+  },
+  {
+   "id": "docker-lesson-15",
+   "slug": "docker-15-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Fullstack deployment",
+   "xp": 80
+  }
+ ]
+}

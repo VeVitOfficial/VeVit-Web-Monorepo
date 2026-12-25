@@ -1,0 +1,156 @@
+{
+ "id": "prog-html-css",
+ "slug": "html-css",
+ "title": "HTML & CSS",
+ "description": "Tvorba webových stránek od HTML struktur po pokročilé CSS techniky a responzivní design.",
+ "longDescription": "HTML a CSS jsou základní stavební kameny každé webové stránky.",
+ "category": "programovani",
+ "color": "#f97316",
+ "icon": "FileCode2",
+ "difficulty": "beginner",
+ "totalXP": 630,
+ "totalLessons": 20,
+ "language": "HTML/CSS",
+ "lessons": [
+  {
+   "id": "html-lesson-01",
+   "slug": "html-01-úvod-do-html",
+   "title": "Úvod do HTML",
+   "description": "Co je HTML, struktura dokumentu, DOCTYPE",
+   "xp": 20
+  },
+  {
+   "id": "html-lesson-02",
+   "slug": "html-02-základní-tagy",
+   "title": "Základní tagy",
+   "description": "h1-h6, p, a, img, br, hr",
+   "xp": 20
+  },
+  {
+   "id": "html-lesson-03",
+   "slug": "html-03-seznamy-a-tabulky",
+   "title": "Seznamy a tabulky",
+   "description": "ul, ol, li, table, tr, td, th",
+   "xp": 25
+  },
+  {
+   "id": "html-lesson-04",
+   "slug": "html-04-formuláře",
+   "title": "Formuláře",
+   "description": "input, textarea, select, button, label",
+   "xp": 30
+  },
+  {
+   "id": "html-lesson-05",
+   "slug": "html-05-sémantické-tagy",
+   "title": "Sémantické tagy",
+   "description": "header, nav, main, section, article, footer",
+   "xp": 25
+  },
+  {
+   "id": "html-lesson-06",
+   "slug": "html-06-multimédia",
+   "title": "Multimédia",
+   "description": "audio, video, iframe, figure",
+   "xp": 20
+  },
+  {
+   "id": "html-lesson-07",
+   "slug": "html-07-úvod-do-css",
+   "title": "Úvod do CSS",
+   "description": "Selektory, vlastnosti, barvy, jednotky",
+   "xp": 25
+  },
+  {
+   "id": "html-lesson-08",
+   "slug": "html-08-box-model",
+   "title": "Box model",
+   "description": "margin, padding, border, content-box vs border-box",
+   "xp": 25
+  },
+  {
+   "id": "html-lesson-09",
+   "slug": "html-09-pozicování",
+   "title": "Pozicování",
+   "description": "static, relative, absolute, fixed, sticky",
+   "xp": 30
+  },
+  {
+   "id": "html-lesson-10",
+   "slug": "html-10-flexbox-základy",
+   "title": "Flexbox základy",
+   "description": "flex-direction, justify-content, align-items",
+   "xp": 30
+  },
+  {
+   "id": "html-lesson-11",
+   "slug": "html-11-flexbox-pokročilé",
+   "title": "Flexbox pokročilé",
+   "description": "flex-grow, flex-shrink, align-self, gap",
+   "xp": 30
+  },
+  {
+   "id": "html-lesson-12",
+   "slug": "html-12-css-grid-základy",
+   "title": "CSS Grid základy",
+   "description": "grid-template, fr, gap, grid-area",
+   "xp": 35
+  },
+  {
+   "id": "html-lesson-13",
+   "slug": "html-13-grid-pokročilé",
+   "title": "Grid pokročilé",
+   "description": "auto-fit, auto-fill, minmax, named areas",
+   "xp": 35
+  },
+  {
+   "id": "html-lesson-14",
+   "slug": "html-14-responzivní-design",
+   "title": "Responzivní design",
+   "description": "Media queries, mobile-first, breakpoints",
+   "xp": 30
+  },
+  {
+   "id": "html-lesson-15",
+   "slug": "html-15-css-animace",
+   "title": "CSS Animace",
+   "description": "@keyframes, transition, animation",
+   "xp": 30
+  },
+  {
+   "id": "html-lesson-16",
+   "slug": "html-16-css-transformace",
+   "title": "CSS Transformace",
+   "description": "translate, rotate, scale, skew, matrix",
+   "xp": 30
+  },
+  {
+   "id": "html-lesson-17",
+   "slug": "html-17-css-variables",
+   "title": "CSS Variables",
+   "description": "Custom properties, scope, fallback",
+   "xp": 25
+  },
+  {
+   "id": "html-lesson-18",
+   "slug": "html-18-moderní-css",
+   "title": "Moderní CSS",
+   "description": "clamp(), min(), max(), aspect-ratio, container queries",
+   "xp": 35
+  },
+  {
+   "id": "html-lesson-19",
+   "slug": "html-19-přístupnost",
+   "title": "Přístupnost",
+   "description": "ARIA, kontrast, keyboard navigace, alt text",
+   "xp": 30
+  },
+  {
+   "id": "html-lesson-20",
+   "slug": "html-20-malý-projekt",
+   "title": "Malý projekt",
+   "description": "Responzivní landing page",
+   "xp": 100
+  }
+ ]
+}

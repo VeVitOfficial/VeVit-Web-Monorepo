@@ -1,7 +1,7 @@
 {
   "scripts": {
     "dev": "next dev",
-    "build": "npm run validate:aifb && npm run build:tailwind && next build",
+    "build": "npm run validate:aifb && npm run validate:kurzy && npm run build:tailwind && next build",
     "start": "next start",
     "lint": "eslint src next.config.ts",
     "typecheck": "tsc --noEmit",
@@ -11,6 +11,9 @@
     "test:smoke": "bash tests/production-smoke-test.sh",
     "secret-scan": "node scripts/secret-scan.mjs",
     "build:tailwind": "tailwindcss -c tailwind.config.js -i src/styles/tailwind.input.css -o src/styles/vevit-tailwind.css --minify",
+    "build:kurzy": "node scripts/edu/build-courses.mjs",
+    "validate:kurzy": "node scripts/edu/build-courses.mjs --check",
+    "test:kurzy": "node --disable-warning=ExperimentalWarning scripts/edu/verify-courses.mjs",
     "validate:aifb": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/aifb-validate.mjs && node scripts/aifb-gen-types.mjs --check",
     "gen:aifb-types": "node scripts/aifb-gen-types.mjs",
     "smoke:aifb": "node scripts/aifb-smoke.mjs",

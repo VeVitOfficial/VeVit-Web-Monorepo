@@ -6,6 +6,7 @@
 import { useState } from "react";
 import { useEduLang } from "../i18n";
 import { Icon } from "./icon";
+import { Inline } from "./inline";
 
 const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
@@ -140,7 +141,7 @@ export function Quiz({ questions }: QuizProps) {
       </div>
       <div className="px-6 pb-6">
         <div className="space-y-4">
-          <h3 className="text-base font-medium leading-7 text-[var(--color-text-primary)]">{q.question}</h3>
+          <h3 className="text-base font-medium leading-7 text-[var(--color-text-primary)]"><Inline text={q.question} /></h3>
           <div className="space-y-2">
             {q.options.map((opt, i) => {
               const isSelected = selected === i;
@@ -173,7 +174,7 @@ export function Quiz({ questions }: QuizProps) {
                   <span className={`h-7 w-7 rounded-md flex items-center justify-center text-xs font-semibold flex-shrink-0 border ${badgeCls}`}>
                     {isCorrect ? <Icon name="check" className="h-3.5 w-3.5" /> : isWrong ? <Icon name="x" className="h-3.5 w-3.5" /> : LETTERS[i] || String(i + 1)}
                   </span>
-                  <span className="text-sm leading-5">{opt}</span>
+                  <span className="text-sm leading-5"><Inline text={opt} /></span>
                 </button>
               );
             })}
@@ -181,7 +182,7 @@ export function Quiz({ questions }: QuizProps) {
           {answered ? (
             <div className="rounded-lg border border-vv-green/20 bg-vv-green/5 p-4 mt-4">
               <p className="text-sm text-vv-green font-medium mb-1">{t("quiz.explanation")}:</p>
-              <p className="text-sm text-[var(--color-text-secondary)] leading-6">{q.explanation || ""}</p>
+              <p className="text-sm text-[var(--color-text-secondary)] leading-6"><Inline text={q.explanation || ""} /></p>
             </div>
           ) : null}
         </div>

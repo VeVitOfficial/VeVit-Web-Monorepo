@@ -94,6 +94,11 @@ const nextConfig: NextConfig = {
       {
         source: "/edu/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }]
+      },
+      // Spouštěč kódu běží v iframe s neprůhledným originem ("null"), proto potřebuje CORS.
+      {
+        source: "/edu/assets/:dir(runner|runtime)/:path*",
+        headers: [{ key: "Access-Control-Allow-Origin", value: "*" }]
       }
     ];
   }
