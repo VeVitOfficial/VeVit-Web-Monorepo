@@ -103,6 +103,7 @@ export function parseCourse(slug) {
             const b = { type: "code", language: tag, code: text };
             for (const f of flags) {
               if (f === "nespoustet") b._skip = true;
+              else if (f === "pocitac") b._host = true;
               else if (f.startsWith("vstup=")) b._stdin = f.slice(6).split("|").map((s) => s.replaceAll("_", " "));
               else throw new Error(`neznámý příznak „${f}“`);
             }

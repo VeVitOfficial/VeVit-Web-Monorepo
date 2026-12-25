@@ -13,7 +13,7 @@ npm run build:kurzy              # vygeneruje public/edu/data/courses
 
 - `@ Název` kapitola, `=== slug-lekce 15` lekce a odhad minut.
 - Obsah: odstavce, `## Nadpis`, `- ` a `1. ` seznamy, `> ` tip, `>! ` varování, `` `kód` ``, `**tučně**`.
-- Blok kódu s jazykem. Hned za ním blok `vystup` s výstupem, který se ověřuje. Příznaky: `nespoustet`, `vstup=Eva|15` (řádky pro `input()`, `_` je mezera).
+- Blok kódu s jazykem. Hned za ním blok `vystup` s výstupem, který se ověřuje. Příznaky: `nespoustet`, `pocitac` (ověří se mimo prohlížeč, třeba vlákna), `vstup=Eva|15` (řádky pro `input()`, `_` je mezera).
 - `!! Název` cvičení. Režim lze určit: `!![local]`, `!![fill]`, `!![dom:javascript]`, `!![browser:python]`. Text pod ním je zadání, `? ` nápověda.
   - Bloky: `start`, `reseni`, `testy`, `setup` (SQL nebo HTML stránka), `vstup`, `soubor jmeno.txt`, `prijmi` (odpovědi po řádcích, `/regex/`), `vystup`.
   - Testy dělí komentář `# test: Název` (Python), `// test:` (JS, TS, HTML), `-- test:` nebo `-- poradi:` (SQL, porovná s řešením). TypeScript umí i `// chybatypu:` a `// oktypu:`.

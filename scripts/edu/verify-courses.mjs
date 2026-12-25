@@ -36,7 +36,7 @@ for (const slug of only.length ? only : allCourses()) {
   const setup = fs.existsSync(sample) ? fs.readFileSync(sample, "utf8") : undefined;
   for (const l of chapters.flatMap((c) => c.lessons)) {
     for (const b of l.content.filter((x) => x.type === "code" && !x._skip)) {
-      if (BROWSER.includes(b.language)) {
+      if (BROWSER.includes(b.language) && !b._host) {
         jobs.page.push(async (page) => {
           const r = await runIn(page, { lang: b.language, code: b.code, setup, stdin: b._stdin });
           const text = [...r.logs, ...(r.error ? [r.error] : [])].join("\n");
