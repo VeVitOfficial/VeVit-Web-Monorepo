@@ -987,12 +987,27 @@
   "totalXP": 520,
   "totalLessons": 14,
   "language": "TypeScript",
-  "chapterCount": 1,
+  "chapterCount": 4,
   "chapters": [
    {
     "id": "typescript-ch1",
-    "slug": "typescript-kurz",
-    "title": "Kompletní kurz TypeScript"
+    "slug": "typescript-kapitola-1",
+    "title": "Základy typů"
+   },
+   {
+    "id": "typescript-ch2",
+    "slug": "typescript-kapitola-2",
+    "title": "Objekty a obecné typy"
+   },
+   {
+    "id": "typescript-ch3",
+    "slug": "typescript-kapitola-3",
+    "title": "Pokročilé typy"
+   },
+   {
+    "id": "typescript-ch4",
+    "slug": "typescript-kapitola-4",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [

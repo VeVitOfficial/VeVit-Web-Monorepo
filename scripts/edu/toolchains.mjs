@@ -43,10 +43,15 @@ const DOCKER = {
 };
 const LIMIT = { kotlin: 4, csharp: 4, swift: 4, rust: 8, java: 6, cpp: 8 };
 
+// Pevný autor a čas, aby ukázky Gitu měly pokaždé stejné otisky commitů.
+const GIT_ENV = ["GIT_AUTHOR_NAME=Eva Malá", "GIT_AUTHOR_EMAIL=eva@example.com", "GIT_COMMITTER_NAME=Eva Malá", "GIT_COMMITTER_EMAIL=eva@example.com",
+  "GIT_AUTHOR_DATE=2027-01-10T10:00:00Z", "GIT_COMMITTER_DATE=2027-01-10T10:00:00Z", "GIT_CONFIG_NOSYSTEM=1", "GIT_CONFIG_COUNT=2",
+  "GIT_CONFIG_KEY_0=init.defaultBranch", "GIT_CONFIG_VALUE_0=main", "GIT_CONFIG_KEY_1=protocol.file.allow", "GIT_CONFIG_VALUE_1=always"];
+
 const containers = new Map();
 function container(image) {
   if (!containers.has(image)) {
-    const id = execFileSync("docker", ["run", "-d", "--rm", "--init", "--network", "none", "-e", "LANG=C.UTF-8", "-e", "LC_ALL=C.UTF-8", "-e", "DOTNET_NOLOGO=1", "-e", "TZ=UTC", "-e", "DOTNET_CLI_TELEMETRY_OPTOUT=1", image, "sleep", "3600"]).toString().trim();
+    const id = execFileSync("docker", ["run", "-d", "--rm", "--init", "--network", "none", "-e", "LANG=C.UTF-8", "-e", "LC_ALL=C.UTF-8", "-e", "DOTNET_NOLOGO=1", "-e", "TZ=UTC", ...GIT_ENV.flatMap((e) => ["-e", e]), "-e", "DOTNET_CLI_TELEMETRY_OPTOUT=1", image, "sleep", "3600"]).toString().trim();
     containers.set(image, id);
   }
   return containers.get(image);
