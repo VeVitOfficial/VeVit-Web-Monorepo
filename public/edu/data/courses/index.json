@@ -522,12 +522,32 @@
   "totalXP": 630,
   "totalLessons": 20,
   "language": "HTML/CSS",
-  "chapterCount": 1,
+  "chapterCount": 5,
   "chapters": [
    {
-    "id": "html-ch1",
-    "slug": "html-css-kurz",
-    "title": "Kompletní kurz HTML a CSS"
+    "id": "html-css-ch1",
+    "slug": "html-css-kapitola-1",
+    "title": "Struktura stránky v HTML"
+   },
+   {
+    "id": "html-css-ch2",
+    "slug": "html-css-kapitola-2",
+    "title": "Základy CSS"
+   },
+   {
+    "id": "html-css-ch3",
+    "slug": "html-css-kapitola-3",
+    "title": "Moderní rozložení"
+   },
+   {
+    "id": "html-css-ch4",
+    "slug": "html-css-kapitola-4",
+    "title": "Pohyb, moderní CSS a přístupnost"
+   },
+   {
+    "id": "html-css-ch5",
+    "slug": "html-css-kapitola-5",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [
