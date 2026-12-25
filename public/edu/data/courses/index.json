@@ -1102,12 +1102,32 @@
   "totalXP": 580,
   "totalLessons": 16,
   "language": "PHP",
-  "chapterCount": 1,
+  "chapterCount": 5,
   "chapters": [
    {
     "id": "php-ch1",
-    "slug": "php-kurz",
-    "title": "Kompletní kurz PHP"
+    "slug": "php-kapitola-1",
+    "title": "Základy jazyka"
+   },
+   {
+    "id": "php-ch2",
+    "slug": "php-kapitola-2",
+    "title": "Web a objekty"
+   },
+   {
+    "id": "php-ch3",
+    "slug": "php-kapitola-3",
+    "title": "Databáze a přihlášení"
+   },
+   {
+    "id": "php-ch4",
+    "slug": "php-kapitola-4",
+    "title": "API a aplikace"
+   },
+   {
+    "id": "php-ch5",
+    "slug": "php-kapitola-5",
+    "title": "Závěrečný projekt"
    }
   ],
   "lessons": [

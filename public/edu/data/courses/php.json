@@ -1,1639 +1,2204 @@
 {
-  "id": "prog-php",
-  "slug": "php",
-  "title": "PHP",
-  "description": "PHP 8.x pro backend — PDO, OOP, REST API, bezpečnost a moderní architektura.",
-  "longDescription": "PHP je stále jedním z nejpoužívanějších jazyků pro webový backend.",
-  "category": "programovani",
-  "color": "#777bb4",
-  "icon": "Server",
-  "difficulty": "advanced",
-  "totalXP": 580,
-  "totalLessons": 16,
-  "language": "PHP",
-  "chapters": [
+ "id": "prog-php",
+ "slug": "php",
+ "title": "PHP",
+ "description": "PHP 8.x pro backend — PDO, OOP, REST API, bezpečnost a moderní architektura.",
+ "longDescription": "PHP je stále jedním z nejpoužívanějších jazyků pro webový backend.",
+ "category": "programovani",
+ "color": "#777bb4",
+ "icon": "Server",
+ "difficulty": "advanced",
+ "totalXP": 580,
+ "totalLessons": 16,
+ "language": "PHP",
+ "chapters": [
+  {
+   "id": "php-ch1",
+   "slug": "php-kapitola-1",
+   "title": "Základy jazyka",
+   "lessons": [
     {
-      "id": "php-ch1",
-      "slug": "php-kurz",
-      "title": "Kompletní kurz PHP",
-      "lessons": [
-        {
-          "id": "php-lesson-01",
-          "slug": "php-01-úvod-do-php",
-          "title": "Úvod do PHP",
-          "description": "Syntaxe, proměnné, echo, komentáře",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Úvod do PHP"
-            },
-            {
-              "type": "paragraph",
-              "text": "Syntaxe, proměnné, echo, komentáře"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Úvod do PHP'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Úvod do PHP\n# Zde bude váš kód...\nprint('Začínáme s Úvod do PHP!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-01-ex-01",
-              "title": "Cvičení: Úvod do PHP",
-              "type": "code",
-              "task": "Generátor dynamického HTML.",
-              "description": "PHP je základ mnoha webových aplikací.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Úvod do PHP\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-01-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Úvod do PHP'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti úvod do php.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Úvod do PHP' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-02",
-          "slug": "php-02-datové-typy-a-operátory",
-          "title": "Datové typy a operátory",
-          "description": "string, int, array, operátory",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Datové typy a operátory"
-            },
-            {
-              "type": "paragraph",
-              "text": "string, int, array, operátory"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Datové typy a operátory'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 20 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Datové typy a operátory\n# Zde bude váš kód...\nprint('Začínáme s Datové typy a operátory!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-02-ex-01",
-              "title": "Cvičení: Datové typy a operátory",
-              "type": "code",
-              "task": "Kalkulačka s plnou validací.",
-              "description": "Základní stavební kameny PHP.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Datové typy a operátory\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 20,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-02-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Datové typy a operátory'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti datové typy a operátory.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Datové typy a operátory' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 20,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-03",
-          "slug": "php-03-podmínky-a-smyčky",
-          "title": "Podmínky a smyčky",
-          "description": "if, switch, for, foreach, while",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Podmínky a smyčky"
-            },
-            {
-              "type": "paragraph",
-              "text": "if, switch, for, foreach, while"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Podmínky a smyčky'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Podmínky a smyčky\n# Zde bude váš kód...\nprint('Začínáme s Podmínky a smyčky!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-03-ex-01",
-              "title": "Cvičení: Podmínky a smyčky",
-              "type": "code",
-              "task": "Generátor HTML tabulky.",
-              "description": "Řídící struktury ovlivňují tok programu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Podmínky a smyčky\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-03-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Podmínky a smyčky'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti podmínky a smyčky.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Podmínky a smyčky' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-04",
-          "slug": "php-04-pole-a-funkce",
-          "title": "Pole a funkce",
-          "description": "Asociativní pole, array funkce, vlastní funkce",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Pole a funkce"
-            },
-            {
-              "type": "paragraph",
-              "text": "Asociativní pole, array funkce, vlastní funkce"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Pole a funkce'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Pole a funkce\n# Zde bude váš kód...\nprint('Začínáme s Pole a funkce!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-04-ex-01",
-              "title": "Cvičení: Pole a funkce",
-              "type": "code",
-              "task": "Knihovna utilitních funkcí.",
-              "description": "Pole a funkce organizují kód.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Pole a funkce\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-04-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Pole a funkce'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti pole a funkce.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Pole a funkce' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-05",
-          "slug": "php-05-superglobální-proměnné",
-          "title": "Superglobální proměnné",
-          "description": "$_GET, $_POST, $_SERVER, $_SESSION",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Superglobální proměnné"
-            },
-            {
-              "type": "paragraph",
-              "text": "$_GET, $_POST, $_SERVER, $_SESSION"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Superglobální proměnné'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 25 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Superglobální proměnné\n# Zde bude váš kód...\nprint('Začínáme s Superglobální proměnné!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-05-ex-01",
-              "title": "Cvičení: Superglobální proměnné",
-              "type": "code",
-              "task": "Zpracování formuláře.",
-              "description": "Superglobály přenášejí data mezi stránkami.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Superglobální proměnné\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 25,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-05-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Superglobální proměnné'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti superglobální proměnné.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Superglobální proměnné' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 25,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-06",
-          "slug": "php-06-oop-základy",
-          "title": "OOP základy",
-          "description": "Třídy, objekty, vlastnosti, metody",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "Třídy, objekty, vlastnosti, metody"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: OOP základy\n# Zde bude váš kód...\nprint('Začínáme s OOP základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-06-ex-01",
-              "title": "Cvičení: OOP základy",
-              "type": "code",
-              "task": "Třída User s CRUD operacemi.",
-              "description": "OOP v PHP umožňuje strukturovaný vývoj.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-06-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-07",
-          "slug": "php-07-oop-pokročilé",
-          "title": "OOP pokročilé",
-          "description": "Dědičnost, interface, traits, namespace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "OOP pokročilé"
-            },
-            {
-              "type": "paragraph",
-              "text": "Dědičnost, interface, traits, namespace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'OOP pokročilé'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: OOP pokročilé\n# Zde bude váš kód...\nprint('Začínáme s OOP pokročilé!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-07-ex-01",
-              "title": "Cvičení: OOP pokročilé",
-              "type": "code",
-              "task": "Pluginový systém s interfacy.",
-              "description": "Pokročilé OOP zvyšuje flexibilitu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: OOP pokročilé\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-07-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'OOP pokročilé'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti oop pokročilé.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'OOP pokročilé' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-08",
-          "slug": "php-08-práce-s-databází-pdo",
-          "title": "Práce s databází — PDO",
-          "description": "Připojení, prepared statements, fetch",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Práce s databází — PDO"
-            },
-            {
-              "type": "paragraph",
-              "text": "Připojení, prepared statements, fetch"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Práce s databází — PDO'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Práce s databází — PDO\n# Zde bude váš kód...\nprint('Začínáme s Práce s databází — PDO!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-08-ex-01",
-              "title": "Cvičení: Práce s databází — PDO",
-              "type": "code",
-              "task": "CRUD aplikace s PDO.",
-              "description": "PDO je bezpečný způsob práce s databází.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Práce s databází — PDO\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-08-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Práce s databází — PDO'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti práce s databází — pdo.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Práce s databází — PDO' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-09",
-          "slug": "php-09-relace-a-dotazy",
-          "title": "Relace a dotazy",
-          "description": "JOIN, agregace, transakce v PDO",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Relace a dotazy"
-            },
-            {
-              "type": "paragraph",
-              "text": "JOIN, agregace, transakce v PDO"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Relace a dotazy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Relace a dotazy\n# Zde bude váš kód...\nprint('Začínáme s Relace a dotazy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-09-ex-01",
-              "title": "Cvičení: Relace a dotazy",
-              "type": "code",
-              "task": "E-shop model s objednávkami.",
-              "description": "Složité dotazy propojují data.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Relace a dotazy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-09-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Relace a dotazy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti relace a dotazy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Relace a dotazy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-10",
-          "slug": "php-10-sessions-a-cookies",
-          "title": "Sessions a cookies",
-          "description": "$_SESSION, setcookie, bezpečnost",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Sessions a cookies"
-            },
-            {
-              "type": "paragraph",
-              "text": "$_SESSION, setcookie, bezpečnost"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Sessions a cookies'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Sessions a cookies\n# Zde bude váš kód...\nprint('Začínáme s Sessions a cookies!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-10-ex-01",
-              "title": "Cvičení: Sessions a cookies",
-              "type": "code",
-              "task": "Login systém s remember me.",
-              "description": "Sessions udržují stav mezi požadavky.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Sessions a cookies\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-10-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Sessions a cookies'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti sessions a cookies.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Sessions a cookies' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-11",
-          "slug": "php-11-rest-api-základy",
-          "title": "REST API základy",
-          "description": "JSON, HTTP metody, status kódy",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "REST API základy"
-            },
-            {
-              "type": "paragraph",
-              "text": "JSON, HTTP metody, status kódy"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'REST API základy'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 35 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: REST API základy\n# Zde bude váš kód...\nprint('Začínáme s REST API základy!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-11-ex-01",
-              "title": "Cvičení: REST API základy",
-              "type": "code",
-              "task": "Jednoduché API pro todo aplikaci.",
-              "description": "REST API je standard pro webové služby.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: REST API základy\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 35,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-11-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'REST API základy'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti rest api základy.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'REST API základy' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 35,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-12",
-          "slug": "php-12-router-a-mvc",
-          "title": "Router a MVC",
-          "description": "Routing, Controller, View separation",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Router a MVC"
-            },
-            {
-              "type": "paragraph",
-              "text": "Routing, Controller, View separation"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Router a MVC'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Router a MVC\n# Zde bude váš kód...\nprint('Začínáme s Router a MVC!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-12-ex-01",
-              "title": "Cvičení: Router a MVC",
-              "type": "code",
-              "task": "MVC framework základ.",
-              "description": "MVC odděluje logiku od prezentace.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Router a MVC\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-12-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Router a MVC'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti router a mvc.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Router a MVC' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-13",
-          "slug": "php-13-autentizace",
-          "title": "Autentizace",
-          "description": "JWT, hashování hesel, middleware",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Autentizace"
-            },
-            {
-              "type": "paragraph",
-              "text": "JWT, hashování hesel, middleware"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Autentizace'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Autentizace\n# Zde bude váš kód...\nprint('Začínáme s Autentizace!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-13-ex-01",
-              "title": "Cvičení: Autentizace",
-              "type": "code",
-              "task": "JWT auth pro REST API.",
-              "description": "Bezpečná autentizace chrání data.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Autentizace\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-13-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Autentizace'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti autentizace.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Autentizace' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-14",
-          "slug": "php-14-bezpečnost",
-          "title": "Bezpečnost",
-          "description": "XSS, SQL injection, CSRF, validace",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Bezpečnost"
-            },
-            {
-              "type": "paragraph",
-              "text": "XSS, SQL injection, CSRF, validace"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Bezpečnost'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 40 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Bezpečnost\n# Zde bude váš kód...\nprint('Začínáme s Bezpečnost!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-14-ex-01",
-              "title": "Cvičení: Bezpečnost",
-              "type": "code",
-              "task": "Bezpečnostní audit aplikace.",
-              "description": "Bezpečnost je priorita každého vývojáře.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Bezpečnost\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 40,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-14-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Bezpečnost'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti bezpečnost.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Bezpečnost' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 40,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-15",
-          "slug": "php-15-error-handling",
-          "title": "Error handling",
-          "description": "Exceptions, logging, custom errors",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Error handling"
-            },
-            {
-              "type": "paragraph",
-              "text": "Exceptions, logging, custom errors"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Error handling'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 30 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Error handling\n# Zde bude váš kód...\nprint('Začínáme s Error handling!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-15-ex-01",
-              "title": "Cvičení: Error handling",
-              "type": "code",
-              "task": "Centralizovaný error handler.",
-              "description": "Správná obsluha chyb zvyšuje stabilitu.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Error handling\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 30,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-15-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Error handling'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti error handling.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Error handling' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 30,
-          "estimatedMinutes": 15
-        },
-        {
-          "id": "php-lesson-16",
-          "slug": "php-16-malý-projekt",
-          "title": "Malý projekt",
-          "description": "Blogový CMS",
-          "content": [
-            {
-              "type": "heading",
-              "level": 1,
-              "text": "Malý projekt"
-            },
-            {
-              "type": "paragraph",
-              "text": "Blogový CMS"
-            },
-            {
-              "type": "paragraph",
-              "text": "V této lekci se podrobněji podíváme na praktické použití tématu 'Malý projekt'. Projdeme si klíčové koncepty, ukážeme si typické příklady a vyzkoušíte si vše na cvičení."
-            },
-            {
-              "type": "callout",
-              "variant": "info",
-              "text": "💡 Tip: Před začátkem cvičení si projděte teorii a zkuste si kód psát paralelně s výkladem. Za dokončení této lekce získáš 100 XP!"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Příklad kódu"
-            },
-            {
-              "type": "paragraph",
-              "text": "Zde je ukázkový kód ilustrující klíčové koncepty této lekce:"
-            },
-            {
-              "type": "code",
-              "language": "php",
-              "code": "# Ukázka z lekce: Malý projekt\n# Zde bude váš kód...\nprint('Začínáme s Malý projekt!')"
-            },
-            {
-              "type": "heading",
-              "level": 2,
-              "text": "Klíčové pojmy"
-            },
-            {
-              "type": "list",
-              "ordered": false,
-              "items": [
-                "Hlavní koncept této lekce",
-                "Praktické použití v reálných projektech",
-                "Časté chyby a jak se jim vyhnout",
-                "Best practices a konvence"
-              ]
-            }
-          ],
-          "exercises": [
-            {
-              "id": "php-lesson-16-ex-01",
-              "title": "Cvičení: Malý projekt",
-              "type": "code",
-              "task": "Kompletní CMS s admin panelem a API.",
-              "description": "Finální projekt spojuje všechny dovednosti.",
-              "hint": "Zkuste si problém rozdělit na menší části. Za použití nápovědy získáte polovinu XP.",
-              "expectedOutcome": "Správné řešení úlohy.",
-              "modelSolution": "// Modelové řešení pro: Malý projekt\n// Toto je jedna z možných cest...\n",
-              "keywords": [
-                "kód",
-                "funkce",
-                "proměnná"
-              ],
-              "xp": 100,
-              "testCases": [
-                {
-                  "input": "test_input_1",
-                  "expectedOutput": "expected_output_1",
-                  "description": "Základní test"
-                },
-                {
-                  "input": "test_input_2",
-                  "expectedOutput": "expected_output_2",
-                  "description": "Edge case"
-                }
-              ]
-            }
-          ],
-          "quiz": [
-            {
-              "id": "q-php-16-1",
-              "question": "Které tvrzení nejlépe popisuje téma 'Malý projekt'?",
-              "options": [
-                "Nesouvisí s programováním.",
-                "Je základní koncept v oblasti malý projekt.",
-                "Pouze pokročilá technika.",
-                "Historický přehled."
-              ],
-              "correctIndex": 1,
-              "explanation": "'Malý projekt' je důležité téma, které by měl znát každý vývojář."
-            }
-          ],
-          "xp": 100,
-          "estimatedMinutes": 15
-        }
-      ]
+     "id": "php-lesson-01",
+     "slug": "php-01-úvod-do-php",
+     "title": "Úvod do PHP",
+     "description": "Syntaxe, proměnné, echo, komentáře",
+     "xp": 20,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "PHP běží na **serveru**. Prohlížeč si vyžádá stránku, server spustí PHP a pošle zpátky hotové HTML. Návštěvník kód nikdy nevidí. Na PHP stojí WordPress a velká část webu."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "<?php\n$jmeno = \"Eva\";\necho \"Ahoj, $jmeno!\\n\";\necho 'Ahoj, $jmeno!', \"\\n\";\necho \"Součet: \" . (2 + 3) . \"\\n\";",
+       "output": "Ahoj, Eva!\nAhoj, $jmeno!\nSoučet: 5"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "kód začíná `<?php`",
+        "proměnná má před jménem vždy dolar",
+        "příkaz končí středníkem",
+        "`echo` vypisuje, texty spojuje **tečka**",
+        "`\\n` je nový řádek, v HTML by to byla značka `<br>`"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "V dvojitých uvozovkách se proměnná doplní, v jednoduchých ne."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "PHP uvnitř HTML"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "<?php $kurzy = [\"PHP\", \"SQL\"]; ?>\n<ul>\n<?php foreach ($kurzy as $kurz): ?>\n  <li><?= $kurz ?></li>\n<?php endforeach ?>\n</ul>",
+       "output": "<ul>\n  <li>PHP</li>\n  <li>SQL</li>\n</ul>"
+      },
+      {
+       "type": "paragraph",
+       "text": "`<?= … ?>` je zkratka za `<?php echo … ?>`. Co je mimo značky, projde beze změny. V souboru, kde je jen PHP, se koncová značka `?>` nepíše."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Komentáře"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "// jeden řádek\n# taky jeden řádek\n/* více\n   řádků */"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Spuštění"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nainstaluj PHP a v terminálu zadej `php soubor.php`. Webovou stránku vyzkoušíš vestavěným serverem: `php -S localhost:8000` a adresa `http://localhost:8000/soubor.php`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Soubor PHP nejde otevřít dvojklikem v prohlížeči. Musí projít serverem."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-01-ex-01",
+       "title": "Vizitka",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Do proměnných ulož jméno `Jan`, město `Brno` a rok narození `2010`. Vypiš dva řádky: `Jan, Brno` a `V roce 2027 bude mít 17 let`. Věk spočítej.",
+       "xp": 10,
+       "hint": "Výpočet dej do závorek a připoj tečkou.",
+       "starter": "<?php\n$jmeno = \"Jan\";",
+       "modelSolution": "<?php\n$jmeno = \"Jan\";\n$mesto = \"Brno\";\n$narozen = 2010;\necho \"$jmeno, $mesto\\n\";\necho \"V roce 2027 bude mít \" . (2027 - $narozen) . \" let\\n\";",
+       "expectedOutput": "Jan, Brno\nV roce 2027 bude mít 17 let"
+      },
+      {
+       "id": "php-lesson-01-ex-02",
+       "title": "Vestavěný server",
+       "type": "code",
+       "language": "php",
+       "run": "fill",
+       "task": "Napiš příkaz, který spustí vestavěný server PHP na adrese `localhost` a portu 8000.",
+       "xp": 10,
+       "hint": "Přepínač `-S`.",
+       "modelSolution": "php -S localhost:8000",
+       "accept": [
+        "php -S localhost:8000"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-01-q-1",
+       "question": "Kde běží PHP?",
+       "options": [
+        "V databázi",
+        "Na serveru",
+        "V prohlížeči"
+       ],
+       "explanation": "Prohlížeč dostane jen výsledné HTML.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-01-q-2",
+       "question": "Čím se v PHP spojují texty?",
+       "options": [
+        "Čárkou v každém případě",
+        "Znakem `+`",
+        "Tečkou"
+       ],
+       "explanation": "Plus sčítá čísla.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-01-q-3",
+       "question": "Co vypíše `echo '$x';`?",
+       "options": [
+        "Hodnotu proměnné",
+        "Text `$x`",
+        "Chybu"
+       ],
+       "explanation": "V jednoduchých uvozovkách se proměnné nedoplňují.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 10
+    },
+    {
+     "id": "php-lesson-02",
+     "slug": "php-02-datové-typy-a-operátory",
+     "title": "Datové typy a operátory",
+     "description": "string, int, array, operátory",
+     "xp": 20,
+     "content": [
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$cele = 42;\n$desetinne = 3.5;\n$text = \"ahoj\";\n$pravda = true;\n$nic = null;\nvar_dump($cele, $desetinne, $text, $pravda, $nic);",
+       "output": "int(42)\nfloat(3.5)\nstring(4) \"ahoj\"\nbool(true)\nNULL"
+      },
+      {
+       "type": "paragraph",
+       "text": "`var_dump` ukáže typ i hodnotu, nejlepší pomocník při hledání chyb. Číslo u textu je délka v **bajtech**: písmeno s diakritikou má dva. Na počet znaků použij `mb_strlen`."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "echo strlen(\"žába\"), \" \", mb_strlen(\"žába\"), \" \", mb_strtoupper(\"žába\");",
+       "output": "6 4 ŽÁBA"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Operátory"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "echo 7 / 2, \" \", intdiv(7, 2), \" \", 7 % 2, \" \", 2 ** 10, \"\\n\";\n$x = 5;\n$x += 3;\n$x++;\necho $x, \"\\n\";\n$text = \"PHP\";\n$text .= \" 8\";\necho $text;",
+       "output": "3.5 3 1 1024\n9\nPHP 8"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dva způsoby porovnání"
+      },
+      {
+       "type": "paragraph",
+       "text": "`==` porovná hodnoty a typy si předtím převede. `===` porovná hodnotu **i typ**."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "var_dump(\"5\" == 5, \"5\" === 5, 0 == \"\", null == false);\nvar_dump(\"1e3\" == \"1000\");",
+       "output": "bool(true)\nbool(false)\nbool(false)\nbool(true)\nbool(true)"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Používej `===`. Převody u `==` umí překvapit, jak ukazuje poslední řádek."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Chybějící hodnota"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`$a ?? \"výchozí\"` vrátí náhradu, když `$a` neexistuje nebo je `null`",
+        "`$a ?: \"výchozí\"` když je `$a` prázdné, nulové nebo `false`"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Převod: `(int) \"42\"`, `(string) 5`, `(float) \"3.5\"`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Typy v kódu"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na začátek souboru napiš `declare(strict_types=1);`. PHP pak nebude typy ve funkcích potichu převádět a ohlásí chybu."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-02-ex-01",
+       "title": "Rozděl účet",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Účet je 1 000 Kč, lidí 3. Vypiš tři řádky: celé koruny na osobu, kolik korun zbyde a přesnou částku na dvě místa s desetinnou čárkou (`333,33`).",
+       "xp": 10,
+       "hint": "`intdiv`, `%` a `number_format($cislo, 2, \",\", \" \")`.",
+       "starter": "$ucet = 1000;\n$lidi = 3;\necho $ucet / $lidi;",
+       "modelSolution": "$ucet = 1000;\n$lidi = 3;\necho intdiv($ucet, $lidi), \"\\n\";\necho $ucet % $lidi, \"\\n\";\necho number_format($ucet / $lidi, 2, \",\", \" \"), \"\\n\";",
+       "expectedOutput": "333\n1\n333,33"
+      },
+      {
+       "id": "php-lesson-02-ex-02",
+       "title": "Přísně, nebo volně",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Pro `$a = \"10\"` a `$b = 10` vypiš přes `var_dump` výsledek volného porovnání, přísného porovnání a přísného porovnání po převodu `$a` na celé číslo.",
+       "xp": 10,
+       "hint": "`(int) $a === $b`",
+       "starter": "$a = \"10\";\n$b = 10;",
+       "modelSolution": "$a = \"10\";\n$b = 10;\nvar_dump($a == $b);\nvar_dump($a === $b);\nvar_dump((int) $a === $b);",
+       "expectedOutput": "bool(true)\nbool(false)\nbool(true)"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-02-q-1",
+       "question": "Kolik vrátí `strlen(\"žába\")`?",
+       "options": [
+        "4",
+        "8",
+        "6"
+       ],
+       "explanation": "Písmena ž a á mají v UTF-8 po dvou bajtech.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-02-q-2",
+       "question": "Proč dávat přednost `===`?",
+       "options": [
+        "Je rychlejší na napsání",
+        "Nepřevádí typy, takže nepřekvapí",
+        "Umí porovnat jen čísla"
+       ],
+       "explanation": "`\"1e3\" == \"1000\"` je pravda, protože se obojí převede na číslo.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-02-q-3",
+       "question": "Co vrátí `$jmeno ?? \"host\"`, když proměnná neexistuje?",
+       "options": [
+        "`null`",
+        "Chybu",
+        "`\"host\"`"
+       ],
+       "explanation": "Operátor `??` se na neexistující proměnnou smí zeptat.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "php-lesson-03",
+     "slug": "php-03-podmínky-a-smyčky",
+     "title": "Podmínky a smyčky",
+     "description": "if, switch, for, foreach, while",
+     "xp": 25,
+     "content": [
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$body = 76;\nif ($body >= 90) {\n    echo \"výborně\";\n} elseif ($body >= 60) {\n    echo \"prošel\";\n} else {\n    echo \"neprošel\";\n}",
+       "output": "prošel"
+      },
+      {
+       "type": "paragraph",
+       "text": "`&&` znamená a zároveň, `||` nebo, `!` opak. Krátká volba: `$x > 0 ? \"kladné\" : \"ostatní\"`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "match"
+      },
+      {
+       "type": "paragraph",
+       "text": "Modernější náhrada za `switch`. Vrací hodnotu, porovnává přes `===` a nepotřebuje `break`:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$den = 6;\necho match (true) {\n    $den >= 6 => \"víkend\",\n    $den === 5 => \"skoro víkend\",\n    default => \"pracovní den\",\n}, \"\\n\";\n\n$kod = 404;\necho match ($kod) {\n    200, 201 => \"v pořádku\",\n    404 => \"nenalezeno\",\n    default => \"jiné\",\n};",
+       "output": "víkend\nnenalezeno"
+      },
+      {
+       "type": "paragraph",
+       "text": "`switch` uvidíš ve starším kódu. Na konci každé větve potřebuje `break`, jinak pokračuje do další."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Smyčky"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "for ($i = 1; $i <= 3; $i++) {\n    echo \"$i \";\n}\n$n = 100;\nwhile ($n > 10) {\n    $n = intdiv($n, 2);\n}\necho \"\\n$n\\n\";\n\n$ceny = [\"rohlík\" => 3, \"mléko\" => 25];\nforeach ($ceny as $zbozi => $cena) {\n    echo \"$zbozi: $cena Kč\\n\";\n}",
+       "output": "1 2 3 \n6\nrohlík: 3 Kč\nmléko: 25 Kč"
+      },
+      {
+       "type": "paragraph",
+       "text": "`foreach` projde celé pole, je to nejčastější smyčka. `break` smyčku ukončí, `continue` přejde na další kolo."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-03-ex-01",
+       "title": "Známky slovy",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Pro známky `[1, 3, 5, 7]` vypiš na řádek slovo: 1 `výborně`, 2 a 3 `dobře`, 4 a 5 `slabě`, ostatní `neplatná`.",
+       "xp": 10,
+       "hint": "`match ($z) { 1 => …, 2, 3 => …, default => … }`",
+       "starter": "$znamky = [1, 3, 5, 7];\nforeach ($znamky as $z) {\n    echo $z, \"\\n\";\n}",
+       "modelSolution": "$znamky = [1, 3, 5, 7];\nforeach ($znamky as $z) {\n    echo match ($z) {\n        1 => \"výborně\",\n        2, 3 => \"dobře\",\n        4, 5 => \"slabě\",\n        default => \"neplatná\",\n    }, \"\\n\";\n}",
+       "expectedOutput": "výborně\ndobře\nslabě\nneplatná"
+      },
+      {
+       "id": "php-lesson-03-ex-02",
+       "title": "Násobilka",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Vypiš tabulku násobků 1 až 4 krát 1 až 4. Čísla na řádku odděl mezerou, na konci řádku mezera není.",
+       "xp": 15,
+       "hint": "Vnitřní smyčka sbírá čísla do pole, `implode(\" \", $radek)` je spojí.",
+       "starter": "for ($r = 1; $r <= 4; $r++) {\n    echo $r, \"\\n\";\n}",
+       "modelSolution": "for ($r = 1; $r <= 4; $r++) {\n    $radek = [];\n    for ($s = 1; $s <= 4; $s++) {\n        $radek[] = $r * $s;\n    }\n    echo implode(\" \", $radek), \"\\n\";\n}",
+       "expectedOutput": "1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-03-q-1",
+       "question": "Čím se `match` liší od `switch`?",
+       "options": [
+        "Vrací hodnotu a porovnává přes `===`",
+        "Potřebuje `break`",
+        "Umí jen čísla"
+       ],
+       "explanation": "Když nic nesedí a chybí `default`, vyhodí chybu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-03-q-2",
+       "question": "Jak ve `foreach` získáš i klíč?",
+       "options": [
+        "`foreach ($pole => $klic)`",
+        "`foreach ($pole, $klic)`",
+        "`foreach ($pole as $klic => $hodnota)`"
+       ],
+       "explanation": "Bez klíče stačí `foreach ($pole as $hodnota)`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-03-q-3",
+       "question": "Co udělá `continue`?",
+       "options": [
+        "Zastaví program",
+        "Přeskočí zbytek kola a pokračuje dalším",
+        "Ukončí smyčku"
+       ],
+       "explanation": "Smyčku ukončí `break`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 12
+    },
+    {
+     "id": "php-lesson-04",
+     "slug": "php-04-pole-a-funkce",
+     "title": "Pole a funkce",
+     "description": "Asociativní pole, array funkce, vlastní funkce",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Pole v PHP je seznam i slovník zároveň:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$ovoce = [\"jablko\", \"hruška\"];\n$ovoce[] = \"švestka\";\n$osoba = [\"jmeno\" => \"Eva\", \"vek\" => 16];\n$osoba[\"mesto\"] = \"Brno\";\nunset($osoba[\"vek\"]);\n\necho $ovoce[2], \" \", count($ovoce), \"\\n\";\nprint_r($osoba);",
+       "output": "švestka 3\nArray\n(\n    [jmeno] => Eva\n    [mesto] => Brno\n)"
+      },
+      {
+       "type": "paragraph",
+       "text": "Existenci klíče ověříš přes `isset($osoba[\"email\"])`, hodnotu v poli hledá `in_array(\"hruška\", $ovoce)`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní funkce"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "function cenaSDph(float $cena, int $sazba = 21): float\n{\n    return round($cena * (1 + $sazba / 100), 2);\n}\necho cenaSDph(100), \" \", cenaSDph(100, 12), \" \", cenaSDph(sazba: 0, cena: 50);",
+       "output": "121 112 50"
+      },
+      {
+       "type": "paragraph",
+       "text": "U parametrů i výsledku piš typy. `?string` znamená text nebo `null`. Argumenty jde předat i jménem, pak nezáleží na pořadí."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Funkce nevidí proměnné zvenku. Vše jí předej parametrem."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Funkce pro pole"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$cisla = [5, 2, 8, 1];\n$suda = array_filter($cisla, fn($n) => $n % 2 === 0);\n$dvojnasobky = array_map(fn($n) => $n * 2, $cisla);\necho implode(\",\", $suda), \" | \", implode(\",\", $dvojnasobky), \" | \", array_sum($cisla), \"\\n\";\n\n$lide = [[\"j\" => \"Jan\", \"v\" => 20], [\"j\" => \"Eva\", \"v\" => 16]];\nusort($lide, fn($a, $b) => $a[\"v\"] <=> $b[\"v\"]);\necho implode(\", \", array_column($lide, \"j\"));",
+       "output": "2,8 | 10,4,16,2 | 16\nEva, Jan"
+      },
+      {
+       "type": "paragraph",
+       "text": "`fn` je krátká funkce a na rozdíl od běžné proměnné zvenku **vidí**. Operátor `<=>` vrátí -1, 0 nebo 1, přesně to řazení potřebuje."
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`sort`, `rsort` řadí hodnoty, `ksort` klíče, `asort` hodnoty a zachová klíče. Mění původní pole.",
+        "`explode(\",\", $text)` text rozdělí, `implode` spojí",
+        "`array_merge($a, $b)` nebo `[...$a, ...$b]` spojí pole"
+       ]
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-04-ex-01",
+       "title": "Statistika známek",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `statistika(array $znamky): array`, která vrátí pole s klíči `pocet`, `prumer` (na 2 místa) a `nejlepsi` (nejmenší známka). Vypiš ji pro `[1, 2, 2, 4]` přes `print_r`.",
+       "xp": 10,
+       "hint": "`count`, `array_sum`, `round`, `min`.",
+       "starter": "function statistika(array $znamky): array\n{\n    return [];\n}\nprint_r(statistika([1, 2, 2, 4]));",
+       "modelSolution": "function statistika(array $znamky): array\n{\n    return [\n        \"pocet\" => count($znamky),\n        \"prumer\" => round(array_sum($znamky) / count($znamky), 2),\n        \"nejlepsi\" => min($znamky),\n    ];\n}\nprint_r(statistika([1, 2, 2, 4]));",
+       "expectedOutput": "Array\n(\n    [pocet] => 4\n    [prumer] => 2.25\n    [nejlepsi] => 1\n)"
+      },
+      {
+       "id": "php-lesson-04-ex-02",
+       "title": "Drahé zboží",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Z pole produktů vyber ty nad 100 Kč, seřaď od nejdražšího a vypiš řádky `název: cena`.",
+       "xp": 15,
+       "hint": "`array_filter`, pak `usort` s prohozeným `$b[\"cena\"] <=> $a[\"cena\"]`.",
+       "starter": "$produkty = [\n    [\"nazev\" => \"pero\", \"cena\" => 45],\n    [\"nazev\" => \"batoh\", \"cena\" => 890],\n    [\"nazev\" => \"kniha\", \"cena\" => 320],\n];",
+       "modelSolution": "$produkty = [\n    [\"nazev\" => \"pero\", \"cena\" => 45],\n    [\"nazev\" => \"batoh\", \"cena\" => 890],\n    [\"nazev\" => \"kniha\", \"cena\" => 320],\n];\n$drahe = array_filter($produkty, fn($p) => $p[\"cena\"] > 100);\nusort($drahe, fn($a, $b) => $b[\"cena\"] <=> $a[\"cena\"]);\nforeach ($drahe as $p) {\n    echo \"{$p['nazev']}: {$p['cena']}\\n\";\n}",
+       "expectedOutput": "batoh: 890\nkniha: 320"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-04-q-1",
+       "question": "Jak přidáš prvek na konec pole?",
+       "options": [
+        "`$pole[] = $prvek;`",
+        "`$pole + $prvek;`",
+        "`$pole->add($prvek);`"
+       ],
+       "explanation": "Totéž dělá `array_push`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-04-q-2",
+       "question": "Co znamená typ `?string`?",
+       "options": [
+        "Text nebo `null`",
+        "Neznámý typ",
+        "Nepovinný parametr"
+       ],
+       "explanation": "Parametr vynechat jde, až když má výchozí hodnotu.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-04-q-3",
+       "question": "Vidí běžná funkce proměnnou vytvořenou mimo ni?",
+       "options": [
+        "Ano",
+        "Ne, musíš ji předat",
+        "Jen číselnou"
+       ],
+       "explanation": "Krátká funkce `fn` ji vidí.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
     }
-  ]
+   ]
+  },
+  {
+   "id": "php-ch2",
+   "slug": "php-kapitola-2",
+   "title": "Web a objekty",
+   "lessons": [
+    {
+     "id": "php-lesson-05",
+     "slug": "php-05-superglobální-proměnné",
+     "title": "Superglobální proměnné",
+     "description": "$_GET, $_POST, $_SERVER, $_SESSION",
+     "xp": 25,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Data od návštěvníka najdeš v polích, která PHP naplní samo a která jsou dostupná všude:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`$_GET` z adresy: `/hledat.php?q=php&strana=2`",
+        "`$_POST` z formuláře odeslaného metodou POST",
+        "`$_FILES` nahrané soubory",
+        "`$_COOKIE`, `$_SESSION` data mezi stránkami",
+        "`$_SERVER` informace o požadavku"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "// takhle PHP naplní $_GET pro adresu ?q=php&strana=2\nparse_str(\"q=php&strana=2\", $_GET);\n\n$hledat = $_GET[\"q\"] ?? \"\";\n$strana = (int) ($_GET[\"strana\"] ?? 1);\n$razeni = $_GET[\"razeni\"] ?? \"nejnovejsi\";\necho \"$hledat, strana $strana, $razeni\";",
+       "output": "php, strana 2, nejnovejsi"
+      },
+      {
+       "type": "paragraph",
+       "text": "Všechno přichází jako **text** a může chybět. Proto `??` a převod na číslo."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Formulář"
+      },
+      {
+       "type": "code",
+       "language": "html",
+       "code": "<form method=\"post\" action=\"/registrace.php\">\n  <label>E-mail <input name=\"email\" type=\"email\" required></label>\n  <label>Věk <input name=\"vek\" type=\"number\"></label>\n  <button>Odeslat</button>\n</form>"
+      },
+      {
+       "type": "paragraph",
+       "text": "Klíče v `$_POST` jsou atributy `name`."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$_SERVER[\"REQUEST_METHOD\"] = \"POST\";\n$_POST = [\"email\" => \" eva@example.com \", \"vek\" => \"abc\"];\n\nif ($_SERVER[\"REQUEST_METHOD\"] === \"POST\") {\n    $chyby = [];\n    $email = trim($_POST[\"email\"] ?? \"\");\n    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {\n        $chyby[] = \"Neplatný e-mail\";\n    }\n    $vek = filter_var($_POST[\"vek\"] ?? \"\", FILTER_VALIDATE_INT);\n    if ($vek === false) {\n        $chyby[] = \"Věk musí být číslo\";\n    }\n    echo $chyby ? implode(\", \", $chyby) : \"Uloženo\";\n}",
+       "output": "Věk musí být číslo"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nikdy nevěř tomu, co přijde. Atribut `required` obejde kdokoli. Kontrola na serveru je povinná."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "GET, nebo POST"
+      },
+      {
+       "type": "paragraph",
+       "text": "GET na čtení, adresa jde uložit a poslat. POST na vše, co něco mění. Po úspěšném POST přesměruj (`header(\"Location: /dekujeme.php\"); exit;`), jinak obnovení stránky odešle formulář znovu."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "V `$_SERVER` najdeš třeba `REQUEST_URI`, `REMOTE_ADDR` a `HTTP_USER_AGENT`. Hodnoty začínající `HTTP_` posílá prohlížeč, a jdou proto podvrhnout."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-05-ex-01",
+       "title": "Bezpečné stránkování",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `strana(array $get): int`, která z klíče `strana` vrátí číslo. Když chybí, není celé číslo nebo je menší než 1, vrátí 1.",
+       "xp": 10,
+       "hint": "`filter_var($x, FILTER_VALIDATE_INT)` vrátí číslo, nebo `false`.",
+       "starter": "function strana(array $get): int\n{\n    return $get[\"strana\"];\n}\nforeach ([[\"strana\" => \"3\"], [], [\"strana\" => \"abc\"], [\"strana\" => \"-5\"]] as $get) {\n    echo strana($get), \"\\n\";\n}",
+       "modelSolution": "function strana(array $get): int\n{\n    $cislo = filter_var($get[\"strana\"] ?? \"1\", FILTER_VALIDATE_INT);\n    return $cislo === false ? 1 : max(1, $cislo);\n}\nforeach ([[\"strana\" => \"3\"], [], [\"strana\" => \"abc\"], [\"strana\" => \"-5\"]] as $get) {\n    echo strana($get), \"\\n\";\n}",
+       "expectedOutput": "3\n1\n1\n1"
+      },
+      {
+       "id": "php-lesson-05-ex-02",
+       "title": "Kontrola registrace",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `zkontroluj(array $post): array`, která vrátí seznam chyb: `Chybí jméno` (prázdné po oříznutí mezer), `Neplatný e-mail`, `Krátké heslo` (méně než 8 znaků).",
+       "xp": 15,
+       "hint": "Chyby sbírej přes `$chyby[] = …`. Délka: `mb_strlen`.",
+       "starter": "function zkontroluj(array $post): array\n{\n    return [];\n}\nprint_r(zkontroluj([\"jmeno\" => \"  \", \"email\" => \"eva@\", \"heslo\" => \"abc\"]));\necho count(zkontroluj([\"jmeno\" => \"Eva\", \"email\" => \"eva@example.com\", \"heslo\" => \"dlouhéheslo\"]));",
+       "modelSolution": "function zkontroluj(array $post): array\n{\n    $chyby = [];\n    if (trim($post[\"jmeno\"] ?? \"\") === \"\") {\n        $chyby[] = \"Chybí jméno\";\n    }\n    if (!filter_var($post[\"email\"] ?? \"\", FILTER_VALIDATE_EMAIL)) {\n        $chyby[] = \"Neplatný e-mail\";\n    }\n    if (mb_strlen($post[\"heslo\"] ?? \"\") < 8) {\n        $chyby[] = \"Krátké heslo\";\n    }\n    return $chyby;\n}\nprint_r(zkontroluj([\"jmeno\" => \"  \", \"email\" => \"eva@\", \"heslo\" => \"abc\"]));\necho count(zkontroluj([\"jmeno\" => \"Eva\", \"email\" => \"eva@example.com\", \"heslo\" => \"dlouhéheslo\"]));",
+       "expectedOutput": "Array\n(\n    [0] => Chybí jméno\n    [1] => Neplatný e-mail\n    [2] => Krátké heslo\n)\n0"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-05-q-1",
+       "question": "Jaký typ mají hodnoty v `$_GET`?",
+       "options": [
+        "Podle obsahu",
+        "Text (nebo pole)",
+        "Vždy číslo"
+       ],
+       "explanation": "Na číslo je musíš převést sám.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-05-q-2",
+       "question": "Stačí kontrola formuláře v HTML?",
+       "options": [
+        "Jen u hesel",
+        "Ano",
+        "Ne, server musí data zkontrolovat znovu"
+       ],
+       "explanation": "Požadavek jde poslat i úplně bez prohlížeče.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-05-q-3",
+       "question": "Proč po úspěšném POST přesměrovat?",
+       "options": [
+        "Obnovení stránky pak formulář neodešle znovu",
+        "PHP to vyžaduje",
+        "Je to rychlejší"
+       ],
+       "explanation": "Říká se tomu vzor Post/Redirect/Get.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "php-lesson-06",
+     "slug": "php-06-oop-základy",
+     "title": "OOP základy",
+     "description": "Třídy, objekty, vlastnosti, metody",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Třída je plán, objekt konkrétní věc podle něj."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "class Ucet\n{\n    private int $zustatek = 0;\n\n    public function __construct(public readonly string $majitel)\n    {\n    }\n\n    public function vloz(int $kc): void\n    {\n        if ($kc <= 0) {\n            throw new InvalidArgumentException(\"Vklad musí být kladný\");\n        }\n        $this->zustatek += $kc;\n    }\n\n    public function zustatek(): int\n    {\n        return $this->zustatek;\n    }\n}\n\n$ucet = new Ucet(\"Eva\");\n$ucet->vloz(500);\n$ucet->vloz(250);\necho \"{$ucet->majitel}: {$ucet->zustatek()} Kč\";",
+       "output": "Eva: 750 Kč"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "k vlastnostem a metodám se dostaneš šipkou `->`",
+        "`$this` je objekt, na kterém metodu voláš",
+        "`__construct` se spustí při `new`",
+        "`public` je dostupné všude, `private` jen uvnitř třídy, `protected` i v potomcích",
+        "`public readonly string $majitel` přímo v konstruktoru vytvoří vlastnost, naplní ji a zakáže měnit"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proč private"
+      },
+      {
+       "type": "paragraph",
+       "text": "Zůstatek nejde změnit zvenku, jen přes `vloz`. Pravidlo „vklad je kladný“ tak nikdo neobejde."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Statické členy a konstanty"
+      },
+      {
+       "type": "paragraph",
+       "text": "Patří třídě, ne objektu. Volají se přes `::`"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "class Teplota\n{\n    const NULA_K = -273.15;\n\n    public static function naFahrenheita(float $c): float\n    {\n        return $c * 9 / 5 + 32;\n    }\n}\necho Teplota::naFahrenheita(100), \" \", Teplota::NULA_K;",
+       "output": "212 -273.15"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Enum"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "enum Stav: string\n{\n    case Novy = \"novy\";\n    case Hotovo = \"hotovo\";\n\n    public function popis(): string\n    {\n        return match ($this) {\n            self::Novy => \"Čeká\",\n            self::Hotovo => \"Dokončeno\",\n        };\n    }\n}\necho Stav::from(\"hotovo\")->popis(), \" \", Stav::Novy->value;",
+       "output": "Dokončeno novy"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Objekty se předávají odkazem. `$b = $a` nevytvoří kopii, obě proměnné ukazují na tentýž objekt. Kopii udělá `clone $a`."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-06-ex-01",
+       "title": "Košík",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš třídu `Kosik` s metodami `pridej(string $nazev, int $cena, int $kusu = 1)`, `celkem(): int` a `pocet(): int` (součet kusů). Položky drž v soukromém poli.",
+       "xp": 15,
+       "hint": "Do `$this->polozky[]` ulož pole s cenou a kusy a při součtu je projdi.",
+       "starter": "class Kosik\n{\n}\n$k = new Kosik();\n$k->pridej(\"pero\", 45, 2);\n$k->pridej(\"sešit\", 30);\necho $k->pocet(), \" ks, \", $k->celkem(), \" Kč\";",
+       "modelSolution": "class Kosik\n{\n    private array $polozky = [];\n\n    public function pridej(string $nazev, int $cena, int $kusu = 1): void\n    {\n        $this->polozky[] = [\"nazev\" => $nazev, \"cena\" => $cena, \"kusu\" => $kusu];\n    }\n\n    public function celkem(): int\n    {\n        $soucet = 0;\n        foreach ($this->polozky as $p) {\n            $soucet += $p[\"cena\"] * $p[\"kusu\"];\n        }\n        return $soucet;\n    }\n\n    public function pocet(): int\n    {\n        return array_sum(array_column($this->polozky, \"kusu\"));\n    }\n}\n$k = new Kosik();\n$k->pridej(\"pero\", 45, 2);\n$k->pridej(\"sešit\", 30);\necho $k->pocet(), \" ks, \", $k->celkem(), \" Kč\";",
+       "expectedOutput": "3 ks, 120 Kč"
+      },
+      {
+       "id": "php-lesson-06-ex-02",
+       "title": "Počítadlo objektů",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Třída `Navstevnik` má statické počítadlo, které konstruktor zvýší, a každý objekt dostane pořadové `cislo`. Statická metoda `celkem()` vrátí počet.",
+       "xp": 20,
+       "hint": "Statická vlastnost: `private static int $pocet = 0;`, přístup `self::$pocet`.",
+       "starter": "class Navstevnik\n{\n    public int $cislo = 0;\n}\n$a = new Navstevnik();\n$b = new Navstevnik();\necho $a->cislo, \" \", $b->cislo, \"\\n\";",
+       "modelSolution": "class Navstevnik\n{\n    private static int $pocet = 0;\n    public readonly int $cislo;\n\n    public function __construct()\n    {\n        self::$pocet++;\n        $this->cislo = self::$pocet;\n    }\n\n    public static function celkem(): int\n    {\n        return self::$pocet;\n    }\n}\n$a = new Navstevnik();\n$b = new Navstevnik();\necho $a->cislo, \" \", $b->cislo, \"\\n\";\necho Navstevnik::celkem();",
+       "expectedOutput": "1 2\n2"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-06-q-1",
+       "question": "Jak zavoláš metodu objektu?",
+       "options": [
+        "`$ucet.vloz(5)`",
+        "`$ucet::vloz(5)`",
+        "`$ucet->vloz(5)`"
+       ],
+       "explanation": "Dvě dvojtečky patří statickým členům, tečka spojuje texty.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-06-q-2",
+       "question": "Kdo smí číst `private` vlastnost?",
+       "options": [
+        "Třída a potomci",
+        "Kdokoli",
+        "Jen metody téže třídy"
+       ],
+       "explanation": "Pro potomky slouží `protected`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-06-q-3",
+       "question": "Co udělá `$b = $a`, když je `$a` objekt?",
+       "options": [
+        "Skončí chybou",
+        "Vytvoří kopii",
+        "Obě proměnné ukazují na stejný objekt"
+       ],
+       "explanation": "Kopii vytvoří `clone`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "php-lesson-07",
+     "slug": "php-07-oop-pokročilé",
+     "title": "OOP pokročilé",
+     "description": "Dědičnost, interface, traits, namespace",
+     "xp": 35,
+     "content": [
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Dědičnost a abstraktní třída"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "abstract class Zvire\n{\n    public function __construct(protected string $jmeno)\n    {\n    }\n\n    abstract public function zvuk(): string;\n\n    public function predstav(): string\n    {\n        return \"$this->jmeno dělá {$this->zvuk()}\";\n    }\n}\n\nclass Pes extends Zvire\n{\n    public function zvuk(): string\n    {\n        return \"haf\";\n    }\n}\necho (new Pes(\"Rek\"))->predstav();",
+       "output": "Rek dělá haf"
+      },
+      {
+       "type": "paragraph",
+       "text": "Metodu rodiče zavoláš přes `parent::metoda()`. Třídu označenou `final` nikdo nerozšíří."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Interface"
+      },
+      {
+       "type": "paragraph",
+       "text": "Slibuje metody, ale neříká, jak fungují. Třída jich může splnit víc:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "interface Odesilatel\n{\n    public function posli(string $komu, string $text): string;\n}\n\nclass Email implements Odesilatel\n{\n    public function posli(string $komu, string $text): string\n    {\n        return \"E-mail pro $komu: $text\";\n    }\n}\n\nclass Sms implements Odesilatel\n{\n    public function posli(string $komu, string $text): string\n    {\n        return \"SMS pro $komu: \" . mb_substr($text, 0, 10);\n    }\n}\n\nfunction upozorni(Odesilatel $o): void\n{\n    echo $o->posli(\"Eva\", \"Objednávka odeslána\"), \"\\n\";\n}\nupozorni(new Email());\nupozorni(new Sms());",
+       "output": "E-mail pro Eva: Objednávka odeslána\nSMS pro Eva: Objednávka"
+      },
+      {
+       "type": "paragraph",
+       "text": "Funkce `upozorni` neví, co dostane, a nevadí jí to. Nový způsob odeslání přidáš bez její změny."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Trait"
+      },
+      {
+       "type": "paragraph",
+       "text": "Kus kódu, který vložíš do více tříd, i když spolu nesouvisejí:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "trait Zaznamnik\n{\n    private array $zaznamy = [];\n\n    public function zapis(string $co): void\n    {\n        $this->zaznamy[] = $co;\n    }\n\n    public function zaznamy(): string\n    {\n        return implode(\", \", $this->zaznamy);\n    }\n}\nclass Objednavka\n{\n    use Zaznamnik;\n}\n$o = new Objednavka();\n$o->zapis(\"vytvořena\");\n$o->zapis(\"zaplacena\");\necho $o->zaznamy();",
+       "output": "vytvořena, zaplacena"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Namespace"
+      },
+      {
+       "type": "paragraph",
+       "text": "Jmenný prostor zabrání střetu názvů a obvykle odpovídá složkám:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "// src/Model/Clanek.php\nnamespace App\\Model;\n\nclass Clanek\n{\n}\n\n// jinde\nuse App\\Model\\Clanek;\n\n$c = new Clanek();"
+      },
+      {
+       "type": "paragraph",
+       "text": "Soubory tříd nemusíš ručně připojovat. Nástroj **Composer** je podle názvu najde sám (pravidlo PSR-4) a zároveň instaluje knihovny."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-07-ex-01",
+       "title": "Tvary",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Vytvoř interface `Tvar` s metodou `obsah(): float` a třídy `Ctverec` a `Kruh`. Funkce `nejvetsi(Tvar ...$tvary): float` vrátí největší obsah.",
+       "xp": 15,
+       "hint": "`max(array_map(fn(Tvar $t) => $t->obsah(), $tvary))`",
+       "starter": "interface Tvar\n{\n}\necho round(nejvetsi(new Ctverec(3), new Kruh(2)), 2);",
+       "modelSolution": "interface Tvar\n{\n    public function obsah(): float;\n}\n\nclass Ctverec implements Tvar\n{\n    public function __construct(private float $strana)\n    {\n    }\n\n    public function obsah(): float\n    {\n        return $this->strana ** 2;\n    }\n}\n\nclass Kruh implements Tvar\n{\n    public function __construct(private float $polomer)\n    {\n    }\n\n    public function obsah(): float\n    {\n        return M_PI * $this->polomer ** 2;\n    }\n}\n\nfunction nejvetsi(Tvar ...$tvary): float\n{\n    return max(array_map(fn(Tvar $t) => $t->obsah(), $tvary));\n}\necho round(nejvetsi(new Ctverec(3), new Kruh(2)), 2);",
+       "expectedOutput": "12.57"
+      },
+      {
+       "id": "php-lesson-07-ex-02",
+       "title": "Zaměstnanci",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Od třídy `Zamestnanec` odvoď `Vedouci`. Jeho `plat()` je plat zaměstnance plus 2000 za každého podřízeného. Použij `parent::`.",
+       "xp": 20,
+       "hint": "Konstruktor potomka zavolá `parent::__construct($zaklad)`.",
+       "starter": "class Zamestnanec\n{\n    public function __construct(protected int $zaklad)\n    {\n    }\n\n    public function plat(): int\n    {\n        return $this->zaklad;\n    }\n}\necho (new Vedouci(40000, 3))->plat();",
+       "modelSolution": "class Zamestnanec\n{\n    public function __construct(protected int $zaklad)\n    {\n    }\n\n    public function plat(): int\n    {\n        return $this->zaklad;\n    }\n}\n\nclass Vedouci extends Zamestnanec\n{\n    public function __construct(int $zaklad, private int $podrizenych)\n    {\n        parent::__construct($zaklad);\n    }\n\n    public function plat(): int\n    {\n        return parent::plat() + 2000 * $this->podrizenych;\n    }\n}\necho (new Vedouci(40000, 3))->plat();",
+       "expectedOutput": "46000"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-07-q-1",
+       "question": "Kolik rozhraní může třída splnit?",
+       "options": [
+        "Jen jedno",
+        "Libovolně mnoho",
+        "Nejvýš tři"
+       ],
+       "explanation": "Rodičovskou třídu má ale jen jednu.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-07-q-2",
+       "question": "K čemu je trait?",
+       "options": [
+        "Ke sdílení kódu mezi třídami, které spolu nesouvisejí",
+        "K připojení databáze",
+        "K vytvoření objektu"
+       ],
+       "explanation": "Vkládá se uvnitř třídy slovem `use`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-07-q-3",
+       "question": "Co dělá Composer?",
+       "options": [
+        "Spouští server",
+        "Instaluje knihovny a načítá třídy",
+        "Kreslí tabulky"
+       ],
+       "explanation": "Seznam knihoven je v souboru `composer.json`.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 14
+    }
+   ]
+  },
+  {
+   "id": "php-ch3",
+   "slug": "php-kapitola-3",
+   "title": "Databáze a přihlášení",
+   "lessons": [
+    {
+     "id": "php-lesson-08",
+     "slug": "php-08-práce-s-databází-pdo",
+     "title": "Práce s databází — PDO",
+     "description": "Připojení, prepared statements, fetch",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**PDO** je jednotné rozhraní k databázím. Mění se jen řetězec s připojením, kód zůstává:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$pdo = new PDO(\"mysql:host=localhost;dbname=blog;charset=utf8mb4\", $uzivatel, $heslo);\n$pdo = new PDO(\"pgsql:host=localhost;dbname=blog\", $uzivatel, $heslo);"
+      },
+      {
+       "type": "paragraph",
+       "text": "Ukázky používají SQLite v paměti, nic neinstaluješ."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);\n$pdo->exec(\"CREATE TABLE clanky (id INTEGER PRIMARY KEY, nadpis TEXT, zobrazeni INTEGER)\");\n\n$vloz = $pdo->prepare(\"INSERT INTO clanky (nadpis, zobrazeni) VALUES (:nadpis, :zobrazeni)\");\n$vloz->execute([\"nadpis\" => \"První\", \"zobrazeni\" => 120]);\n$vloz->execute([\"nadpis\" => \"Druhý\", \"zobrazeni\" => 80]);\necho \"Poslední id: \", $pdo->lastInsertId(), \"\\n\";\n\n$dotaz = $pdo->prepare(\"SELECT * FROM clanky WHERE zobrazeni > ?\");\n$dotaz->execute([100]);\nprint_r($dotaz->fetchAll());",
+       "output": "Poslední id: 2\nArray\n(\n    [0] => Array\n        (\n            [id] => 1\n            [nadpis] => První\n            [zobrazeni] => 120\n        )\n\n)"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`prepare` připraví dotaz s otazníky nebo jmény `:nadpis`",
+        "`execute` dosadí hodnoty",
+        "`fetch()` jeden řádek, nebo `false`",
+        "`fetchAll()` všechny",
+        "`fetchColumn()` jediná hodnota, třeba výsledek `COUNT(*)`"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Proč ne skládat text"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Nikdy nevkládej proměnnou přímo do SQL. Zadá-li někdo místo jména `' OR 1=1 --`, dostane všechna data. Říká se tomu **SQL injection**. Připravený dotaz posílá hodnoty odděleně, a ty se nikdy nestanou příkazem."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE u (jmeno TEXT); INSERT INTO u VALUES ('eva'), ('jan')\");\n$utok = \"' OR 1=1 --\";\necho count($pdo->query(\"SELECT * FROM u WHERE jmeno = '$utok'\")->fetchAll()), \" řádky špatně\\n\";\n$d = $pdo->prepare(\"SELECT * FROM u WHERE jmeno = ?\");\n$d->execute([$utok]);\necho count($d->fetchAll()), \" řádků správně\";",
+       "output": "2 řádky špatně\n0 řádků správně"
+      },
+      {
+       "type": "paragraph",
+       "text": "Názvy tabulek a sloupců takhle dosadit nejdou. Vyber je z pevného seznamu povolených."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-08-ex-01",
+       "title": "Hledání produktu",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Doplň funkci `najdi(PDO $pdo, string $cast): array`, která připraveným dotazem vrátí názvy produktů obsahující text, podle abecedy.",
+       "xp": 20,
+       "hint": "`WHERE nazev LIKE ?` a hodnota `\"%$cast%\"`. `fetchAll(PDO::FETCH_COLUMN)` vrátí jen názvy.",
+       "starter": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE produkty (nazev TEXT)\");\n$pdo->exec(\"INSERT INTO produkty VALUES ('modré pero'), ('sešit'), ('bílé pero')\");\n\nfunction najdi(PDO $pdo, string $cast): array\n{\n    return [];\n}\nprint_r(najdi($pdo, \"pero\"));\necho count(najdi($pdo, \"' OR 1=1 --\"));",
+       "modelSolution": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE produkty (nazev TEXT)\");\n$pdo->exec(\"INSERT INTO produkty VALUES ('modré pero'), ('sešit'), ('bílé pero')\");\n\nfunction najdi(PDO $pdo, string $cast): array\n{\n    $dotaz = $pdo->prepare(\"SELECT nazev FROM produkty WHERE nazev LIKE ? ORDER BY nazev\");\n    $dotaz->execute([\"%$cast%\"]);\n    return $dotaz->fetchAll(PDO::FETCH_COLUMN);\n}\nprint_r(najdi($pdo, \"pero\"));\necho count(najdi($pdo, \"' OR 1=1 --\"));",
+       "expectedOutput": "Array\n(\n    [0] => bílé pero\n    [1] => modré pero\n)\n0"
+      },
+      {
+       "id": "php-lesson-08-ex-02",
+       "title": "Úprava a mazání",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "V tabulce `ukoly` označ úkol 2 jako hotový, smaž úkol 1 a vypiš počet změněných řádků u obou příkazů (`rowCount()`), každý na řádek. Potom vypiš zbylý úkol jako `text (hotovo)`.",
+       "xp": 20,
+       "hint": "`UPDATE ukoly SET hotovo = 1 WHERE id = ?`",
+       "starter": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE ukoly (id INTEGER PRIMARY KEY, text TEXT, hotovo INTEGER DEFAULT 0)\");\n$pdo->exec(\"INSERT INTO ukoly (text) VALUES ('nákup'), ('úklid')\");",
+       "modelSolution": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE ukoly (id INTEGER PRIMARY KEY, text TEXT, hotovo INTEGER DEFAULT 0)\");\n$pdo->exec(\"INSERT INTO ukoly (text) VALUES ('nákup'), ('úklid')\");\n$uprav = $pdo->prepare(\"UPDATE ukoly SET hotovo = 1 WHERE id = ?\");\n$uprav->execute([2]);\necho $uprav->rowCount(), \"\\n\";\n$smaz = $pdo->prepare(\"DELETE FROM ukoly WHERE id = ?\");\n$smaz->execute([1]);\necho $smaz->rowCount(), \"\\n\";\n$u = $pdo->query(\"SELECT * FROM ukoly\")->fetch(PDO::FETCH_ASSOC);\necho $u[\"text\"], $u[\"hotovo\"] ? \" (hotovo)\" : \"\", \"\\n\";",
+       "expectedOutput": "1\n1\núklid (hotovo)"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-08-q-1",
+       "question": "Jak bezpečně vložíš hodnotu od uživatele do dotazu?",
+       "options": [
+        "`\"WHERE id = $id\"`",
+        "Přidáním uvozovek",
+        "`prepare` s otazníkem a `execute([$id])`"
+       ],
+       "explanation": "Hodnota se tak nikdy nestane součástí příkazu.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-08-q-2",
+       "question": "Co vrátí `fetch()`, když nic nenajde?",
+       "options": [
+        "Chybu",
+        "Prázdné pole",
+        "`false`"
+       ],
+       "explanation": "`fetchAll()` naopak vrátí prázdné pole.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-08-q-3",
+       "question": "Jde otazníkem dosadit název sloupce?",
+       "options": [
+        "Ne, vyber ho z pevného seznamu",
+        "Jen v MySQL",
+        "Ano"
+       ],
+       "explanation": "Otazník zastupuje pouze hodnotu.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "php-lesson-09",
+     "slug": "php-09-relace-a-dotazy",
+     "title": "Relace a dotazy",
+     "description": "JOIN, agregace, transakce v PDO",
+     "xp": 40,
+     "content": [
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);\n$pdo->exec(\"\n    CREATE TABLE autori (id INTEGER PRIMARY KEY, jmeno TEXT);\n    CREATE TABLE clanky (id INTEGER PRIMARY KEY, autor_id INTEGER, nadpis TEXT);\n    INSERT INTO autori VALUES (1, 'Eva'), (2, 'Jan'), (3, 'Iva');\n    INSERT INTO clanky (autor_id, nadpis) VALUES (1, 'PHP'), (1, 'SQL'), (2, 'CSS');\n\");\n\n$sql = \"SELECT a.jmeno, COUNT(c.id) AS pocet\n        FROM autori a\n        LEFT JOIN clanky c ON c.autor_id = a.id\n        GROUP BY a.id\n        ORDER BY pocet DESC, a.jmeno\";\nforeach ($pdo->query($sql) as $r) {\n    echo \"{$r['jmeno']}: {$r['pocet']}\\n\";\n}",
+       "output": "Eva: 2\nJan: 1\nIva: 0"
+      },
+      {
+       "type": "paragraph",
+       "text": "`LEFT JOIN` ponechá i autorku bez článků. `JOIN` by ji vynechal."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Častá chyba je dotaz uvnitř smyčky: načteš 100 článků a ke každému zvlášť autora. To je 101 dotazů místo jednoho s `JOIN`. Problém se jmenuje **N+1**."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Transakce"
+      },
+      {
+       "type": "paragraph",
+       "text": "Víc změn, které patří k sobě. Buď se provedou všechny, nebo žádná:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE ucty (jmeno TEXT, kc INTEGER CHECK (kc >= 0));\n            INSERT INTO ucty VALUES ('Eva', 100), ('Jan', 0)\");\n\nfunction prevod(PDO $pdo, string $z, string $na, int $kc): void\n{\n    $pdo->beginTransaction();\n    try {\n        $pdo->prepare(\"UPDATE ucty SET kc = kc + ? WHERE jmeno = ?\")->execute([$kc, $na]);\n        $pdo->prepare(\"UPDATE ucty SET kc = kc - ? WHERE jmeno = ?\")->execute([$kc, $z]);\n        $pdo->commit();\n        echo \"Převedeno $kc\\n\";\n    } catch (PDOException) {\n        $pdo->rollBack();\n        echo \"Zrušeno, nic se nezměnilo\\n\";\n    }\n}\nprevod($pdo, \"Eva\", \"Jan\", 60);\nprevod($pdo, \"Eva\", \"Jan\", 60);\necho json_encode($pdo->query(\"SELECT jmeno, kc FROM ucty\")->fetchAll(PDO::FETCH_KEY_PAIR));",
+       "output": "Převedeno 60\nZrušeno, nic se nezměnilo\n{\"Eva\":40,\"Jan\":60}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Druhý převod by dostal Evu do mínusu. Databáze ho odmítla a `rollBack` vrátil i peníze, které už Jan dostal."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-09-ex-01",
+       "title": "Články s autorem",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Doplň funkci `clanky(PDO $pdo, string $autor): array`. Jedním dotazem vrátí nadpisy článků daného autora podle abecedy.",
+       "xp": 20,
+       "hint": "`JOIN autori a ON a.id = c.autor_id WHERE a.jmeno = ?`",
+       "starter": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE autori (id INTEGER PRIMARY KEY, jmeno TEXT);\n    CREATE TABLE clanky (autor_id INTEGER, nadpis TEXT);\n    INSERT INTO autori VALUES (1, 'Eva'), (2, 'Jan');\n    INSERT INTO clanky VALUES (1, 'SQL'), (2, 'CSS'), (1, 'PHP')\");\n\nfunction clanky(PDO $pdo, string $autor): array\n{\n    return [];\n}\necho implode(\", \", clanky($pdo, \"Eva\"));",
+       "modelSolution": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE autori (id INTEGER PRIMARY KEY, jmeno TEXT);\n    CREATE TABLE clanky (autor_id INTEGER, nadpis TEXT);\n    INSERT INTO autori VALUES (1, 'Eva'), (2, 'Jan');\n    INSERT INTO clanky VALUES (1, 'SQL'), (2, 'CSS'), (1, 'PHP')\");\n\nfunction clanky(PDO $pdo, string $autor): array\n{\n    $dotaz = $pdo->prepare(\"SELECT c.nadpis FROM clanky c\n        JOIN autori a ON a.id = c.autor_id\n        WHERE a.jmeno = ? ORDER BY c.nadpis\");\n    $dotaz->execute([$autor]);\n    return $dotaz->fetchAll(PDO::FETCH_COLUMN);\n}\necho implode(\", \", clanky($pdo, \"Eva\"));",
+       "expectedOutput": "PHP, SQL"
+      },
+      {
+       "id": "php-lesson-09-ex-02",
+       "title": "Objednávka v transakci",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Funkce `objednej` má v transakci snížit sklad a zapsat objednávku. Když zboží nestačí, vše vrátí a vrátí `false`. Doplň ji.",
+       "xp": 20,
+       "hint": "Sklad má `CHECK (kusu >= 0)`, příliš velká objednávka vyhodí `PDOException`.",
+       "starter": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE sklad (zbozi TEXT, kusu INTEGER CHECK (kusu >= 0));\n    CREATE TABLE objednavky (zbozi TEXT, kusu INTEGER);\n    INSERT INTO sklad VALUES ('pero', 5)\");\n\nfunction objednej(PDO $pdo, string $zbozi, int $kusu): bool\n{\n    $pdo->prepare(\"INSERT INTO objednavky VALUES (?, ?)\")->execute([$zbozi, $kusu]);\n    return true;\n}\nvar_dump(objednej($pdo, \"pero\", 3), objednej($pdo, \"pero\", 3));\necho $pdo->query(\"SELECT kusu FROM sklad\")->fetchColumn(), \" \", $pdo->query(\"SELECT COUNT(*) FROM objednavky\")->fetchColumn();",
+       "modelSolution": "$pdo = new PDO(\"sqlite::memory:\");\n$pdo->exec(\"CREATE TABLE sklad (zbozi TEXT, kusu INTEGER CHECK (kusu >= 0));\n    CREATE TABLE objednavky (zbozi TEXT, kusu INTEGER);\n    INSERT INTO sklad VALUES ('pero', 5)\");\n\nfunction objednej(PDO $pdo, string $zbozi, int $kusu): bool\n{\n    $pdo->beginTransaction();\n    try {\n        $pdo->prepare(\"INSERT INTO objednavky VALUES (?, ?)\")->execute([$zbozi, $kusu]);\n        $pdo->prepare(\"UPDATE sklad SET kusu = kusu - ? WHERE zbozi = ?\")->execute([$kusu, $zbozi]);\n        $pdo->commit();\n        return true;\n    } catch (PDOException) {\n        $pdo->rollBack();\n        return false;\n    }\n}\nvar_dump(objednej($pdo, \"pero\", 3), objednej($pdo, \"pero\", 3));\necho $pdo->query(\"SELECT kusu FROM sklad\")->fetchColumn(), \" \", $pdo->query(\"SELECT COUNT(*) FROM objednavky\")->fetchColumn();",
+       "expectedOutput": "bool(true)\nbool(false)\n2 1"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-09-q-1",
+       "question": "Co zaručí transakce?",
+       "options": [
+        "Rychlejší dotazy",
+        "Zálohu databáze",
+        "Provedou se všechny změny, nebo žádná"
+       ],
+       "explanation": "Potvrzuje ji `commit`, ruší `rollBack`.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-09-q-2",
+       "question": "Co je problém N+1?",
+       "options": [
+        "Zbytečný dotaz pro každý řádek předchozího výsledku",
+        "Příliš mnoho tabulek",
+        "Chyba v číslování"
+       ],
+       "explanation": "Řešením je `JOIN` nebo jeden dotaz s `IN`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-09-q-3",
+       "question": "Který JOIN ponechá autory bez článků?",
+       "options": [
+        "`LEFT JOIN`",
+        "`JOIN`",
+        "`CROSS JOIN`"
+       ],
+       "explanation": "Chybějící hodnoty budou `NULL`.",
+       "correctIndex": 0
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "php-lesson-10",
+     "slug": "php-10-sessions-a-cookies",
+     "title": "Sessions a cookies",
+     "description": "$_SESSION, setcookie, bezpečnost",
+     "xp": 30,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Každý požadavek je pro server nový, nic si nepamatuje. Spojí je **cookie**: malý text, který si prohlížeč uloží a posílá s každým dalším požadavkem."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "setcookie(\"tema\", \"tmave\", [\n    \"expires\" => time() + 86400 * 30,\n    \"path\" => \"/\",\n    \"secure\" => true,\n    \"httponly\" => true,\n    \"samesite\" => \"Lax\",\n]);\n$tema = $_COOKIE[\"tema\"] ?? \"svetle\";"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`httponly` cookie nepřečte JavaScript, ochrana před krádeží",
+        "`secure` posílá se jen přes HTTPS",
+        "`samesite` neposílá se s požadavky z cizích webů"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Uživatel může cookie libovolně přepsat. Nikdy do ní nedávej `admin=1` ani cenu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Session"
+      },
+      {
+       "type": "paragraph",
+       "text": "Data zůstanou na serveru a v cookie je jen náhodný klíč k nim."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "session_start();\n$_SESSION[\"pocet\"] = ($_SESSION[\"pocet\"] ?? 0) + 1;\necho \"Návštěva č. {$_SESSION['pocet']}\";"
+      },
+      {
+       "type": "paragraph",
+       "text": "`session_start()` i `setcookie()` musí být **před** jakýmkoli výstupem. Posílají se v hlavičkách, a ty jdou první. Jinak uvidíš `headers already sent`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přihlášení a odhlášení"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "// po ověření hesla\nsession_regenerate_id(true);\n$_SESSION[\"uzivatel_id\"] = $uzivatel[\"id\"];\n\n// odhlášení\n$_SESSION = [];\nsession_destroy();"
+      },
+      {
+       "type": "paragraph",
+       "text": "`session_regenerate_id` vymění klíč. Kdyby ho útočník znal z doby před přihlášením, už mu nebude k ničemu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Zpráva na jedno zobrazení"
+      },
+      {
+       "type": "paragraph",
+       "text": "Po přesměrování chceš ukázat „Uloženo“, ale jen jednou:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$_SESSION = []; // v ukázce jen obyčejné pole\n\nfunction zprava(?string $text = null): ?string\n{\n    if ($text !== null) {\n        $_SESSION[\"zprava\"] = $text;\n        return null;\n    }\n    $z = $_SESSION[\"zprava\"] ?? null;\n    unset($_SESSION[\"zprava\"]);\n    return $z;\n}\nzprava(\"Uloženo\");\nvar_dump(zprava(), zprava());",
+       "output": "string(8) \"Uloženo\"\nNULL"
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-10-ex-01",
+       "title": "Košík v session",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkce `doKosiku(int $id)` (zvýší počet kusů) a `zKosiku(int $id)` (sníží, při nule položku odebere), které pracují s `$_SESSION[\"kosik\"]`.",
+       "xp": 15,
+       "hint": "`$_SESSION[\"kosik\"][$id] = ($_SESSION[\"kosik\"][$id] ?? 0) + 1;`",
+       "starter": "$_SESSION = [];\n\nfunction doKosiku(int $id): void\n{\n}\nfunction zKosiku(int $id): void\n{\n}\ndoKosiku(7);\ndoKosiku(7);\ndoKosiku(9);\nzKosiku(7);\nzKosiku(9);\nzKosiku(100);\nprint_r($_SESSION[\"kosik\"]);",
+       "modelSolution": "$_SESSION = [];\n\nfunction doKosiku(int $id): void\n{\n    $_SESSION[\"kosik\"][$id] = ($_SESSION[\"kosik\"][$id] ?? 0) + 1;\n}\nfunction zKosiku(int $id): void\n{\n    if (!isset($_SESSION[\"kosik\"][$id])) {\n        return;\n    }\n    $_SESSION[\"kosik\"][$id]--;\n    if ($_SESSION[\"kosik\"][$id] === 0) {\n        unset($_SESSION[\"kosik\"][$id]);\n    }\n}\ndoKosiku(7);\ndoKosiku(7);\ndoKosiku(9);\nzKosiku(7);\nzKosiku(9);\nzKosiku(100);\nprint_r($_SESSION[\"kosik\"]);",
+       "expectedOutput": "Array\n(\n    [7] => 1\n)"
+      },
+      {
+       "id": "php-lesson-10-ex-02",
+       "title": "Nový klíč",
+       "type": "code",
+       "language": "php",
+       "run": "fill",
+       "task": "Napiš příkaz, který po přihlášení vymění identifikátor session a starý smaže.",
+       "xp": 15,
+       "hint": "Funkce začíná `session_regenerate`, argument je `true`.",
+       "modelSolution": "session_regenerate_id(true);",
+       "accept": [
+        "/session_regenerate_id\\((delete_old_session: ?)?true\\);?/"
+       ]
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-10-q-1",
+       "question": "Kde jsou data session uložená?",
+       "options": [
+        "V prohlížeči",
+        "V adrese",
+        "Na serveru, v cookie je jen klíč"
+       ],
+       "explanation": "Proto se do nich dá uložit třeba id přihlášeného.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-10-q-2",
+       "question": "Co znamená chyba `headers already sent`?",
+       "options": [
+        "Před `session_start` nebo `setcookie` už se něco vypsalo",
+        "Špatné heslo",
+        "Server neodpovídá"
+       ],
+       "explanation": "Stačí i prázdný řádek před `<?php`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-10-q-3",
+       "question": "Před čím chrání `httponly`?",
+       "options": [
+        "Před smazáním",
+        "Před odposlechem sítě",
+        "Před přečtením cookie JavaScriptem"
+       ],
+       "explanation": "Před odposlechem chrání HTTPS a `secure`.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "php-ch4",
+   "slug": "php-kapitola-4",
+   "title": "API a aplikace",
+   "lessons": [
+    {
+     "id": "php-lesson-11",
+     "slug": "php-11-rest-api-základy",
+     "title": "REST API základy",
+     "description": "JSON, HTTP metody, status kódy",
+     "xp": 35,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "API vrací data místo stránek, obvykle ve formátu **JSON**. Používá ho JavaScript na webu nebo mobilní aplikace."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$data = [\"id\" => 1, \"nazev\" => \"Kůň\", \"cena\" => 99.9, \"stitky\" => []];\necho json_encode($data), \"\\n\";\necho json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), \"\\n\";\n\n$zpet = json_decode('{\"nazev\":\"Pero\",\"kusu\":2}', true, flags: JSON_THROW_ON_ERROR);\necho $zpet[\"nazev\"], \" \", $zpet[\"kusu\"];",
+       "output": "{\"id\":1,\"nazev\":\"K\\u016f\\u0148\",\"cena\":99.9,\"stitky\":[]}\n{\n    \"id\": 1,\n    \"nazev\": \"Kůň\",\n    \"cena\": 99.9,\n    \"stitky\": []\n}\nPero 2"
+      },
+      {
+       "type": "paragraph",
+       "text": "Druhý argument `true` vrátí pole místo objektu. `JSON_THROW_ON_ERROR` při neplatném textu vyhodí výjimku, jinak bys dostal potichu `null`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Metody a kódy"
+      },
+      {
+       "type": "paragraph",
+       "text": "Adresa říká **co**, metoda **co s tím**:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`GET /ukoly` seznam, `GET /ukoly/5` jeden",
+        "`POST /ukoly` vytvořit",
+        "`PUT` nebo `PATCH /ukoly/5` upravit",
+        "`DELETE /ukoly/5` smazat"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Kód odpovědi:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`200` v pořádku, `201` vytvořeno, `204` hotovo bez obsahu",
+        "`400` špatný požadavek, `401` nepřihlášen, `403` zakázáno, `404` nenalezeno, `422` neplatná data",
+        "`500` chyba serveru"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Celý endpoint"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "function odpoved(int $kod, mixed $data): void\n{\n    http_response_code($kod);\n    header(\"Content-Type: application/json; charset=utf-8\");\n    echo json_encode($data, JSON_UNESCAPED_UNICODE), \"\\n\";\n}\n\nfunction vytvorUkol(string $telo): void\n{\n    $vstup = json_decode($telo, true);\n    $text = trim($vstup[\"text\"] ?? \"\");\n    if ($text === \"\") {\n        odpoved(422, [\"chyba\" => \"Pole text je povinné\"]);\n        return;\n    }\n    odpoved(201, [\"id\" => 1, \"text\" => $text]);\n}\nvytvorUkol('{\"text\": \"Nákup\"}');\nvytvorUkol('{}');",
+       "output": "{\"id\":1,\"text\":\"Nákup\"}\n{\"chyba\":\"Pole text je povinné\"}"
+      },
+      {
+       "type": "paragraph",
+       "text": "Tělo požadavku s JSON **není** v `$_POST`. Přečteš ho přes `file_get_contents(\"php://input\")`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Chybové hlášení nemá prozradit vnitřnosti. Uživatel dostane „Chyba serveru“, podrobnosti patří do logu."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-11-ex-01",
+       "title": "Seznam produktů",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `seznam(array $produkty, array $get): string`, která vrátí JSON `{\"pocet\":…,\"data\":[…]}`. Parametr `max` omezí cenu. Diakritika zůstane čitelná.",
+       "xp": 15,
+       "hint": "Po `array_filter` použij `array_values`, jinak z pole s dírami vznikne objekt.",
+       "starter": "$produkty = [[\"n\" => \"Hůl\", \"cena\" => 300], [\"n\" => \"Míč\", \"cena\" => 150], [\"n\" => \"Síť\", \"cena\" => 90]];\n\nfunction seznam(array $produkty, array $get): string\n{\n    return json_encode($produkty);\n}\necho seznam($produkty, []), \"\\n\", seznam($produkty, [\"max\" => \"200\"]);",
+       "modelSolution": "$produkty = [[\"n\" => \"Hůl\", \"cena\" => 300], [\"n\" => \"Míč\", \"cena\" => 150], [\"n\" => \"Síť\", \"cena\" => 90]];\n\nfunction seznam(array $produkty, array $get): string\n{\n    if (isset($get[\"max\"])) {\n        $max = (int) $get[\"max\"];\n        $produkty = array_values(array_filter($produkty, fn($p) => $p[\"cena\"] <= $max));\n    }\n    return json_encode([\"pocet\" => count($produkty), \"data\" => $produkty], JSON_UNESCAPED_UNICODE);\n}\necho seznam($produkty, []), \"\\n\", seznam($produkty, [\"max\" => \"200\"]);",
+       "expectedOutput": "{\"pocet\":3,\"data\":[{\"n\":\"Hůl\",\"cena\":300},{\"n\":\"Míč\",\"cena\":150},{\"n\":\"Síť\",\"cena\":90}]}\n{\"pocet\":2,\"data\":[{\"n\":\"Míč\",\"cena\":150},{\"n\":\"Síť\",\"cena\":90}]}"
+      },
+      {
+       "id": "php-lesson-11-ex-02",
+       "title": "Bezpečné čtení JSON",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `precti(string $telo): array`, která vrátí `[kód, data]`: pro neplatný JSON `[400, \"Neplatný JSON\"]`, jinak `[200, pole]`.",
+       "xp": 20,
+       "hint": "`try { json_decode(…, flags: JSON_THROW_ON_ERROR) } catch (JsonException) { … }`",
+       "starter": "function precti(string $telo): array\n{\n    return [200, json_decode($telo, true)];\n}\necho json_encode(precti('{\"a\":1}')), \"\\n\", json_encode(precti('{a:1'), JSON_UNESCAPED_UNICODE);",
+       "modelSolution": "function precti(string $telo): array\n{\n    try {\n        return [200, json_decode($telo, true, flags: JSON_THROW_ON_ERROR)];\n    } catch (JsonException) {\n        return [400, \"Neplatný JSON\"];\n    }\n}\necho json_encode(precti('{\"a\":1}')), \"\\n\", json_encode(precti('{a:1'), JSON_UNESCAPED_UNICODE);",
+       "expectedOutput": "[200,{\"a\":1}]\n[400,\"Neplatný JSON\"]"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-11-q-1",
+       "question": "Který kód patří k úspěšně vytvořenému záznamu?",
+       "options": [
+        "201",
+        "404",
+        "200"
+       ],
+       "explanation": "201 znamená Created.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-11-q-2",
+       "question": "Odkud přečteš JSON poslaný v těle požadavku?",
+       "options": [
+        "`$_GET`",
+        "`$_POST`",
+        "`php://input`"
+       ],
+       "explanation": "`$_POST` se plní jen z formulářů.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-11-q-3",
+       "question": "Která metoda slouží ke smazání?",
+       "options": [
+        "`REMOVE`",
+        "`DELETE`",
+        "`GET`"
+       ],
+       "explanation": "GET nesmí nic měnit, volají ho i vyhledávače.",
+       "correctIndex": 1
+      }
+     ],
+     "estimatedMinutes": 13
+    },
+    {
+     "id": "php-lesson-12",
+     "slug": "php-12-router-a-mvc",
+     "title": "Router a MVC",
+     "description": "Routing, Controller, View separation",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Místo souboru pro každou stránku posílá server vše do jediného `index.php` (front controller) a ten podle adresy rozhodne, co spustit. Tomu se říká **router**."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "class Router\n{\n    private array $cesty = [];\n\n    public function pridej(string $metoda, string $vzor, callable $akce): void\n    {\n        $regex = \"#^\" . preg_replace(\"#\\{(\\w+)\\}#\", \"(?<$1>[^/]+)\", $vzor) . \"$#\";\n        $this->cesty[] = [$metoda, $regex, $akce];\n    }\n\n    public function spust(string $metoda, string $cesta): string\n    {\n        foreach ($this->cesty as [$m, $regex, $akce]) {\n            if ($m === $metoda && preg_match($regex, $cesta, $shoda)) {\n                $parametry = array_filter($shoda, is_string(...), ARRAY_FILTER_USE_KEY);\n                return $akce(...$parametry);\n            }\n        }\n        return \"404 Nenalezeno\";\n    }\n}\n\n$router = new Router();\n$router->pridej(\"GET\", \"/\", fn() => \"Úvod\");\n$router->pridej(\"GET\", \"/clanky/{id}\", fn(string $id) => \"Článek č. $id\");\n\necho $router->spust(\"GET\", \"/\"), \"\\n\";\necho $router->spust(\"GET\", \"/clanky/42\"), \"\\n\";\necho $router->spust(\"GET\", \"/nic\");",
+       "output": "Úvod\nČlánek č. 42\n404 Nenalezeno"
+      },
+      {
+       "type": "paragraph",
+       "text": "`{id}` se změní na regulární výraz a zachycená hodnota přijde do funkce jako argument."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "MVC"
+      },
+      {
+       "type": "paragraph",
+       "text": "Rozdělí aplikaci na tři části:"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "**Model** data a pravidla, mluví s databází",
+        "**View** (pohled) šablona s HTML",
+        "**Controller** přijme požadavek, zeptá se modelu a předá data pohledu"
+       ]
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "<?php\nclass ClanekModel\n{\n    public function vsechny(): array\n    {\n        return [[\"id\" => 1, \"nadpis\" => \"PHP <3\"], [\"id\" => 2, \"nadpis\" => \"MVC\"]];\n    }\n}\n\nfunction sablona(array $clanky): string\n{\n    ob_start(); ?>\n<ul>\n<?php foreach ($clanky as $c): ?>\n  <li><a href=\"/clanky/<?= $c[\"id\"] ?>\"><?= htmlspecialchars($c[\"nadpis\"]) ?></a></li>\n<?php endforeach ?>\n</ul>\n<?php return ob_get_clean();\n}\n\nclass ClanekController\n{\n    public function __construct(private ClanekModel $model)\n    {\n    }\n\n    public function seznam(): string\n    {\n        return sablona($this->model->vsechny());\n    }\n}\necho (new ClanekController(new ClanekModel()))->seznam();",
+       "output": "<ul>\n  <li><a href=\"/clanky/1\">PHP &lt;3</a></li>\n  <li><a href=\"/clanky/2\">MVC</a></li>\n</ul>"
+      },
+      {
+       "type": "paragraph",
+       "text": "`ob_start` a `ob_get_clean` zachytí výstup do textu. Vzhled změníš v šabloně a databáze o tom neví."
+      },
+      {
+       "type": "callout",
+       "variant": "tip",
+       "text": "V praxi použiješ framework, nejčastěji **Laravel** nebo **Symfony**, v Česku i **Nette**. Router, šablony i databázi mají hotové. Principy jsou stejné."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-12-ex-01",
+       "title": "Rozšiř router",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Router vrací 404 i tehdy, když cesta existuje, ale s jinou metodou. Uprav `spust`, aby v tom případě vrátil `405 Metoda není povolená`.",
+       "xp": 20,
+       "hint": "Zapamatuj si, že cesta seděla, a rozhodni až po smyčce.",
+       "starter": "class Router\n{\n    private array $cesty = [];\n\n    public function pridej(string $metoda, string $cesta, callable $akce): void\n    {\n        $this->cesty[] = [$metoda, $cesta, $akce];\n    }\n\n    public function spust(string $metoda, string $cesta): string\n    {\n        foreach ($this->cesty as [$m, $c, $akce]) {\n            if ($m === $metoda && $c === $cesta) {\n                return $akce();\n            }\n        }\n        return \"404 Nenalezeno\";\n    }\n}\n$r = new Router();\n$r->pridej(\"GET\", \"/ukoly\", fn() => \"seznam\");\n$r->pridej(\"POST\", \"/ukoly\", fn() => \"vytvořeno\");\necho $r->spust(\"POST\", \"/ukoly\"), \"\\n\", $r->spust(\"DELETE\", \"/ukoly\"), \"\\n\", $r->spust(\"GET\", \"/x\");",
+       "modelSolution": "class Router\n{\n    private array $cesty = [];\n\n    public function pridej(string $metoda, string $cesta, callable $akce): void\n    {\n        $this->cesty[] = [$metoda, $cesta, $akce];\n    }\n\n    public function spust(string $metoda, string $cesta): string\n    {\n        $cestaExistuje = false;\n        foreach ($this->cesty as [$m, $c, $akce]) {\n            if ($c !== $cesta) {\n                continue;\n            }\n            if ($m === $metoda) {\n                return $akce();\n            }\n            $cestaExistuje = true;\n        }\n        return $cestaExistuje ? \"405 Metoda není povolená\" : \"404 Nenalezeno\";\n    }\n}\n$r = new Router();\n$r->pridej(\"GET\", \"/ukoly\", fn() => \"seznam\");\n$r->pridej(\"POST\", \"/ukoly\", fn() => \"vytvořeno\");\necho $r->spust(\"POST\", \"/ukoly\"), \"\\n\", $r->spust(\"DELETE\", \"/ukoly\"), \"\\n\", $r->spust(\"GET\", \"/x\");",
+       "expectedOutput": "vytvořeno\n405 Metoda není povolená\n404 Nenalezeno"
+      },
+      {
+       "id": "php-lesson-12-ex-02",
+       "title": "Controller s modelem",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš `UkolController`, který v konstruktoru dostane model. Metoda `detail(int $id)` vrátí `Úkol: TEXT`, nebo `404 Úkol neexistuje`.",
+       "xp": 20,
+       "hint": "`$ukol = $this->model->najdi($id);` a kontrola na `null`.",
+       "starter": "class UkolModel\n{\n    private array $data = [1 => \"Nákup\", 2 => \"Úklid\"];\n\n    public function najdi(int $id): ?string\n    {\n        return $this->data[$id] ?? null;\n    }\n}\n\nclass UkolController\n{\n}\n$c = new UkolController(new UkolModel());\necho $c->detail(2), \"\\n\", $c->detail(9);",
+       "modelSolution": "class UkolModel\n{\n    private array $data = [1 => \"Nákup\", 2 => \"Úklid\"];\n\n    public function najdi(int $id): ?string\n    {\n        return $this->data[$id] ?? null;\n    }\n}\n\nclass UkolController\n{\n    public function __construct(private UkolModel $model)\n    {\n    }\n\n    public function detail(int $id): string\n    {\n        $text = $this->model->najdi($id);\n        return $text === null ? \"404 Úkol neexistuje\" : \"Úkol: $text\";\n    }\n}\n$c = new UkolController(new UkolModel());\necho $c->detail(2), \"\\n\", $c->detail(9);",
+       "expectedOutput": "Úkol: Úklid\n404 Úkol neexistuje"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-12-q-1",
+       "question": "Co dělá router?",
+       "options": [
+        "Připojuje k databázi",
+        "Podle adresy a metody vybere kód, který se spustí",
+        "Kreslí stránku"
+       ],
+       "explanation": "Bez něj by každá stránka potřebovala vlastní soubor.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-12-q-2",
+       "question": "Kam v MVC patří dotaz do databáze?",
+       "options": [
+        "Do pohledu",
+        "Do modelu",
+        "Do routeru"
+       ],
+       "explanation": "Pohled jen zobrazuje, co dostane.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-12-q-3",
+       "question": "Který z nich je framework pro PHP?",
+       "options": [
+        "Spring",
+        "Django",
+        "Laravel"
+       ],
+       "explanation": "Django je pro Python, Spring pro Javu.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "php-lesson-13",
+     "slug": "php-13-autentizace",
+     "title": "Autentizace",
+     "description": "JWT, hashování hesel, middleware",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "**Autentizace** ověřuje, kdo jsi. **Autorizace**, co smíš."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Hesla"
+      },
+      {
+       "type": "paragraph",
+       "text": "Heslo se nikdy neukládá čitelně. Uloží se jeho **hash**, ze kterého původní heslo nezískáš:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$hash = password_hash(\"tajneHeslo\", PASSWORD_DEFAULT);\nvar_dump(password_verify(\"tajneHeslo\", $hash));\nvar_dump(password_verify(\"jine\", $hash));\nvar_dump(password_hash(\"tajneHeslo\", PASSWORD_DEFAULT) === $hash);",
+       "output": "bool(true)\nbool(false)\nbool(false)"
+      },
+      {
+       "type": "paragraph",
+       "text": "Poslední řádek je `false`: ke každému heslu se přidává náhodná **sůl**, takže stejná hesla mají jiný hash. Proto se porovnává jen přes `password_verify`."
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "`md5` a `sha1` na hesla nepatří. Jsou příliš rychlé, útočník jich vyzkouší miliardy za sekundu."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Přihlášení"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$uzivatele = [\"eva@example.com\" => password_hash(\"kocka123\", PASSWORD_DEFAULT)];\n\nfunction prihlas(array $uzivatele, string $email, string $heslo): string\n{\n    $hash = $uzivatele[$email] ?? null;\n    if ($hash === null || !password_verify($heslo, $hash)) {\n        return \"Nesprávný e-mail nebo heslo\";\n    }\n    return \"Vítej\";\n}\necho prihlas($uzivatele, \"eva@example.com\", \"kocka123\"), \"\\n\";\necho prihlas($uzivatele, \"eva@example.com\", \"pes\"), \"\\n\";\necho prihlas($uzivatele, \"nikdo@example.com\", \"pes\");",
+       "output": "Vítej\nNesprávný e-mail nebo heslo\nNesprávný e-mail nebo heslo"
+      },
+      {
+       "type": "paragraph",
+       "text": "Hlášení je stejné pro špatný e-mail i heslo. Jinak by útočník zjistil, kdo u tebe má účet. Počet pokusů omez."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "JWT"
+      },
+      {
+       "type": "paragraph",
+       "text": "Na běžném webu stačí session. API pro mobilní aplikaci často používá **token**: tři části oddělené tečkou, hlavička, data a podpis. Server ověří podpis a nic si nemusí pamatovat."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "function b64(string $s): string\n{\n    return rtrim(strtr(base64_encode($s), \"+/\", \"-_\"), \"=\");\n}\nfunction vytvorToken(array $data, string $klic): string\n{\n    $zaklad = b64('{\"alg\":\"HS256\",\"typ\":\"JWT\"}') . \".\" . b64(json_encode($data));\n    return $zaklad . \".\" . b64(hash_hmac(\"sha256\", $zaklad, $klic, true));\n}\nfunction overToken(string $token, string $klic, int $ted): ?array\n{\n    $casti = explode(\".\", $token);\n    if (count($casti) !== 3) {\n        return null;\n    }\n    $podpis = b64(hash_hmac(\"sha256\", \"$casti[0].$casti[1]\", $klic, true));\n    if (!hash_equals($podpis, $casti[2])) {\n        return null;\n    }\n    $data = json_decode(base64_decode(strtr($casti[1], \"-_\", \"+/\")), true);\n    return ($data[\"exp\"] ?? 0) > $ted ? $data : null;\n}\n$token = vytvorToken([\"id\" => 7, \"exp\" => 2000], \"tajny-klic\");\necho json_encode(overToken($token, \"tajny-klic\", 1000)), \"\\n\";\nvar_dump(overToken($token, \"jiny-klic\", 1000), overToken($token, \"tajny-klic\", 3000));",
+       "output": "{\"id\":7,\"exp\":2000}\nNULL\nNULL"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Data v tokenu nejsou šifrovaná, přečte je kdokoli. Podpis jen zaručí, že je nikdo nezměnil. V projektu použij hotovou knihovnu, například `firebase/php-jwt`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Middleware"
+      },
+      {
+       "type": "paragraph",
+       "text": "Kontrola, která proběhne **před** controllerem. Napíšeš ji jednou a obalíš jí všechny chráněné stránky."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-13-ex-01",
+       "title": "Middleware",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `jenPrihlaseny(callable $akce): callable`. Vrátí novou funkci, která bez `uzivatel_id` v předané session vrátí `401 Přihlas se`, jinak zavolá akci.",
+       "xp": 20,
+       "hint": "`return fn(array $session) => isset($session[\"uzivatel_id\"]) ? $akce($session) : \"…\";`",
+       "starter": "function jenPrihlaseny(callable $akce): callable\n{\n    return $akce;\n}\n$profil = jenPrihlaseny(fn(array $s) => \"Profil uživatele {$s['uzivatel_id']}\");\necho $profil([]), \"\\n\", $profil([\"uzivatel_id\" => 7]);",
+       "modelSolution": "function jenPrihlaseny(callable $akce): callable\n{\n    return fn(array $session) => isset($session[\"uzivatel_id\"]) ? $akce($session) : \"401 Přihlas se\";\n}\n$profil = jenPrihlaseny(fn(array $s) => \"Profil uživatele {$s['uzivatel_id']}\");\necho $profil([]), \"\\n\", $profil([\"uzivatel_id\" => 7]);",
+       "expectedOutput": "401 Přihlas se\nProfil uživatele 7"
+      },
+      {
+       "id": "php-lesson-13-ex-02",
+       "title": "Změna hesla",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `zmenHeslo(string $hash, string $stare, string $nove): string`. Vrátí nový hash. Při špatném starém hesle vyhodí `RuntimeException(\"Špatné heslo\")`, při novém kratším než 8 znaků `RuntimeException(\"Krátké heslo\")`.",
+       "xp": 20,
+       "hint": "Nejdřív `password_verify`, potom délka, nakonec `password_hash`.",
+       "starter": "function zmenHeslo(string $hash, string $stare, string $nove): string\n{\n    return $hash;\n}\n$hash = password_hash(\"puvodni1\", PASSWORD_DEFAULT);\nforeach ([[\"spatne\", \"noveheslo\"], [\"puvodni1\", \"abc\"], [\"puvodni1\", \"noveheslo\"]] as [$s, $n]) {\n    try {\n        var_dump(password_verify($n, zmenHeslo($hash, $s, $n)));\n    } catch (RuntimeException $e) {\n        echo $e->getMessage(), \"\\n\";\n    }\n}",
+       "modelSolution": "function zmenHeslo(string $hash, string $stare, string $nove): string\n{\n    if (!password_verify($stare, $hash)) {\n        throw new RuntimeException(\"Špatné heslo\");\n    }\n    if (mb_strlen($nove) < 8) {\n        throw new RuntimeException(\"Krátké heslo\");\n    }\n    return password_hash($nove, PASSWORD_DEFAULT);\n}\n$hash = password_hash(\"puvodni1\", PASSWORD_DEFAULT);\nforeach ([[\"spatne\", \"noveheslo\"], [\"puvodni1\", \"abc\"], [\"puvodni1\", \"noveheslo\"]] as [$s, $n]) {\n    try {\n        var_dump(password_verify($n, zmenHeslo($hash, $s, $n)));\n    } catch (RuntimeException $e) {\n        echo $e->getMessage(), \"\\n\";\n    }\n}",
+       "expectedOutput": "Špatné heslo\nKrátké heslo\nbool(true)"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-13-q-1",
+       "question": "Jak ověříš heslo proti uloženému hashi?",
+       "options": [
+        "`md5($heslo) === $hash`",
+        "`password_hash($heslo) === $hash`",
+        "`password_verify($heslo, $hash)`"
+       ],
+       "explanation": "Každý hash má jinou sůl, přímé porovnání nikdy nevyjde.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-13-q-2",
+       "question": "Jsou data v JWT tajná?",
+       "options": [
+        "Ano, jsou šifrovaná",
+        "Ne, jen podepsaná",
+        "Jen heslo"
+       ],
+       "explanation": "Token rozbalí kdokoli, nedávej do něj nic citlivého.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-13-q-3",
+       "question": "Proč hlásit „Nesprávný e-mail nebo heslo“ dohromady?",
+       "options": [
+        "PHP to nerozliší",
+        "Kvůli délce textu",
+        "Útočník nezjistí, který e-mail je registrovaný"
+       ],
+       "explanation": "Stejně opatrný buď u obnovy hesla.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 15
+    },
+    {
+     "id": "php-lesson-14",
+     "slug": "php-14-bezpečnost",
+     "title": "Bezpečnost",
+     "description": "XSS, SQL injection, CSRF, validace",
+     "xp": 40,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Pravidlo číslo jedna: **vstup kontroluj, výstup ošetři.**"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "XSS: cizí JavaScript na tvé stránce"
+      },
+      {
+       "type": "paragraph",
+       "text": "Někdo do komentáře napíše `<script>…</script>`. Vypíšeš-li ho tak, jak je, spustí se ostatním."
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$komentar = '<script>alert(\"ukradeno\")</script>';\necho htmlspecialchars($komentar);",
+       "output": "&lt;script&gt;alert(&quot;ukradeno&quot;)&lt;/script&gt;"
+      },
+      {
+       "type": "paragraph",
+       "text": "Znaky se změní na neškodné zápisy a prohlížeč je jen zobrazí. Ošetřuj **při výpisu**, ne při ukládání. Šablony v Laravelu a Nette to dělají samy."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "SQL injection"
+      },
+      {
+       "type": "paragraph",
+       "text": "Připravené dotazy, vždy. Podrobně v lekci o PDO."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "CSRF: požadavek cizím jménem"
+      },
+      {
+       "type": "paragraph",
+       "text": "Jsi přihlášený v bance a otevřeš podvodnou stránku. Ta potají odešle formulář do banky a prohlížeč přiloží tvou cookie. Obrana je náhodný token ve formuláři, který cizí web nezná:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "$_SESSION = [];\n\nfunction csrfToken(): string\n{\n    return $_SESSION[\"csrf\"] ??= bin2hex(random_bytes(32));\n}\nfunction csrfPlatny(?string $token): bool\n{\n    return is_string($token) && isset($_SESSION[\"csrf\"]) && hash_equals($_SESSION[\"csrf\"], $token);\n}\n$token = csrfToken();\necho strlen($token), \"\\n\";\nvar_dump(csrfPlatny($token), csrfPlatny(\"podvrh\"), csrfPlatny(null));",
+       "output": "64\nbool(true)\nbool(false)\nbool(false)"
+      },
+      {
+       "type": "paragraph",
+       "text": "Do formuláře patří `<input type=\"hidden\" name=\"csrf\" value=\"<?= csrfToken() ?>\">` a při zpracování kontrola. `hash_equals` porovnává stejně dlouho při každém výsledku, takže z času nejde nic odhadnout."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Nahrávání souborů"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "typ ověř podle obsahu (`finfo_file`), ne podle přípony nebo toho, co tvrdí prohlížeč",
+        "vygeneruj vlastní název",
+        "omez velikost",
+        "ukládej mimo složku, ze které server spouští PHP"
+       ]
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Další"
+      },
+      {
+       "type": "list",
+       "ordered": false,
+       "items": [
+        "`display_errors` v produkci vypni",
+        "tajné údaje drž mimo kód a git",
+        "`composer audit` najde knihovny se známou chybou",
+        "u každé akce ověř, že záznam patří přihlášenému uživateli"
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Na poslední bod se zapomíná nejčastěji. Změní-li někdo v adrese `faktura.php?id=5` na `6`, nesmí uvidět cizí fakturu."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-14-ex-01",
+       "title": "Bezpečný komentář",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `komentar(string $jmeno, string $text): string`, která vrátí `<p><b>JMÉNO</b>: TEXT</p>` odolné proti XSS a s konci řádků převedenými na `<br>`.",
+       "xp": 20,
+       "hint": "Nejdřív `htmlspecialchars`, až potom `nl2br` (přidá `<br />`), jinak bys ošetřil i vlastní značky.",
+       "starter": "function komentar(string $jmeno, string $text): string\n{\n    return \"<p><b>$jmeno</b>: $text</p>\";\n}\necho komentar(\"<i>Eva</i>\", \"Ahoj\\n<script>x</script>\");",
+       "modelSolution": "function komentar(string $jmeno, string $text): string\n{\n    return \"<p><b>\" . htmlspecialchars($jmeno) . \"</b>: \" . nl2br(htmlspecialchars($text)) . \"</p>\";\n}\necho komentar(\"<i>Eva</i>\", \"Ahoj\\n<script>x</script>\");",
+       "expectedOutput": "<p><b>&lt;i&gt;Eva&lt;/i&gt;</b>: Ahoj<br />\n&lt;script&gt;x&lt;/script&gt;</p>"
+      },
+      {
+       "id": "php-lesson-14-ex-02",
+       "title": "Cizí faktura",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Funkce `faktura` vrátí jakoukoli fakturu. Uprav ji tak, aby cizí nebo neexistující fakturu hlásila stejně: `404 Nenalezeno`.",
+       "xp": 20,
+       "hint": "Porovnej `uzivatel` u faktury s přihlášeným.",
+       "starter": "$faktury = [5 => [\"uzivatel\" => 1, \"kc\" => 990], 6 => [\"uzivatel\" => 2, \"kc\" => 50]];\n\nfunction faktura(array $faktury, int $id, int $prihlaseny): string\n{\n    return \"Faktura $id: {$faktury[$id]['kc']} Kč\";\n}\necho faktura($faktury, 5, 1), \"\\n\", faktura($faktury, 6, 1), \"\\n\", faktura($faktury, 99, 1);",
+       "modelSolution": "$faktury = [5 => [\"uzivatel\" => 1, \"kc\" => 990], 6 => [\"uzivatel\" => 2, \"kc\" => 50]];\n\nfunction faktura(array $faktury, int $id, int $prihlaseny): string\n{\n    $f = $faktury[$id] ?? null;\n    if ($f === null || $f[\"uzivatel\"] !== $prihlaseny) {\n        return \"404 Nenalezeno\";\n    }\n    return \"Faktura $id: {$f['kc']} Kč\";\n}\necho faktura($faktury, 5, 1), \"\\n\", faktura($faktury, 6, 1), \"\\n\", faktura($faktury, 99, 1);",
+       "expectedOutput": "Faktura 5: 990 Kč\n404 Nenalezeno\n404 Nenalezeno"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-14-q-1",
+       "question": "Čím se bráníš proti XSS?",
+       "options": [
+        "Připraveným dotazem",
+        "Silným heslem",
+        "`htmlspecialchars` při výpisu"
+       ],
+       "explanation": "Připravené dotazy chrání databázi.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-14-q-2",
+       "question": "Jak funguje útok CSRF?",
+       "options": [
+        "Někdo odposlouchává síť",
+        "Cizí stránka odešle požadavek s tvou cookie",
+        "Útočník uhodne heslo"
+       ],
+       "explanation": "Brání mu token ve formuláři a cookie se `SameSite`.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-14-q-3",
+       "question": "Jak poznáš, že nahraný soubor je opravdu obrázek?",
+       "options": [
+        "Podle velikosti",
+        "Podle přípony",
+        "Podle obsahu souboru"
+       ],
+       "explanation": "Příponu i ohlášený typ jde snadno podvrhnout.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 14
+    },
+    {
+     "id": "php-lesson-15",
+     "slug": "php-15-error-handling",
+     "title": "Error handling",
+     "description": "Exceptions, logging, custom errors",
+     "xp": 30,
+     "content": [
+      {
+       "type": "code",
+       "language": "php",
+       "code": "function vydel(int $a, int $b): float\n{\n    if ($b === 0) {\n        throw new InvalidArgumentException(\"Nulou nejde dělit\");\n    }\n    return $a / $b;\n}\n\ntry {\n    echo vydel(10, 4), \"\\n\";\n    echo vydel(1, 0), \"\\n\";\n    echo \"sem se nedostane\";\n} catch (InvalidArgumentException $e) {\n    echo \"Chyba: \", $e->getMessage(), \"\\n\";\n} finally {\n    echo \"hotovo\";\n}",
+       "output": "2.5\nChyba: Nulou nejde dělit\nhotovo"
+      },
+      {
+       "type": "paragraph",
+       "text": "`finally` proběhne vždy. Zachytávej **konkrétní** typ výjimky, kterou umíš vyřešit. Ostatní nech projít."
+      },
+      {
+       "type": "paragraph",
+       "text": "PHP má dvě rodiny: `Exception` (problém, se kterým se počítá) a `Error` (chyba v kódu, například `TypeError`). Obě zachytí `Throwable`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vlastní výjimka"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "class NedostatekNaUctu extends RuntimeException\n{\n    public function __construct(public readonly int $chybi)\n    {\n        parent::__construct(\"Chybí $chybi Kč\");\n    }\n}\n\nfunction zaplat(int $zustatek, int $cena): int\n{\n    if ($cena > $zustatek) {\n        throw new NedostatekNaUctu($cena - $zustatek);\n    }\n    return $zustatek - $cena;\n}\ntry {\n    zaplat(100, 250);\n} catch (NedostatekNaUctu $e) {\n    echo $e->getMessage(), \" / \", $e->chybi;\n}",
+       "output": "Chybí 150 Kč / 150"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Záchrana na konci"
+      },
+      {
+       "type": "paragraph",
+       "text": "Nezachycená výjimka ukončí skript. V `index.php` proto nastav poslední záchranu:"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "set_exception_handler(function (Throwable $e): void {\n    error_log($e);           // podrobnosti pro tebe\n    http_response_code(500);\n    echo \"Něco se pokazilo, zkus to později.\"; // pro návštěvníka\n});\nini_set(\"error_log\", \"/dev/null\");\n\nthrow new LogicException(\"Spojení s databází db1:3306 selhalo\");",
+       "output": "Něco se pokazilo, zkus to později."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Vývoj a produkce"
+      },
+      {
+       "type": "code",
+       "language": "ini",
+       "code": "; php.ini na serveru\ndisplay_errors = Off\nlog_errors = On\nerror_log = /var/log/php.log"
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Prázdný `catch {}` je past. Chyba zmizí beze stopy a budeš ji hledat hodiny. Aspoň ji zapiš do logu."
+      },
+      {
+       "type": "paragraph",
+       "text": "Na záznamy se běžně používá knihovna **Monolog**, která rozlišuje úrovně (info, warning, error)."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-15-ex-01",
+       "title": "Načti nastavení",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `nacti(string $soubor): array`. Chybějící soubor: `RuntimeException(\"Soubor nenalezen\")`. Neplatný JSON: `RuntimeException(\"Neplatné nastavení\")`, původní výjimka jako předchůdce.",
+       "xp": 15,
+       "hint": "`throw new RuntimeException(\"…\", previous: $e);`",
+       "starter": "function nacti(string $soubor): array\n{\n    return json_decode(file_get_contents($soubor), true);\n}\nfile_put_contents(\"ok.json\", '{\"port\":80}');\nfile_put_contents(\"spatne.json\", '{port');\nforeach ([\"ok.json\", \"spatne.json\", \"neni.json\"] as $s) {\n    try {\n        echo json_encode(nacti($s)), \"\\n\";\n    } catch (RuntimeException $e) {\n        echo $e->getMessage(), $e->getPrevious() ? \" (\" . $e->getPrevious()::class . \")\" : \"\", \"\\n\";\n    }\n}",
+       "modelSolution": "function nacti(string $soubor): array\n{\n    if (!is_file($soubor)) {\n        throw new RuntimeException(\"Soubor nenalezen\");\n    }\n    try {\n        return json_decode(file_get_contents($soubor), true, flags: JSON_THROW_ON_ERROR);\n    } catch (JsonException $e) {\n        throw new RuntimeException(\"Neplatné nastavení\", previous: $e);\n    }\n}\nfile_put_contents(\"ok.json\", '{\"port\":80}');\nfile_put_contents(\"spatne.json\", '{port');\nforeach ([\"ok.json\", \"spatne.json\", \"neni.json\"] as $s) {\n    try {\n        echo json_encode(nacti($s)), \"\\n\";\n    } catch (RuntimeException $e) {\n        echo $e->getMessage(), $e->getPrevious() ? \" (\" . $e->getPrevious()::class . \")\" : \"\", \"\\n\";\n    }\n}",
+       "expectedOutput": "{\"port\":80}\nNeplatné nastavení (JsonException)\nSoubor nenalezen"
+      },
+      {
+       "id": "php-lesson-15-ex-02",
+       "title": "Opakované pokusy",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `opakuj(int $pokusu, callable $akce)`, která akci zkusí nejvýš `$pokusu`krát. Vrátí výsledek prvního úspěchu, po posledním neúspěchu výjimku pustí dál.",
+       "xp": 15,
+       "hint": "Ve smyčce `try { return $akce(); } catch (Exception $e) { if ($i === $pokusu) throw $e; }`",
+       "starter": "function opakuj(int $pokusu, callable $akce): mixed\n{\n    return $akce();\n}\n$n = 0;\ntry {\n    echo opakuj(3, function () use (&$n) {\n        $n++;\n        return $n < 3 ? throw new RuntimeException(\"výpadek\") : \"úspěch na $n. pokus\";\n    }), \"\\n\";\n    opakuj(2, fn() => throw new RuntimeException(\"trvalý výpadek\"));\n} catch (RuntimeException $e) {\n    echo $e->getMessage();\n}",
+       "modelSolution": "function opakuj(int $pokusu, callable $akce): mixed\n{\n    for ($i = 1; $i <= $pokusu; $i++) {\n        try {\n            return $akce();\n        } catch (Exception $e) {\n            if ($i === $pokusu) {\n                throw $e;\n            }\n        }\n    }\n    return null;\n}\n$n = 0;\ntry {\n    echo opakuj(3, function () use (&$n) {\n        $n++;\n        return $n < 3 ? throw new RuntimeException(\"výpadek\") : \"úspěch na $n. pokus\";\n    }), \"\\n\";\n    opakuj(2, fn() => throw new RuntimeException(\"trvalý výpadek\"));\n} catch (RuntimeException $e) {\n    echo $e->getMessage();\n}",
+       "expectedOutput": "úspěch na 3. pokus\ntrvalý výpadek"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-15-q-1",
+       "question": "Kdy proběhne blok `finally`?",
+       "options": [
+        "Jen po chybě",
+        "Jen bez chyby",
+        "Vždy"
+       ],
+       "explanation": "Hodí se na úklid, například zavření souboru.",
+       "correctIndex": 2
+      },
+      {
+       "id": "php-lesson-15-q-2",
+       "question": "Co zachytí `catch (Throwable $e)`?",
+       "options": [
+        "Výjimky i chyby v kódu",
+        "Jen výjimky",
+        "Jen varování"
+       ],
+       "explanation": "`Exception` nezahrnuje například `TypeError`.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-15-q-3",
+       "question": "Co má návštěvník vidět při chybě serveru?",
+       "options": [
+        "Celý výpis chyby",
+        "Prázdnou stránku",
+        "Obecnou omluvu, podrobnosti patří do logu"
+       ],
+       "explanation": "Výpis může prozradit cesty, dotazy i hesla.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 13
+    }
+   ]
+  },
+  {
+   "id": "php-ch5",
+   "slug": "php-kapitola-5",
+   "title": "Závěrečný projekt",
+   "lessons": [
+    {
+     "id": "php-lesson-16",
+     "slug": "php-16-malý-projekt",
+     "title": "Malý projekt",
+     "description": "Blogový CMS",
+     "xp": 100,
+     "content": [
+      {
+       "type": "paragraph",
+       "text": "Postavíš jádro blogového systému: články v databázi, veřejný výpis a správu pro přihlášené."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Složky"
+      },
+      {
+       "type": "code",
+       "language": "text",
+       "code": "blog/\n├── public/index.php      jediný vstup, router\n├── src/\n│   ├── ClanekModel.php\n│   ├── ClanekController.php\n│   └── Router.php\n├── sablony/              seznam.php, detail.php, formular.php\n└── composer.json"
+      },
+      {
+       "type": "paragraph",
+       "text": "Server ukazuje jen do `public/`. K ostatním souborům se z internetu nikdo nedostane."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Tabulka"
+      },
+      {
+       "type": "code",
+       "language": "sql",
+       "code": "CREATE TABLE clanky (\n  id INTEGER PRIMARY KEY,\n  nadpis TEXT NOT NULL,\n  slug TEXT NOT NULL UNIQUE,\n  obsah TEXT NOT NULL,\n  vydano TEXT\n);"
+      },
+      {
+       "type": "paragraph",
+       "text": "`slug` je název v adrese: `/clanky/muj-prvni-clanek`. `vydano` je u rozepsaného článku `NULL`."
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Slug z nadpisu"
+      },
+      {
+       "type": "code",
+       "language": "php",
+       "code": "function slug(string $text): string\n{\n    $mapa = [\"á\" => \"a\", \"č\" => \"c\", \"ď\" => \"d\", \"é\" => \"e\", \"ě\" => \"e\", \"í\" => \"i\", \"ň\" => \"n\", \"ó\" => \"o\",\n        \"ř\" => \"r\", \"š\" => \"s\", \"ť\" => \"t\", \"ú\" => \"u\", \"ů\" => \"u\", \"ý\" => \"y\", \"ž\" => \"z\"];\n    $text = strtr(mb_strtolower($text), $mapa);\n    return trim(preg_replace(\"/[^a-z0-9]+/\", \"-\", $text), \"-\");\n}\necho slug(\"Můj první článek: Žluťoučký kůň!\");",
+       "output": "muj-prvni-clanek-zlutoucky-kun"
+      },
+      {
+       "type": "heading",
+       "level": 2,
+       "text": "Postup"
+      },
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        "Model s metodami `uloz`, `vydane`, `najdi`.",
+        "Router a veřejný výpis.",
+        "Přihlášení přes session a middleware pro správu.",
+        "Formulář s CSRF tokenem a kontrolou dat.",
+        "Mazání jen metodou POST."
+       ]
+      },
+      {
+       "type": "callout",
+       "variant": "warning",
+       "text": "Každý výpis v šabloně projde `htmlspecialchars`, každý dotaz `prepare`."
+      },
+      {
+       "type": "paragraph",
+       "text": "Až bude hotovo: stránkování, štítky, nahrávání obrázků. Pak si totéž zkus v Laravelu a uvidíš, co ti framework ušetří."
+      }
+     ],
+     "exercises": [
+      {
+       "id": "php-lesson-16-ex-01",
+       "title": "1. Model článků",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Doplň `ClanekModel`. `uloz(nadpis, obsah, vydat)` uloží článek a vrátí slug, `vydane()` vrátí nadpisy vydaných od nejnovějšího id, `najdi(slug)` článek nebo `null`.",
+       "xp": 50,
+       "hint": "`fetch()` při neúspěchu vrací `false`, převeď ho: `?: null`.",
+       "starter": "function slug(string $t): string\n{\n    return trim(preg_replace(\"/[^a-z0-9]+/\", \"-\", strtolower($t)), \"-\");\n}\n\nclass ClanekModel\n{\n    public function __construct(private PDO $pdo)\n    {\n        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);\n        $pdo->exec(\"CREATE TABLE clanky (id INTEGER PRIMARY KEY, nadpis TEXT, slug TEXT UNIQUE, obsah TEXT, vydano TEXT)\");\n    }\n}\n$m = new ClanekModel(new PDO(\"sqlite::memory:\"));\necho $m->uloz(\"Prvni clanek\", \"A\", true), \"\\n\";\n$m->uloz(\"Koncept\", \"B\", false);\n$m->uloz(\"Dalsi clanek\", \"C\", true);\necho implode(\", \", $m->vydane()), \"\\n\";\necho $m->najdi(\"koncept\")[\"obsah\"], \" \";\nvar_dump($m->najdi(\"nic\"));",
+       "modelSolution": "function slug(string $t): string\n{\n    return trim(preg_replace(\"/[^a-z0-9]+/\", \"-\", strtolower($t)), \"-\");\n}\n\nclass ClanekModel\n{\n    public function __construct(private PDO $pdo)\n    {\n        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);\n        $pdo->exec(\"CREATE TABLE clanky (id INTEGER PRIMARY KEY, nadpis TEXT, slug TEXT UNIQUE, obsah TEXT, vydano TEXT)\");\n    }\n\n    public function uloz(string $nadpis, string $obsah, bool $vydat): string\n    {\n        $slug = slug($nadpis);\n        $this->pdo->prepare(\"INSERT INTO clanky (nadpis, slug, obsah, vydano) VALUES (?, ?, ?, ?)\")\n            ->execute([$nadpis, $slug, $obsah, $vydat ? date(\"c\") : null]);\n        return $slug;\n    }\n\n    public function vydane(): array\n    {\n        return $this->pdo->query(\"SELECT nadpis FROM clanky WHERE vydano IS NOT NULL ORDER BY id DESC\")\n            ->fetchAll(PDO::FETCH_COLUMN);\n    }\n\n    public function najdi(string $slug): ?array\n    {\n        $d = $this->pdo->prepare(\"SELECT * FROM clanky WHERE slug = ?\");\n        $d->execute([$slug]);\n        return $d->fetch() ?: null;\n    }\n}\n$m = new ClanekModel(new PDO(\"sqlite::memory:\"));\necho $m->uloz(\"Prvni clanek\", \"A\", true), \"\\n\";\n$m->uloz(\"Koncept\", \"B\", false);\n$m->uloz(\"Dalsi clanek\", \"C\", true);\necho implode(\", \", $m->vydane()), \"\\n\";\necho $m->najdi(\"koncept\")[\"obsah\"], \" \";\nvar_dump($m->najdi(\"nic\"));",
+       "expectedOutput": "prvni-clanek\nDalsi clanek, Prvni clanek\nB NULL"
+      },
+      {
+       "id": "php-lesson-16-ex-02",
+       "title": "2. Zpracování formuláře",
+       "type": "code",
+       "language": "php",
+       "run": "local",
+       "task": "Napiš funkci `zpracuj(array $session, array $post): array`, která vrátí `[kód, zpráva]`: nepřihlášený (`uzivatel_id` chybí) `[401, \"Přihlas se\"]`, špatný token `[403, \"Neplatný token\"]`, prázdný nadpis `[422, \"Chybí nadpis\"]`, jinak `[303, \"/clanky\"]`.",
+       "xp": 50,
+       "hint": "Token porovnej přes `hash_equals($session[\"csrf\"], $post[\"csrf\"] ?? \"\")`.",
+       "starter": "function zpracuj(array $session, array $post): array\n{\n    return [303, \"/clanky\"];\n}\n$s = [\"uzivatel_id\" => 1, \"csrf\" => \"abc\"];\nforeach ([[[], []], [$s, [\"csrf\" => \"x\"]], [$s, [\"csrf\" => \"abc\", \"nadpis\" => \" \"]], [$s, [\"csrf\" => \"abc\", \"nadpis\" => \"Ahoj\"]]] as [$ses, $post]) {\n    echo implode(\" \", zpracuj($ses, $post)), \"\\n\";\n}",
+       "modelSolution": "function zpracuj(array $session, array $post): array\n{\n    if (!isset($session[\"uzivatel_id\"])) {\n        return [401, \"Přihlas se\"];\n    }\n    if (!hash_equals($session[\"csrf\"], $post[\"csrf\"] ?? \"\")) {\n        return [403, \"Neplatný token\"];\n    }\n    if (trim($post[\"nadpis\"] ?? \"\") === \"\") {\n        return [422, \"Chybí nadpis\"];\n    }\n    return [303, \"/clanky\"];\n}\n$s = [\"uzivatel_id\" => 1, \"csrf\" => \"abc\"];\nforeach ([[[], []], [$s, [\"csrf\" => \"x\"]], [$s, [\"csrf\" => \"abc\", \"nadpis\" => \" \"]], [$s, [\"csrf\" => \"abc\", \"nadpis\" => \"Ahoj\"]]] as [$ses, $post]) {\n    echo implode(\" \", zpracuj($ses, $post)), \"\\n\";\n}",
+       "expectedOutput": "401 Přihlas se\n403 Neplatný token\n422 Chybí nadpis\n303 /clanky"
+      }
+     ],
+     "quiz": [
+      {
+       "id": "php-lesson-16-q-1",
+       "question": "Proč server ukazuje jen do složky `public/`?",
+       "options": [
+        "PHP jinde neběží",
+        "Ostatní soubory pak z internetu nejdou otevřít",
+        "Kvůli rychlosti"
+       ],
+       "explanation": "Mimo ni jsou nastavení, šablony i databáze.",
+       "correctIndex": 1
+      },
+      {
+       "id": "php-lesson-16-q-2",
+       "question": "Proč nemazat článek odkazem přes GET?",
+       "options": [
+        "Odkaz může otevřít robot nebo předběžné načítání",
+        "GET neumí parametry",
+        "Je to pomalé"
+       ],
+       "explanation": "Změny patří pod POST a s CSRF tokenem.",
+       "correctIndex": 0
+      },
+      {
+       "id": "php-lesson-16-q-3",
+       "question": "K čemu je slug?",
+       "options": [
+        "K šifrování",
+        "K řazení",
+        "K čitelné adrese článku"
+       ],
+       "explanation": "Musí být jedinečný, hlídá to databáze.",
+       "correctIndex": 2
+      }
+     ],
+     "estimatedMinutes": 60
+    }
+   ]
+  }
+ ]
 }
