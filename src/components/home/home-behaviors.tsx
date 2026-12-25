@@ -11,7 +11,7 @@ import { sendContact } from "@/lib/contact-client";
 // ručně v onReady a při události `vevit:localechange`.
 const LEGACY_SCRIPTS = [
   "/assets/vendor/lucide/lucide.min.js",
-  "/home/assets/js/ui.js?v=20261203a",
+  "/home/assets/js/ui.js?v=20261225a",
 ] as const;
 // app-switcher.js, localization.js a session.js jsou ES moduly (mají top-level
 // export) — legacy je načítal s type="module". next/script vkládá klasický

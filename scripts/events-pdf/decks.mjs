@@ -22,11 +22,11 @@ export const TRANSPARENCY = {
   cards: [
     { t: "Model spolupráce", d: ["A – agentura jako hlavní organizátor.", "B – koordinace, dodavatele sjednává klient přímo.", "C – kombinace obou modelů dle zakázky."] },
     { t: "Odměna a rozpočet", d: ["Pevná částka za zakázku, oddělená od dodavatelských nákladů. Rozpočet uvádí, co je závazné a co odhad."] },
-    { t: "Záloha a platby", d: ["Standardní záloha 30 % z odměny agentury včetně DPH. Další platební podmínky se sjednávají v objednávce."] },
+    { t: "Záloha a platby", d: ["Standardní záloha 30 % z odměny agentury. Další platební podmínky se sjednávají v objednávce."] },
     { t: "Storno podmínky", d: ["10 % / 25 % / 60 % / 80 % z celkové sjednané ceny akce podle doby zbývající do konání."] },
   ],
   note: "V objednávce vždy vidíte, kdo službu objednává, kdo platí, komu dodavatel fakturuje a kdo za plnění odpovídá.",
-  legal: "Konečné podmínky upravuje smlouva a obchodní podmínky VeVit Events. Ceny uvádíme včetně DPH.",
+  legal: "Konečné podmínky upravuje smlouva a obchodní podmínky VeVit Events. Ceny jsou konečné, nejsme plátci DPH.",
 };
 
 export const CONTACT = {
@@ -34,7 +34,7 @@ export const CONTACT = {
   ico: "30320941", // IČO shodné s src/lib/operator.ts
   web: "vevit.cz/events",
   area: "Praha a okolí, ČR",
-  legal: "Provozovatel: Vít Vedral, IČO 30320941, Slepá 64, 250 63 Čakovičky, fyzická osoba zapsaná v živnostenském rejstříku, plátce DPH · Rozsah spolupráce vždy potvrdíme individuální nabídkou a objednávkou. Obchodní podmínky: vevit.cz/events/podminky",
+  legal: "Provozovatel: Vít Vedral, IČO 30320941, Slepá 64, 250 63 Čakovičky, fyzická osoba zapsaná v živnostenském rejstříku, neplátce DPH · Rozsah spolupráce vždy potvrdíme individuální nabídkou a objednávkou. Obchodní podmínky: vevit.cz/events/podminky",
 };
 
 export const DECKS = [

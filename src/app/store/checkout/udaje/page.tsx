@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } fro
 import type { PostalAddress } from "@/lib/checkout/company";
 import { formatNationalNumber, joinPhone, splitPhone, validateDetails, type FieldErrors } from "@/lib/checkout/details-validation";
 import { PAYMENT_LABELS } from "@/lib/checkout/payment-labels";
+import { OPERATOR } from "@/lib/operator";
 import { useCart } from "@/components/store/use-cart";
 import { CheckoutSteps } from "@/components/store/checkout/checkout-steps";
 import { CheckoutSummary } from "@/components/store/checkout/checkout-summary";
@@ -273,7 +274,7 @@ export default function DetailsPage() {
           shippingMethod={delivery?.method ?? null}
           deliveryLabel={deliveryLabel}
           paymentLabel={draft.paymentMethod ? PAYMENT_LABELS[draft.paymentMethod] : null}
-          showVat={companyOn}
+          showVat={OPERATOR.vatPayer && companyOn}
         >
           <label className={`store-check ${errors.terms ? "bad" : ""}`} data-error={errors.terms ? "true" : undefined}>
             <input type="checkbox" checked={draft.consents.terms} onChange={(event) => patch({ consents: { ...draft.consents, terms: event.target.checked } })} />

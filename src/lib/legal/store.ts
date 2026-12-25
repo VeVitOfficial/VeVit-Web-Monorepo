@@ -36,7 +36,7 @@ export const STORE_TERMS: LegalDoc = {
       h: "3. Zboží, ceny a slevy",
       list: [
         "Prezentace zboží v obchodě je informativní; nejde o závazný návrh na uzavření smlouvy. Obrázky mohou být ilustrační.",
-        "Ceny jsou konečné, včetně DPH a všech daní a poplatků. Náklady na dodání jsou uvedeny v pokladně před odesláním objednávky.",
+        `Ceny jsou konečné, včetně všech daní a poplatků${OPERATOR.vatPayer ? " (i DPH)" : "; nejsme plátci DPH"}. Náklady na dodání jsou uvedeny v pokladně před odesláním objednávky.`,
         "U zboží ve slevě uvádíme jako předchozí cenu **nejnižší cenu, za kterou jsme zboží nabízeli v posledních 30 dnech před slevou**.",
         "Zjevnou chybu v ceně (např. technickou chybu, kvůli které je cena zcela neobvyklá) nejsme povinni respektovat; pokud již byla objednávka zaplacena, kupujícímu bez odkladu vrátíme zaplacenou částku.",
       ],
@@ -56,7 +56,7 @@ export const STORE_TERMS: LegalDoc = {
       h: "5. Platba",
       p: [
         "Platit můžete platební kartou (Visa, Mastercard, Maestro, American Express), Apple Pay, Google Pay nebo PayPal. Platbu zpracovává Stripe Payments Europe Ltd.; údaje karty se zadávají přímo do platební brány a my je nevidíme.",
-        "Daňový doklad (fakturu) zasíláme e-mailem po zaplacení. U nákupu na firmu obsahuje IČO a DIČ zadané v pokladně.",
+        "Fakturu zasíláme e-mailem po zaplacení. U nákupu na firmu obsahuje IČO a DIČ zadané v pokladně.",
       ],
     },
     {

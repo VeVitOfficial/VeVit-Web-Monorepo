@@ -53,7 +53,7 @@ export default async function StorePage() {
           <div className="sf-hero__copy">
             <p className="sf-eyebrow">Pro domácnosti, firmy i školy</p>
             <h1 id="hero-title">Elektronika a vybavení do kanceláře za férové ceny</h1>
-            <p>Ověřené značky, dodávka z EU skladů a česká faktura s DPH. Nakupujte jako jednotlivec nebo na firmu.</p>
+            <p>Ověřené značky, dodávka z EU skladů a česká faktura. Nakupujte jako jednotlivec nebo na firmu.</p>
             <form className="sf-hero__search" method="get" action="/store/catalog" role="search">
               <label htmlFor="hero-search" className="sr-only">Hledat produkty</label>
               <Icon name="search" />
@@ -136,7 +136,7 @@ export default async function StorePage() {
         <div>
           <p className="sf-eyebrow">Firmy a školy</p>
           <h2 id="b2b-title">Nakupujete na IČO?</h2>
-          <p>V pokladně vyplníte IČO a údaje doplníme z ARES. Fakturu s DPH dostanete e-mailem hned po zaplacení.</p>
+          <p>V pokladně vyplníte IČO a údaje doplníme z ARES. Fakturu dostanete e-mailem hned po zaplacení.</p>
         </div>
         <div className="sf-b2b__actions">
           <Link className="sf-btn sf-btn--buy" href="/store/catalog">Začít nakupovat</Link>

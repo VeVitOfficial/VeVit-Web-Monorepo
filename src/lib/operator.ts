@@ -9,7 +9,7 @@ export const OPERATOR = {
   ico: "30320941",
   address: "Slepá 64, 250 63 Čakovičky",
   register: "Fyzická osoba zapsaná v živnostenském rejstříku",
-  vatPayer: true,
+  vatPayer: false,
   email: "info@vevit.cz",
 } as const;
 

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cartSubtotal, saveCart, type CartItem } from "@/lib/cart";
 import { FREE_SHIPPING_THRESHOLD_MINOR, SHIPPING_PRICES_MINOR, shippingMinor } from "@/lib/checkout/shipping";
+import { OPERATOR } from "@/lib/operator";
 import { money } from "@/lib/store-format";
 import { useCart } from "@/components/store/use-cart";
 import { useFreeShipping } from "@/components/store/use-free-shipping";
@@ -94,13 +95,13 @@ export default function CartPage() {
               <div><dt>Zboží ({count} ks)</dt><dd>{money.format(subtotal)}</dd></div>
               {savings > 0 ? <div className="is-saving"><dt>Ušetříte</dt><dd>−{money.format(savings)}</dd></div> : null}
               <div><dt>Doprava</dt><dd>{shippingLabel}</dd></div>
-              <div className="sf-summary__total"><dt>{hasPhysical && cheapest > 0 ? "Celkem od" : "Celkem"} <small>vč. DPH</small></dt><dd>{money.format(subtotal + (hasPhysical ? cheapest / 100 : 0))}</dd></div>
+              <div className="sf-summary__total"><dt>{hasPhysical && cheapest > 0 ? "Celkem od" : "Celkem"}{OPERATOR.vatPayer ? <small> vč. DPH</small> : null}</dt><dd>{money.format(subtotal + (hasPhysical ? cheapest / 100 : 0))}</dd></div>
             </dl>
             {hasPhysical && cheapest > 0 ? <p className="sf-muted sf-summary__note">Způsob dopravy vyberete v dalším kroku.</p> : null}
             <Link className="sf-btn sf-btn--buy sf-btn--lg sf-btn--block" href="/store/checkout">Pokračovat k dopravě <span aria-hidden="true">→</span></Link>
             <ul className="sf-summary__trust">
               <li><Icon name="lock" /> Bezpečná platba</li>
-              <li><Icon name="currency_exchange" /> Faktura s DPH</li>
+              <li><Icon name="currency_exchange" /> Česká faktura</li>
               <li><Icon name="replay" /> 14 dní na vrácení</li>
             </ul>
           </aside>

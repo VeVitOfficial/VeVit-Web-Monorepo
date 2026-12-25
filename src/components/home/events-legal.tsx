@@ -25,8 +25,8 @@ export const EVENTS_TERMS: EventsLegalDoc = {
       "V objednávce je vždy uvedeno, kdo službu objednává, kdo platí, komu dodavatel fakturuje a kdo za plnění odpovídá. Za plnění dodavatelů sjednaných klientem přímo agentura neodpovídá; odpovídá za vlastní koordinaci.",
     ] },
     { h: "4. Cena a platební podmínky", p: [
-      `Cena se skládá z odměny agentury (pevná částka za zakázku) a nákladů na dodavatele. Rozpočet uvádí, co je závazné a co odhad. Ceny uvádíme ${OPERATOR.vatPayer ? "včetně DPH" : "bez DPH, nejsme plátci DPH"}.`,
-      "Standardní záloha je 30 % z odměny agentury včetně DPH, splatná dle objednávky. Další platební podmínky jsou v objednávce. Faktura je splatná v termínu na ní uvedeném.",
+      `Cena se skládá z odměny agentury (pevná částka za zakázku) a nákladů na dodavatele. Rozpočet uvádí, co je závazné a co odhad. Ceny ${OPERATOR.vatPayer ? "uvádíme včetně DPH" : "jsou konečné, nejsme plátci DPH"}.`,
+      "Standardní záloha je 30 % z odměny agentury, splatná dle objednávky. Další platební podmínky jsou v objednávce. Faktura je splatná v termínu na ní uvedeném.",
     ] },
     { h: "5. Storno a změna termínu", p: [
       "Klient může akci zrušit. Agentuře v tom případě náleží odstupné ve výši 10 %, 25 %, 60 % nebo 80 % z celkové sjednané ceny akce podle doby zbývající do konání; konkrétní lhůty pro každé pásmo jsou uvedeny v objednávce.",

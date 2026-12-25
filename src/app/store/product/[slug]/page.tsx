@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getProduct, getProductDetails, getProducts, getVariantSiblings, productImages, type ProductSpecGroup, type StoreProduct } from "@/lib/store-data";
 import { availability, discountPercent, money, priceWithoutVat } from "@/lib/store-format";
 import { FREE_SHIPPING_THRESHOLD_MINOR } from "@/lib/checkout/shipping";
+import { OPERATOR } from "@/lib/operator";
 import { AddToCart } from "@/components/store/add-to-cart";
 import { ProductCard } from "@/components/store/product-card";
 import { ProductGallery } from "@/components/store/product-gallery";
@@ -37,7 +38,7 @@ function buildSpecs(product: StoreProduct, details: Awaited<ReturnType<typeof ge
       product.type === "physical" && details.weight_grams
         ? { name: "Hmotnost balení", value: details.weight_grams >= 1000 ? `${(details.weight_grams / 1000).toLocaleString("cs-CZ")} kg` : `${details.weight_grams} g` }
         : null,
-      { name: "Sazba DPH", value: `${details.vat_rate.toLocaleString("cs-CZ")} %` }
+      OPERATOR.vatPayer ? { name: "Sazba DPH", value: `${details.vat_rate.toLocaleString("cs-CZ")} %` } : null
     ].filter((row): row is { name: string; value: string } => row !== null)
   };
   return [...details.specs, basic];
@@ -113,7 +114,7 @@ export default async function ProductPage({ params }: Props) {
 
           <ul className="sf-pdp__highlights">
             <li><Icon name="local_shipping" /> Doprava zdarma nad {money.format(freeShipping)}</li>
-            <li><Icon name="currency_exchange" /> Česká faktura s DPH pro firmy i školy</li>
+            <li><Icon name="currency_exchange" /> Česká faktura pro firmy i školy</li>
             <li><Icon name="replay" /> 14 dní na vrácení bez udání důvodu</li>
           </ul>
         </section>
@@ -129,7 +130,7 @@ export default async function ProductPage({ params }: Props) {
               </>
             )}
             <p className={`sf-buybox__now${product.sale_price !== null ? " is-sale" : ""}`}>{money.format(currentPrice)}</p>
-            <p className="sf-buybox__vat">{money.format(priceWithoutVat(currentPrice, details.vat_rate))} bez DPH</p>
+            {OPERATOR.vatPayer ? <p className="sf-buybox__vat">{money.format(priceWithoutVat(currentPrice, details.vat_rate))} bez DPH</p> : null}
           </div>
           <div className={`sf-buybox__stock sf-stock sf-stock--${stock.tone}`}>
             <strong>{stock.label}</strong>
