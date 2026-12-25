@@ -73,17 +73,12 @@ export function EduLessonPage({ locale, id }: { locale: string; id: string }) {
   // Breadcrumbs.
   useEffect(() => {
     if (ctx && ctx !== "loading" && ctx !== "error") {
-      const isProgramming = ctx.course.category === "programovani";
-      setBreadcrumbs([
-        { label: "Dashboard", href: eduPath(lang, "dashboard/") },
-        ...(isProgramming ? [{ label: t("nav.programming"), href: eduPath(lang, "programovani/") }] : []),
-        { label: ctx.course.title, href: eduPath(lang, `kurzy/${ctx.course.slug}/`) },
-        { label: ctx.chapter.title },
-      ]);
+      // Lekce má vlastní drobečky pod hlavičkou, do hlavičky se vedle menu nevejdou.
+      setBreadcrumbs([]);
     } else {
       setBreadcrumbs([{ label: "Dashboard", href: eduPath(lang, "dashboard/") }, { label: "Lekce" }]);
     }
-  }, [ctx, lang, t, setBreadcrumbs]);
+  }, [ctx, lang, setBreadcrumbs]);
 
   void tick;
 
