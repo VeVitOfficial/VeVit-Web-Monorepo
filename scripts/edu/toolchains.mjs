@@ -34,7 +34,8 @@ const FILE = { php: "p.php", rust: "p.rs", kotlin: "p.kt", java: "Ukazka.java", 
 const HOST = {
   php: "php p.php", ruby: "ruby p.rb", python: "python3 p.py", javascript: "node p.mjs", typescript: "node p.ts",
   rust: "rustc --edition 2024 -A warnings -o p p.rs && ./p", go: "go run main.go", java: "java Ukazka.java",
-  cpp: "g++ -std=c++20 -Wall -Wextra -o p p.cpp && ./p", kotlin: "kotlinc p.kt -nowarn -include-runtime -d p.jar 2>&1 && java -jar p.jar",
+  cpp: "g++ -std=c++20 -Wall -Wextra -o p p.cpp && ./p", // kotlinx-coroutines je součástí instalace překladače
+  kotlin: `unset JAVA_TOOL_OPTIONS; J=$(dirname $(readlink -f $(command -v kotlinc)))/../lib/kotlinx-coroutines-core-jvm.jar; kotlinc p.kt -nowarn -cp $J -include-runtime -d p.jar 2>&1 && java -cp p.jar:$J PKt`,
 };
 // Překladač C# přímo: `dotnet run` potřebuje síť a trvá desítky sekund.
 const CSC = `D=$(dirname $(readlink -f $(command -v dotnet))); R=$(ls -d $D/packs/Microsoft.NETCore.App.Ref/*/ref/net* $D/packs/Microsoft.AspNetCore.App.Ref/*/ref/net*)
@@ -45,7 +46,7 @@ for d in $R; do for f in $d/*.dll; do echo "-r:$f"; done; done > r.rsp
 dotnet $D/sdk/*/Roslyn/bincore/csc.dll -nologo -nullable:enable -langversion:latest -warn:0 -out:p.dll @r.rsp p.cs g.cs && dotnet p.dll`;
 const DOCKER = {
   bash: ["swift:6.2", "bash p.sh"],
-  swift: ["swift:6.2", "swiftc -swift-version 5 -suppress-warnings p.swift -o p && ./p"],
+  swift: ["swift:6.2", "swiftc -swift-version 5 -suppress-warnings p.swift -lm -o p && ./p"],
   csharp: ["mcr.microsoft.com/dotnet/sdk:10.0", CSC],
 };
 const LIMIT = { kotlin: 4, csharp: 4, swift: 4, rust: 8, java: 6, cpp: 8 };
