@@ -45,7 +45,8 @@ export async function POST(request: Request): Promise<Response> {
     const signature = request.headers.get("stripe-signature") ?? "";
     let event: Stripe.Event;
     try {
-      event = Stripe.webhooks.constructEvent(body, signature, config.webhookSecret);
+      // Async varianta: synchronní ve Workeru (Web Crypto) vždy selže.
+      event = await Stripe.webhooks.constructEventAsync(body, signature, config.webhookSecret);
     } catch {
       logSecurity("stripe_signature_rejected");
       return fail(400, "webhook_invalid", "Neplatný webhook.");
