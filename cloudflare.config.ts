@@ -1,4 +1,5 @@
 import { bindings, defineConfig, defineWorker, triggers } from "cf/config";
+import { PUBLIC_VARS } from "./cloudflare.public-vars.mts";
 
 // Tajné hodnoty sem nepatří: zadávají se v dashboardu jako Secret (postup v README).
 // Nasazení přes `cf` smaže proměnné typu Text, které nejsou v tomto souboru. Secrets zůstávají.
@@ -16,6 +17,10 @@ export default defineConfig({
     observability: { enabled: true },
     env: {
       ASSETS: bindings.assets(),
+      NEXT_PUBLIC_SITE_URL: bindings.text(PUBLIC_VARS.NEXT_PUBLIC_SITE_URL),
+      NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: bindings.text(PUBLIC_VARS.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY),
+      NEXT_PUBLIC_PACKETA_API_KEY: bindings.text(PUBLIC_VARS.NEXT_PUBLIC_PACKETA_API_KEY),
+      SUPABASE_URL: bindings.text(PUBLIC_VARS.SUPABASE_URL),
       // Testovací role: pojistka v kódu zná jen Vercel, tady je proto natvrdo vypnutá.
       AIFB_TEST_ROLES: bindings.text("0"),
       // Veřejný klíč Turnstile. K němu patří Secret TURNSTILE_SECRET v dashboardu, bez něj se ověření neprovádí.

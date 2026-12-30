@@ -47,7 +47,7 @@ npm run deploy:cloudflare   # nasadí poslední build, vyžaduje `npx cf auth lo
 
 Workers Builds: Build command `npm run build:cloudflare`, Deploy command `npm run deploy:cloudflare`.
 
-- **Build variables and secrets:** `NEXT_PUBLIC_*` a `SUPABASE_URL`.
+- **Veřejné hodnoty** (`NEXT_PUBLIC_*`, `SUPABASE_URL`) jsou v `cloudflare.public-vars.mts`, v dashboardu se nezadávají.
 - **Variables and Secrets (běh):** vše zadávej jako **Secret**. Proměnné typu Text z dashboardu
   nasazení smaže, pokud nejsou v `cloudflare.config.ts`.
 - Cron `/api/jobs/run` běží denně ve 4:00 UTC a potřebuje `CRON_SECRET`.

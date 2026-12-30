@@ -4,6 +4,7 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 import { createHash } from "node:crypto";
 import { patchCssModules } from "vite-css-modules";
 import path from "node:path";
+import { PUBLIC_VARS } from "./cloudflare.public-vars.mts";
 import { readFile, rm, writeFile } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 
@@ -19,6 +20,11 @@ function gzipFfmpegCore(): Plugin {
       await rm(file);
     },
   };
+}
+
+// Jen pro build: vývoj si bere hodnoty z .env.local, aby nejel na ostrých klíčích.
+if (process.argv.includes("build")) {
+  for (const [name, value] of Object.entries(PUBLIC_VARS)) process.env[name] ||= value;
 }
 
 export default defineConfig({
