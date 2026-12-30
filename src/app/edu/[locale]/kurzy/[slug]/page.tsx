@@ -1,9 +1,8 @@
 // /edu/kurzy/[slug] → course page. Legacy router.js: "Kurz".
 import type { Metadata } from "next";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import type { CourseIndexMeta } from "@/lib/edu/config";
 import { readEduLocale } from "@/lib/edu/locale";
+import courseIndex from "../../../../../../public/edu/data/courses/index.json";
 import { EduRoot } from "@/components/edu/edu-root";
 import { EduCoursePage } from "@/components/edu/pages/course-page";
 
@@ -16,7 +15,7 @@ interface RouteProps {
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const index = JSON.parse(await readFile(path.join(process.cwd(), "public/edu/data/courses/index.json"), "utf8")) as CourseIndexMeta[];
+  const index = courseIndex as unknown as CourseIndexMeta[];
   return index.map((course) => ({ slug: course.slug }));
 }
 

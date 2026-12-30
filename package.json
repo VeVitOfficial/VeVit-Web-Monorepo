@@ -20,9 +20,14 @@
     "store:enrich": "node --env-file=.env.local scripts/store-enrich.mjs",
     "test:e2e:aifb": "node --test tests/e2e/aifb.e2e.mjs",
     "analyze": "next analyze",
-    "perf:sizes": "node scripts/perf/route-sizes.mjs ."
+    "perf:sizes": "node scripts/perf/route-sizes.mjs .",
+    "dev:cloudflare": "vite dev --port 3001",
+    "build:cloudflare": "npm run validate:aifb && npm run build:tailwind && vite build",
+    "start:cloudflare": "vite preview",
+    "deploy:cloudflare": "cf deploy --prebuilt"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@playwright/test": "1.63.0",
     "@tailwindcss/container-queries": "^0.1.1",
     "@tailwindcss/forms": "^0.5.10",
@@ -32,15 +37,21 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitejs/plugin-rsc": "^0.5.41",
     "adm-zip": "^0.6.1",
+    "cf": "^1.4.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.3.2",
     "fontkit": "^2.0.4",
     "jsqr": "1.4.0",
     "pdfjs-dist": "6.4.299",
     "pngjs": "7.0.0",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.17",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "vite-css-modules": "^1.16.1"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1162.0",
@@ -49,15 +60,18 @@
     "@supabase/supabase-js": "^2.112.4",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
+    "@vinext/cloudflare": "^1.5.1",
     "bcryptjs": "^3.0.3",
     "fflate": "0.8.3",
     "next": "^16.3.2",
     "parse5": "^8.0.1",
     "playwright-core": "^1.63.0",
     "qrcode": "^1.5.4",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
     "stripe": "^22.6.0",
-    "tweetnacl": "^1.0.3"
+    "tweetnacl": "^1.0.3",
+    "vinext": "^1.4.9"
   }
 }

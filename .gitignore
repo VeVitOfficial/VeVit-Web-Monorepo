@@ -53,3 +53,8 @@ Thumbs.db
 .playwright-mcp/
 AGENTS.md
 CLAUDE.md
+/dist/
+.vinext/
+.cloudflare/
+/.dev.vars*
+/.wrangler/

@@ -1,0 +1,6 @@
+# Cloudflare: /_next/static jde mimo Worker, hlavičky z next.config.ts se na něj nevztahují.
+# COEP potřebují skripty web workerů (převody PDF a DOCX).
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Embedder-Policy: credentialless
+  X-Content-Type-Options: nosniff

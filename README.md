@@ -33,3 +33,22 @@ npm run lint
 npm test
 npm run build   # build:tailwind + next build
 ```
+
+## Cloudflare Workers
+
+Vedle Vercelu jde aplikaci sestavit pro Cloudflare přes [vinext](https://vinext.dev).
+Konfigurace: `cloudflare.config.ts`, `vite.config.mts`, `worker/index.ts` (IP adresa, cron, ffmpeg), `public/_headers`.
+
+```bash
+npm run build:cloudflare
+npm run start:cloudflare    # hotový Worker lokálně
+npm run deploy:cloudflare   # nasadí poslední build, vyžaduje `npx cf auth login`
+```
+
+Workers Builds: Build command `npm run build:cloudflare`, Deploy command `npm run deploy:cloudflare`.
+
+- **Build variables and secrets:** `NEXT_PUBLIC_*` a `SUPABASE_URL`.
+- **Variables and Secrets (běh):** vše zadávej jako **Secret**. Proměnné typu Text z dashboardu
+  nasazení smaže, pokud nejsou v `cloudflare.config.ts`.
+- Cron `/api/jobs/run` běží denně ve 4:00 UTC a potřebuje `CRON_SECRET`.
+- Nefunguje: snímek webu (`/tools/api/screenshot`) a serverové HTML → PDF, `playwright-core` se ve Workeru nenačte.
