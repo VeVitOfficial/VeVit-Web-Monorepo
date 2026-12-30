@@ -18,6 +18,10 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       // Testovací role: pojistka v kódu zná jen Vercel, tady je proto natvrdo vypnutá.
       AIFB_TEST_ROLES: bindings.text("0"),
+      // Veřejný klíč Turnstile. K němu patří Secret TURNSTILE_SECRET v dashboardu, bez něj se ověření neprovádí.
+      TURNSTILE_SITE_KEY: bindings.text("0x4AAAAAAHKM6uoFJuYz2nUR"),
+      // Povolené domény formulářů. Nikdy sem nedávat localhost.
+      TURNSTILE_HOSTNAMES: bindings.text("www.vevit.cz,vevit.cz"),
     },
   }),
 });
