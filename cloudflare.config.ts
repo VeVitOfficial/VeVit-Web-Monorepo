@@ -21,7 +21,7 @@ export default defineConfig({
       // Veřejný klíč Turnstile. K němu patří Secret TURNSTILE_SECRET v dashboardu, bez něj se ověření neprovádí.
       TURNSTILE_SITE_KEY: bindings.text("0x4AAAAAAHKM6uoFJuYz2nUR"),
       // Povolené domény formulářů. Nikdy sem nedávat localhost.
-      TURNSTILE_HOSTNAMES: bindings.text("www.vevit.cz,vevit.cz"),
+      TURNSTILE_HOSTNAMES: bindings.text("vevit.cz,www.vevit.cz,vevit.art,www.vevit.art"),
     },
   }),
 });
