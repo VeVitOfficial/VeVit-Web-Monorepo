@@ -37,7 +37,7 @@ npm run build   # build:tailwind + next build
 ## Cloudflare Workers
 
 Vedle Vercelu jde aplikaci sestavit pro Cloudflare přes [vinext](https://vinext.dev).
-Konfigurace: `cloudflare.config.ts`, `vite.config.mts`, `worker/index.ts` (IP adresa, cron, ffmpeg), `public/_headers`.
+Konfigurace: `cloudflare.config.ts`, `vite.config.mts`, `worker/index.ts` (důvěryhodné hlavičky, cron, ffmpeg), `public/_headers`.
 
 ```bash
 npm run build:cloudflare
