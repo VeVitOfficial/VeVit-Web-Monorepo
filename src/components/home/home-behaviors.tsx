@@ -20,7 +20,7 @@ const LEGACY_SCRIPTS = [
 // výše), proto jdou jako plain <script type="module"> (provedou se po
 // parsování, shodně s legacy chováním).
 const LEGACY_MODULE_SCRIPTS = [
-  "/assets/shared/app-switcher.js?v=20261231a",
+  "/assets/shared/app-switcher.js?v=20261231b",
   "/assets/shared/localization.js?v=20261113a",
   "/assets/shared/session.js?v=20261117a",
 ] as const;
