@@ -10,6 +10,7 @@ import {
   randomToken,
   redirectResponse,
   redirectToLogin,
+  setOAuthStateCookie,
   sha256Hex,
 } from "@/lib/account-oauth";
 
@@ -28,6 +29,12 @@ export async function GET(request: Request): Promise<Response> {
   if (!oauthProviderAllowed(provider)) return redirectToLogin(request, "oauth_configuration_error");
   const cfg = oauthProviderConfig(provider);
   if (cfg === null) return redirectToLogin(request, "oauth_configuration_error");
+
+  // The provider returns to www; cookies set on the bare domain would not reach it.
+  const callback = new URL(cfg.callback);
+  if (callback.hostname === `www.${url.hostname}`) {
+    return redirectResponse(new URL(`${url.pathname}${url.search}`, callback.origin).toString());
+  }
 
   // Every start writes an oauth_attempts row: cap them per address (fail closed).
   if ((await consumeRateLimit("oauth_start", clientIp(request), 30, 600)) !== "ok") {
@@ -69,5 +76,7 @@ export async function GET(request: Request): Promise<Response> {
   });
   if (error) return redirectToLogin(request, "oauth_exchange_failed");
 
-  return redirectResponse(authorizationUrl(provider, cfg, state, pkceChallenge(verifier)));
+  const response = redirectResponse(authorizationUrl(provider, cfg, state, pkceChallenge(verifier)));
+  setOAuthStateCookie(response, state);
+  return response;
 }
