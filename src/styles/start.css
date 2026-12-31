@@ -103,6 +103,9 @@ html:has(.vv-start) body {
   padding: 0.5rem clamp(1.25rem, 4vw, 3.5rem);
 }
 
+/* Nad obsahem stránky: jinak <main> překryje rozbalené menu účtu a nejde na něj kliknout. */
+.vv-start .vv-start__header { position: relative; z-index: 3; }
+
 .vv-start__brand {
   color: var(--st-brand);
   font-size: 1.375rem;
@@ -484,8 +487,6 @@ a.vv-start__tile:focus-visible .vv-start__name {
 
 @media (max-width: 640px) {
   .vv-start__header { padding-block: 0.875rem; }
-  /* Panel menu nad obsahem (i nad pravidlem vrstvy sněhu níže). */
-  .vv-start .vv-start__header { z-index: 3; }
 
   /* Ovládání se schová do burger menu: vysouvací panel pod hlavičkou. */
   .vv-start__burger { display: inline-grid; }
