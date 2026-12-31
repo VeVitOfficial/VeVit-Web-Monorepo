@@ -3,7 +3,7 @@ import { createHmac, randomBytes } from "node:crypto";
 import { loadSessionFromCookies, AccountBackendUnavailableError } from "@/lib/account-session";
 
 /**
- * Přihlášení do VeVit Games (vevit.fun).
+ * Přihlášení do VeVit Games (games.vevit.cz).
  *
  * Cookie `__Host-vvsession` se na jinou doménu nepřenese, proto přihlášenému
  * uživateli vydáme krátký podepsaný ticket a přesměrujeme ho na hry, které ho
@@ -29,7 +29,7 @@ export async function GET(request: Request) {
   // State přišel ze her (`/api/auth/sso/start`). Bez něj by šlo hráči podstrčit cizí ticket.
   const state = new URL(request.url).searchParams.get("state") ?? "";
   if (!/^[A-Za-z0-9_-]{16,64}$/.test(state)) {
-    return NextResponse.json({ error: "Přihlášení do her začni na vevit.fun." }, { status: 400, headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ error: "Přihlášení do her začni na games.vevit.cz." }, { status: 400, headers: { "Cache-Control": "no-store" } });
   }
 
   let session;
@@ -56,7 +56,7 @@ export async function GET(request: Request) {
   })).toString("base64url");
   const signature = createHmac("sha256", secret).update(body).digest("base64url");
 
-  const games = (process.env.GAMES_URL?.trim() || "https://www.vevit.fun").replace(/\/+$/, "");
+  const games = (process.env.GAMES_URL?.trim() || "https://games.vevit.cz").replace(/\/+$/, "");
   const target = new URL("/api/auth/sso", games);
   target.searchParams.set("ticket", `${body}.${signature}`);
   return NextResponse.redirect(target, { status: 302, headers: { "Cache-Control": "no-store" } });

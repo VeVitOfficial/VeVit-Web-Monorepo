@@ -7,13 +7,13 @@ import { isOidcProtocolPath } from "@/lib/office/paths";
  * Subdomains that don't have their own app are 301-redirected to the
  * relevant section on the canonical main site (www.vevit.cz).
  *
- * studios.vevit.cz → the "explore" section on the home page, where the
- * VeVit Software Studios card lives. services.vevit.cz → VeVit Services,
+ * studios.vevit.cz → VeVit Software Studios on its own domain
+ * (studio.vevit.cz). services.vevit.cz → VeVit Services,
  * which runs as a section of this app (/<locale>/services).
  */
 const HOST_REDIRECTS: Record<string, string> = {
-  "studios.vevit.cz": "https://www.vevit.cz/home#explore",
-  "www.studios.vevit.cz": "https://www.vevit.cz/home#explore",
+  "studios.vevit.cz": "https://studio.vevit.cz",
+  "www.studios.vevit.cz": "https://studio.vevit.cz",
   "services.vevit.cz": "https://www.vevit.cz/cs/services",
   "www.services.vevit.cz": "https://www.vevit.cz/cs/services",
 };

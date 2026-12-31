@@ -27,7 +27,7 @@ const CROWN = '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/>';
 const EXTRAS: Record<Extra, { color: string; icon: string; href: (L: string) => string }> = {
   eduSchools: { color: "#2563eb", icon: START_ICONS.school, href: (L) => `${L}/edu/skoly` },
   platinum: { color: "#aab4c4", icon: CROWN, href: () => VEVIT_PLATINUM.ctaHref },
-  studios: { color: "#ef4444", icon: START_ICONS.code, href: () => "https://www.vevit.space" },
+  studios: { color: "#ef4444", icon: START_ICONS.code, href: () => "https://studio.vevit.cz" },
   events: { color: "#f59e0b", icon: START_ICONS.calendar, href: (L) => `${L}/events` },
   art: { color: "#ec4899", icon: START_ICONS.palette, href: () => "https://vevit.art" },
 };

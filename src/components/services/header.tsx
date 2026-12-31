@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { MobileMenuButton } from "@/components/mobile-menu";
 // Sdílené moduly (jazyk, přepínač aplikací, účet) — stejné jako v Tools a Edu.
 const MODULE_SCRIPTS = [
-  "/assets/shared/app-switcher.js?v=20261206a",
+  "/assets/shared/app-switcher.js?v=20261231a",
   "/assets/shared/localization.js?v=20261113a",
   "/assets/shared/session.js?v=20261117a",
 ] as const;
