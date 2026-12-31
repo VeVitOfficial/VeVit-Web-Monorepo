@@ -5,7 +5,7 @@ import { PUBLIC_VARS } from "./cloudflare.public-vars.mts";
 // Nasazení přes `cf` smaže proměnné typu Text, které nejsou v tomto souboru. Secrets zůstávají.
 export default defineConfig({
   worker: defineWorker({
-    name: "vevit-web",
+    name: "vevitweb",
     entrypoint: "./worker/index.ts",
     compatibilityDate: "2026-12-30",
     assets: {
