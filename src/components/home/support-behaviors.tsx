@@ -1,6 +1,5 @@
 "use client";
 
-import Script from "next/script";
 import { useEffect } from "react";
 
 // Port home/assets/js/support.js — initCurrentYear + initContactEmail.
@@ -8,12 +7,9 @@ import { useEffect } from "react";
 // ani data-ui-text), takže se načítají jen session.js a app-switcher.js.
 // initContactEmail: desktop (hover+fine pointer) kopíruje mail do schránky;
 // na stránce může být víc [data-contact-email] odkazů (quick-links + FAQ).
-const SUPPORT_SCRIPTS = [
-  "/assets/shared/session.js?v=20261117a",
-] as const;
-// app-switcher.js je ES modul — legacy ho načítal s type="module".
-// next/script vkládá klasický <script> → SyntaxError, proto plain tag.
+// Oba jsou ES moduly: next/script vkládá klasický <script> → SyntaxError, proto plain tag.
 const SUPPORT_MODULE_SCRIPTS = [
+  "/assets/shared/session.js?v=20261117a",
   "/assets/shared/app-switcher.js?v=20261231b",
 ] as const;
 
@@ -80,11 +76,5 @@ export function SupportBehaviors() {
     };
   }, []);
 
-  return (
-    <>
-      {SUPPORT_SCRIPTS.map((src) => (
-        <Script key={src} src={src} strategy="afterInteractive" />
-      ))}
-    </>
-  );
+  return null;
 }

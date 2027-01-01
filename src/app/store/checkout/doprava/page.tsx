@@ -88,10 +88,7 @@ export default function DeliveryPage() {
                 setChoice("packeta_pickup");
                 if (delivery?.method === "address") patch({ delivery: null });
               }}
-              icon={
-                // eslint-disable-next-line @next/next/no-img-element
-                <img alt="Zásilkovna" src="/payments/brands/zasilkovna.png" className="store-method__logo store-method__logo--square" />
-              }
+              icon={<span aria-hidden="true">📦</span>}
               title="Zásilkovna: výdejní místo nebo Z-BOX"
               hint="Vyzvednutí na výdejním místě nebo v Z-BOXu · ČR a SR"
               price={<PriceTag method="packeta_pickup" subtotalMinor={subtotalMinor} freePerk={freePerk} />}
