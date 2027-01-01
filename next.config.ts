@@ -25,12 +25,12 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       // Stripe.js and wallets (docs.stripe.com/security/guide); GoPay is added in a later phase. Packeta: widget library, health check and iframe hosts.
-      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://pay.google.com https://widget.packeta.com",
+      "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://pay.google.com https://widget.packeta.com https://static.cloudflareinsights.com",
       "style-src 'self' 'unsafe-inline'",
       "font-src 'self' data:",
       "img-src 'self' data: blob: https:",
       // Tools: pwnedpasswords (Kontrola úniku hesla), xposedornot (Kontrola úniku e-mailu), i.ytimg.com (YouTube náhledy)
-      "connect-src 'self' https://*.supabase.co https://api.pwnedpasswords.com https://api.xposedornot.com https://i.ytimg.com https://challenges.cloudflare.com https://api.stripe.com https://*.js.stripe.com https://pay.google.com https://google.com/pay https://widget.packeta.com https://hd.widget.packeta.com",
+      "connect-src 'self' https://*.supabase.co https://api.pwnedpasswords.com https://api.xposedornot.com https://i.ytimg.com https://challenges.cloudflare.com https://api.stripe.com https://*.js.stripe.com https://pay.google.com https://google.com/pay https://widget.packeta.com https://hd.widget.packeta.com https://cloudflareinsights.com",
       // media https: kvůli Náhledu videa z přímého odkazu
       "media-src 'self' blob: https:",
       "worker-src 'self' blob:",

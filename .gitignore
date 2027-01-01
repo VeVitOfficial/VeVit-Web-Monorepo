@@ -58,3 +58,6 @@ CLAUDE.md
 .cloudflare/
 /.dev.vars*
 /.wrangler/
+
+# Stav a zprávy kontrolního nástroje, do repa nepatří
+/.mimosa/

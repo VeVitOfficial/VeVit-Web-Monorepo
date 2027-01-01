@@ -58,11 +58,10 @@ export async function runTool(page: Page, testInfo: TestInfo, slug: string, inpu
   return { outPath, ms, requests, warnings };
 }
 
-// Site-wide Vercel Web Analytics / Speed Insights (src/app/layout.tsx): page-view beacons,
-// loaded on every page. Allowed only as GET of their script or as small beacons that carry
+// Site-wide Cloudflare Web Analytics (src/components/analytics-gate.tsx): page-view beacon,
+// loaded after consent. Allowed only as GET of their script or as small beacons that carry
 // neither the file name nor file content.
-// Vercel Toolbar (vercel.live) se vkládá jen do preview deploymentů — povolen jen jako GET bez těla.
-const ANALYTICS = [/^https:\/\/va\.vercel-scripts\.com\//, /\/_vercel\/(insights|speed-insights)\//, /^https:\/\/vercel\.live\//];
+const ANALYTICS = [/^https:\/\/static\.cloudflareinsights\.com\//, /^https:\/\/cloudflareinsights\.com\/cdn-cgi\/rum/];
 
 /**
  * Privacy rule: after the file is chosen, the page may only GET static files from its own
