@@ -22,7 +22,7 @@ npm run dev
 | `public/` | Statické soubory servírované tak, jak jsou: fonty, vendor knihovny, sdílené skripty (`assets/shared`), knihovny nástrojů (`tools/assets`), data kurzů (`edu/data`), obrázky. |
 | `supabase/` | Edge Function `stripe-webhook` a historie SQL migrací (`supabase/sql`). |
 | `scripts/` | `secret-scan.mjs` (CI). |
-| `tests/` | `npm test` (sandbox runner), `npm run test:browser` (Chromium), `npm run test:smoke` (produkce). |
+| `tests/` | `npm test` (sandbox runner), `npm run test:unit`, `npm run test:e2e:aifb`, `node tests/security/http-security.mjs URL`. |
 | `docs/` | Rozhodnutí, reporty a postup nasazení ([VERCEL-MIGRATION.md](./docs/VERCEL-MIGRATION.md)). |
 
 ## Příkazy
