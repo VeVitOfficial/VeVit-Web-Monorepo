@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { accountT, type AccountLocale } from "@/lib/account-i18n";
 import { AuthError, HpFields, readHoneypot } from "./hp-fields";
+import { safeReturnTo, withReturnTo } from "@/lib/return-to";
 import { OauthButtons } from "./oauth-buttons";
 import { TurnstileField, captchaToken, resetCaptcha } from "./captcha";
 
@@ -51,6 +52,7 @@ const RULE_KEYS = ["length", "upper", "lower", "number", "special"] as const;
 export function RegisterForm({ locale }: { locale: AccountLocale }) {
   const t = useCallback((key: string, vars?: Record<string, unknown>) => accountT(key, locale, vars), [locale]);
   const params = useSearchParams();
+  const returnTo = safeReturnTo(params.get("return_to"), `/${locale}/account`);
 
   const [values, setValues] = useState<Values>({ name: "", nickname: "", email: "", password: "", passwordConfirm: "" });
   const [fields, setFields] = useState<FieldUI>(EMPTY_FIELDS);
@@ -268,7 +270,7 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
       setSuccess(true);
       window.setTimeout(() => {
          
-        window.location.replace(`/${locale}/account`);
+        window.location.replace(returnTo);
       }, 1200);
     } catch {
       setSubmitting(false);
@@ -502,7 +504,7 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
           </form>
 
           <div className="oauth-divider" aria-hidden="true">{t("auth.common.oauthDivider")}</div>
-          <OauthButtons locale={locale} mode="register" />
+          <OauthButtons locale={locale} mode="register" returnTo={returnTo} />
 
           <div className="register-success" id="registerSuccess" role="status" aria-live="polite" hidden={!success}>
             <div className="success-check" aria-hidden="true">✓</div>
@@ -513,7 +515,7 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
 
         <p className="auth-hint">
           <span>{t("auth.register.haveAccount")}</span>{" "}
-          <a href={`/${locale}/account/login`}>{t("auth.register.login")}</a>
+          <a href={withReturnTo(`/${locale}/account/login`, returnTo)}>{t("auth.register.login")}</a>
         </p>
       </main>
     </>

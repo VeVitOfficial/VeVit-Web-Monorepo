@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { loadSessionFromCookies, AccountBackendUnavailableError } from "@/lib/account-session";
+import { safeReturnTo, withReturnTo } from "@/lib/return-to";
 import { OnboardingForm } from "./onboarding-form";
 
 // Styly pro .card/.input/.btn/.auth-brand z legacy account/onboarding.php.
@@ -11,7 +12,10 @@ export const metadata = { title: "Dokončit profil. VEVIT" };
 
 const SUPPORTED: readonly string[] = ["cs", "en", "de", "es", "uk", "fr", "sk"];
 
-export default async function OnboardingPage() {
+type Props = { searchParams: Promise<{ return_to?: string | string[] }> };
+
+export default async function OnboardingPage({ searchParams }: Props) {
+  const returnTo = safeReturnTo((await searchParams).return_to);
   let session;
   try {
     session = await loadSessionFromCookies();
@@ -33,14 +37,14 @@ export default async function OnboardingPage() {
     }
     throw error;
   }
-  if (!session) redirect("/account/login");
+  if (!session) redirect(withReturnTo("/account/login", returnTo));
 
   const headerValue = (await headers()).get("x-vv-locale");
   const locale = headerValue && SUPPORTED.includes(headerValue) ? headerValue : "cs";
 
   return (
     <main className="wrap">
-      <OnboardingForm fullName={String(session.user.full_name ?? "")} locale={locale} />
+      <OnboardingForm fullName={String(session.user.full_name ?? "")} locale={locale} returnTo={returnTo} />
     </main>
   );
 }

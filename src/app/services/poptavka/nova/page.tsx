@@ -22,7 +22,7 @@ export default async function NewRequestPage({ searchParams }: Props) {
         <p style={{ marginTop: 12 }}>
           <a className="svc-btn svc-btn--primary" href={`/${locale}/account/login?return_to=${encodeURIComponent(`${base}/poptavka/nova`)}`}>Přihlásit se</a>
           {" "}
-          <a className="svc-btn" href={`/${locale}/account/register`}>Založit účet</a>
+          <a className="svc-btn" href={`/${locale}/account/register?return_to=${encodeURIComponent(`${base}/poptavka/nova`)}`}>Založit účet</a>
         </p>
       </div>
     );

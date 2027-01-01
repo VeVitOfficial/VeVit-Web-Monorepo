@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { consumeRateLimit } from "@/lib/rate-limit";
+import { safeReturnTo } from "@/lib/return-to";
 import { timeoutFetch } from "@/lib/supabase-fetch";
 
 /**
@@ -302,12 +303,11 @@ export async function totpIsActive(userId: string): Promise<boolean> {
 
 export async function createTotpLoginChallenge(userId: string, remember: boolean, destination = "/account"): Promise<string | null> {
   const id = randomBytes(24).toString("hex");
-  const safeDestination = destination.startsWith("/") && !destination.startsWith("//") ? destination : "/account";
   const { error } = await accountSupabase().from("auth_challenges").insert({
     id,
     user_id: userId,
     kind: "login_totp",
-    payload: { remember, destination: safeDestination },
+    payload: { remember, destination: safeReturnTo(destination) },
     expires_at: isoFromMs(5 * 60 * 1000),
   });
   return error ? null : id;
@@ -377,8 +377,7 @@ export async function completeTotpSession(
   const session = await createSession(request, userId, remember);
   if (session === null) return json({ success: false, error: "Chyba serveru." }, 500);
 
-  const rawDestination = typeof payload.destination === "string" ? payload.destination : "/account";
-  const destination = rawDestination.startsWith("/") && !rawDestination.startsWith("//") ? rawDestination : "/account";
+  const destination = safeReturnTo(payload.destination);
 
   const { data: langRow } = await accountSupabase()
     .from("users")
@@ -404,35 +403,6 @@ function localeValid(code: unknown): Locale {
   return (LOCALES as readonly string[]).includes(code as string) ? (code as Locale) : "cs";
 }
 
-/** Sanitize a same-origin return path (ported from vv_safe_return_to). */
-export function safeReturnTo(raw: unknown, fallback = "/account"): string {
-  if (typeof raw !== "string" || raw === "") return fallback;
-  let parsed: URL;
-  try {
-    // Parse against a placeholder origin so relative paths ("/account") yield a
-    // pathname while scheme/host-bearing inputs are detectable via .origin.
-    parsed = new URL(raw, "https://placeholder.invalid");
-  } catch {
-    return fallback;
-  }
-  // Reject anything that carried its own scheme or host (incl. protocol-relative //host).
-  if (parsed.origin !== "https://placeholder.invalid") return fallback;
-  const path = parsed.pathname;
-  if (!path || !path.startsWith("/")) return fallback;
-  // One rawurldecode reveals /%2F%2F → // and /%5C → \ without triple-encode escape.
-  let decodedPath: string;
-  try {
-    decodedPath = decodeURIComponent(path);
-  } catch {
-    decodedPath = path;
-  }
-  if (decodedPath.startsWith("//") || decodedPath.includes("\\")) return fallback;
-  let url = path.slice(0, 300);
-  if (parsed.search) url += parsed.search.slice(0, 300);
-  if (parsed.hash) url += parsed.hash.slice(0, 300);
-  return url;
-}
-
 function stripLocalePrefix(path: string): string {
   const m = path.match(/^\/([a-z]{2})(\/|$)/);
   if (m && (LOCALES as readonly string[]).includes(m[1])) {
@@ -445,7 +415,8 @@ function stripLocalePrefix(path: string): string {
 export function localeRedirectTarget(path: string, lang: unknown): string {
   const stripped = stripLocalePrefix(path);
   const locale = localeValid(lang);
-  if (stripped === "/" || stripped === "") return `/${locale}/home`;
+  // „/“ je úvodní stránka (launchpad), ne /home.
+  if (stripped === "/" || stripped === "") return `/${locale}`;
   return `/${locale}${stripped}`;
 }
 

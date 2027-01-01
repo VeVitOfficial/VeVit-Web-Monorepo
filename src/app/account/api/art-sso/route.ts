@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createHmac, randomBytes } from "node:crypto";
 import { loadSessionFromCookies, AccountBackendUnavailableError } from "@/lib/account-session";
+import { signInPath } from "@/lib/return-to";
 
 /**
  * Přihlášení do VeVit Art (vevit.art) VeVit účtem. Stejný princip jako games-sso.
@@ -47,8 +48,7 @@ export async function GET(request: Request) {
 
   // Nepřihlášený nejdřív na přihlášení a pak rovnou zpět sem (se stejným state).
   if (!session) {
-    const back = `${url.pathname}${url.search}`;
-    return NextResponse.redirect(new URL(`/account/login?return_to=${encodeURIComponent(back)}`, request.url), 302);
+    return NextResponse.redirect(new URL(signInPath(url), request.url), 302);
   }
 
   const user = session.user;

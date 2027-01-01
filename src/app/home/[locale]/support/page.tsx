@@ -152,10 +152,10 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
               <h2>Account</h2>
               <ul>
                 <li>
-                  <a href={`${L}/account/login`}>Přihlášení</a>
+                  <a href={`${L}/account/login?return_to=${encodeURIComponent(`${L}/home/support`)}`}>Přihlášení</a>
                 </li>
                 <li>
-                  <a href={`${L}/account/register`}>Registrace</a>
+                  <a href={`${L}/account/register?return_to=${encodeURIComponent(`${L}/home/support`)}`}>Registrace</a>
                 </li>
               </ul>
             </div>

@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { createHash, randomBytes } from "node:crypto";
 import { accountSupabase, localeRedirectTarget, setLocaleCookie } from "@/lib/account-auth";
 import { OAUTH_STATE_COOKIE } from "@/lib/oauth-state";
+import { withReturnTo } from "@/lib/return-to";
 
 // Port of account/lib/oauth.php. Google, GitHub and Discord authorization-code
 // flow with PKCE; state lives hashed in `oauth_attempts` and is consumed
@@ -85,10 +86,10 @@ export function redirectResponse(location: string, lang?: string): NextResponse 
 }
 
 /** 302 to the login page with a whitelisted ?error= code (port of oauth_redirect_to_login). */
-export function redirectToLogin(request: Request, error: string): NextResponse {
+export function redirectToLogin(request: Request, error: string, returnTo?: unknown): NextResponse {
   const lang = requestLocale(request);
   const code = ERROR_CODES.has(error) ? error : "oauth_failed";
-  const target = `${localeRedirectTarget("/account/login", lang)}?error=${encodeURIComponent(code)}`;
+  const target = withReturnTo(`${localeRedirectTarget("/account/login", lang)}?error=${encodeURIComponent(code)}`, returnTo);
   return redirectResponse(new URL(target, request.url).toString(), lang);
 }
 

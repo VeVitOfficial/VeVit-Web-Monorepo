@@ -16,13 +16,13 @@ import {
   localeRedirectTarget,
   recordAttempt,
   recordIdentifierFailure,
-  safeReturnTo,
   safeUser,
   setLocaleCookie,
   setSessionCookie,
   totpIsActive,
   verifyPassword,
 } from "@/lib/account-auth";
+import { safeReturnTo, withReturnTo } from "@/lib/return-to";
 import { verifyTurnstile } from "@/lib/turnstile";
 
 export const runtime = "nodejs";
@@ -115,13 +115,16 @@ async function login(request: Request): Promise<Response> {
     return json({ success: false, error: "Neplatné přihlašovací údaje." }, 401);
   }
 
+  const returnTo = safeReturnTo(body.return_to);
+
   // TOTP 2FA: create a challenge and redirect to the verify page; no session yet.
   if (await totpIsActive(userId)) {
-    const challenge = await createTotpLoginChallenge(userId, remember, "/account");
+    const challenge = await createTotpLoginChallenge(userId, remember, returnTo);
     if (challenge === null) {
       return json({ success: false, error: "Dvoufázové ověření se nepodařilo zahájit." }, 500);
     }
-    const redirect = `${localeRedirectTarget("/account/verify-2fa.php", resolveRequestLocale(request))}?challenge=${encodeURIComponent(challenge)}`;
+    const verifyUrl = `${localeRedirectTarget("/account/verify-2fa.php", resolveRequestLocale(request))}?challenge=${encodeURIComponent(challenge)}`;
+    const redirect = withReturnTo(verifyUrl, returnTo);
     return json({ success: true, requires_2fa: true, redirect });
   }
 
@@ -142,7 +145,6 @@ async function login(request: Request): Promise<Response> {
   }
 
   const lang = (profile as Record<string, unknown>).language ?? "cs";
-  const returnTo = safeReturnTo(body.return_to, "/account");
   const redirect = localeRedirectTarget(returnTo, lang);
 
   const response = NextResponse.json(

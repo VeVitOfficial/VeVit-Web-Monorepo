@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { accountT, type AccountLocale } from "@/lib/account-i18n";
+import { withReturnTo } from "@/lib/return-to";
 import { OtpInput, type OtpResult } from "./otp-input";
 
 class VerifyError extends Error {
@@ -19,6 +20,7 @@ export function Verify2faForm({ locale }: { locale: AccountLocale }) {
   const t = useCallback((key: string) => accountT(key, locale), [locale]);
   const params = useSearchParams();
   const challenge = params.get("challenge") || "";
+  const loginHref = withReturnTo(`/${locale}/account/login`, params.get("return_to"));
 
   const [recovery, setRecovery] = useState(false);
   const [code, setCode] = useState("");
@@ -114,14 +116,14 @@ export function Verify2faForm({ locale }: { locale: AccountLocale }) {
           failText={t("auth.otp.fail")}
           onComplete={verifyTotp}
           onSuccess={() => window.location.replace(redirectRef.current)}
-          onFail={() => { if (expiredRef.current) window.location.replace(`/${locale}/account/login`); }}
+          onFail={() => { if (expiredRef.current) window.location.replace(loginHref); }}
         />
       )}
       <button className="btn ghost" type="button" onClick={switchMode}>
         {recovery ? t("auth.verify2fa.switchApp") : t("auth.verify2fa.switchRecovery")}
       </button>
       <p className="status" role="alert" aria-live="polite">{status}</p>
-      <a href={`/${locale}/account/login`}>{t("auth.common.backToLogin")}</a>
+      <a href={loginHref}>{t("auth.common.backToLogin")}</a>
     </main>
   );
 }

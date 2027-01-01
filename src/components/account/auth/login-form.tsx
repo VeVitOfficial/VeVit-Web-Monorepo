@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { accountT, type AccountLocale } from "@/lib/account-i18n";
 import { AuthError, HpFields, readHoneypot } from "./hp-fields";
+import { safeReturnTo, withReturnTo } from "@/lib/return-to";
 import { OauthButtons } from "./oauth-buttons";
 import { TurnstileField, captchaToken, resetCaptcha } from "./captcha";
 
@@ -39,7 +40,7 @@ export function LoginForm({ locale }: { locale: AccountLocale }) {
 
   const params = useSearchParams();
   // return_to předáváme dál serveru — ten přidá locale prefix.
-  const returnTo = params.get("return_to") || "";
+  const returnTo = safeReturnTo(params.get("return_to"));
 
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
@@ -84,9 +85,10 @@ export function LoginForm({ locale }: { locale: AccountLocale }) {
       const onOk = () => setError(t(key));
       const onErr = () => undefined;
       Promise.resolve().then(onOk, onErr);
-      window.history.replaceState({}, document.title, window.location.pathname);
+      // Zmizí jen chyba, návratová adresa musí zůstat.
+      window.history.replaceState({}, document.title, withReturnTo(window.location.pathname, returnTo));
     }
-  }, [params, t]);
+  }, [params, returnTo, t]);
 
   useEffect(
     () => () => {
@@ -259,11 +261,11 @@ export function LoginForm({ locale }: { locale: AccountLocale }) {
           {submitting ? t("auth.common.loading") : t("auth.login.submit")}
         </button>
       </form>
-      <OauthButtons locale={locale} mode="login" />
+      <OauthButtons locale={locale} mode="login" returnTo={returnTo} />
     </div>
     <p className="auth-hint">
       <span>{t("auth.login.noAccount")}</span>{" "}
-      <a href={`/${locale}/account/register`}>{t("auth.login.register")}</a>
+      <a href={withReturnTo(`/${locale}/account/register`, returnTo)}>{t("auth.login.register")}</a>
     </p>
   </div>
       <div className="login-girl" aria-hidden="true">
