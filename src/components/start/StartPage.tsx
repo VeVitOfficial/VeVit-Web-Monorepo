@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { HomePreview } from "./HomePreview";
 import { StartScripts } from "./StartClient";
-import { AdventCalendar, ChristmasDecor } from "./Christmas";
+import { NewYearCountdown } from "./NewYear";
 import { StartMenu } from "./StartMenu";
 import {
   START_DESKTOP,
@@ -125,8 +125,6 @@ export function StartPage({ locale }: { locale: string }) {
         </div>
       </header>
 
-      <ChristmasDecor />
-
       <main className="vv-start__main">
         <h1 className="vv-start__title">{S.title}</h1>
         <p className="vv-start__lead">{S.lead}</p>
@@ -167,7 +165,7 @@ export function StartPage({ locale }: { locale: string }) {
           <ul className="vv-start__grid">{tiles(START_DIVISIONS, divisionsIndex)}</ul>
         </section>
 
-        <AdventCalendar locale={locale} />
+        <NewYearCountdown locale={locale} />
       </main>
 
       <StartScripts locale={locale} />
