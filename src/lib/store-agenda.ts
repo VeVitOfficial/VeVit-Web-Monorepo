@@ -1,4 +1,5 @@
 import "server-only";
+import { storeAllowedOrigins } from "@/lib/store-origins";
 
 import { createHash } from "node:crypto";
 import { clientIp } from "@/lib/account-auth";
@@ -25,19 +26,10 @@ import { storeRateLimitConsume, StoreRateLimitExceededError } from "@/lib/store-
 
 const AGENDA_CSRF_ALLOW_HEADERS = "Content-Type, X-CSRF-Token, Idempotency-Key";
 
-/** app_url + extra allowed origins, matching store/lib/config.php resolution. */
-function agendaAllowedOrigins(): string[] {
-  const appUrl = (process.env.STORE_APP_URL?.trim() || process.env.APP_URL?.trim() || "")
-    .replace(/\/+$/, "");
-  const extra = process.env.STORE_ALLOWED_ORIGINS?.split(",").map((value) => value.trim().replace(/\/+$/, ""))
-    .filter((value) => value !== "") ?? [];
-  return [...new Set([appUrl, ...extra].filter((value) => value !== ""))];
-}
-
 /** Origin echo for allowed CORS origins (store_apply_cors). */
 export function agendaCorsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get("origin") ?? "";
-  const allowed = agendaAllowedOrigins();
+  const allowed = storeAllowedOrigins(process.env);
   if (origin === "" || !allowed.includes(origin)) return {};
   return { "Access-Control-Allow-Origin": origin, Vary: "Origin" };
 }
@@ -48,7 +40,7 @@ export function agendaCorsHeaders(request: Request): Record<string, string> {
  */
 export function agendaPrepareHttp(request: Request, methods: string[]): void {
   const origin = request.headers.get("origin");
-  const allowed = agendaAllowedOrigins();
+  const allowed = storeAllowedOrigins(process.env);
   if (typeof origin === "string" && origin !== "" && !allowed.includes(origin.replace(/\/+$/, ""))) {
     storeJsonError(403, "origin_rejected", "Původ požadavku není povolen.");
   }

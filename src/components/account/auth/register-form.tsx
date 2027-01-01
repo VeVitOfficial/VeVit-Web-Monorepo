@@ -11,9 +11,7 @@ import { TurnstileField, captchaToken, resetCaptcha } from "./captcha";
 /**
  * Registrační formulář — React port account/register.html + assets/register.js.
  * Přenáší kompletní validace (jméno, přezdívka s debounced kontrolou dostupnosti,
- * e-mail/telefon, pravidla hesla), honeypot + Turnstile a dvoufázový identita
- * režim (e-mail ↔ telefon). Telefonní flow pořád jde na /api/phone/register-start.php
- * (catch-all proxy na edge function `auth`), e-mailový na Nový /account/api/register.php.
+ * e-mail, pravidla hesla), honeypot + Turnstile. Odesílá na /account/api/register.php.
  */
 
 type FieldKey = "name" | "nickname" | "email" | "password" | "passwordConfirm";
@@ -29,13 +27,6 @@ const EMPTY_FIELDS: FieldUI = {
   password: { valid: false, message: "" },
   passwordConfirm: { valid: false, message: "" },
 };
-
-function normalizeCzechPhone(value: string): string | null {
-  let normalized = value.trim().replace(/[\s().-]/g, "");
-  if (/^00420\d{9}$/.test(normalized)) normalized = "+420" + normalized.slice(5);
-  if (/^\d{9}$/.test(normalized)) normalized = "+420" + normalized;
-  return /^\+420\d{9}$/.test(normalized) ? normalized : null;
-}
 
 function passwordRules(value: string) {
   return {
@@ -63,7 +54,6 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
-  const [identityMode, setIdentityMode] = useState<"email" | "phone">("email");
   const [passVisible, setPassVisible] = useState({ password: false, passwordConfirm: false });
   const nicknameTimer = useRef<number | null>(null);
   const nicknameRequest = useRef(0);
@@ -82,11 +72,8 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
   );
 
   const validateEmail = useCallback(
-    (value: string, mode: "email" | "phone") => {
+    (value: string) => {
       const trimmed = value.trim();
-      if (mode === "phone") {
-        return setFieldState("email", normalizeCzechPhone(trimmed) !== null, t("auth.register.errPhone"));
-      }
       const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
       return setFieldState("email", valid, trimmed ? t("auth.register.errEmailFormat") : t("auth.register.errEmailEmpty"));
     },
@@ -161,11 +148,6 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
     [setFieldState, t]
   );
 
-  useEffect(() => {
-    const paramsMode = params.get("mode");
-    if (paramsMode === "phone") Promise.resolve().then(() => setIdentityMode("phone"));
-  }, [params]);
-
   useEffect(
     () => () => {
       if (nicknameTimer.current !== null) window.clearTimeout(nicknameTimer.current);
@@ -173,21 +155,13 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
     []
   );
 
-  function switchIdentityMode() {
-    setFields((prev) => ({ ...prev, email: { valid: false, message: "" } }));
-    setTouched((prev) => ({ ...prev, email: false }));
-    setValues((prev) => ({ ...prev, email: "" }));
-    setIdentityMode((mode) => (mode === "email" ? "phone" : "email"));
-    window.setTimeout(() => document.getElementById("inpEmail")?.focus(), 0);
-  }
-
   const handleInput = (key: FieldKey, raw: string) => {
     setTouched((prev) => ({ ...prev, [key]: true }));
     setError("");
     setValues((prev) => {
       const next = { ...prev, [key]: raw };
       if (key === "name") validateName(raw);
-      else if (key === "email") validateEmail(raw, identityMode);
+      else if (key === "email") validateEmail(raw);
       else if (key === "nickname") validateNickname(raw);
       else if (key === "password") validatePassword(raw, next.passwordConfirm);
       else validatePasswordConfirm(raw, next.password);
@@ -198,7 +172,7 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
   const handleBlur = (key: FieldKey) => {
     setTouched((prev) => ({ ...prev, [key]: true }));
     if (key === "name") validateName(values.name);
-    else if (key === "email") validateEmail(values.email, identityMode);
+    else if (key === "email") validateEmail(values.email);
     else if (key === "nickname" && fields.nickname.valid) validateNickname(values.nickname);
     else if (key === "password") validatePassword(values.password, values.passwordConfirm);
     else validatePasswordConfirm(values.passwordConfirm, values.password);
@@ -218,7 +192,7 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
     setTouched({ name: true, nickname: true, email: true, password: true, passwordConfirm: true });
     // Spustíme full validaci před odesláním — výsledky se projeví v UI hned.
     validateName(values.name);
-    validateEmail(values.email, identityMode);
+    validateEmail(values.email);
     validatePassword(values.password, values.passwordConfirm);
     const nicknameNormalized = normalizedNickname(values.nickname);
     if (!fields.nickname.valid || nicknameAvailable !== nicknameNormalized) validateNickname(values.nickname);
@@ -231,7 +205,6 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
     setError("");
     setSubmitting(true);
     const hp = readHoneypot();
-    const isPhone = identityMode === "phone";
     const payload: Record<string, unknown> = {
       nickname: nicknameNormalized,
       full_name: values.name.trim(),
@@ -240,11 +213,10 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
       hp_confirm: hp.hp_confirm,
       hp_ts: hp.hp_ts,
       cf_turnstile: captchaToken(),
+      email: values.email.trim(),
     };
-    if (isPhone) payload.phone = normalizeCzechPhone(values.email);
-    else payload.email = values.email.trim();
     try {
-      const res = await fetch(isPhone ? "/account/api/phone/register-start.php" : "/account/api/register.php", {
+      const res = await fetch("/account/api/register.php", {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
@@ -262,11 +234,6 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
         setError(data.error as string | undefined || t("auth.register.errFailed"));
         return;
       }
-      if (isPhone) {
-         
-        window.location.assign(data.redirect as string);
-        return;
-      }
       setSuccess(true);
       window.setTimeout(() => {
          
@@ -279,10 +246,6 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
     }
   }
 
-  const emailMode = identityMode === "email";
-  const emailMeta = emailMode
-    ? { label: t("auth.register.emailLabel"), type: "email" as const, autoComplete: "email", inputMode: "email" as const, placeholder: t("auth.register.emailPlaceholder") }
-    : { label: t("auth.register.phoneLabel"), type: "tel" as const, autoComplete: "tel", inputMode: "tel" as const, placeholder: t("auth.register.phonePlaceholder") };
   const rules = passwordRules(values.password);
   const busy = submitting;
 
@@ -362,24 +325,21 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
             <div className={`field ${touched.email && !fields.email.valid ? "is-invalid" : ""} ${fields.email.valid ? "is-valid" : ""}`}>
               <div className="field-label-row">
                 <label className="field-label" htmlFor="inpEmail">
-                  <span>{emailMeta.label}</span> <span className="required" aria-hidden="true">*</span>
+                  <span>{t("auth.register.emailLabel")}</span> <span className="required" aria-hidden="true">*</span>
                 </label>
-                <button id="identityModeToggle" className="identity-mode-toggle" type="button" disabled={busy} onClick={switchIdentityMode}>
-                  {emailMode ? t("auth.register.usePhone") : t("auth.register.useEmail")}
-                </button>
               </div>
               <div className="field-control">
                 <input
                   id="inpEmail"
                   className="input input--mono"
-                  type={emailMeta.type}
-                  autoComplete={emailMeta.autoComplete}
-                  inputMode={emailMeta.inputMode}
-                  placeholder={emailMeta.placeholder}
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  placeholder={t("auth.register.emailPlaceholder")}
                   required
                   aria-required="true"
                   aria-invalid={touched.email && !fields.email.valid}
-                  aria-describedby="errEmail identityHint"
+                  aria-describedby="errEmail"
                   value={values.email}
                   disabled={busy}
                   onChange={(event) => handleInput("email", event.target.value)}
@@ -388,9 +348,6 @@ export function RegisterForm({ locale }: { locale: AccountLocale }) {
                 <span className="field-check" aria-hidden="true">✓</span>
               </div>
               <span className="field-error" id="errEmail" aria-live="polite">{touched.email && !fields.email.valid ? fields.email.message : ""}</span>
-              {!emailMode && (
-                <span className="field-info" id="identityHint">{t("auth.register.phoneHint")}</span>
-              )}
             </div>
 
             <div className={`field ${touched.password && !fields.password.valid ? "is-invalid" : ""} ${fields.password.valid ? "is-valid" : ""}`}>
