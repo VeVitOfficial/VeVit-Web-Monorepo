@@ -118,7 +118,7 @@ export function StartPage({ locale }: { locale: string }) {
           </span>
           {/* Widget účtu doplní session.js; odkaz na přihlášení zůstane i bez JavaScriptu. */}
           <span className="vv-start__account" data-vevit-session>
-            <a className="vv-session vv-session--anonymous" href={`${L}/account/login`}>
+            <a className="vv-session vv-session--anonymous" href={`${L}/account/login?return_to=${encodeURIComponent(L)}`}>
               {S.signIn}
             </a>
           </span>

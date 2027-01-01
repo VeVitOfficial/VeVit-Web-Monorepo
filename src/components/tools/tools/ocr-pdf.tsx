@@ -76,7 +76,8 @@ export default function OcrPdf({ locale }: ToolComponentProps) {
       setInfo(tr("Stahuji jazyková data (při prvním použití ~4 MB)…", "Downloading language data (~4 MB on first use)…"));
       worker = await tesseract().createWorker(lang, 1, {
         workerPath: `${TESS_BASE}/worker.min.js`,
-        corePath: `${TESS_BASE}/`,
+        // Přímo na JS glue (jako v pdf-docx-client.ts): ze samotné složky by tesseract chtěl `.wasm.js`, které nemáme.
+        corePath: `${TESS_BASE}/tesseract-core-simd-lstm.js`,
         langPath: `${TESS_BASE}/`,
         workerBlobURL: false,
       });

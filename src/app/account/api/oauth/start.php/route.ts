@@ -13,6 +13,7 @@ import {
   setOAuthStateCookie,
   sha256Hex,
 } from "@/lib/account-oauth";
+import { safeReturnTo } from "@/lib/return-to";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,9 +27,10 @@ const TWOFA_ACTIONS = new Set(["setup", "regenerate", "disable"]);
 export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url);
   const provider = (url.searchParams.get("provider") ?? "").toLowerCase();
-  if (!oauthProviderAllowed(provider)) return redirectToLogin(request, "oauth_configuration_error");
+  const returnTo = safeReturnTo(url.searchParams.get("return_to"));
+  if (!oauthProviderAllowed(provider)) return redirectToLogin(request, "oauth_configuration_error", returnTo);
   const cfg = oauthProviderConfig(provider);
-  if (cfg === null) return redirectToLogin(request, "oauth_configuration_error");
+  if (cfg === null) return redirectToLogin(request, "oauth_configuration_error", returnTo);
 
   // The provider returns to www; cookies set on the bare domain would not reach it.
   const callback = new URL(cfg.callback);
@@ -38,7 +40,7 @@ export async function GET(request: Request): Promise<Response> {
 
   // Every start writes an oauth_attempts row: cap them per address (fail closed).
   if ((await consumeRateLimit("oauth_start", clientIp(request), 30, 600)) !== "ok") {
-    return redirectToLogin(request, "oauth_exchange_failed");
+    return redirectToLogin(request, "oauth_exchange_failed", returnTo);
   }
 
   const mode = url.searchParams.get("mode") ?? "login";
@@ -49,7 +51,7 @@ export async function GET(request: Request): Promise<Response> {
   if (mode === "connect" || mode === "twofa_reauth") {
     try {
       const session = await loadSessionFromCookies();
-      if (!session) return redirectToLogin(request, "oauth_invalid_state");
+      if (!session) return redirectToLogin(request, "oauth_invalid_state", returnTo);
       initiatedUserId = session.user.id;
     } catch (error) {
       if (error instanceof AccountBackendUnavailableError) {
@@ -69,12 +71,12 @@ export async function GET(request: Request): Promise<Response> {
     state_hash: sha256Hex(state),
     provider,
     code_verifier: verifier,
-    destination: mode === "twofa_reauth" ? `twofa_reauth:${twofaAction}` : "/account",
+    destination: mode === "twofa_reauth" ? `twofa_reauth:${twofaAction}` : returnTo,
     initiated_user_id: initiatedUserId,
     expires_at: new Date(now + OAUTH_STATE_TTL_SECONDS * 1000).toISOString(),
     created_at: new Date(now).toISOString(),
   });
-  if (error) return redirectToLogin(request, "oauth_exchange_failed");
+  if (error) return redirectToLogin(request, "oauth_exchange_failed", returnTo);
 
   const response = redirectResponse(authorizationUrl(provider, cfg, state, pkceChallenge(verifier)));
   setOAuthStateCookie(response, state);

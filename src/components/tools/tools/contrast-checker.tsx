@@ -6,6 +6,9 @@ import { useMemo, useState } from "react";
 import type { ToolComponentProps } from "@/components/tools/registry/data";
 
 function parseColor(str: string): [number, number, number] | null {
+  // #rrggbb spočítá i server, takže první vykreslení sedí s prohlížečem.
+  const hex = str.trim().match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (hex) return [parseInt(hex[1], 16), parseInt(hex[2], 16), parseInt(hex[3], 16)];
   if (typeof document === "undefined") return null;
   const probe = document.createElement("div");
   probe.style.color = "rgb(0,0,0)";
@@ -40,7 +43,7 @@ export default function ContrastChecker({ locale }: ToolComponentProps) {
     return { ratio: r, fgHex: toHex(f), bgHex: toHex(b) };
   }, [fgText, bgText, EN]);
 
-  const ratioText = res && "ratio" in res ? res.ratio!.toFixed(2) + " : 1" : ", ";
+  const ratioText = res && "ratio" in res ? res.ratio!.toFixed(2) + " : 1" : "–";
   const badges = res && "ratio" in res
     ? { aa: res.ratio! >= 4.5, aaL: res.ratio! >= 3, aaa: res.ratio! >= 7, aaaL: res.ratio! >= 4.5 }
     : null;

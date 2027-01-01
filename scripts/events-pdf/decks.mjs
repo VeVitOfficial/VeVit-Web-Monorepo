@@ -1,5 +1,5 @@
 // Obsah klientských prezentací VeVit Events (6 PDF). Texty převzaté z původních
-// prezentací v tmp-events/; sdílené bloky (přístup, transparentní spolupráce,
+// prezentací; sdílené bloky (přístup, transparentní spolupráce,
 // kontakt) jsou na jednom místě, ať se při změně podmínek upraví všude.
 
 export const APPROACH = [

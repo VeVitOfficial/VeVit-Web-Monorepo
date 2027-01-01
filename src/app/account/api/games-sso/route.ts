@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createHmac, randomBytes } from "node:crypto";
 import { loadSessionFromCookies, AccountBackendUnavailableError } from "@/lib/account-session";
+import { signInPath } from "@/lib/return-to";
 
 /**
  * Přihlášení do VeVit Games (games.vevit.cz).
@@ -42,8 +43,8 @@ export async function GET(request: Request) {
     throw error;
   }
 
-  // Nepřihlášený nejdřív na přihlášení; zpět do her se pak vrátí kliknutím na „Přihlásit“.
-  if (!session) return NextResponse.redirect(new URL("/account/login", request.url), 302);
+  // Nepřihlášený nejdřív na přihlášení (nebo registraci) a pak rovnou zpět sem se stejným state.
+  if (!session) return NextResponse.redirect(new URL(signInPath(new URL(request.url)), request.url), 302);
 
   const user = session.user;
   const nickname = typeof user.nickname === "string" && user.nickname ? user.nickname : "";

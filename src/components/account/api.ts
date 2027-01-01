@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { withReturnTo } from "@/lib/return-to";
 import { useSession } from "./session";
 
 /**
@@ -62,7 +63,7 @@ function createAccountApiClient(csrfToken: string): AccountApiClient {
         ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
       });
       if (response.status === 401) {
-        location.replace("/account/login");
+        location.replace(withReturnTo("/account/login", location.pathname + location.search));
         throw new AccountApiError("unauthorized", 401);
       }
       const payload: Record<string, unknown> = response.status === 204

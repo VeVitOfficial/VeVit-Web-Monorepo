@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { TurnstileField, captchaToken, resetCaptcha } from "@/components/account/auth/captcha";
 import { HONEYPOT_STYLE } from "@/lib/contact-client";
 
@@ -24,7 +24,7 @@ export function SellerApplyForm() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState("");
   const [error, setError] = useState("");
-  const startedAt = useRef(Date.now());
+  const [startedAt] = useState(() => Date.now());
 
   const set = (key: string) => (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setError("");
@@ -52,7 +52,7 @@ export function SellerApplyForm() {
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, consent, started: startedAt.current, cf_turnstile: captchaToken() }),
+        body: JSON.stringify({ ...values, consent, started: startedAt, cf_turnstile: captchaToken() }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
       if (!res.ok || !data.ok) {

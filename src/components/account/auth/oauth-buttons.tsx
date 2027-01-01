@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { accountT, type AccountLocale } from "@/lib/account-i18n";
+import { withReturnTo } from "@/lib/return-to";
 
 /**
  * OAuth tlačítka (Google/GitHub/Discord) — port z login.html + register.html.
@@ -49,7 +50,7 @@ const ICONS: Record<(typeof PROVIDERS)[number]["id"], React.ReactNode> = {
   discord: <DiscordIcon />,
 };
 
-export function OauthButtons({ locale, mode }: { locale: AccountLocale; mode: "login" | "register" }) {
+export function OauthButtons({ locale, mode, returnTo }: { locale: AccountLocale; mode: "login" | "register"; returnTo: string }) {
   const t = (key: string, vars?: Record<string, unknown>) => accountT(key, locale, vars);
   // Které tlačítko právě přechází — ostatní se při prvním kliknutí zamknou.
   const [active, setActive] = useState<string | null>(null);
@@ -60,7 +61,7 @@ export function OauthButtons({ locale, mode }: { locale: AccountLocale; mode: "l
     setActive(provider.id);
     setStatus(t("auth.common.redirectingOauth"));
      
-    window.location.assign(provider.url);
+    window.location.assign(withReturnTo(provider.url, returnTo));
   }
 
   return (

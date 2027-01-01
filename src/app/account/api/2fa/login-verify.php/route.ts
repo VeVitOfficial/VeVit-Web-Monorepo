@@ -53,7 +53,9 @@ async function verify(request: Request): Promise<Response> {
   let secret: string;
   try {
     secret = decryptTotpSecret(String(method?.secret_ciphertext ?? ""));
-  } catch {
+  } catch (error) {
+    // totp_ciphertext = TOTP_ENCRYPTION_KEY neodpovídá klíči, kterým byl kód uložen.
+    console.error("[2fa] tajný klíč nejde rozšifrovat:", error instanceof Error ? error.message : error);
     return json({ success: false, error: "2FA není dostupné." }, 503);
   }
 

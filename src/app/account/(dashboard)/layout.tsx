@@ -17,6 +17,7 @@ import "../../../../public/assets/shared/session.css";
 import "../../../../public/assets/shared/app-switcher.css";
 import "@/components/account/language-pill.css";
 import { getUserAccess, hasPermission } from "@/lib/permissions";
+import { withReturnTo } from "@/lib/return-to";
 
 const SUPPORTED: readonly string[] = ["cs", "en", "de", "es", "uk", "fr", "sk"];
 
@@ -41,7 +42,7 @@ export default async function AccountLayout({ children }: Readonly<{ children: R
   let showArt = false;
   try {
     const session = await loadSessionFromCookies();
-    if (!session) redirect("/account/login");
+    if (!session) redirect(withReturnTo("/account/login", (await headers()).get("x-vv-path")));
     user = session.user as unknown as AccountUser;
     csrfToken = session.csrfToken;
     const fullName = String(user.full_name ?? "").trim();

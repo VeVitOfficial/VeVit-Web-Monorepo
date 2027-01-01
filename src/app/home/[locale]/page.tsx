@@ -1357,7 +1357,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <ul>
                 <li>
                   <a
-                    href={`${L}/account/login`}
+                    href={`${L}/account/login?return_to=${encodeURIComponent(`${L}/home`)}`}
                     data-ui-text="page.footer.linkLogin"
                   >
                     Přihlášení
@@ -1365,7 +1365,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 </li>
                 <li>
                   <a
-                    href={`${L}/account/register`}
+                    href={`${L}/account/register?return_to=${encodeURIComponent(`${L}/home`)}`}
                     data-ui-text="page.footer.linkRegister"
                   >
                     Registrace

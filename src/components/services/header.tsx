@@ -64,7 +64,7 @@ export function ServicesHeader({ locale, unread = 0 }: { locale: string; unread?
             <span data-vevit-language />
             <span data-vevit-app-switcher data-vevit-app="Services" />
             <span data-vevit-session>
-              <a className="vv-session vv-session--anonymous" href={`/${locale}/account/login`}>Přihlásit se</a>
+              <a className="vv-session vv-session--anonymous" href={`/${locale}/account/login?return_to=${encodeURIComponent(`${base}${rel}`)}`}>Přihlásit se</a>
             </span>
           </div>
         </div>

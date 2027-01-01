@@ -138,6 +138,8 @@ export function proxy(request: NextRequest) {
     url.pathname = `/account${page && page !== "index" ? `/${page}` : ""}`;
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-vv-locale", locale);
+    // Pro návrat do stejné sekce po přihlášení (layout účtu svou adresu jinak nezná).
+    requestHeaders.set("x-vv-path", `${pathname}${request.nextUrl.search}`);
     return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
   }
   if (section === "services") {

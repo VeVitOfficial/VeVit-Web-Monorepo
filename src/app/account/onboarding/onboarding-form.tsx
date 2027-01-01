@@ -29,7 +29,7 @@ function tr(locale: string, key: string): string {
   return DICT[locale]?.[key] ?? DICT.cs[key];
 }
 
-export function OnboardingForm({ fullName, locale }: { fullName: string; locale: string }) {
+export function OnboardingForm({ fullName, locale, returnTo }: { fullName: string; locale: string; returnTo: string }) {
   const [name, setName] = useState(fullName);
   const [nickname, setNickname] = useState("");
   const [error, setError] = useState("");
@@ -48,7 +48,7 @@ export function OnboardingForm({ fullName, locale }: { fullName: string; locale:
         body: JSON.stringify({ full_name: name, nickname }),
       });
       if (response.ok) {
-        location.replace("/account");
+        location.replace(returnTo);
         return;
       }
       const data = await response.json().catch(() => ({}));

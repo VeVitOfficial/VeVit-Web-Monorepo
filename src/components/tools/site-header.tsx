@@ -92,7 +92,7 @@ export function SiteHeader({ locale, strings }: Props) {
                 data-vv-session-locale zapuje anglické popisky skriptu jen na /en
                 (jiné aplikace atribut nemají a zůstávají česky). */}
             <span data-vevit-session data-vv-session-locale={locale === "en" ? "en" : undefined}>
-              <a className="et-btn et-login-btn" href={`/${locale}/account/login`} title={strings.login_title}>
+              <a className="et-btn et-login-btn" href={`/${locale}/account/login?return_to=${encodeURIComponent(`${base}/`)}`} title={strings.login_title}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 21v-1a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v1M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /></svg>
                 <span className="et-btn-t">{strings.login}</span>
               </a>

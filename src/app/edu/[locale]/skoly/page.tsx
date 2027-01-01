@@ -28,7 +28,7 @@ export default async function EduSkolyPageRoute({ params }: LocaleParams) {
       csrfToken={viewer.csrfToken}
       schoolName={schoolName}
       loginHref={`/${locale}/account/login?return_to=${back}`}
-      registerHref={`/${locale}/account/register`}
+      registerHref={`/${locale}/account/register?return_to=${back}`}
       portalHref={schoolHome(locale)}
     />
   );

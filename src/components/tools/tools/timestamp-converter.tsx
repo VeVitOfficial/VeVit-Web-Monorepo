@@ -97,7 +97,8 @@ export default function TimestampConverter({ locale }: ToolComponentProps) {
 
       {result.ok ? (
         <div className="result-card">
-          <pre className="mono" id="ts-out" style={{ whiteSpace: "pre-wrap", margin: 0 }}>{result.val}</pre>
+          {/* Server a prohlížeč vykreslí jinou sekundu. */}
+          <pre className="mono" id="ts-out" suppressHydrationWarning style={{ whiteSpace: "pre-wrap", margin: 0 }}>{result.val}</pre>
         </div>
       ) : (
         <p className="error-text" role="alert">{result.msg}</p>
