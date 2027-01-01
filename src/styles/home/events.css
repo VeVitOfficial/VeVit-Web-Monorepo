@@ -136,6 +136,10 @@
 .ev-co-card { background: var(--ev-white); }
 .ev-co-visual { position: relative; aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; }
 .ev-co-mark { color: rgba(255,255,255,.85); transition: transform .24s ease; }
+.ev-co-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .82; transition: transform .5s ease, opacity .3s ease; }
+.ev-co-card:hover .ev-co-photo { transform: scale(1.04); opacity: .92; }
+.ev-co-visual .ev-co-mark { position: absolute; right: 14px; bottom: 14px; z-index: 1; width: 40px; height: 40px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+.ev-co-tag { z-index: 1; }
 .ev-co-card:hover .ev-co-mark { transform: scale(1.05); }
 .ev-co-tag { position: absolute; top: 12px; left: 12px; padding: 6px 8px; color: var(--ev-ink); background: #cce5c3; font-size: 9px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
 .ev-co-body { padding: 23px 22px 22px; }

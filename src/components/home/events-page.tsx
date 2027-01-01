@@ -228,6 +228,8 @@ export function EventsPage() {
           {concepts.map((c) => (
             <article className="ev-co-card" key={c.id}>
               <div className="ev-co-visual" style={{ background: c.accent }} role="img" aria-label={`${c.type} – vizuální směr modelového konceptu`}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- ilustrační stock foto (CC0, rawpixel), bez optimalizátoru (Vercel image limit) */}
+                <img className="ev-co-photo" src={`/events/koncept-${c.id}.webp`} alt="" width={960} height={640} loading="lazy" decoding="async" />
                 <VMARK className="ev-co-mark" size={64} />
                 <span className="ev-co-tag">Modelový koncept – nerealizovaná akce</span>
               </div>
