@@ -111,7 +111,7 @@ const CS_TERMS: LegalDoc = {
 
 const CS_PRIVACY: LegalDoc = {
   title: "Ochrana soukromí",
-  effective: "Účinné od 27. 11. 2026",
+  effective: "Účinné od 2. 1. 2027",
   intro: "Vaše soukromí bereme vážně. EveryTool.cz je postavený tak, aby o vás věděl co nejméně: většina nástrojů běží přímo ve vašem prohlížeči. Tady je přehled, jaké údaje přesto zpracováváme, proč a jak dlouho.",
   short: [
     { h: "Lokální nástroje nic neodesílají", t: "Soubory zpracované v prohlížeči nikdy neopustí vaše zařízení. Ani je nevidíme." },
@@ -138,13 +138,13 @@ const CS_PRIVACY: LegalDoc = {
     ]},
     { id: "p-cookies", h: "Cookies a úložiště v prohlížeči", p: [
       ["Nezbytné. ", "V prohlížeči ukládáme motiv, jazyk, oblíbené a naposledy použité nástroje, vaši volbu cookies a u přihlášených také přihlašovací relaci. Bez nich by web nefungoval, souhlas k nim není potřeba."],
-      ["Analytické. ", "Anonymní měření návštěvnosti a rychlosti (Vercel Web Analytics a Speed Insights) zapneme jen s vaším souhlasem. Volbu můžete kdykoli změnit odkazem „Nastavení cookies“ v patičce."],
+      ["Analytické. ", "Anonymní měření návštěvnosti a rychlosti (Cloudflare Web Analytics) zapneme jen s vaším souhlasem. Volbu můžete kdykoli změnit odkazem „Nastavení cookies“ v patičce."],
       ["", "Reklamní ani sledovací cookies třetích stran nepoužíváme."],
     ]},
     { id: "p-prijemci", h: "Komu údaje předáváme", p: [
       ["", "Údaje svěřujeme jen prověřeným zpracovatelům, kteří je smějí použít pouze pro nás:"],
       ["Amazon Web Services ", "– servery a AI modely (Amazon Bedrock) pro serverové a AI nástroje."],
-      ["Vercel ", "– hosting webu a anonymní analytika (jen se souhlasem)."],
+      ["Cloudflare ", "– hosting webu, ochrana proti botům a anonymní analytika (jen se souhlasem)."],
       ["Supabase ", "– databáze a přihlašování k účtu."],
       ["Stripe ", "– zpracování plateb za předplatné."],
       ["MailBux a Resend ", "– odesílání e-mailů o účtu a platbách."],
@@ -250,7 +250,7 @@ const EN_TERMS: LegalDoc = {
 
 const EN_PRIVACY: LegalDoc = {
   title: "Privacy Notice",
-  effective: "Effective from November 27, 2026",
+  effective: "Effective from January 2, 2027",
   intro: "We take your privacy seriously. EveryTool.cz is built to know as little about you as possible: most tools run directly in your browser. Here is an overview of what data we still process, why, and for how long.",
   short: [
     { h: "Local tools send nothing", t: "Files processed in the browser never leave your device. We cannot even see them." },
@@ -277,13 +277,13 @@ const EN_PRIVACY: LegalDoc = {
     ]},
     { id: "p-cookies", h: "Cookies and browser storage", p: [
       ["Essential. ", "We store the theme, language, favorites and recently used tools, your cookie choice and, for signed-in users, the login session in your browser. The site would not work without them; no consent is needed."],
-      ["Analytics. ", "Anonymous traffic and speed measurement (Vercel Web Analytics and Speed Insights) only runs with your consent. You can change the choice anytime via “Cookie settings” in the footer."],
+      ["Analytics. ", "Anonymous traffic and speed measurement (Cloudflare Web Analytics) only runs with your consent. You can change the choice anytime via “Cookie settings” in the footer."],
       ["", "We do not use advertising or third-party tracking cookies."],
     ]},
     { id: "p-prijemci", h: "Who we share data with", p: [
       ["", "We entrust data only to vetted processors who may use it solely for us:"],
       ["Amazon Web Services ", "– servers and AI models (Amazon Bedrock) for server and AI tools."],
-      ["Vercel ", "– website hosting and anonymous analytics (consent only)."],
+      ["Cloudflare ", "– website hosting, bot protection and anonymous analytics (consent only)."],
       ["Supabase ", "– database and account sign-in."],
       ["Stripe ", "– subscription payment processing."],
       ["MailBux and Resend ", "– sending account and payment emails."],

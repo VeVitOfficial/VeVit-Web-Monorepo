@@ -7,7 +7,7 @@ export const PRIVACY: LegalDoc = {
   slug: "ochrana-osobnich-udaju",
   title: "Zásady ochrany osobních údajů",
   lead: "Jaké osobní údaje ve službách VeVit zpracováváme, proč, na jakém právním základě, jak dlouho, komu je předáváme a jaká máte práva.",
-  version: "Platné od 6. 12. 2026 · verze 2.0",
+  version: "Platné od 2. 1. 2027 · verze 2.1",
   sections: [
     {
       id: "spravce",
@@ -37,7 +37,7 @@ export const PRIVACY: LegalDoc = {
           ["Podpora a komunikace", "obsah zprávy, kontaktní údaje", "oprávněný zájem, smlouva", "do vyřízení, nejdéle 3 roky"],
           ["Provozní e-maily", "e-mail, obsah oznámení (ověření, zabezpečení, platby, objednávky)", "smlouva", "po dobu existence účtu"],
           ["Novinky a obchodní sdělení", "e-mail, jméno, nastavení oznámení", "souhlas; zákazníkům k podobným službám oprávněný zájem s možností odhlášení", "do odvolání souhlasu nebo odhlášení"],
-          ["Měření návštěvnosti a rychlosti webu", "souhrnné údaje o zobrazení stránek a výkonu (Vercel Web Analytics, Speed Insights), bez cookies a bez sledování napříč weby", "souhlas", "souhrnné statistiky; zapíná se jen po souhlasu v cookie liště"],
+          ["Měření návštěvnosti a rychlosti webu", "souhrnné údaje o zobrazení stránek a výkonu (Cloudflare Web Analytics), bez cookies a bez sledování napříč weby", "souhlas", "souhrnné statistiky; zapíná se jen po souhlasu v cookie liště"],
         ],
       },
       after: [
@@ -52,14 +52,13 @@ export const PRIVACY: LegalDoc = {
       table: {
         head: ["Příjemce", "K čemu", "Kde"],
         rows: [
-          ["Vercel Inc.", "hosting webu, serverové funkce, měření návštěvnosti (jen se souhlasem)", "EU (Irsko), společnost v USA"],
+          ["Cloudflare Inc.", "hosting webu, serverové funkce, ochrana registrace a přihlášení proti botům (Turnstile), měření návštěvnosti (jen se souhlasem)", "celosvětová síť, obvykle nejbližší datové centrum; společnost v USA"],
           ["Supabase Inc.", "databáze, ukládání účtů a obsahu", "EU (Irsko, AWS eu-west-1), společnost v USA"],
           ["Amazon Web Services EMEA SARL", "AI modely (Amazon Bedrock) a výpočetní kapacita pro serverové nástroje", "EU nebo USA"],
           ["OpenAI, L.L.C. / Ireland", "AI asistent ve VeVit Edu", "USA"],
           ["Stripe Payments Europe Ltd.", "platby kartou, Apple Pay, Google Pay a PayPal; u VeVit Premium také prodej předplatného, doklady a DPH (Stripe jako obchodník)", "EU (Irsko), USA"],
           ["Packeta Czech s.r.o. (Zásilkovna)", "doručení zásilek, SMS a e-mail o zásilce", "ČR, EU"],
           ["Resend Inc., MailBux", "odesílání provozních e-mailů", "USA, EU"],
-          ["Cloudflare Inc.", "ochrana registrace a přihlášení proti botům (Turnstile)", "celosvětově"],
           ["Google, GitHub, Discord", "jen pokud zvolíte přihlášení přes jejich účet", "USA"],
           ["Browserbase Inc., XposedOrNot, Have I Been Pwned", "jen pokud použijete příslušný nástroj EveryTool: snímek webu (adresa stránky), kontrola úniku e-mailu (zadaná adresa), kontrola úniku hesla (jen prvních 5 znaků otisku, heslo samo nikdy)", "USA, celosvětově"],
           ["Dodavatelé akcí VeVit Events", "jen údaje nutné k zajištění objednané akce", "ČR"],

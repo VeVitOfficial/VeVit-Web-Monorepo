@@ -7,7 +7,7 @@ export const COOKIES: LegalDoc = {
   slug: "cookies",
   title: "Zásady cookies",
   lead: "Jaké cookies a úložiště v prohlížeči web VeVit používá, k čemu a jak dlouho, a jak svou volbu změníte.",
-  version: "Platné od 6. 12. 2026 · verze 1.0",
+  version: "Platné od 2. 1. 2027 · verze 1.1",
   sections: [
     {
       id: "co-to-je",
@@ -75,7 +75,7 @@ export const COOKIES: LegalDoc = {
       id: "analytika",
       h: "6. Měření návštěvnosti (jen se souhlasem)",
       p: [
-        "Pokud zvolíte **Přijmout vše**, zapneme **Vercel Web Analytics** a **Vercel Speed Insights**. Měří, které stránky se zobrazují a jak rychle se načítají, abychom web zlepšovali. Nepoužívají cookies, neukládají nic do vašeho zařízení a nesledují vás napříč weby; vidíme jen souhrnné statistiky.",
+        "Pokud zvolíte **Přijmout vše**, zapneme **Cloudflare Web Analytics**. Měří, které stránky se zobrazují a jak rychle se načítají, abychom web zlepšovali. Nepoužívá cookies, neukládá nic do vašeho zařízení a nesleduje vás napříč weby; vidíme jen souhrnné statistiky.",
         "Na platebních stránkách a v části AI gramotnost ve VeVit Edu (určené i dětem) měření neběží nikdy, ani se souhlasem.",
       ],
     },

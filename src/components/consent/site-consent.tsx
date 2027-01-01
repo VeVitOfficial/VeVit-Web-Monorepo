@@ -1,7 +1,7 @@
 "use client";
 
 // Cookie lišta pro celý web VeVit (vykresluje ji kořenový layout). Dvě rovnocenná tlačítka:
-// „Přijmout vše“ zapne měření návštěvnosti (Vercel Analytics, Speed Insights), „Jen nezbytné“
+// „Přijmout vše“ zapne měření návštěvnosti (Cloudflare Web Analytics), „Jen nezbytné“
 // ne. Web funguje stejně v obou případech (souhlas nesmí být podmínkou služby). Volbu lze
 // kdykoli změnit tlačítkem CookieSettingsButton v patičkách. Na platebních stránkách a v AI
 // gramotnosti (děti) se lišta neukazuje — měření tam neběží nikdy (analytics-gate.tsx).
@@ -19,49 +19,49 @@ type Strings = { title: string; body: string; cookies: string; privacy: string; 
 const S: Record<L, Strings> = {
   cs: {
     title: "Cookies a soukromí",
-    body: "Nezbytné cookies a úložiště prohlížeče používáme, aby web fungoval (přihlášení, jazyk, motiv, košík a tato volba). S vaším souhlasem zapneme i měření návštěvnosti a rychlosti webu (Vercel Analytics) — bez cookies a bez sledování napříč weby. Volbu změníte kdykoli v patičce v odkazu Nastavení cookies.",
+    body: "Nezbytné cookies a úložiště prohlížeče používáme, aby web fungoval (přihlášení, jazyk, motiv, košík a tato volba). S vaším souhlasem zapneme i měření návštěvnosti a rychlosti webu (Cloudflare Web Analytics) — bez cookies a bez sledování napříč weby. Volbu změníte kdykoli v patičce v odkazu Nastavení cookies.",
     cookies: "Zásady cookies", privacy: "Ochrana osobních údajů",
     tools: "Pro nástroje EveryTool platí také", toolsTerms: "podmínky užití",
     accept: "Přijmout vše", necessary: "Jen nezbytné", settings: "Nastavení cookies",
   },
   sk: {
     title: "Cookies a súkromie",
-    body: "Nevyhnutné cookies a úložisko prehliadača používame, aby web fungoval (prihlásenie, jazyk, motív, košík a táto voľba). S vaším súhlasom zapneme aj meranie návštevnosti a rýchlosti webu (Vercel Analytics) — bez cookies a bez sledovania naprieč webmi. Voľbu zmeníte kedykoľvek v pätičke v odkaze Nastavenia cookies.",
+    body: "Nevyhnutné cookies a úložisko prehliadača používame, aby web fungoval (prihlásenie, jazyk, motív, košík a táto voľba). S vaším súhlasom zapneme aj meranie návštevnosti a rýchlosti webu (Cloudflare Web Analytics) — bez cookies a bez sledovania naprieč webmi. Voľbu zmeníte kedykoľvek v pätičke v odkaze Nastavenia cookies.",
     cookies: "Zásady cookies", privacy: "Ochrana osobných údajov",
     tools: "Pre nástroje EveryTool platia aj", toolsTerms: "podmienky používania",
     accept: "Prijať všetko", necessary: "Len nevyhnutné", settings: "Nastavenia cookies",
   },
   en: {
     title: "Cookies and privacy",
-    body: "We use essential cookies and browser storage to make the site work (sign-in, language, theme, cart and this choice). With your consent we also turn on traffic and speed measurement (Vercel Analytics) — without cookies and without cross-site tracking. You can change your choice any time via Cookie settings in the footer.",
+    body: "We use essential cookies and browser storage to make the site work (sign-in, language, theme, cart and this choice). With your consent we also turn on traffic and speed measurement (Cloudflare Web Analytics) — without cookies and without cross-site tracking. You can change your choice any time via Cookie settings in the footer.",
     cookies: "Cookie policy", privacy: "Privacy policy",
     tools: "EveryTool tools are also covered by the", toolsTerms: "Terms of Use",
     accept: "Accept all", necessary: "Essential only", settings: "Cookie settings",
   },
   de: {
     title: "Cookies und Datenschutz",
-    body: "Wir verwenden notwendige Cookies und Browserspeicher, damit die Website funktioniert (Anmeldung, Sprache, Design, Warenkorb und diese Auswahl). Mit Ihrer Einwilligung aktivieren wir zusätzlich die Messung von Besuchen und Ladezeiten (Vercel Analytics) — ohne Cookies und ohne websiteübergreifendes Tracking. Ihre Auswahl ändern Sie jederzeit über „Cookie-Einstellungen“ in der Fußzeile.",
+    body: "Wir verwenden notwendige Cookies und Browserspeicher, damit die Website funktioniert (Anmeldung, Sprache, Design, Warenkorb und diese Auswahl). Mit Ihrer Einwilligung aktivieren wir zusätzlich die Messung von Besuchen und Ladezeiten (Cloudflare Web Analytics) — ohne Cookies und ohne websiteübergreifendes Tracking. Ihre Auswahl ändern Sie jederzeit über „Cookie-Einstellungen“ in der Fußzeile.",
     cookies: "Cookie-Richtlinie", privacy: "Datenschutz",
     tools: "Für EveryTool gelten außerdem die", toolsTerms: "Nutzungsbedingungen",
     accept: "Alle akzeptieren", necessary: "Nur notwendige", settings: "Cookie-Einstellungen",
   },
   es: {
     title: "Cookies y privacidad",
-    body: "Usamos cookies esenciales y almacenamiento del navegador para que el sitio funcione (inicio de sesión, idioma, tema, carrito y esta elección). Con tu consentimiento activamos también la medición de visitas y velocidad (Vercel Analytics), sin cookies y sin seguimiento entre sitios. Puedes cambiar tu elección en cualquier momento en «Configuración de cookies» en el pie de página.",
+    body: "Usamos cookies esenciales y almacenamiento del navegador para que el sitio funcione (inicio de sesión, idioma, tema, carrito y esta elección). Con tu consentimiento activamos también la medición de visitas y velocidad (Cloudflare Web Analytics), sin cookies y sin seguimiento entre sitios. Puedes cambiar tu elección en cualquier momento en «Configuración de cookies» en el pie de página.",
     cookies: "Política de cookies", privacy: "Privacidad",
     tools: "Para EveryTool se aplican también los", toolsTerms: "Términos de uso",
     accept: "Aceptar todo", necessary: "Solo esenciales", settings: "Configuración de cookies",
   },
   fr: {
     title: "Cookies et confidentialité",
-    body: "Nous utilisons des cookies essentiels et le stockage du navigateur pour faire fonctionner le site (connexion, langue, thème, panier et ce choix). Avec votre accord, nous activons aussi la mesure d’audience et de vitesse (Vercel Analytics), sans cookies ni suivi entre sites. Vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de page.",
+    body: "Nous utilisons des cookies essentiels et le stockage du navigateur pour faire fonctionner le site (connexion, langue, thème, panier et ce choix). Avec votre accord, nous activons aussi la mesure d’audience et de vitesse (Cloudflare Web Analytics), sans cookies ni suivi entre sites. Vous pouvez modifier votre choix à tout moment via « Paramètres des cookies » en bas de page.",
     cookies: "Politique cookies", privacy: "Confidentialité",
     tools: "Pour EveryTool s’appliquent aussi les", toolsTerms: "conditions d’utilisation",
     accept: "Tout accepter", necessary: "Essentiels uniquement", settings: "Paramètres des cookies",
   },
   uk: {
     title: "Cookies і приватність",
-    body: "Ми використовуємо необхідні cookies і сховище браузера, щоб сайт працював (вхід, мова, тема, кошик і цей вибір). З вашої згоди також вмикаємо вимірювання відвідуваності та швидкості (Vercel Analytics) — без cookies і без стеження між сайтами. Змінити вибір можна будь-коли через «Налаштування cookies» у нижній частині сторінки.",
+    body: "Ми використовуємо необхідні cookies і сховище браузера, щоб сайт працював (вхід, мова, тема, кошик і цей вибір). З вашої згоди також вмикаємо вимірювання відвідуваності та швидкості (Cloudflare Web Analytics) — без cookies і без стеження між сайтами. Змінити вибір можна будь-коли через «Налаштування cookies» у нижній частині сторінки.",
     cookies: "Політика cookies", privacy: "Захист персональних даних",
     tools: "Для EveryTool також діють", toolsTerms: "умови використання",
     accept: "Прийняти все", necessary: "Лише необхідні", settings: "Налаштування cookies",

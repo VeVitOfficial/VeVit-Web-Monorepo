@@ -79,7 +79,7 @@ export const EVENTS_PRIVACY: EventsLegalDoc = {
     { h: "Fotografie a video z akcí", p: [
       "Pořizují-li se na akci záznamy, informujeme o tom hosty předem a u vstupu. Záznamy z akce slouží primárně pořadateli a účastníkům. Použití záznamů v propagaci agentury je možné jen se souhlasem zachycených osob nebo u záběrů, kde to zákon dovoluje.",
     ] },
-    { h: "Cookies", p: ["Stránka používá jen nezbytné úložiště prohlížeče. Měření návštěvnosti (Vercel Analytics, bez cookies) zapneme jen s vaším souhlasem v cookie liště; marketingové cookies nepoužíváme. Podrobnosti jsou v Zásadách cookies na vevit.cz/pravni/cookies, obecné zásady ochrany osobních údajů VeVit na vevit.cz/pravni/ochrana-osobnich-udaju."] },
+    { h: "Cookies", p: ["Stránka používá jen nezbytné úložiště prohlížeče. Měření návštěvnosti (Cloudflare Web Analytics, bez cookies) zapneme jen s vaším souhlasem v cookie liště; marketingové cookies nepoužíváme. Podrobnosti jsou v Zásadách cookies na vevit.cz/pravni/cookies, obecné zásady ochrany osobních údajů VeVit na vevit.cz/pravni/ochrana-osobnich-udaju."] },
   ],
 };
 

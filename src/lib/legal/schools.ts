@@ -7,7 +7,7 @@ export const SCHOOL_DPA: LegalDoc = {
   slug: "zpracovani-pro-skoly",
   title: "Smlouva o zpracování osobních údajů — VeVit Edu pro školy",
   lead: "Podmínky, za kterých VeVit jako zpracovatel zpracovává osobní údaje žáků a učitelů pro školu (čl. 28 GDPR).",
-  version: "Účinné od 6. 12. 2026 · verze 1.0",
+  version: "Účinné od 2. 1. 2027 · verze 1.1",
   sections: [
     {
       id: "strany",
@@ -48,7 +48,7 @@ export const SCHOOL_DPA: LegalDoc = {
       table: {
         head: ["Zpracovatel", "Činnost", "Místo"],
         rows: [
-          ["Vercel Inc.", "hosting aplikace", "EU (Irsko); společnost v USA, rámec DPF / standardní doložky"],
+          ["Cloudflare Inc.", "hosting aplikace", "celosvětová síť, obvykle nejbližší datové centrum; společnost v USA, rámec DPF / standardní doložky"],
           ["Supabase Inc.", "databáze", "EU (Irsko)"],
           ["OpenAI (Ireland / L.L.C.)", "AI asistent ve výuce (jen obsah dotazu, bez jména žáka)", "USA; standardní doložky, data se nepoužívají k trénování"],
           ["Resend Inc.", "odesílání e-mailů (pozvánky, oznámení)", "USA; rámec DPF / standardní doložky"],
