@@ -3,6 +3,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { createHash, randomBytes } from "node:crypto";
 import { accountSupabase, localeRedirectTarget, setLocaleCookie } from "@/lib/account-auth";
+import { OAUTH_STATE_COOKIE } from "@/lib/oauth-state";
 
 // Port of account/lib/oauth.php. Google, GitHub and Discord authorization-code
 // flow with PKCE; state lives hashed in `oauth_attempts` and is consumed
@@ -58,6 +59,17 @@ export function oauthProviderConfig(provider: OAuthProvider): ProviderConfig | n
   const clientSecret = process.env[`${prefix}_CLIENT_SECRET`]?.trim();
   if (!clientId || !clientSecret) return null;
   return { clientId, clientSecret, callback: oauthCallbackUrl(provider) };
+}
+
+/** Binds the attempt to the browser that started it (null clears the cookie). */
+export function setOAuthStateCookie(response: NextResponse, state: string | null): void {
+  response.cookies.set(OAUTH_STATE_COOKIE, state ?? "", {
+    httpOnly: true,
+    secure: true,
+    sameSite: "lax", // the provider returns with a cross-site top-level GET
+    path: "/",
+    maxAge: state === null ? 0 : OAUTH_STATE_TTL_SECONDS,
+  });
 }
 
 export function requestLocale(request: Request): string {

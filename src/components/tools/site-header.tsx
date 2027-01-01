@@ -28,7 +28,7 @@ const CATEGORY_FALLBACK: Record<string, string> = {
 // (a v client-only renderu <script> ani nespustí), pokud se <script> vrací
 // přímo z JSX.
 const MODULE_SCRIPTS = [
-  "/assets/shared/app-switcher.js?v=20261206a",
+  "/assets/shared/app-switcher.js?v=20261231b",
   // localization.js i session.js mají novou verzi: /assets/ se cachuje rok jako
   // immutable, jinak by návratní návštěvníci dál spouštěli starou českou kopii
   // session.js (tu, kterou importuje stará verze localization.js).

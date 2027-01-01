@@ -137,7 +137,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     </span>
                   </span>
                 </a>
-                <a className="dd-item" href="https://www.vevit.fun" role="menuitem">
+                <a className="dd-item" href="https://games.vevit.cz" role="menuitem">
                   <span className="dd-icon">
                     <Icon name="gamepad-2" size={18} />
                   </span>
@@ -339,7 +339,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               >
                 <a
                   className="dd-item"
-                  href="https://www.vevit.space"
+                  href="https://studio.vevit.cz"
                   role="menuitem"
                 >
                   <span className="dd-icon">
@@ -426,7 +426,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <a href={`${L}/tools`}>EveryTool</a>
           </li>
           <li>
-            <a href="https://www.vevit.fun">Games</a>
+            <a href="https://games.vevit.cz">Games</a>
           </li>
           <li>
             <a href={`${L}/edu`}>Edu</a>
@@ -444,7 +444,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             Služby VeVit
           </li>
           <li>
-            <a href="https://www.vevit.space">VeVit Software Studios</a>
+            <a href="https://studio.vevit.cz">VeVit Software Studios</a>
           </li>
           <li>
             <a href="https://vevit.art">VeVit Art</a>
@@ -1324,7 +1324,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <h4 data-ui-text="page.footer.colPlatforms">Platformy</h4>
               <ul>
                 <li>
-                  <a href="https://www.vevit.fun" data-ui-text="page.footer.linkGames">
+                  <a href="https://games.vevit.cz" data-ui-text="page.footer.linkGames">
                     Hry
                   </a>
                 </li>

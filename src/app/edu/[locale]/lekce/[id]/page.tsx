@@ -2,10 +2,9 @@
 // Static segmenty vytvorit a moje/detail mají přednost (Next App Router
 // upřednostňuje statické routy před dynamickými).
 import type { Metadata } from "next";
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import type { CourseIndexMeta } from "@/lib/edu/config";
 import { readEduLocale } from "@/lib/edu/locale";
+import courseIndex from "../../../../../../public/edu/data/courses/index.json";
 import { EduRoot } from "@/components/edu/edu-root";
 import { EduLessonPage } from "@/components/edu/pages/lesson-page";
 
@@ -18,7 +17,7 @@ interface RouteProps {
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  const index = JSON.parse(await readFile(path.join(process.cwd(), "public/edu/data/courses/index.json"), "utf8")) as CourseIndexMeta[];
+  const index = courseIndex as unknown as CourseIndexMeta[];
   return index.flatMap((course) => (course.lessons ?? []).map((lesson) => ({ id: lesson.slug })));
 }
 

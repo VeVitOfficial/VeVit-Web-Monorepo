@@ -51,7 +51,7 @@ const APPS = [
 
 const PROJECTS = [
   { id: "Art", label: "VeVit Art", href: "https://vevit.art" },
-  { id: "Studios", label: "Software Studios", href: "https://www.vevit.space" },
+  { id: "Studios", label: "Software Studios", href: "https://studio.vevit.cz" },
 ] as const;
 
 export function AppSwitcher({ locale, currentApp }: { locale: string; currentApp: string }) {

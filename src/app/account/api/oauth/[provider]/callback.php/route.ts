@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import type { NextResponse } from "next/server";
 import {
   accountSupabase,
   createSession,
@@ -18,9 +19,12 @@ import {
   redirectResponse,
   redirectToLogin,
   requestLocale,
+  setOAuthStateCookie,
   type OAuthProfile,
   type OAuthProvider,
 } from "@/lib/account-oauth";
+import { loadSessionFromCookies } from "@/lib/account-session";
+import { oauthStateMatchesCookie } from "@/lib/oauth-state";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -53,7 +57,7 @@ async function linkOrReauth(
   profile: OAuthProfile,
   initiatedUserId: string,
   destination: string,
-): Promise<Response> {
+): Promise<NextResponse> {
   const { data: identity, error } = await findIdentity(provider, profile.id);
   if (error) return redirectToLogin(request, "oauth_profile_failed");
   // The provider account is already linked to someone else.
@@ -90,7 +94,7 @@ async function linkOrReauth(
   return redirectResponse(absolute(request, localeRedirectTarget("/account/connections", lang)), lang);
 }
 
-async function loginOrSignup(request: Request, provider: OAuthProvider, profile: OAuthProfile): Promise<Response> {
+async function loginOrSignup(request: Request, provider: OAuthProvider, profile: OAuthProfile): Promise<NextResponse> {
   const sb = accountSupabase();
   const { data: identity, error } = await findIdentity(provider, profile.id);
   if (error) return redirectToLogin(request, "oauth_profile_failed");
@@ -140,7 +144,13 @@ async function loginOrSignup(request: Request, provider: OAuthProvider, profile:
   return response;
 }
 
-export async function GET(request: Request, context: Context): Promise<Response> {
+export async function GET(request: Request, context: Context): Promise<NextResponse> {
+  const response = await handleCallback(request, context);
+  setOAuthStateCookie(response, null);
+  return response;
+}
+
+async function handleCallback(request: Request, context: Context): Promise<NextResponse> {
   const provider = (await context.params).provider;
   if (!oauthProviderAllowed(provider)) return redirectToLogin(request, "oauth_configuration_error");
   const cfg = oauthProviderConfig(provider);
@@ -149,8 +159,12 @@ export async function GET(request: Request, context: Context): Promise<Response>
   try {
     const url = new URL(request.url);
     const state = url.searchParams.get("state") ?? "";
+    // The flow must finish in the browser that started it.
+    if (!oauthStateMatchesCookie(request.headers.get("cookie"), state)) {
+      return redirectToLogin(request, "oauth_invalid_state");
+    }
     if (url.searchParams.has("error")) {
-      if (state) await consumeAttempt(state);
+      await consumeAttempt(state);
       return redirectToLogin(request, "oauth_cancelled");
     }
     const code = url.searchParams.get("code") ?? "";
@@ -159,6 +173,12 @@ export async function GET(request: Request, context: Context): Promise<Response>
     const attempt = await consumeAttempt(state);
     if (!attempt || attempt.provider !== provider || !attempt.code_verifier) {
       return redirectToLogin(request, "oauth_invalid_state");
+    }
+
+    // connect / twofa_reauth: still signed in as the user who started it.
+    if (attempt.initiated_user_id) {
+      const session = await loadSessionFromCookies();
+      if (session?.user.id !== attempt.initiated_user_id) return redirectToLogin(request, "oauth_invalid_state");
     }
 
     const accessToken = await exchangeCode(provider, cfg, code, attempt.code_verifier);
